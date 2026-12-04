@@ -47,3 +47,8 @@ python_version = "3.12"
 ignore_missing_imports = true
 warn_unused_ignores = true
 check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+# Experiment scripts reuse names for list-then-array accumulation; library code stays fully checked.
+module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*"]
+disable_error_code = ["assignment", "arg-type", "var-annotated"]

@@ -21,7 +21,6 @@ from sklearn.metrics import r2_score
 
 from benchmarks.neurobench.phase2.compare import ALPHA, CFG
 from benchmarks.neurobench.phase2.root_cause import REPO, load
-from benchmarks.neurobench.phase3.detection import tail
 from benchmarks.neurobench.phase4.attribution import make_fold, segment
 from benchmarks.neurobench.phase5.correction import build_meta, pm_bins, wins_err
 from neuroshift.attribution import attribution_features
@@ -117,7 +116,7 @@ def part_b(held, att, gain, rest_ref) -> dict[str, Any]:
                 ib = np.zeros((n, len(ov)))
                 ch = rng.choice(c, size=int(0.3 * c), replace=False)
                 bvec = rng.choice([-1, 1], size=len(ov)) * rng.uniform(1.0, 2.0) * np.sqrt(ref.out_var)
-                for i, (a, b) in enumerate(on):
+                for a, b in on:
                     if kind == "dropout":
                         x[a:b, ch] = 0
                     elif kind == "bias":
