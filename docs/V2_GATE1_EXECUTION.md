@@ -17,3 +17,5 @@ The implementation resolves details left open by the protocol without adding exp
 The initial environment had macOS-offloaded, dataless executables. A temporary checkout and an environment containing the already-declared dependencies avoid changing the original environment. The unchanged baseline suite passed before research execution; synthetic development tests verify implementation before the freeze. Reported F0 tests are rerun on the committed experiment revision and retained in its run directory.
 
 Every run must start from clean committed code, preserve failures, store the complete package freeze and read log, and write into a new V2 directory. Results will be reviewed at Gate 1 before any Gate 2 implementation.
+
+After the completed experiments, file lookup was made portable to the original nested DANDI extraction layout. It matches only committed allowlisted basenames and verifies the same data hashes before loading. Synthetic filesystem tests check that a forbidden file is neither read nor hashed. This path-resolution change does not change any model, fit, config or recorded prediction, and no additional scientific run was performed for it.

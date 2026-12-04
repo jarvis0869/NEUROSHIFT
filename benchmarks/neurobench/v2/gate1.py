@@ -95,7 +95,12 @@ def load_allowed(ids: list[str], meta: dict[str, Any], read_log: list[dict[str, 
     for sid in ids:
         parts = []
         for record in sorted([r for r in meta["files"] if r["session"] == sid], key=lambda r: r["part"]):
-            path = REPO / "data/raw/000954" / record["file"]
+            # DANDI can be nested below an extraction directory. Match only an
+            # allowlisted basename; never enumerate or load another split.
+            matches = list((REPO / "data/raw/000954").rglob(record["file"]))
+            if len(matches) != 1:
+                raise FileNotFoundError(f"expected one allowlisted file: {record['file']}")
+            path = matches[0]
             split, found, _ = parse_h1_filename(path)
             if split != "held_in_calib" or found != sid:
                 raise PermissionError("input allowlist mismatch")
