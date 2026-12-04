@@ -1,0 +1,78 @@
+[
+  {
+    "mode": "CV",
+    "budget": 0,
+    "C0_readout_threshold_both_sessions": false,
+    "C1": {
+      "affine": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      },
+      "rotation": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      }
+    }
+  },
+  {
+    "mode": "prefix",
+    "budget": 10,
+    "C0_readout_threshold_both_sessions": false,
+    "C1": {
+      "affine": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      },
+      "rotation": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      }
+    }
+  },
+  {
+    "mode": "prefix",
+    "budget": 30,
+    "C0_readout_threshold_both_sessions": false,
+    "C1": {
+      "affine": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      },
+      "rotation": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      }
+    }
+  },
+  {
+    "mode": "prefix",
+    "budget": 60,
+    "C0_readout_threshold_both_sessions": false,
+    "C1": {
+      "affine": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      },
+      "rotation": {
+        "S4": null,
+        "S5": null,
+        "C1_half_readout_gain_in_both": null,
+        "interpretation": "not evaluable without positive readout headroom in both sessions"
+      }
+    }
+  }
+]

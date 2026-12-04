@@ -237,7 +237,7 @@ def build(run: Path, out: Path) -> None:
             }
         conditions.append({"mode": mode, "budget": budget, "C0_readout_threshold_both_sessions": c0, "C1": ratios})
     write_json(out / "criteria.json", conditions)
-    stability = []
+    stability: list[dict[str, Any]] = []
     for path in sorted(run.glob("*model.npz")) + sorted(run.glob("source_*.npz")):
         if "kalman" not in path.name and not path.name.startswith("source_"):
             continue
@@ -359,27 +359,53 @@ def build(run: Path, out: Path) -> None:
         "",
         "Gate 2 must select one justified mechanism from the per-session tables and keep a stronger fixed-decoder comparator. The accompanying recommendation specifies the mathematical update, identifying assumptions and a falsifiable pilot. It remains a proposal: no Gate 2 implementation or experiment is authorised by these results.",
     ]
-    (out / "REPORT.md").write_text("\n".join(text) + "\n")
-    fig, ax = plt.subplots(1, 2, figsize=(12, 5), sharey=True)
-    chosen = [
-        "U",
-        "output_gain_U",
-        "reduced_rank_static",
-        "latent_PCA10_U",
-        "privileged_affine",
-        "privileged_rotation",
-        "privileged_readout",
-        "privileged_representation",
-        "privileged_kalman",
+    text += [
+        "",
+        "## Gain benefit and harm on the same bins",
+        "",
+        "| Session | Whole-session ΔR² | Harmful windows relative to U | Worst normalised window excess |",
+        "|---|---|---|---|",
     ]
-    for i, sid in enumerate(("S4", "S5")):
-        rr = [next(r for r in assessment if r["session"] == sid and r["method"] == m) for m in chosen]
-        ax[i].barh(np.arange(len(chosen)), [r["r2"] for r in rr])
-        ax[i].set_yticks(np.arange(len(chosen)), chosen)
-        ax[i].set_title(sid)
-        ax[i].set_xlabel("Variance-weighted R²")
-        ax[i].grid(axis="x", alpha=0.2)
-    fig.suptitle("Real open-loop H1, familiar assessment sessions\nPrivileged CV uses labels; source methods do not")
+    for sid in ("S4", "S5"):
+        gain = next(r for r in assessment if r["session"] == sid and r["method"] == "output_gain_U")
+        text.append(
+            f"| {sid} | {gain['delta_r2_U']:+.6f} | {100 * gain['harmful_window_fraction_U']:.2f}% | {gain['worst_window_excess_U']:.6f} |"
+        )
+    text += [
+        "",
+        "Positive aggregate gain does not establish safe correction. S4's ten-second-block sensitivity interval includes zero even when the primary longer-block interval is positive. These are dependent observations from familiar sessions.",
+        "",
+        (Path(__file__).resolve().parents[3] / "docs/V2_GATE2_RECOMMENDATION.md").read_text(),
+    ]
+    (out / "REPORT.md").write_text("\n".join(text) + "\n")
+    fig, ax = plt.subplots(2, 2, figsize=(13, 9))
+    groups = [
+        ["U", "output_gain_U", "privileged_affine", "privileged_readout", "privileged_rotation"],
+        [
+            "latent_PCA10_U",
+            "reduced_rank_static",
+            "kalman_static",
+            "kalman_U",
+            "privileged_representation",
+            "privileged_kalman",
+        ],
+    ]
+    for group_index, chosen in enumerate(groups):
+        for i, sid in enumerate(("S4", "S5")):
+            rr = [next(r for r in assessment if r["session"] == sid and r["method"] == m) for m in chosen]
+            axes = ax[group_index, i]
+            axes.barh(
+                np.arange(len(chosen)),
+                [r["r2"] for r in rr],
+                color=["#d38b29" if m.startswith("privileged") else "#345775" for m in chosen],
+            )
+            axes.set_yticks(np.arange(len(chosen)), chosen)
+            axes.set_title(sid + (" comparisons" if group_index == 0 else " failed controls, full scale"))
+            axes.set_xlabel("Variance-weighted R²")
+            axes.grid(axis="x", alpha=0.2)
+    fig.suptitle(
+        "Real open-loop H1, familiar assessment sessions\nBlue: source-only training; orange: privileged target-label CV"
+    )
     fig.tight_layout()
     fig.savefig(out / "headroom.png", dpi=160)
     plt.close(fig)

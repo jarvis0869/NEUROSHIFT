@@ -1,0 +1,632 @@
+[
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 0,
+    "success": true,
+    "iterations": 36,
+    "objective": -0.9363055119196287,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 1,
+    "success": true,
+    "iterations": 36,
+    "objective": -0.9363055118931151,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 2,
+    "success": true,
+    "iterations": 34,
+    "objective": -0.9363055118853768,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 0,
+    "success": true,
+    "iterations": 35,
+    "objective": -0.9044599558230714,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 1,
+    "success": true,
+    "iterations": 36,
+    "objective": -0.9044599558660418,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 2,
+    "success": true,
+    "iterations": 38,
+    "objective": -0.9044599559190012,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.9882726801519857,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.9882726784387058,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.988272678838775,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 0,
+    "success": true,
+    "iterations": 37,
+    "objective": -0.7852271888525603,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 1,
+    "success": true,
+    "iterations": 38,
+    "objective": -0.7852271885856832,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 2,
+    "success": true,
+    "iterations": 42,
+    "objective": -0.7852271887955206,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8900912036607554,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8900912139890224,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8900911957116079,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 0,
+    "success": true,
+    "iterations": 45,
+    "objective": -1.044839788115763,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 1,
+    "success": true,
+    "iterations": 50,
+    "objective": -1.044839788141152,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 2,
+    "success": true,
+    "iterations": 48,
+    "objective": -1.0448397881631155,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 0,
+    "success": true,
+    "iterations": 61,
+    "objective": -0.7352401146369947,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 1,
+    "success": true,
+    "iterations": 61,
+    "objective": -0.7352401144611878,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S3",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 2,
+    "success": true,
+    "iterations": 62,
+    "objective": -0.7352401143902891,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 0,
+    "success": true,
+    "iterations": 17,
+    "objective": -0.6697062841650925,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 1,
+    "success": true,
+    "iterations": 18,
+    "objective": -0.6697062841628096,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 2,
+    "success": true,
+    "iterations": 18,
+    "objective": -0.6697062841597916,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7790408384894685,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7790725475014018,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7790784682820244,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 0,
+    "success": true,
+    "iterations": 17,
+    "objective": -0.5576014759341186,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 1,
+    "success": true,
+    "iterations": 18,
+    "objective": -0.5576014759303516,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 2,
+    "success": true,
+    "iterations": 19,
+    "objective": -0.5576014759361486,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 0,
+    "success": true,
+    "iterations": 88,
+    "objective": -0.6850151794119336,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 1,
+    "success": true,
+    "iterations": 85,
+    "objective": -0.6850151797158318,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 2,
+    "success": true,
+    "iterations": 87,
+    "objective": -0.6850151795259564,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7308182301081964,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7308182288241432,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.7308182309966302,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.426490492532464,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.4263938060436678,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.4266634191603234,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.0172215080225717,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.0170102149454614,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S4",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -1.0169620632896774,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 0,
+    "success": true,
+    "iterations": 60,
+    "objective": -0.8798063321788057,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 1,
+    "success": true,
+    "iterations": 55,
+    "objective": -0.8798063316921673,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 0,
+    "seed": 2,
+    "success": true,
+    "iterations": 61,
+    "objective": -0.879806332179592,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 0,
+    "success": true,
+    "iterations": 61,
+    "objective": -0.850420300791515,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 1,
+    "success": true,
+    "iterations": 66,
+    "objective": -0.8504203011795923,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 1,
+    "seed": 2,
+    "success": true,
+    "iterations": 61,
+    "objective": -0.8504203011092589,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 0,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8902317319338218,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 1,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8902317120359949,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 2,
+    "seed": 2,
+    "success": false,
+    "iterations": 100,
+    "objective": -0.8902316807978558,
+    "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 0,
+    "success": true,
+    "iterations": 62,
+    "objective": -0.8552164092126445,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 1,
+    "success": true,
+    "iterations": 57,
+    "objective": -0.8552164089604896,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 3,
+    "seed": 2,
+    "success": true,
+    "iterations": 62,
+    "objective": -0.8552164089463425,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 0,
+    "success": true,
+    "iterations": 57,
+    "objective": -0.8607846302411682,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 1,
+    "success": true,
+    "iterations": 59,
+    "objective": -0.860784630468902,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "CV",
+    "fold_or_budget": 4,
+    "seed": 2,
+    "success": true,
+    "iterations": 57,
+    "objective": -0.8607846304398985,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 0,
+    "success": true,
+    "iterations": 39,
+    "objective": -0.7301629142114018,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 1,
+    "success": true,
+    "iterations": 39,
+    "objective": -0.7301629139720669,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 30,
+    "seed": 2,
+    "success": true,
+    "iterations": 39,
+    "objective": -0.7301629142011135,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 0,
+    "success": true,
+    "iterations": 28,
+    "objective": -0.7387445628599916,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 1,
+    "success": true,
+    "iterations": 28,
+    "objective": -0.7387445627740215,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  {
+    "session": "S5",
+    "mode": "prefix",
+    "fold_or_budget": 60,
+    "seed": 2,
+    "success": true,
+    "iterations": 28,
+    "objective": -0.7387445628759961,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  }
+]
