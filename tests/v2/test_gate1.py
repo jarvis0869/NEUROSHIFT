@@ -238,3 +238,22 @@ def test_calibration_ignores_excluded_labels_and_neural_statistics(fixture):
     second = fit_model("readout", alternate, sentinel, indices, *args)
     np.testing.assert_array_equal(first.params["w"], second.params["w"])
     np.testing.assert_array_equal(first.params["b"], second.params["b"])
+
+
+def test_readout_identity_is_an_explicit_calibration_candidate(fixture):
+    _, _, dec, _, f = fixture
+    model = fit_model(
+        "readout",
+        f,
+        np.zeros((len(f.static), 2)),
+        np.arange(24, 100),
+        -1.0,
+        dec,
+        np.array([0.2, 0.3]),
+        np.array([2.0, 3.0]),
+        (np.zeros((6, 2)), np.zeros(2)),
+    )
+    np.testing.assert_allclose(
+        model.predict(f, dec, np.array([0.2, 0.3]), np.array([2.0, 3.0])), f.adaptive @ dec.w + dec.b, atol=1e-12
+    )
+    assert model.details["selection_candidate"] == "unchanged_source_decoder"

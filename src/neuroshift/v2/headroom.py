@@ -114,6 +114,12 @@ def fit_model(
     rank: int = 7,
     starts: tuple[int, ...] = (0,),
 ) -> Model:
+    if family == "readout" and lam == -1.0:
+        return Model(
+            "readout",
+            {"w": dec.w / ys, "b": (dec.b - ym) / ys},
+            {"selection_candidate": "unchanged_source_decoder", "lambda": None},
+        )
     target = (y[idx] - ym) / ys
     x = f.adaptive[idx]
     if family in ("readout", "representation"):

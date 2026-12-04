@@ -1,0 +1,2923 @@
+{
+  "protocol_commit": "4056313b28766cd9d07fbe42ab4cac84ce0f6c06",
+  "approval": "Owner explicitly approved Gate 1 in chat on 2026-12-04",
+  "runtime_dependencies_added": [],
+  "budget": {
+    "cpu_seconds": 7200,
+    "scratch_bytes": 1000000000,
+    "threads": 1
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "features": {
+    "n_lags": 4,
+    "lag_stride": 8,
+    "tau_ms": 240.0,
+    "bin_ms": 20.0
+  },
+  "frozen_ridge_alpha": 300000.0,
+  "lambdas": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "reduced_rank_candidates": [
+    5,
+    7
+  ],
+  "latent_dimension": 10,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "embargo_bins": 500,
+  "history_bins": 24,
+  "prefix_seconds": [
+    10,
+    30,
+    60
+  ],
+  "common_prefix_score_start_bin": 3000,
+  "min_fit_bins": 100,
+  "min_inner_folds": 2,
+  "no_valid_inner_selection": "unavailable; no source-hyperparameter substitution",
+  "privileged_families": [
+    "affine",
+    "rotation",
+    "readout",
+    "representation",
+    "kalman"
+  ],
+  "family_base": "Immutable source-normalised features for all privileged offline calibrations. U is replayed independently as the mandatory causal baseline. No evaluation-fold normalisation fitting.",
+  "fit_mask": "eval_mask and not all(abs(y)<0.001), excluding first24 bins",
+  "score_mask": "eval_mask excluding first24; common >=3000 prefix score cut",
+  "readout_objective": "mean summed source-standardised squared error + lambda Frobenius prior distance; intercept unpenalised",
+  "source_normalisation": "S0-S2 initial, S0-S3 final; never target-file neural statistics in unsupervised baselines",
+  "source_gain": "movement classifier C=.01/max_iter=500 on source only; five p_move bins; gain learned from leave-one-source-session-out U predictions; min 200 bins; no assessment labels",
+  "source_models": [
+    "ridge_static",
+    "U",
+    "output_gain_U",
+    "latent_PCA10_static",
+    "latent_PCA10_U",
+    "reduced_rank_static",
+    "kalman_static",
+    "zero",
+    "source_mean",
+    "kalman_U"
+  ],
+  "supervised_baselines": [
+    "prefix_fewshot_fixed_norm",
+    "prefix_fewshot_coordinate_consistent_norm"
+  ],
+  "kalman": "7D source-standardised output state, PCA10 observation; stable ridge A and diagonal-floored full Q/R; steady-state causal gain; no smoothing",
+  "rotation_optimiser": {
+    "method": "Cayley L-BFGS-B",
+    "maxiter": 100,
+    "inner_starts": [
+      0
+    ],
+    "final_starts": [
+      0,
+      1,
+      2
+    ],
+    "random_initial_scale": 0.05,
+    "ftol": 1e-10,
+    "gtol": 1e-07
+  },
+  "bootstrap": {
+    "block_seconds": [
+      10,
+      30,
+      60
+    ],
+    "draws": 10000,
+    "seed": 0,
+    "unit": "within-session moving blocks, descriptive"
+  },
+  "f0_only": true,
+  "excluded": [
+    "C2",
+    "F1",
+    "F2",
+    "F3",
+    "new_fault_families",
+    "deep_models",
+    "feedback_experiments",
+    "private_feedback",
+    "S6-S12 raw/cache"
+  ],
+  "allowed_fits": [
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4467
+      ],
+      "calibration_excludes": [
+        0,
+        4967
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4467,
+        8935
+      ],
+      "calibration_excludes": [
+        3967,
+        9435
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        8935,
+        13402
+      ],
+      "calibration_excludes": [
+        8435,
+        13902
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        13402,
+        17870
+      ],
+      "calibration_excludes": [
+        12902,
+        18370
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        17870,
+        22338
+      ],
+      "calibration_excludes": [
+        17370,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4467
+      ],
+      "calibration_excludes": [
+        0,
+        4967
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4467,
+        8935
+      ],
+      "calibration_excludes": [
+        3967,
+        9435
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        8935,
+        13402
+      ],
+      "calibration_excludes": [
+        8435,
+        13902
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        13402,
+        17870
+      ],
+      "calibration_excludes": [
+        12902,
+        18370
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        17870,
+        22338
+      ],
+      "calibration_excludes": [
+        17370,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4467
+      ],
+      "calibration_excludes": [
+        0,
+        4967
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4467,
+        8935
+      ],
+      "calibration_excludes": [
+        3967,
+        9435
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        8935,
+        13402
+      ],
+      "calibration_excludes": [
+        8435,
+        13902
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        13402,
+        17870
+      ],
+      "calibration_excludes": [
+        12902,
+        18370
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        17870,
+        22338
+      ],
+      "calibration_excludes": [
+        17370,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4467
+      ],
+      "calibration_excludes": [
+        0,
+        4967
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4467,
+        8935
+      ],
+      "calibration_excludes": [
+        3967,
+        9435
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        8935,
+        13402
+      ],
+      "calibration_excludes": [
+        8435,
+        13902
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        13402,
+        17870
+      ],
+      "calibration_excludes": [
+        12902,
+        18370
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        17870,
+        22338
+      ],
+      "calibration_excludes": [
+        17370,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4467
+      ],
+      "calibration_excludes": [
+        0,
+        4967
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4467,
+        8935
+      ],
+      "calibration_excludes": [
+        3967,
+        9435
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        8935,
+        13402
+      ],
+      "calibration_excludes": [
+        8435,
+        13902
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        13402,
+        17870
+      ],
+      "calibration_excludes": [
+        12902,
+        18370
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        17870,
+        22338
+      ],
+      "calibration_excludes": [
+        17370,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S3",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        22338
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4794
+      ],
+      "calibration_excludes": [
+        0,
+        5294
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4794,
+        9589
+      ],
+      "calibration_excludes": [
+        4294,
+        10089
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9589,
+        14383
+      ],
+      "calibration_excludes": [
+        9089,
+        14883
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14383,
+        19178
+      ],
+      "calibration_excludes": [
+        13883,
+        19678
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        19178,
+        23973
+      ],
+      "calibration_excludes": [
+        18678,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4794
+      ],
+      "calibration_excludes": [
+        0,
+        5294
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4794,
+        9589
+      ],
+      "calibration_excludes": [
+        4294,
+        10089
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9589,
+        14383
+      ],
+      "calibration_excludes": [
+        9089,
+        14883
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14383,
+        19178
+      ],
+      "calibration_excludes": [
+        13883,
+        19678
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        19178,
+        23973
+      ],
+      "calibration_excludes": [
+        18678,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4794
+      ],
+      "calibration_excludes": [
+        0,
+        5294
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4794,
+        9589
+      ],
+      "calibration_excludes": [
+        4294,
+        10089
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9589,
+        14383
+      ],
+      "calibration_excludes": [
+        9089,
+        14883
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14383,
+        19178
+      ],
+      "calibration_excludes": [
+        13883,
+        19678
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        19178,
+        23973
+      ],
+      "calibration_excludes": [
+        18678,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4794
+      ],
+      "calibration_excludes": [
+        0,
+        5294
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4794,
+        9589
+      ],
+      "calibration_excludes": [
+        4294,
+        10089
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9589,
+        14383
+      ],
+      "calibration_excludes": [
+        9089,
+        14883
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14383,
+        19178
+      ],
+      "calibration_excludes": [
+        13883,
+        19678
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        19178,
+        23973
+      ],
+      "calibration_excludes": [
+        18678,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4794
+      ],
+      "calibration_excludes": [
+        0,
+        5294
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4794,
+        9589
+      ],
+      "calibration_excludes": [
+        4294,
+        10089
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9589,
+        14383
+      ],
+      "calibration_excludes": [
+        9089,
+        14883
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14383,
+        19178
+      ],
+      "calibration_excludes": [
+        13883,
+        19678
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        19178,
+        23973
+      ],
+      "calibration_excludes": [
+        18678,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S4",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23973
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4700
+      ],
+      "calibration_excludes": [
+        0,
+        5200
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4700,
+        9401
+      ],
+      "calibration_excludes": [
+        4200,
+        9901
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9401,
+        14101
+      ],
+      "calibration_excludes": [
+        8901,
+        14601
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14101,
+        18802
+      ],
+      "calibration_excludes": [
+        13601,
+        19302
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        18802,
+        23503
+      ],
+      "calibration_excludes": [
+        18302,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "affine",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4700
+      ],
+      "calibration_excludes": [
+        0,
+        5200
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4700,
+        9401
+      ],
+      "calibration_excludes": [
+        4200,
+        9901
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9401,
+        14101
+      ],
+      "calibration_excludes": [
+        8901,
+        14601
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14101,
+        18802
+      ],
+      "calibration_excludes": [
+        13601,
+        19302
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        18802,
+        23503
+      ],
+      "calibration_excludes": [
+        18302,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "rotation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4700
+      ],
+      "calibration_excludes": [
+        0,
+        5200
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4700,
+        9401
+      ],
+      "calibration_excludes": [
+        4200,
+        9901
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9401,
+        14101
+      ],
+      "calibration_excludes": [
+        8901,
+        14601
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14101,
+        18802
+      ],
+      "calibration_excludes": [
+        13601,
+        19302
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        18802,
+        23503
+      ],
+      "calibration_excludes": [
+        18302,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "readout",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4700
+      ],
+      "calibration_excludes": [
+        0,
+        5200
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4700,
+        9401
+      ],
+      "calibration_excludes": [
+        4200,
+        9901
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9401,
+        14101
+      ],
+      "calibration_excludes": [
+        8901,
+        14601
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14101,
+        18802
+      ],
+      "calibration_excludes": [
+        13601,
+        19302
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        18802,
+        23503
+      ],
+      "calibration_excludes": [
+        18302,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "representation",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 0,
+      "assessment_bins": [
+        0,
+        4700
+      ],
+      "calibration_excludes": [
+        0,
+        5200
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 1,
+      "assessment_bins": [
+        4700,
+        9401
+      ],
+      "calibration_excludes": [
+        4200,
+        9901
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 2,
+      "assessment_bins": [
+        9401,
+        14101
+      ],
+      "calibration_excludes": [
+        8901,
+        14601
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 3,
+      "assessment_bins": [
+        14101,
+        18802
+      ],
+      "calibration_excludes": [
+        13601,
+        19302
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "five_block_CV",
+      "fold": 4,
+      "assessment_bins": [
+        18802,
+        23503
+      ],
+      "calibration_excludes": [
+        18302,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        1500
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    },
+    {
+      "session": "S5",
+      "family": "kalman",
+      "mode": "labelled_prefix",
+      "calibration_bins": [
+        0,
+        3000
+      ],
+      "assessment_bins": [
+        3000,
+        23503
+      ],
+      "inner_folds": 3,
+      "lambdas": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "final_seeds": [
+        0
+      ]
+    }
+  ],
+  "source_allowed_fits": {
+    "design_training": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "selection": [
+      "S3"
+    ],
+    "final_training": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "ridge_alpha": 300000,
+    "representation_grid": {
+      "lambda": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "rank": [
+        5,
+        7
+      ]
+    },
+    "kalman_grid": {
+      "lambda": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    },
+    "latent_readout_grid": {
+      "lambda": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    },
+    "gain_oof": "One leave-one-source-session-out frozen-ridge U replay per training session",
+    "f0": "Five source neural-history ridge fits with lambda=.01; zero candidate-utility/ranking fits"
+  },
+  "privileged_preprocessing_note": "Fixed source normalisation prevents evaluation-fold neural statistics entering offline calibration. U is an independently replayed baseline; static affine/rotation classes are not asserted to contain the time-varying U trajectory.",
+  "resource_reserve_seconds": 120
+}

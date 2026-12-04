@@ -80,3 +80,8 @@ New tests (`tests/integration/test_self_correction.py`, 20 tests: causality of d
 - Literature additions checked against publisher or repository pages: Wallace et al. 2023 (execution-error detection, monkey data with error labels, doi 10.7302/np99-cz36) and Pun et al. 2024 (MINDFUL, label-free instability in humans). Neither dataset was analysed.
 - External validation on FALCON M2 did not happen: the M2 download was deleted at the author's request for disk space.
 - Final verdicts: `docs/CAPABILITY_MATRIX.md`. Adapt supported; Detect supported with a scope caveat; Identify, Correct, Learn, Integrate partially supported.
+
+
+## Gate 1 initial run stopped for protocol compliance
+
+The first Gate 1 execution at revision `6f6e6cf` is retained under `results/v2/gate1/20261204T225858Z_C0_C1_F0`. It was interrupted when implementation review found that readout calibration omitted the protocol-required unchanged-source candidate. This is an implementation failure, not evidence against recalibration. Its partial design results, metadata and consumed CPU are preserved. The correction adds the already-approved control without changing the model families, grids, data split or assessment criteria. The replacement run accounts for the earlier CPU use.

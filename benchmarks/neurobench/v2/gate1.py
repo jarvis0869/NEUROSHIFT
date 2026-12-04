@@ -300,7 +300,8 @@ def inner_select(
 ) -> tuple[float | None, list[dict[str, Any]]]:
     n = len(y)
     edges = np.linspace(0, n, 4).astype(int)
-    scores: dict[float, list[float]] = {lam: [] for lam in cfg["lambdas"]}
+    grid = [-1.0, *cfg["lambdas"]] if family == "readout" else cfg["lambdas"]
+    scores: dict[float, list[float]] = {lam: [] for lam in grid}
     details = []
     # Split the available calibration interval, not the full assessment stream for prefixes.
     indices = np.flatnonzero(cal)
@@ -316,7 +317,7 @@ def inner_select(
                 {"inner_fold": fold, "status": "unavailable", "train_bins": int(tr.sum()), "valid_bins": int(va.sum())}
             )
             continue
-        for lam in cfg["lambdas"]:
+        for lam in grid:
             budget.check()
             try:
                 m = fit_model(
