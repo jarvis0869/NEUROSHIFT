@@ -56,3 +56,14 @@ v3 validation results:
 - T matches the oracle-cause policy wherever both apply, so attribution is not the bottleneck; the intervention set is. For the causes present in natural data, re-normalisation is already the intervention.
 
 Decision: Correct is **supported on injected perturbations** (bias, noise, dropout) and **unresolved on natural data**, where no attributable, correctable cause other than drift was found. The gain correction is a separate, natural-data benefit with a robustness cost.
+
+## 2026-12-04 Phase 7: integrated loop and ablations (`results/phase7/integrated/20261204T200754Z_integrated`)
+
+One loop: decode → detect (movement-based risk) → identify (attributor) → select intervention → correct → learn (memory) → adapt (re-normalisation). Systems: static; U; detection-only (monitor; abstain when risk > 0.5); correction without memory; full; full + movement gain; six ablations. Validation S4/S5 tails, new seeds 500–501.
+
+- Natural streams: full = correction-only = U (0.267 mean R²; 0 targeted interventions); full + gain 0.310; FALCON-style per-file normalisation reference (non-causal) 0.257. Detection-only abstention 0.150 (abstaining during likely-error windows means abstaining during movement).
+- Injected causes (event R², U → full): bias −3.88 → −0.66; noise −0.01 → 0.13; dropout 0.197 → 0.199; crosstalk (unseen) −0.011 → −0.003 with 18.8 harmful windows vs U; drift, gain, remap identical to U.
+- Recurring bias: U −2.17; correction without memory −1.43; full (with memory) −1.38.
+- Ablations: removing re-normalisation is the largest loss everywhere; bias removal and noise hold account for the bias and noise gains; dropout fill adds +0.002; removing hysteresis is *better* on recurring bias (−1.24) but worse on single bias (−1.57 vs −0.66) and makes 2.5 false interventions per natural stream; detection-only abstention beats U and full on bias events (zero output is better than a strongly biased output) but is far worse elsewhere.
+
+Decision against the pre-stated criterion (full ≥ U on natural, ≥ every ablation on perturbed): **partially met**. Full ≥ U everywhere tested, but not ≥ every ablation: no-hysteresis and abstention win on some bias scenarios, gain wins on drift/dropout. The components carry real trade-offs that a single fixed configuration does not resolve.

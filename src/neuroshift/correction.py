@@ -34,6 +34,8 @@ class Components:
     oracle_cause: str | None = None  # diagnostic only: true cause from onset, bypassing the attributor
     persist: int = 5  # consecutive windows of the same attributed cause before a targeted intervention (v3)
     release: int = 5  # windows without that cause before the intervention is released (v3)
+    abstain_risk: float | None = None  # detection-only baseline: hold output when the previous window's
+    # movement-based error risk (mean p_move) exceeds this value
 
 
 @dataclass
@@ -114,7 +116,7 @@ def run_loop(
         p = raw - bias
         if comps.gain and gain is not None:
             p = p * gain(pm_bins[a:b])[:, None]
-        if hold:
+        if hold or (comps.abstain_risk is not None and k > 0 and pm_bins[max(0, a - window) : a].mean() > comps.abstain_risk):
             p = np.zeros_like(p)
         preds[a:b] = p
         # ---- end of window k: decide state for k+1 using data up to b
