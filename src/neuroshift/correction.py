@@ -1,0 +1,143 @@
+"""Targeted correction (Phase 5) and the integrated self-correcting loop (Phase 7).
+
+One streaming loop with switchable components. At the end of window k the system reads only
+past neural data, its own past outputs, and causally computed attribution features, then sets
+the state used for window k+1:
+
+    decode -> detect (p_move, error risk) -> identify (attributor) -> select intervention
+           -> correct (renormalise, fill dead channels, hold, remove output bias, movement gain)
+           -> learn (episodic memory, Phase 6) -> next window
+
+Every intervention is logged. Nothing here reads labels.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from neuroshift.decoders.linear import LinearDecoder
+from neuroshift.preprocessing.causal import NormParams, features_from_smoothed, smooth
+
+
+@dataclass
+class Components:
+    renorm: bool = True  # U: running normalisation
+    targeted: bool = False  # use attribution to choose interventions
+    fill_dropout: bool = True  # (targeted) zero-out dead channels' inputs when 'dropout' is attributed
+    hold_noise: bool = True  # (targeted) fall back to zero velocity during attributed noise bursts
+    remove_bias: bool = True  # (targeted) subtract rest-period output mean when 'bias' is attributed
+    freeze_on_noise: bool = True  # (targeted) do not let noise bursts update normalisation
+    gain: bool = False  # movement-gated output gain (from Phase 3 detector)
+    memory: bool = False  # Phase 6 episodic memory warm start
+    oracle_cause: str | None = None  # diagnostic only: true cause from onset, bypassing the attributor
+
+
+@dataclass
+class GainTable:
+    edges: np.ndarray  # p_move bin edges
+    gains: np.ndarray  # per-bin multiplicative gain
+
+    def __call__(self, pm: np.ndarray) -> np.ndarray:
+        i = np.clip(np.searchsorted(self.edges, pm, side="right") - 1, 0, len(self.gains) - 1)
+        return self.gains[i]
+
+    @staticmethod
+    def fit(preds: np.ndarray, y: np.ndarray, pm: np.ndarray, mask: np.ndarray, n_bins: int = 5) -> GainTable:
+        edges = np.linspace(0, 1, n_bins + 1)
+        g = np.ones(n_bins)
+        for b in range(n_bins):
+            m = mask & (pm >= edges[b]) & (pm < edges[b + 1] + (b == n_bins - 1))
+            if m.sum() > 200:
+                num = float(np.sum(preds[m] * y[m]))
+                den = float(np.sum(preds[m] ** 2))
+                g[b] = max(0.0, num / den) if den > 0 else 1.0
+        return GainTable(edges, g)
+
+
+@dataclass
+class Log:
+    predictions: np.ndarray
+    attributed: list[str] = field(default_factory=list)
+    interventions: list[list[str]] = field(default_factory=list)
+
+
+def run_loop(spikes: np.ndarray, dec: LinearDecoder, comps: Components, pm_bins: np.ndarray, attr_labels: list[str] | None,
+             gain: GainTable | None = None, train_mean_counts: np.ndarray | None = None, window: int = 50,
+             lookback: int = 1500, min_obs: int = 500, blend: float = 0.5, warm_norm: NormParams | None = None,
+             oracle_t0: int | None = None, injected_bias: np.ndarray | None = None,
+             rest_ref: np.ndarray | None = None) -> Log:
+    """``pm_bins``: per-bin movement probability (causal). ``attr_labels``: per-window attribution
+    computed causally at window end (index k refers to the window that just ended).
+    ``injected_bias``: synthetic output bias of a perturbation (added to the raw decoder output).
+    ``rest_ref``: mean decoder output during rest on training data (reference for bias removal)."""
+    s = smooth(spikes, dec.cfg)
+    n = len(s)
+    K = int(np.ceil(n / window))
+    norm = (warm_norm or dec.norm).copy()
+    dead = np.zeros(spikes.shape[1], dtype=bool)
+    bias = np.zeros(dec.w.shape[1])
+    hold = False
+    preds = np.zeros((n, dec.w.shape[1]))
+    hist: list[np.ndarray] = []
+    log = Log(preds)
+    rest_buf: list[np.ndarray] = []
+    for k in range(K):
+        a, b = k * window, min((k + 1) * window, n)
+        ctx = s[max(0, a - dec.cfg.history_bins) : b].copy()
+        if dead.any():  # dead channels contribute z = 0
+            ctx[:, dead] = norm.mean[dead]
+        raw = (features_from_smoothed(ctx, norm, dec.cfg) @ dec.w + dec.b)[-(b - a) :]
+        if injected_bias is not None:
+            raw = raw + injected_bias[a:b]
+        p = raw - bias
+        if comps.gain and gain is not None:
+            p = p * gain(pm_bins[a:b])[:, None]
+        if hold:
+            p = np.zeros_like(p)
+        preds[a:b] = p
+        # ---- end of window k: decide state for k+1 using data up to b
+        acts: list[str] = []
+        if comps.oracle_cause is not None:
+            cause = comps.oracle_cause if (oracle_t0 is not None and b > oracle_t0) else "none"
+        elif comps.targeted and attr_labels is not None:
+            cause = attr_labels[k]
+        else:
+            cause = "none"
+        log.attributed.append(cause)
+        targeted = comps.targeted or comps.oracle_cause is not None
+        hold = targeted and comps.hold_noise and cause == "noise"
+        if hold:
+            acts.append("hold")
+        # Dead-channel mask: a channel is masked only while it has been silent for the last 5 s and
+        # its training rate makes that implausible; it is released as soon as it fires again.
+        # (v1 kept channels masked forever; see research log, Phase 5.)
+        silent = spikes[max(0, b - 250) : b].sum(0) == 0
+        active = (train_mean_counts if train_mean_counts is not None else np.ones(len(dead))) > 0.05
+        if targeted and comps.fill_dropout and cause == "dropout":
+            new_dead = silent & active
+            if (new_dead & ~dead).any():
+                acts.append(f"fill:{int((new_dead & ~dead).sum())}")
+            dead |= new_dead
+        dead &= silent
+        rest = pm_bins[a:b] < 0.3
+        if rest.sum() > 10:
+            rest_buf.append(raw[rest])
+            rest_buf = rest_buf[-30:]
+        if targeted and comps.remove_bias and cause == "bias" and rest_buf:
+            ref0 = rest_ref if rest_ref is not None else np.zeros_like(bias)
+            bias = np.concatenate(rest_buf).mean(0) - ref0
+            acts.append("debias")
+        skip_update = targeted and comps.freeze_on_noise and cause == "noise"
+        if not skip_update:
+            hist.append(s[a:b])
+        while sum(len(h) for h in hist) - len(hist[0] if hist else []) >= lookback and hist:
+            hist.pop(0)
+        if comps.renorm and not skip_update and sum(len(h) for h in hist) >= min_obs:
+            x = np.concatenate(hist)
+            m, sd = x.mean(0), np.maximum(x.std(0), 1e-3)
+            norm = NormParams((1 - blend) * norm.mean + blend * m, np.maximum((1 - blend) * norm.std + blend * sd, 1e-3))
+            acts.append("renorm")
+        log.interventions.append(acts)
+    return log
