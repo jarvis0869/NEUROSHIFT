@@ -58,3 +58,36 @@ def oracle_predictions(session: Session, decoder: LinearDecoder, alpha: float, n
         w, bb = ridge_solve(x[tr], y[tr], alpha)
         pred[a:b] = x[a:b] @ w + bb
     return pred
+
+
+def oracle_pooled_predictions(
+    session: Session, train: list[Session], decoder: LinearDecoder, alpha: float, n_folds: int = 5
+) -> np.ndarray:
+    """Retrospective reference: training sessions plus the other folds of the target session.
+
+    With about 100 s per H1 held-out session, a decoder fit on the session alone is not an upper
+    bound (development result in results/dev_oracle_grid.json), so this reference pools the
+    labelled target folds with all training data. Uses future labels. Never deployable.
+    """
+    cfg = decoder.cfg
+    s_t = smooth(session.stream.spikes, cfg)
+    s_tr = [smooth(s.stream.spikes, cfg) for s in train]
+    norm = NormParams.fit(np.concatenate([*s_tr, s_t]))
+    x_tr = np.concatenate(
+        [features_from_smoothed(sm, norm, cfg)[train_mask(s)] for s, sm in zip(train, s_tr, strict=True)]
+    )
+    y_tr = np.concatenate([s.labels.kinematics[train_mask(s)] for s in train])
+    x = features_from_smoothed(s_t, norm, cfg)
+    y = session.labels.kinematics
+    m = train_mask(session)
+    t_len = len(y)
+    edges = np.linspace(0, t_len, n_folds + 1).astype(int)
+    pred = np.zeros_like(y)
+    gap = cfg.n_lags + 12
+    for i in range(n_folds):
+        a, b = edges[i], edges[i + 1]
+        tr = m.copy()
+        tr[max(0, a - gap) : min(t_len, b + gap)] = False
+        w, bb = ridge_solve(np.concatenate([x_tr, x[tr]]), np.concatenate([y_tr, y[tr]]), alpha)
+        pred[a:b] = x[a:b] @ w + bb
+    return pred

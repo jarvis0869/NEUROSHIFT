@@ -22,7 +22,7 @@ import numpy as np
 import yaml
 
 from benchmarks.neurobench import metrics as M
-from benchmarks.neurobench.baselines import few_shot, oracle_predictions
+from benchmarks.neurobench.baselines import few_shot, oracle_pooled_predictions, oracle_predictions
 from neuroshift.adaptation.running_norm import RunningNormConfig
 from neuroshift.data.types import Session
 from neuroshift.decoders.linear import fit_ensemble, fit_linear, train_mask
@@ -45,14 +45,17 @@ def load_data(cfg: dict[str, Any]) -> tuple[list[Session], list[Session], dict[s
         )
         return sess[: d["n_train"]], sess[d["n_train"] :], {"source": "synthetic", "seed": d["seed"]}
     if d["source"] == "falcon_h1":
-        from neuroshift.data.falcon_h1 import load_h1_sessions
+        from neuroshift.data.falcon_h1 import load_h1_cached
 
         root = REPO / d["root"]
-        train_all = load_h1_sessions(root, "held_in_calib")
+        cache = REPO / d.get("cache", "data/cache")
+        train_all = load_h1_cached(root, "held_in_calib", cache)
         test_split = d["test_split"]
-        test_all = train_all if test_split == "held_in_calib" else load_h1_sessions(root, test_split)
+        test_all = train_all if test_split == "held_in_calib" else load_h1_cached(root, test_split, cache)
         train = [s for s in train_all if s.session_id in d["train_sessions"]]
         test = [s for s in test_all if s.session_id in d["test_sessions"]]
+        if d.get("max_test_bins"):
+            test = [crop(s, int(d["max_test_bins"])) for s in test]
         manifest = REPO / d.get("manifest", "data/manifest.json")
         info = {
             "source": "falcon_h1",
@@ -66,6 +69,22 @@ def load_data(cfg: dict[str, Any]) -> tuple[list[Session], list[Session], dict[s
             raise ValueError("train and test sessions overlap")
         return train, test, info
     raise ValueError(f"unknown data source {d['source']}")
+
+
+def crop(s: Session, n: int) -> Session:
+    """First n bins of a session (development streams matched to held-out length)."""
+    from dataclasses import replace
+
+    return Session(
+        stream=replace(
+            s.stream,
+            spikes=s.stream.spikes[:n],
+            trial_change=None if s.stream.trial_change is None else s.stream.trial_change[:n],
+        ),
+        labels=replace(s.labels, kinematics=s.labels.kinematics[:n], eval_mask=s.labels.eval_mask[:n]),
+        split=s.split,
+        source_files=s.source_files,
+    )
 
 
 def strategies(cfg: dict[str, Any]) -> list[StrategySpec]:
@@ -158,6 +177,7 @@ def run(cfg: dict[str, Any]) -> Path:
             }
             row["per_axis"] = M.per_axis(log.predictions, sess.labels)
             if spec.adapt:
+                row.update(M.state_vs_static(log, logs["A_static"], sess.labels, out_var))
                 eff = M.update_effects(log, sess.labels, decoder, sm, out_var, horizon)
                 row.update(M.summarise_effects(eff))
                 for e in eff:
@@ -185,7 +205,13 @@ def run(cfg: dict[str, Any]) -> Path:
         if thr is None:  # development run: report the quantile, do not freeze here
             thr = float(np.nanquantile(err, 0.8))
         is_err = err > thr
-        for name, score in (("shift", st.shift), ("disagreement", st.disagreement), ("jump", st.jump)):
+        mag = np.array([float(np.mean(st.predictions[a:b] ** 2 / out_var)) for a, b in st.window_bounds])
+        for name, score in (
+            ("shift", st.shift),
+            ("disagreement", st.disagreement),
+            ("jump", st.jump),
+            ("pred_magnitude", mag),
+        ):
             detection_rows.append(
                 {
                     "session": sess.session_id,
@@ -219,11 +245,20 @@ def run(cfg: dict[str, Any]) -> Path:
                     }
                 )
         if cfg.get("oracle", True):
-            p = oracle_predictions(sess, decoder, alpha)
+            p = oracle_predictions(sess, decoder, float(cfg.get("oracle_alpha", alpha)))
             session_rows.append(
                 {
                     "session": sess.session_id,
                     "strategy": "H_oracle_retrospective",
+                    "label_bins": sess.stream.n_bins,
+                    "r2": M.r2_falcon(p, sess.labels),
+                }
+            )
+            p = oracle_pooled_predictions(sess, train, decoder, alpha)
+            session_rows.append(
+                {
+                    "session": sess.session_id,
+                    "strategy": "H_oracle_pooled_retrospective",
                     "label_bins": sess.stream.n_bins,
                     "r2": M.r2_falcon(p, sess.labels),
                 }

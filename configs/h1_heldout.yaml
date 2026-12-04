@@ -13,7 +13,7 @@ alpha: null                   # FROZEN
 window_bins: null             # FROZEN
 horizon_bins: null            # FROZEN
 error_threshold: null         # FROZEN (80th percentile of static windowed error, dev)
-label_budgets_s: [5, 15, 30, 60]
+label_budgets_s: [5, 10, 20, 30]
 ablations: true
 gate:
   min_observation_bins: null  # FROZEN

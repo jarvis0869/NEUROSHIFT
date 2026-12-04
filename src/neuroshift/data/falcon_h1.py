@@ -117,3 +117,35 @@ def load_h1_sessions(root: Path, split: str) -> list[Session]:
         parts = [load_h1_file(f) for _, f in sorted(groups[sess])]
         out.append(concat_sessions(parts, sess))
     return out
+
+
+def load_h1_cached(root: Path, split: str, cache_dir: Path) -> list[Session]:
+    """``load_h1_sessions`` with an npz cache keyed by split (data/cache is git-ignored).
+
+    The cache stores exactly the arrays the loader returns, plus source file names, so a run
+    can be traced to the files in data/manifest.json.
+    """
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    f = cache_dir / f"h1_{split}.npz"
+    if not f.exists():
+        sessions = load_h1_sessions(root, split)
+        arrays: dict[str, np.ndarray] = {}
+        for s in sessions:
+            k = s.session_id
+            arrays[f"{k}|spikes"] = s.stream.spikes.astype(np.uint8)
+            arrays[f"{k}|tc"] = s.stream.trial_change
+            arrays[f"{k}|kin"] = s.labels.kinematics
+            arrays[f"{k}|mask"] = s.labels.eval_mask
+            arrays[f"{k}|files"] = np.array(s.source_files)
+        np.savez_compressed(f, **arrays)  # type: ignore[arg-type]
+    z = np.load(f)
+    ids = sorted({k.split("|")[0] for k in z.files}, key=lambda s: int(s[1:]))
+    return [
+        Session(
+            stream=NeuralStream(i, z[f"{i}|spikes"].astype(np.float64), BIN_S, z[f"{i}|tc"], provenance="real"),
+            labels=SessionLabels(i, z[f"{i}|kin"], z[f"{i}|mask"]),
+            split=split,
+            source_files=tuple(str(x) for x in z[f"{i}|files"]),
+        )
+        for i in ids
+    ]

@@ -72,3 +72,13 @@ Run after the natural-drift evaluation and reported separately. Applied to held-
 - Update effect uses the training output variance as denominator (see §4).
 - H3 is assessed on both the harmful **count per session-hour** and the harmful **fraction**: the synthetic plumbing run showed the fraction can rise while the count falls.
 - Mode C has two variants: weights-only and weights+normalisation; the few-shot ridge strength is chosen on development data from a grid.
+
+### Amendment A1 (2026-12-04): protocol deviation, disclosed
+
+During the first real-data sanity check I computed the **static** decoder's R² on the held-out calibration split (S6–S12) for six settings (n_lags ∈ {1, 5} × alpha ∈ {1, 100, 1e4}), alongside held-in minival. Session-mean held-out R² ranged from −0.32 to −0.16. This was not planned and breaks the rule that held-out data is looked at once, after freezing.
+
+Mitigation: no choice is taken from those numbers. Features, ridge strength and every gate threshold are chosen on the development protocol only (S0–S2 → S3–S5), by the rule written in the dev config, and the choice is recorded before the held-out run. Readers should still treat the static held-out number as seen in advance. Adaptive strategies have not been run on held-out data.
+
+### Amendment A2 (2026-12-04): stream length and label budgets, from the data manifest
+
+Held-out calibration data is about 96–106 s per session (two files per session). Label budgets become {5, 10, 20, 30} s and Mode C is scored after the first 30 s. Development test streams are cropped to their first 5,000 bins (100 s) so that thresholds are set on streams of the same length as the held-out ones.

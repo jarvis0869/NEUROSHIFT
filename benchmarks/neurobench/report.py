@@ -126,6 +126,28 @@ def build(d: Path) -> str:
                 f"{a['n_rollback']} |"
             )
 
+    st_rows = [r for r in full if "harmful_windows" in r]
+    if st_rows:
+        lines += [
+            "",
+            "## Deployed state against static, per 1 s window",
+            "",
+            "Harmful window: adaptive window error exceeds static by > 0.02 (training-variance units).",
+            "",
+            "| Strategy | windows | harmful | beneficial | harmful fraction | worst excess error |",
+            "|---|---|---|---|---|---|",
+        ]
+        sv: dict[str, list[dict]] = defaultdict(list)
+        for r in st_rows:
+            sv[r["strategy"]].append(r)
+        for strat, rs in sv.items():
+            w = sum(x["windows_scored"] for x in rs)
+            h = sum(x["harmful_windows"] for x in rs)
+            b = sum(x["beneficial_windows"] for x in rs)
+            lines.append(
+                f"| {strat} | {w} | {h} | {b} | {_fmt(h / w if w else float('nan'))} | "
+                f"{_fmt(max(x['worst_window_excess_error'] for x in rs))} |"
+            )
     lines += [
         "",
         "## Do label-free scores predict the static decoder's window error? (H1)",
@@ -133,7 +155,7 @@ def build(d: Path) -> str:
         "| Score | " + " | ".join(sessions) + " | mean AUROC | sessions > 0.5 |",
         "|---|" + "---|" * (len(sessions) + 2),
     ]
-    for score in ("shift", "disagreement", "jump"):
+    for score in ("shift", "disagreement", "jump", "pred_magnitude"):
         vals = {r["session"]: r["auroc"] for r in det if r["score"] == score}
         v = [vals.get(s, float("nan")) for s in sessions]
         lines.append(

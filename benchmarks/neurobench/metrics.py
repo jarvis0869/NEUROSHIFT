@@ -125,3 +125,25 @@ def summarise_effects(effects: list[dict]) -> dict[str, int | float]:
         "rejected_would_harm": count(rej, "harmful"),
         "rejected_would_help": count(rej, "beneficial"),
     }
+
+
+def state_vs_static(
+    log: ReplayLog, static: ReplayLog, labels: SessionLabels, out_var: np.ndarray, margin: float = 0.02
+) -> dict[str, float | int]:
+    """Is the adapted decoder, as deployed, worse than the static decoder in each window?
+
+    Per-update deltas are tiny when updates are small and frequent, so harm is also measured on
+    the deployed state: window error (training-variance normalised) of the adaptive run minus
+    that of the static run. Harmful window: adaptive error higher by more than ``margin``.
+    """
+    ea = windowed_error(log, labels, out_var)
+    es = windowed_error(static, labels, out_var)
+    ok = np.isfinite(ea) & np.isfinite(es)
+    d = ea[ok] - es[ok]
+    return {
+        "windows_scored": int(ok.sum()),
+        "harmful_windows": int((d > margin).sum()),
+        "beneficial_windows": int((d < -margin).sum()),
+        "harmful_window_fraction": float((d > margin).mean()) if ok.any() else float("nan"),
+        "worst_window_excess_error": float(d.max()) if ok.any() else float("nan"),
+    }

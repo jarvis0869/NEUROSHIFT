@@ -11,9 +11,9 @@ Access note: the cloud workspace cannot reach `dandiarchive.org` (egress policy,
 | Modality | Intracortical Utah arrays, human motor cortex (arm and hand areas) | from docs |
 | Participant | 1 (sub-HumanPitt in file names) | verified (`config.py`) |
 | Task | Attempted 7-DoF reach and grasp of a virtual arm, open loop; phases: translation, orientation, grasp | from docs |
-| Neural channels | 176 in FALCON evaluator config; 172 in FALCON paper figure | **to verify** |
+| Neural channels | 176 units in every file (the FALCON paper figure says 172; the files and evaluator say 176) | verified (manifest) |
 | Neural features | Spike times in `nwbfile.units`, binned by the official loader | verified (`dataloaders.py`) |
-| Bin size | 20 ms | verified |
+| Bin size | 20 ms; `OpenLoopKinematics.rate` field stores 0.02 (a period, not Hz); timestamps evenly spaced in every file | verified (manifest) |
 | Behaviour | `OpenLoopKinematicsVelocity`, 7 dims | verified |
 | Masks | `eval_mask` per bin (older files: inverse of `Blacklist`) | verified |
 | Trial markers | `TrialNum` | verified |
@@ -23,8 +23,8 @@ Access note: the cloud workspace cannot reach `dandiarchive.org` (egress policy,
 | Private split | held-out evaluation; EvalAI only | verified (README) |
 | Closed-loop interaction | None | from docs |
 | Error-related annotations | None | from docs |
-| License | **to verify** from DANDI metadata | to verify |
-| Size on disk | **to verify** | to verify |
+| License | CC-BY-4.0 (dandiset.yaml) | verified |
+| Size on disk | 102.3 MB, 40 NWB files (13 held-in calib, 13 minival, 14 held-out calib) | verified |
 | Official metric | Per-session variance-weighted R² on `eval_mask` bins; mean and std across sessions | verified (`evaluator.py`) |
 | Official reference numbers | README: sklearn linear decoder CV fit 0.26; held-in minival mean 0.195 | from docs |
 
@@ -32,6 +32,16 @@ Implications for NeuroShift:
 
 - Held-out labelled data is only the small calibration split. It is both the adaptation stream and the retrospective evaluation target. Unsupervised modes never read its labels online. Few-shot modes take labels only from the start of each session and are scored on the rest.
 - Because the task is open loop, decoded output never affects the participant. Adaptation effects on the user cannot be studied.
+
+## Measured stream lengths (data/manifest.json)
+
+| Split | Per session | Total |
+|---|---|---|
+| Held-in calibration S0–S5 | 17,275–25,524 bins (345–510 s) | 135,991 bins (45 min) |
+| Minival S0–S5 | 3,037–5,283 bins | 20,920 bins |
+| Held-out calibration S6–S12 | 4,672–5,303 bins (93–106 s) | 34,490 bins (11.5 min) |
+
+Binning by `neuroshift.data.falcon_h1` equals the official FALCON `bin_units` exactly on real files (`tests/regression/test_h1_real.py`).
 
 ## Considered, not used in v1
 
