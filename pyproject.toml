@@ -40,6 +40,7 @@ select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 [tool.ruff.lint.per-file-ignores]
 "benchmarks/neurobench/*report.py" = ["E501"]  # markdown table rows
 "benchmarks/neurobench/phase2/report.py" = ["E501"]
+"benchmarks/neurobench/final/*.py" = ["E501"]  # figure captions and table rows
 
 [tool.mypy]
 python_version = "3.12"

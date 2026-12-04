@@ -1,0 +1,124 @@
+{
+  "approved": true,
+  "name": "h1_final",
+  "data": {
+    "train_split": "held_in_calib",
+    "train_sessions": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "test_split": "held_out_calib",
+    "test_sessions": [
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "test_stream": "full"
+  },
+  "decoder": {
+    "tau_ms": 240.0,
+    "n_lags": 4,
+    "lag_stride": 8,
+    "alpha": 300000.0,
+    "drop_still_bins_in_training": true
+  },
+  "adapter": {
+    "lookback_bins": 1500,
+    "blend": 0.5,
+    "min_observation_bins": 500
+  },
+  "strategies": {
+    "primary": "U_ungated",
+    "baseline": "S_static",
+    "secondary": [
+      "G_phase1_gate",
+      "C4_consistency_tol0.0"
+    ],
+    "references": [
+      "R_falcon_session_norm_noncausal",
+      "R_reference_pooled"
+    ],
+    "gate_G": {
+      "shift_trigger": 1.11388,
+      "disagreement_trigger": 0.00373686,
+      "min_observation_bins": 500
+    },
+    "C4": {
+      "tol": 0.0
+    },
+    "fewshot": {
+      "budgets_s": [
+        5,
+        10,
+        20,
+        30
+      ],
+      "alpha": 300000.0,
+      "variants": [
+        "w",
+        "w+norm"
+      ]
+    }
+  },
+  "evaluation": {
+    "window_bins": 50,
+    "window_min_eval_fraction": 0.5,
+    "harm_margin": 0.02,
+    "r2": "falcon_variance_weighted_on_eval_mask",
+    "fewshot_scored_after_s": 30,
+    "seeds": {
+      "stochastic_components": "none",
+      "bootstrap_seed": 0,
+      "bootstrap_draws": 10000
+    }
+  },
+  "detection": {
+    "scores": [
+      "shift_diag",
+      "disagreement",
+      "jump"
+    ],
+    "h1_error_threshold": 0.800638,
+    "h1b_excess_threshold": 0.0767096
+  },
+  "hypotheses": {
+    "H2_primary": {
+      "statement": "Unsupervised adaptation (U) improves cross-session R2 over the improved static decoder (S).",
+      "supported_if": "U > S in >= 5 of 7 sessions and mean(U - S) >= 0.002",
+      "tie_if": "|mean(U - S)| < 0.002",
+      "statistics": "exact two-sided Wilcoxon signed-rank and exact sign test on 7 session differences; session bootstrap CI (descriptive)"
+    },
+    "H4_U": {
+      "statement": "U does not lower the worst-session R2.",
+      "supported_if": "min over sessions R2(U) >= min over sessions R2(S)"
+    },
+    "H3_secondary": {
+      "statement": "Gating (G or C4) reduces harmful windows relative to U while keeping >= 50% of U's mean gain. Unsupported on development data.",
+      "supported_if": "harmful-window share(X) < share(U) and mean(X - S) >= 0.5 * mean(U - S), for X in {G, C4}"
+    },
+    "H4_gated": {
+      "statement": "Gated adaptation (G) does not lower the worst-session R2 below static.",
+      "supported_if": "min R2(G) >= min R2(S)"
+    },
+    "H1": {
+      "statement": "A label-free score detects Phase 1 error events (static window error > threshold).",
+      "supported_if": "for some score: mean per-session AUROC > 0.60 and AUROC > 0.5 in >= 5 of 7 sessions"
+    },
+    "H1b_new": {
+      "statement": "Shift or disagreement scores detect windows where a label-informed reference decoder has lower error than S (correctable, shift-attributable error). Formulated after development.",
+      "supported_if": "for shift_diag or disagreement: mean per-session AUROC > 0.60 and AUROC > 0.5 in >= 5 of 7 sessions"
+    },
+    "H5": {
+      "statement": "Adaptation utility is predictable from causal features.",
+      "status": "failed on development data; not re-tested"
+    }
+  }
+}

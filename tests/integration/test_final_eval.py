@@ -91,3 +91,53 @@ def test_paired_statistics_known_values():
     assert p["n_better"] == 7 and p["mean"] == pytest.approx(0.1)
     assert p["wilcoxon_exact_p_two_sided"] == pytest.approx(2 / 2**7)
     assert p["sign_test_p_two_sided"] == pytest.approx(2 / 2**7)
+
+
+def test_verdicts_figures_and_report_run_on_synthetic_output(tmp_path, syn):
+    """Report and figure generators consume exactly the artifacts run_final writes."""
+    import shutil
+
+    from benchmarks.neurobench.final import figures, report
+    from benchmarks.neurobench.final.verdicts import compute
+
+    cfg = load_cfg()
+    cfg["decoder"]["alpha"] = 5.0
+    cfg["strategies"]["fewshot"]["alpha"] = 5.0
+    cfg["evaluation"]["fewshot_scored_after_s"] = 30
+    test = []
+    for i in range(7):
+        s = syn["test"][i % 2]
+        test.append(
+            type(s)(
+                type(s.stream)(**{**s.stream.__dict__, "session_id": f"S{i + 6}"}),
+                type(s.labels)(**{**s.labels.__dict__, "session_id": f"S{i + 6}"}),
+                s.split,
+            )
+        )
+    run = tmp_path / "run"
+    run.mkdir()
+    E.run_final(cfg, syn["train"], test, run)
+    rows = json.loads((run / "rows.json").read_text())
+    det = json.loads((run / "detection.json").read_text())
+    (run / "verdicts.json").write_text(json.dumps(compute(rows, det)))
+    (run / "environment.json").write_text(
+        json.dumps(
+            {
+                "attempt": {"attempt": 1},
+                "git": {"commit": "0" * 40, "dirty": False},
+                "config_sha256": "x",
+                "cache_sha256": {"held_in_calib": "a" * 64, "held_out_calib": "b" * 64},
+                "env": {"python": "3", "platform": "p", "cpu_count": 1},
+            }
+        )
+    )
+    dev = tmp_path / "dev"
+    dev.mkdir()
+    shutil.copy(run / "rows.json", dev / "rows.json")
+    import sys
+
+    sys.argv = ["figures", str(run)]
+    figures.main()
+    assert len(list((run / "figures").glob("*.png"))) == 8
+    text = report.build(run, dev)
+    assert "Exposure notice" in text and "S12" in text

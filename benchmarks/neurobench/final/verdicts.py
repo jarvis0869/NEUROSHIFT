@@ -119,3 +119,24 @@ def compute(
     }
     v["H5"] = {"verdict": "failed on development data; not re-tested"}
     return v
+
+
+def main() -> None:
+    import json
+    import sys
+    from pathlib import Path
+
+    d = Path(sys.argv[1])
+    rows = json.loads((d / "rows.json").read_text())
+    det = json.loads((d / "detection.json").read_text())
+    import yaml
+
+    cfg = yaml.safe_load((d / "config.json").read_text())
+    seeds = cfg["evaluation"]["seeds"]
+    res = compute(rows, det, seeds["bootstrap_seed"], seeds["bootstrap_draws"])
+    (d / "verdicts.json").write_text(json.dumps(res, indent=1))
+    print({k: (x["verdict"] if isinstance(x, dict) and "verdict" in x else "") for k, x in res.items()})
+
+
+if __name__ == "__main__":
+    main()

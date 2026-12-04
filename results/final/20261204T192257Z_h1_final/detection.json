@@ -1,0 +1,422 @@
+[
+  {
+    "session": "S6",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.2127659574468085,
+    "n_windows": 94,
+    "auroc": 0.5817567567567568,
+    "auprc": 0.2825495287555205
+  },
+  {
+    "session": "S6",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.2127659574468085,
+    "n_windows": 94,
+    "auroc": 0.36283783783783785,
+    "auprc": 0.17032852252053549
+  },
+  {
+    "session": "S6",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.2127659574468085,
+    "n_windows": 94,
+    "auroc": 0.5020270270270271,
+    "auprc": 0.23169530528450083
+  },
+  {
+    "session": "S6",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.18085106382978725,
+    "n_windows": 94,
+    "auroc": 0.5370511841100076,
+    "auprc": 0.25157324849440665
+  },
+  {
+    "session": "S6",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.18085106382978725,
+    "n_windows": 94,
+    "auroc": 0.6042780748663101,
+    "auprc": 0.27407110013292013
+  },
+  {
+    "session": "S6",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.18085106382978725,
+    "n_windows": 94,
+    "auroc": 0.4957983193277311,
+    "auprc": 0.19401476242321852
+  },
+  {
+    "session": "S7",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.25,
+    "n_windows": 100,
+    "auroc": 0.5167999999999999,
+    "auprc": 0.3622767513848
+  },
+  {
+    "session": "S7",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.25,
+    "n_windows": 100,
+    "auroc": 0.52,
+    "auprc": 0.3290149323409618
+  },
+  {
+    "session": "S7",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.25,
+    "n_windows": 100,
+    "auroc": 0.45226666666666676,
+    "auprc": 0.2976120226641122
+  },
+  {
+    "session": "S7",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.08,
+    "n_windows": 100,
+    "auroc": 0.7404891304347826,
+    "auprc": 0.5759556261529002
+  },
+  {
+    "session": "S7",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.08,
+    "n_windows": 100,
+    "auroc": 0.8043478260869565,
+    "auprc": 0.48110336817653887
+  },
+  {
+    "session": "S7",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.08,
+    "n_windows": 100,
+    "auroc": 0.5964673913043479,
+    "auprc": 0.3434589746769784
+  },
+  {
+    "session": "S8",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.21052631578947367,
+    "n_windows": 95,
+    "auroc": 0.5946666666666667,
+    "auprc": 0.26220558935853777
+  },
+  {
+    "session": "S8",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.21052631578947367,
+    "n_windows": 95,
+    "auroc": 0.5073333333333333,
+    "auprc": 0.2250423994480087
+  },
+  {
+    "session": "S8",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.21052631578947367,
+    "n_windows": 95,
+    "auroc": 0.6313333333333334,
+    "auprc": 0.28687970827533055
+  },
+  {
+    "session": "S8",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.031578947368421054,
+    "n_windows": 95,
+    "auroc": 0.7210144927536232,
+    "auprc": 0.06910379396767782
+  },
+  {
+    "session": "S8",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.031578947368421054,
+    "n_windows": 95,
+    "auroc": 0.7826086956521738,
+    "auprc": 0.08694791047732225
+  },
+  {
+    "session": "S8",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.031578947368421054,
+    "n_windows": 95,
+    "auroc": 0.6231884057971016,
+    "auprc": 0.052527579946934785
+  },
+  {
+    "session": "S9",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.26262626262626265,
+    "n_windows": 99,
+    "auroc": 0.560063224446786,
+    "auprc": 0.36308599689430543
+  },
+  {
+    "session": "S9",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.26262626262626265,
+    "n_windows": 99,
+    "auroc": 0.6011591148577451,
+    "auprc": 0.37332226589779105
+  },
+  {
+    "session": "S9",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.26262626262626265,
+    "n_windows": 99,
+    "auroc": 0.5136986301369864,
+    "auprc": 0.3197236972045788
+  },
+  {
+    "session": "S9",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.1919191919191919,
+    "n_windows": 99,
+    "auroc": 0.6361842105263158,
+    "auprc": 0.42316440497466185
+  },
+  {
+    "session": "S9",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.1919191919191919,
+    "n_windows": 99,
+    "auroc": 0.625,
+    "auprc": 0.3877712742482154
+  },
+  {
+    "session": "S9",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.1919191919191919,
+    "n_windows": 99,
+    "auroc": 0.55,
+    "auprc": 0.28021661743154747
+  },
+  {
+    "session": "S10",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.20430107526881722,
+    "n_windows": 93,
+    "auroc": 0.6899004267425319,
+    "auprc": 0.3555862757933506
+  },
+  {
+    "session": "S10",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.20430107526881722,
+    "n_windows": 93,
+    "auroc": 0.6614509246088194,
+    "auprc": 0.34988176044447705
+  },
+  {
+    "session": "S10",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.20430107526881722,
+    "n_windows": 93,
+    "auroc": 0.5362731152204836,
+    "auprc": 0.2494045325775372
+  },
+  {
+    "session": "S10",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.053763440860215055,
+    "n_windows": 93,
+    "auroc": 0.4727272727272727,
+    "auprc": 0.06917241963415272
+  },
+  {
+    "session": "S10",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.053763440860215055,
+    "n_windows": 93,
+    "auroc": 0.6113636363636363,
+    "auprc": 0.10261591580194573
+  },
+  {
+    "session": "S10",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.053763440860215055,
+    "n_windows": 93,
+    "auroc": 0.32045454545454544,
+    "auprc": 0.04654804816002519
+  },
+  {
+    "session": "S11",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.20408163265306123,
+    "n_windows": 98,
+    "auroc": 0.49551282051282053,
+    "auprc": 0.206040934029611
+  },
+  {
+    "session": "S11",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.20408163265306123,
+    "n_windows": 98,
+    "auroc": 0.5705128205128205,
+    "auprc": 0.27611261093697814
+  },
+  {
+    "session": "S11",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.20408163265306123,
+    "n_windows": 98,
+    "auroc": 0.5019230769230769,
+    "auprc": 0.2813681400563117
+  },
+  {
+    "session": "S11",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.061224489795918366,
+    "n_windows": 98,
+    "auroc": 0.6322463768115942,
+    "auprc": 0.1016883606866629
+  },
+  {
+    "session": "S11",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.061224489795918366,
+    "n_windows": 98,
+    "auroc": 0.7065217391304347,
+    "auprc": 0.1129028379028379
+  },
+  {
+    "session": "S11",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.061224489795918366,
+    "n_windows": 98,
+    "auroc": 0.6539855072463767,
+    "auprc": 0.14357702710161727
+  },
+  {
+    "session": "S12",
+    "target": "window_error",
+    "score": "shift_diag",
+    "threshold": 0.800638,
+    "event_rate": 0.16981132075471697,
+    "n_windows": 106,
+    "auroc": 0.4829545454545454,
+    "auprc": 0.1794729966785019
+  },
+  {
+    "session": "S12",
+    "target": "window_error",
+    "score": "disagreement",
+    "threshold": 0.800638,
+    "event_rate": 0.16981132075471697,
+    "n_windows": 106,
+    "auroc": 0.5233585858585859,
+    "auprc": 0.21525615375257962
+  },
+  {
+    "session": "S12",
+    "target": "window_error",
+    "score": "jump",
+    "threshold": 0.800638,
+    "event_rate": 0.16981132075471697,
+    "n_windows": 106,
+    "auroc": 0.5631313131313131,
+    "auprc": 0.2718365100596851
+  },
+  {
+    "session": "S12",
+    "target": "correctable_error",
+    "score": "shift_diag",
+    "threshold": 0.0767096,
+    "event_rate": 0.18867924528301888,
+    "n_windows": 106,
+    "auroc": 0.48139534883720925,
+    "auprc": 0.20142546383727128
+  },
+  {
+    "session": "S12",
+    "target": "correctable_error",
+    "score": "disagreement",
+    "threshold": 0.0767096,
+    "event_rate": 0.18867924528301888,
+    "n_windows": 106,
+    "auroc": 0.4808139534883721,
+    "auprc": 0.20665056049011823
+  },
+  {
+    "session": "S12",
+    "target": "correctable_error",
+    "score": "jump",
+    "threshold": 0.0767096,
+    "event_rate": 0.18867924528301888,
+    "n_windows": 106,
+    "auroc": 0.4877906976744186,
+    "auprc": 0.23789235057447544
+  }
+]

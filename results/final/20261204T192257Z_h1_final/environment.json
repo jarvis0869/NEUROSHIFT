@@ -1,0 +1,72 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.0.5",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "git": {
+    "commit": "1d3d0fcd50df7faf552424c045b1d7132909d034",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "config_sha256": "ec0bd3e0b0b201350a0ea107bbd973746a5b168d1c0d4dbae99b1948343753d1",
+  "attempt": {
+    "utc": "2026-12-04T19:22:57.349438+00:00",
+    "config_sha256": "ec0bd3e0b0b201350a0ea107bbd973746a5b168d1c0d4dbae99b1948343753d1",
+    "attempt": 1,
+    "infrastructure_retry_reason": null
+  },
+  "cache_sha256": {
+    "held_in_calib": "34985fc5c8c27aa31baf59c910ac4022790eb142d81aab0f58dea03e75044d2c",
+    "held_out_calib": "bc60d0c0d89a80591bf47dfbcaa613906548ed0f964902278026beb8f4539800"
+  },
+  "test_sessions": [
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12"
+  ],
+  "test_files": {
+    "S6": [
+      "sub-HumanPitt-held-out-calib_ses-19250126T113454.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250126T114029.nwb"
+    ],
+    "S7": [
+      "sub-HumanPitt-held-out-calib_ses-19250127T120333.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250127T120826.nwb"
+    ],
+    "S8": [
+      "sub-HumanPitt-held-out-calib_ses-19250129T112555.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250129T113059.nwb"
+    ],
+    "S9": [
+      "sub-HumanPitt-held-out-calib_ses-19250202T113958.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250202T114452.nwb"
+    ],
+    "S10": [
+      "sub-HumanPitt-held-out-calib_ses-19250203T113515.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250203T114018.nwb"
+    ],
+    "S11": [
+      "sub-HumanPitt-held-out-calib_ses-19250206T112219.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250206T112712.nwb"
+    ],
+    "S12": [
+      "sub-HumanPitt-held-out-calib_ses-19250209T111826.nwb",
+      "sub-HumanPitt-held-out-calib_ses-19250209T112327.nwb"
+    ]
+  }
+}

@@ -1,41 +1,118 @@
 # NeuroShift
 
-Research code for one question: can an intracortical motor decoder adapt to cross-session drift without labels, and can a label-free gate stop the updates that make it worse? Evaluated on FALCON H1 (human, open loop) with chronological replay.
+**Can an intracortical motor decoder adapt to day-to-day neural drift without labels, and can it tell when adaptation will hurt?**
 
-**Status (2026-12-04): development phase complete; final held-out evaluation not yet run.** Start with [docs/PHASE2_ROOT_CAUSE.md](docs/PHASE2_ROOT_CAUSE.md).
+NeuroShift is a research codebase and benchmark (NeuroBench) that tests this question on the public FALCON H1 dataset: one human participant with Utah arrays in motor cortex, attempted 7-DoF reach and grasp, open loop. The answer it reached, under a pre-registered protocol and a single locked evaluation:
 
-Development findings so far (FALCON H1 held-in sessions only; [full report](results/phase2/PHASE2_REPORT.md)):
+- **Unlabeled causal re-normalisation works.** It raises cross-session R² from 0.120 to 0.179 (+0.059, +49%) and improves all 7 reserved sessions.
+- **Gating it does not help in any material way.** No reliability gate tested beat ungated updates beyond a trivial margin. Whether an update will help could not be predicted from causal signals.
+- **The detection target changes the answer.** Label-free scores do not detect large decoding errors, which mostly mark fast movements. They do moderately detect error that labelled recalibration would remove (AUROC ≈ 0.66).
 
-- A causal ridge decoder with neural history that covers the 120–300 ms neural lead raises cross-session R² from 0.116 to 0.171.
-- Ungated running normalisation adds +0.046 R² (4/4 development sessions).
-- No gate tested (reliability triggers, multivariate shift triggers, CUSUM, bounded rates, output consistency) improved on ungated adaptation beyond a 0.002 tie margin. Adaptation utility was not predictable from causal features (H5 failed).
+> **Read this before the numbers.** The reserved sessions S6–S12 are not an untouched test set. A different static decoder was scored on them once by mistake early in the project ([amendment A1](docs/EXPERIMENT_PROTOCOL.md)). Every evaluated setting was chosen on held-in sessions only, and the final run happened once under a frozen, hashed configuration ([preflight audit](docs/PREFLIGHT_AUDIT.md)). All results are offline replay of open-loop recordings; nothing here is closed-loop or clinical evidence.
 
-| Document | Content |
+## 1. Problem
+
+Decoders trained on earlier sessions lose accuracy on later ones because recorded signals change. Existing remedies either need labels or task structure (ReFIT, CLDA, retrospective target inference) or align neural distributions without labels (manifold alignment, ADAN, Cycle-GAN, NoMAD). Unlabeled adaptation has a documented failure mode: distribution matching can accumulate error (Wilson et al.). Two questions are therefore practical. Does a decoder know when it is wrong? Can it decide when *not* to adapt? Sources and a novelty matrix: [RELATED_WORK](docs/RELATED_WORK.md).
+
+## 2. What was tested
+
+| ID | Hypothesis | Verdict on S6–S12 |
+|---|---|---|
+| H2 (primary) | Unsupervised adaptation improves cross-session R² over the improved static decoder | **Supported**: 7/7 sessions, +0.059 R², exact p = 0.0156 (the minimum at n = 7) |
+| H4 | Adaptation does not lower the worst session | **Supported** (0.123 vs 0.080) |
+| H3 | A gate reduces harmful updates while keeping ≥ 50% of the gain | Phase 1 gate: **met by a 1.1-point margin** whose sign reversed from development, with lower R² than ungated in 5/7 sessions. Consistency gate: **not supported** |
+| H1 | Label-free scores detect large decoding errors | **Not supported** (best mean AUROC 0.56) |
+| H1b (new) | Shift or disagreement scores detect recalibration-correctable error | **Supported** (disagreement AUROC 0.66, 6/7); formulated after development, needs replication |
+| H5 | Adaptation utility is predictable from causal features | **Failed on development**; not claimed |
+
+Full reasoning: [HYPOTHESIS_VERDICTS](docs/HYPOTHESIS_VERDICTS.md). All tables: [results/final/FINAL_REPORT.md](results/final/FINAL_REPORT.md).
+
+## 3. System
+
+```mermaid
+flowchart LR
+  N[Binned spikes<br/>176 ch, 20 ms] --> F[Causal exp. filter<br/>240 ms]
+  F --> Z[Normalise<br/>mean, std]
+  Z --> L[4 lags, stride 160 ms]
+  L --> D[Ridge readout<br/>7 velocities]
+  F --> P[Adaptation policy<br/>end of each 1 s window]
+  P -->|accepted update| Z
+  D --> R[Prediction log]
+  R --> E[Retrospective evaluation<br/>only module that reads labels]
+```
+
+| Path | Content |
 |---|---|
-| [RESEARCH_BRIEF](docs/RESEARCH_BRIEF.md) | Problem, prior work, contribution, hypotheses H1–H4, smallest experiment |
-| [RELATED_WORK](docs/RELATED_WORK.md) | Verified sources and novelty matrix |
-| [DATASETS](docs/DATASETS.md) | FALCON H1 facts, verified vs to-verify |
-| [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md) | Splits, causality contract, definitions, statistics |
-| [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) | Milestones and exit criteria |
-| [PHASE2_PLAN](docs/PHASE2_PLAN.md) | Phase 2 pre-registration |
-| [PHASE2_ROOT_CAUSE](docs/PHASE2_ROOT_CAUSE.md) | Root cause, redesign, model selection, proposed frozen config |
-| [LIMITATIONS](docs/LIMITATIONS.md) | What this cannot show |
+| `src/neuroshift/data` | NWB loading matching FALCON's binning exactly; manifest; held-out access guard |
+| `src/neuroshift/preprocessing` | causal filter, strided lags, streaming equivalent, missing-channel handling |
+| `src/neuroshift/decoders` | ridge with optional shrinkage to a prior; leave-one-session-out ensemble |
+| `src/neuroshift/policy` | Phase 1 gate; Phase 2 policies (shift trigger, CUSUM, bounded EMA, consistency check, utility gate) |
+| `src/neuroshift/replay` | chronological replay; receives neural data only |
+| `benchmarks/neurobench` | runners, metrics, baselines, Phase 2 analyses, final evaluation, reports, figures |
 
-## Commands
+## 4. Method
+
+**Decoder.** For smoothed rates s_t (causal exponential kernel, τ = 240 ms, truncated at one τ as in FALCON), features are x_t = [z_t, z_{t−8}, z_{t−16}, z_{t−24}] with z = (s − μ)/σ. The prediction is ŷ_t = Wᵀx_t + b, where W minimises ‖Y − XW − b‖² + α‖W‖² with α = 3·10⁵ on held-in S0–S5 (still bins excluded). The lags cover the 120–300 ms by which neural activity leads the recorded kinematics ([root cause](docs/PHASE2_ROOT_CAUSE.md)).
+
+**Adaptation (U).** After each 1 s window, with the last 30 s of smoothed rates having mean m and standard deviation v: μ ← ½μ + ½m, σ ← ½σ + ½v. Weights never change, no update happens in the first 10 s, and the update affects only later windows.
+
+**Gates compared.** The Phase 1 reliability gate (G) uses shift and ensemble-disagreement triggers, an acceptance test, bounded steps and rollback. Phase 2 tested a PC-space Mahalanobis trigger, CUSUM accumulation, bounded-rate EMA, an output-consistency check (C4) and a learned utility gate. The utility gate was dropped when H5 failed.
+
+**Evaluation.** The metric is FALCON variance-weighted R² on eval_mask bins, per session. Harm is counted per 1 s window: the deployed adaptive decoder's error exceeds static by > 0.02 training-variance units. Statistics are paired at session level (exact Wilcoxon, exact sign test, session bootstrap). Bins are never treated as independent.
+
+## 5. Results (reserved S6–S12, n = 7)
+
+| Method | mean R² | worst | Δ vs static (sessions better) | harmful windows | updates / min | policy ms / s |
+|---|---|---|---|---|---|---|
+| Static | 0.120 | 0.080 | — | — | 0 | 0.18 |
+| **Ungated re-normalisation (U)** | **0.179** | **0.123** | **+0.059 (7/7)** | 16.4% | 55.0 | 1.04 |
+| Phase 1 gate (G) | 0.175 | 0.101 | +0.054 (7/7) | 15.3% | 18.6 | 2.89 |
+| Consistency gate (C4) | 0.177 | 0.122 | +0.057 (7/7) | 16.9% | 40.8 | 8.01 |
+| Per-file normalisation, non-causal (reference) | 0.176 | 0.127 | +0.056 | — | — | — |
+| Pooled, label-informed (reference) | 0.153 | 0.099 | +0.033 | — | — | — |
+| Few-shot ridge, 30 s labels (after 30 s) | 0.125 | — | U on same bins: 0.171 | — | — | — |
+
+Per-bin causal inference costs a median of 21 µs against a 20 ms bin. The development estimate of U's gain (+0.046, 4 folds) was close to the reserved one (+0.059).
+
+![Static vs adaptive](results/final/20261204T192257Z_h1_final/figures/fig1_static_vs_adaptive.png)
+![Per-session gain](results/final/20261204T192257Z_h1_final/figures/fig2_per_session_gain.png)
+
+All eight figures (trajectories, rolling error with adaptation events, cost, ROC/PR, supervision budget, benefit vs harm) are in [the final report](results/final/FINAL_REPORT.md).
+
+## 6. How the project got here (including what failed)
+
+| Phase | Outcome | Record |
+|---|---|---|
+| 0 | Literature and dataset verification; protocol | [RESEARCH_BRIEF](docs/RESEARCH_BRIEF.md), [DATASETS](docs/DATASETS.md), [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md) |
+| 1 | Reliability gate on development data: did not beat ungated adaptation; error detection at chance | tag `phase1-dev-baseline`, `results/2026*_h1_dev` |
+| 2 | Root cause: decoder ignored the neural lead; error event measured movement speed. Five pre-registered redesigns: none beat ungated beyond a 0.002 tie | [PHASE2_PLAN](docs/PHASE2_PLAN.md), [PHASE2_ROOT_CAUSE](docs/PHASE2_ROOT_CAUSE.md), [ADR 0001](docs/adr/0001-phase2-model-selection.md) |
+| Final | Preflight audit, approval commit, one run on S6–S12 | [PREFLIGHT_AUDIT](docs/PREFLIGHT_AUDIT.md), [FINAL_REPORT](results/final/FINAL_REPORT.md) |
+
+Limitations: [LIMITATIONS](docs/LIMITATIONS.md).
+
+## 7. Reproduce
 
 ```
-pip install -e ".[dev]"
-pytest -q                                   # unit + integration tests (synthetic data)
-python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml
-python -m benchmarks.neurobench.report results/<run_dir>
-scripts/acquire_falcon_h1.sh                # needs access to dandiarchive.org
-python -m benchmarks.neurobench.runner --config configs/h1_dev.yaml
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,data]"
+pytest -q                                                    # 70+ tests; real-data tests run when data is present
+mkdir -p data/raw/000954 && dandi download -o data/raw/000954 https://dandiarchive.org/dandiset/000954/draft
+python scripts/build_manifest.py --root data/raw/000954 --out data/manifest.json
+python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml     # plumbing smoke test
+python -m benchmarks.neurobench.phase2.root_cause                                # Phase 2 analyses (held-in only)
+python -m benchmarks.neurobench.phase2.decoder_grid
+python -m benchmarks.neurobench.phase2.compare
+# Final evaluation: refuses to run twice; see docs/PREFLIGHT_AUDIT.md
+NEUROSHIFT_ALLOW_HELDOUT=1 python -m benchmarks.neurobench.final.evaluate configs/h1_final.yaml
+python -m benchmarks.neurobench.final.verdicts results/final/<run>
+python -m benchmarks.neurobench.final.figures  results/final/<run>
+python -m benchmarks.neurobench.final.report   results/final/<run> results/phase2/compare/<run>
 ```
 
-## AI assistance
+The held-out split cannot be loaded without `NEUROSHIFT_ALLOW_HELDOUT=1`, and the final runner keeps a one-shot attempt log. CPU only; the whole final evaluation takes about 2 minutes.
 
-Parts of this repository were written with an AI assistant (Claude, by Anthropic). Results tables are generated from stored runs only.
+## Data, licence, AI assistance
 
-## Licence
+FALCON H1: DANDI 000954, CC-BY-4.0 (Karpowicz, Ye et al., NeurIPS 2024 Datasets and Benchmarks). Loading follows github.com/snel-repo/falcon-challenge (MIT). NeuroShift code: MIT.
 
-MIT. FALCON loading logic follows github.com/snel-repo/falcon-challenge (MIT).
+Parts of this repository were written with an AI assistant (Claude, by Anthropic). Every result is generated from stored run artifacts.

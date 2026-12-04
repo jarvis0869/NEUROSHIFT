@@ -2,6 +2,8 @@
 
 Status: Milestone 0 (feasibility). Written 2026-12-04, before any NeuroShift experiment was run. Nothing in this document is a result.
 
+> Final verdicts for H1–H5 (reserved evaluation, 2026-12-04): [HYPOTHESIS_VERDICTS.md](HYPOTHESIS_VERDICTS.md). The hypotheses below are kept as originally written.
+
 ## 1. The problem
 
 An intracortical decoder trained on earlier sessions loses accuracy on later sessions because the recorded signals change (electrode micromotion, unit turnover, noise, behavioural context). Two operational questions follow for a deployed decoder that has no labels:
