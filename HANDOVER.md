@@ -262,7 +262,7 @@ Verdicts:
 - **S6–S12 cannot be a test set for future work.**
   - It has the A1 exposure.
   - It has been scored once with U, G, C4 and references, and those results are public in this repo. Any V2 method compared on it is chosen with knowledge of V1's per-session results.
-  - The held-out cache was deleted from the development machine after the run (`data/cache` has no held-out file).
+  - The held-out cache was deleted from the cloud development workspace after the run. **The Mac still has `data/cache/h1_held_out_calib.npz`** (gitignored). V2 code must not load it. The owner should delete it, or move it outside the repo, before V2 development starts.
   - Future blind testing must use FALCON's private EvalAI split (submission only with approval, never iterative tuning) or new data.
 - **Sessions per experiment:**
   - Phase 1: train S0–S2, dev S3–S5 (first 5,000 bins).
@@ -293,7 +293,7 @@ Verdicts:
 
 ## 7. Execution environment
 
-- **Python:** cloud workspace 3.13; `pyproject.toml` requires ≥ 3.10; mypy targets 3.12; ruff targets py310. The Mac Cowork Linux VM uses a venv at `~/venv`; its Python version was not recorded in this handover (run `python --version` there).
+- **Python:** cloud workspace 3.13; `pyproject.toml` requires ≥ 3.10; mypy targets 3.12; ruff targets py310. The Mac's Cowork Linux VM venv (`~/venv`) runs Python 3.10.12; all 98 tests pass there.
 - **Versions used for V1 results (cloud):** numpy 2.5.3, scipy 1.18.1, scikit-learn 1.9.1, pandas 3.0.5, pynwb 4.2.0, h5py 3.16.0, matplotlib 3.11.2, PyYAML 6.0.3, pytest 9.1.1, ruff 0.17.6, mypy 2.3.1. Each run's `environment.json` records the exact versions.
 - **Setup:**
   ```
@@ -335,7 +335,7 @@ Verdicts:
   python -m benchmarks.neurobench.final.{verdicts,figures,report} results/final/20261204T192257Z_h1_final [...]
   ```
 - **Not tracked in Git:**
-  - `data/raw/000954` (Mac, several GB).
+  - `data/raw/000954` (Mac; `data/` totals about 125 MB).
   - `data/cache/*.npz` (Mac and cloud).
   - The cloud-only falcon-challenge reference clone (`/tmp/ext/falcon-challenge`, re-cloneable from github.com/snel-repo/falcon-challenge).
   - Any `.venv` / `~/venv`.
@@ -351,3 +351,26 @@ Verdicts:
 - The FALCON Docker image is untested; the `evalai` phase name in `submission/falcon/README.md` must be checked on EvalAI before use.
 - `benchmarks/neurobench/phase2/final_eval.py` is superseded by `final/evaluate.py`; it is kept for history.
 - In the demo, a memory recall can fire before the recurring fault begins (a spurious recall trigger).
+
+---
+
+## 9. Handover verification record (2026-12-04)
+
+- **Tag and history:** `v1-research-baseline` → `243b7cb`. History is unchanged; tags `phase1-dev-baseline` and `v0.2-adaptation-milestone` are preserved. This section was committed after the tag (documentation only).
+- **Mac (`~/code/NeuroShift`, Cowork VM, Python 3.10.12):** `pytest -q` gave 98 passed, 0 failed, 0 skipped (raw data present).
+- **Cloud (Python 3.13):** 95 passed, 2 skipped (raw-data tests), 0 failed. `ruff check` and `mypy src benchmarks` are clean.
+- **Working tree:** clean, no uncommitted changes. Branch `main`. **No git remote configured.**
+- **Repository size:** 266 tracked files, about 24 MB tracked content; `.git` 35 MB (pack 21 MB). The largest file is `results/final/…/arrays.npz` (6.1 MB). No raw datasets are tracked.
+- **Secrets scan:** `git grep` for keys, tokens, passwords and private keys found only prose matches. No credentials are tracked.
+- **Dataset availability on the Mac:**
+  - `data/raw/000954` present.
+  - `data/cache/h1_held_in_calib.npz` and `h1_minival.npz` present.
+  - `h1_held_out_calib.npz` present (see §6).
+  - A stale `data/cache/sync.bundle` (old sync artifact, ignored).
+  - FALCON M2 deleted.
+- **Missing artifacts:** none known. All run directories cited in `docs/ARTIFACT_MANIFEST.md` exist, except a `REPORT.md` for the pre-tuning Phase 1 run, which never had one.
+- **Known bugs:** §8.
+- **Pending external actions (owner approval required):**
+  - push to GitHub;
+  - FALCON EvalAI submission (not done; never use it for tuning);
+  - acquiring new datasets (Wallace 2023, MINDFUL, FALCON M2/H2).
