@@ -2,7 +2,7 @@
 # Derived from configs/h1_final_proposed.yaml (commit 3a81a67) after the preflight audit in
 # docs/PREFLIGHT_AUDIT.md. Every value comes from development data (results/phase2/).
 # Nothing here depends on the held-out static scores exposed in amendment A1.
-approved: false
+approved: true
 name: h1_final
 
 data:
