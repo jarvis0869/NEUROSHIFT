@@ -113,8 +113,9 @@ def build(d: Path, dev: Path) -> str:
         ("S_static", "R_reference_pooled"),
     ):
         p = paired(r2[a_], r2[b_])
+        relative = "n/a" if p["relative_mean_pct"] is None else f"{p['relative_mean_pct']:+.1f}%"
         L.append(
-            f"| {b_} − {a_} | {p['mean']:+.4f} | {p['median']:+.4f} | {p['relative_mean_pct']:+.1f}% | {p['n_better']} / {p['n_worse']} | "
+            f"| {b_} − {a_} | {p['mean']:+.4f} | {p['median']:+.4f} | {relative} | {p['n_better']} / {p['n_worse']} | "
             f"{f(p['sign_test_p_two_sided'], 4)} | {f(p['wilcoxon_exact_p_two_sided'], 4)} | "
             f"[{p['bootstrap_ci95_mean'][0]:+.4f}, {p['bootstrap_ci95_mean'][1]:+.4f}] |"
         )
@@ -138,10 +139,12 @@ def build(d: Path, dev: Path) -> str:
     for c in ("U_ungated", "G_phase1_gate", "C4_consistency_tol0.0"):
         rs = [by[c][s] for s in SESS]
         hw, w = sum(r["harmful_windows"] for r in rs), sum(r["windows"] for r in rs)
+        benefit_times = [r["time_to_benefit_s"] for r in rs if np.isfinite(r["time_to_benefit_s"])]
+        median_benefit = float(np.median(benefit_times)) if benefit_times else None
         L.append(
             f"| {c} | {hw} | {100 * hw / w:.1f}% | {f(np.mean([r['harm_mean_excess'] for r in rs]))} | "
             f"{f(max(r['harm_max_excess'] for r in rs))} | {sum(r['beneficial_windows'] for r in rs)} | "
-            f"{np.mean([r['updates_per_min'] for r in rs]):.1f} | {f(np.nanmedian([r['time_to_benefit_s'] for r in rs]), 0)} |"
+            f"{np.mean([r['updates_per_min'] for r in rs]):.1f} | {f(median_benefit, 0)} |"
         )
 
     L += [

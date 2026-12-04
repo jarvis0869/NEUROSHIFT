@@ -178,7 +178,9 @@ def test_components_replace_keeps_flags():
 def test_release_after_persist_plus_release_quiet_windows(su):
     x, pm, _, ib = _bias_setup(su, 0)
     K = len(x) // 50 + 1
-    for quiet, released in ((8, False), (10, True)):
+    # Decision is logged on the ninth quiet window; its output effect starts on
+    # the tenth. Preserve V1 behaviour and test the previously untested boundary.
+    for quiet, released in ((8, False), (9, True), (10, True)):
         labels = ["none"] * 10 + ["bias"] * 8 + ["none"] * quiet + ["bias"] * K
         lg = C.run_loop(
             x,

@@ -91,6 +91,21 @@ def test_paired_statistics_known_values():
     assert p["n_better"] == 7 and p["mean"] == pytest.approx(0.1)
     assert p["wilcoxon_exact_p_two_sided"] == pytest.approx(2 / 2**7)
     assert p["sign_test_p_two_sided"] == pytest.approx(2 / 2**7)
+    assert p["relative_mean_pct"] is None
+
+
+@pytest.mark.parametrize("baseline, expected", [(0.0, None), (-0.1, None), (0.2, 50.0)])
+def test_relative_change_handles_nonpositive_r2_without_warnings(baseline, expected):
+    a = {f"S{i}": baseline for i in range(7)}
+    b = {s: v + 0.1 for s, v in a.items()}
+    with np.errstate(divide="raise", invalid="raise"):
+        result = paired(a, b)
+    assert result["mean"] == pytest.approx(0.1)
+    if expected is None:
+        assert result["relative_mean_pct"] is None
+        assert '"relative_mean_pct": null' in json.dumps(result)
+    else:
+        assert result["relative_mean_pct"] == pytest.approx(expected)
 
 
 def test_verdicts_figures_and_report_run_on_synthetic_output(tmp_path, syn):
@@ -141,3 +156,4 @@ def test_verdicts_figures_and_report_run_on_synthetic_output(tmp_path, syn):
     assert len(list((run / "figures").glob("*.png"))) == 8
     text = report.build(run, dev)
     assert "Exposure notice" in text and "S12" in text
+    assert "n/a" in text  # synthetic baselines include nonpositive R²

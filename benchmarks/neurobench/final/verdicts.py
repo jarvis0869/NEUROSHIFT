@@ -21,9 +21,14 @@ def by_config(rows: list[dict[str, Any]], key: str = "r2") -> dict[str, dict[str
 
 
 def paired(a: dict[str, float], b: dict[str, float], seed: int = 0, draws: int = 10_000) -> dict[str, Any]:
-    """Session-level paired comparison of b against a (b - a)."""
+    """Session-level paired comparison of b against a (b - a).
+
+    Relative change is undefined for a nonpositive baseline mean R². Return None
+    (JSON null) in that case; absolute differences remain the primary statistic.
+    """
     sess = sorted(a, key=lambda s: int(s[1:]))
     d = np.array([b[s] - a[s] for s in sess])
+    baseline_mean = float(np.mean([a[s] for s in sess]))
     out: dict[str, Any] = {
         "sessions": sess,
         "diff": d.tolist(),
@@ -32,7 +37,7 @@ def paired(a: dict[str, float], b: dict[str, float], seed: int = 0, draws: int =
         "median": float(np.median(d)),
         "n_better": int((d > 0).sum()),
         "n_worse": int((d < 0).sum()),
-        "relative_mean_pct": float(100 * d.mean() / np.mean([a[s] for s in sess])),
+        "relative_mean_pct": float(100 * d.mean() / baseline_mean) if baseline_mean > 0 else None,
     }
     nz = d[d != 0]
     out["sign_test_p_two_sided"] = (

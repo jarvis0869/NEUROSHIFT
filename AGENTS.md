@@ -21,6 +21,7 @@
 
 ## Practical conventions
 
+- Future commits use name `jarvis0869` and email `vohrap.works.uwaterloo@gmail.com`; preserve all historical attribution.
 - Python ≥ 3.10; `ruff` line length 120; `mypy src benchmarks` clean.
 - New experiments: `benchmarks/neurobench/<phase or topic>/<name>.py`, writing to `results/<topic>/<timestamp>_<name>/` via `neuroshift.telemetry.record.new_run_dir`.
 - Commit messages describe what changed and whether outputs changed.

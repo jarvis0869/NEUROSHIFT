@@ -76,9 +76,10 @@ def bin_spike_times(unit_spike_times: list[np.ndarray], bin_end_times: np.ndarra
 
 
 def load_h1_file(path: Path) -> Session:
-    from pynwb import NWBHDF5IO  # local import: heavy dependency
-
     split, session, set_idx = parse_h1_filename(path)
+    _guard_heldout(split)
+    from pynwb import NWBHDF5IO  # local import: heavy dependency, after access guard
+
     with NWBHDF5IO(str(path), "r") as io:
         nwb = io.read()
         units = nwb.units.to_dataframe()

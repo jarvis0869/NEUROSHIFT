@@ -56,3 +56,13 @@ def test_heldout_split_requires_opt_in(monkeypatch, tmp_path):
         load_h1_cached(tmp_path, "held_out_calib", tmp_path)
     with pytest.raises(PermissionError):
         load_h1_sessions(tmp_path, "held_out_calib")
+
+
+def test_direct_file_loader_cannot_bypass_heldout_guard(monkeypatch, tmp_path):
+    from neuroshift.data.falcon_h1 import HELDOUT_ENV, load_h1_file
+
+    monkeypatch.delenv(HELDOUT_ENV, raising=False)
+    # This file need not exist: refusal must happen before opening any NWB data.
+    path = tmp_path / "sub-HumanPitt-held-out-calib_ses-19250126T113454.nwb"
+    with pytest.raises(PermissionError, match=HELDOUT_ENV):
+        load_h1_file(path)

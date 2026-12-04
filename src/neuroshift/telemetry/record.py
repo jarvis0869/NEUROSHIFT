@@ -13,7 +13,7 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any
 
-PACKAGES = ["numpy", "scipy", "scikit-learn", "pandas", "pynwb", "pyyaml"]
+PACKAGES = ["numpy", "scipy", "scikit-learn", "pandas", "pynwb", "pyyaml", "matplotlib"]
 
 
 def git_state(repo: Path) -> dict[str, Any]:
@@ -23,8 +23,15 @@ def git_state(repo: Path) -> dict[str, Any]:
         except (subprocess.CalledProcessError, FileNotFoundError):
             return ""
 
-    dirty = run("status", "--porcelain", "--untracked-files=no")  # untracked result files are not code changes
-    return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(dirty), "dirty_paths": dirty.splitlines()}
+    if run("rev-parse", "--show-toplevel") != str(repo.resolve()):
+        # Installed packages can be nested below an unrelated repository. Do not
+        # attribute that repository's commit or enumerate its private file names.
+        return {"commit": None, "dirty": True, "dirty_paths": []}
+    status = run("status", "--porcelain", "--untracked-files=all")
+    # Exclude only new run artifacts, never new source files. V1's old implementation
+    # could call a run clean even when its experiment module was not in the recorded commit.
+    paths = [line for line in status.splitlines() if not line.startswith("?? results/")]
+    return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(paths), "dirty_paths": paths}
 
 
 def environment() -> dict[str, Any]:
