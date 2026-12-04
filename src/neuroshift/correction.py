@@ -81,11 +81,15 @@ def run_loop(
     oracle_t0: int | None = None,
     injected_bias: np.ndarray | None = None,
     rest_ref: np.ndarray | None = None,
+    memory_state: dict | None = None,
 ) -> Log:
     """``pm_bins``: per-bin movement probability (causal). ``attr_labels``: per-window attribution
     computed causally at window end (index k refers to the window that just ended).
     ``injected_bias``: synthetic output bias of a perturbation (added to the raw decoder output).
-    ``rest_ref``: mean decoder output during rest on training data (reference for bias removal)."""
+    ``rest_ref``: mean decoder output during rest on training data (reference for bias removal).
+    ``memory_state``: persistent learning state (Phase 6), mutated in place and kept across calls:
+    corrections learned for a cause are stored when they are released and recalled immediately the
+    next time that cause is attributed, instead of being re-estimated from scratch."""
     s = smooth(spikes, dec.cfg)
     n = len(s)
     K = int(np.ceil(n / window))
@@ -98,6 +102,7 @@ def run_loop(
     log = Log(preds)
     rest_buf: list[np.ndarray] = []
     streak, prev_cause, active_cause, quiet = 0, None, None, 0
+    learned_dead = np.zeros(spikes.shape[1], dtype=bool)
     for k in range(K):
         a, b = k * window, min((k + 1) * window, n)
         ctx = s[max(0, a - dec.cfg.history_bins) : b].copy()
@@ -126,13 +131,23 @@ def run_loop(
         # after `release` windows without it. Transient noise is the exception: it is acted on at once.
         streak = streak + 1 if cause == prev_cause else 1
         prev_cause = cause
-        if comps.oracle_cause is None and cause not in ("noise",) and streak < comps.persist:
+        mem = memory_state if (comps.memory and memory_state is not None) else None
+        recalled = mem is not None and cause in mem and active_cause is None and streak >= 2
+        if recalled and mem is not None:  # a known, previously corrected pattern: skip the persistence wait
+            if cause == "bias":
+                bias = mem["bias"].copy()
+            if cause == "dropout":
+                dead |= mem["dropout"] & (spikes[max(0, b - 250) : b].sum(0) == 0)
+            acts.append(f"recall:{cause}")
+        elif comps.oracle_cause is None and cause not in ("noise",) and streak < comps.persist:
             cause = "none" if active_cause is None else active_cause
         if cause in ("bias", "dropout"):
             active_cause, quiet = cause, 0
         elif active_cause is not None and cause != "noise":
             quiet += 1
             if quiet >= comps.release:
+                if mem is not None:  # learn: keep what was learned for this cause
+                    mem[active_cause] = bias.copy() if active_cause == "bias" else learned_dead.copy()
                 if active_cause == "bias":
                     bias = np.zeros_like(bias)
                     acts.append("release:bias")
@@ -153,6 +168,7 @@ def run_loop(
                 acts.append(f"fill:{int((new_dead & ~dead).sum())}")
             dead |= new_dead
         dead &= silent
+        learned_dead |= dead
         rest = pm_bins[a:b] < 0.3
         if rest.sum() > 10:
             rest_buf.append(raw[rest])
