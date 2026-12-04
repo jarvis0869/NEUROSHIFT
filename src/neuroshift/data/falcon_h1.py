@@ -105,6 +105,7 @@ def load_h1_file(path: Path) -> Session:
 
 def load_h1_sessions(root: Path, split: str) -> list[Session]:
     """Load every file of a split and join the sets of each session in time order."""
+    _guard_heldout(split)
     files = sorted(root.rglob("*.nwb"))
     groups: dict[str, list[tuple[int, Path]]] = defaultdict(list)
     for f in files:
@@ -119,12 +120,26 @@ def load_h1_sessions(root: Path, split: str) -> list[Session]:
     return out
 
 
+HELDOUT_ENV = "NEUROSHIFT_ALLOW_HELDOUT"
+
+
+def _guard_heldout(split: str) -> None:
+    """S6-S12 are a reserved evaluation set: loading requires an explicit opt-in."""
+    import os
+
+    if split == "held_out_calib" and os.environ.get(HELDOUT_ENV) != "1":
+        raise PermissionError(
+            f"held-out split is reserved for the approved final evaluation; set {HELDOUT_ENV}=1 to load it"
+        )
+
+
 def load_h1_cached(root: Path, split: str, cache_dir: Path) -> list[Session]:
     """``load_h1_sessions`` with an npz cache keyed by split (data/cache is git-ignored).
 
     The cache stores exactly the arrays the loader returns, plus source file names, so a run
     can be traced to the files in data/manifest.json.
     """
+    _guard_heldout(split)
     cache_dir.mkdir(parents=True, exist_ok=True)
     f = cache_dir / f"h1_{split}.npz"
     if not f.exists():

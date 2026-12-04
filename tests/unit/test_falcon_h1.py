@@ -46,3 +46,13 @@ def test_concat_marks_file_boundary():
     s = concat_sessions([part(3), part(4)], "S0")
     assert s.stream.n_bins == 7
     assert s.stream.trial_change.tolist() == [False, False, False, True, False, False, False]
+
+
+def test_heldout_split_requires_opt_in(monkeypatch, tmp_path):
+    from neuroshift.data.falcon_h1 import HELDOUT_ENV, load_h1_cached, load_h1_sessions
+
+    monkeypatch.delenv(HELDOUT_ENV, raising=False)
+    with pytest.raises(PermissionError):
+        load_h1_cached(tmp_path, "held_out_calib", tmp_path)
+    with pytest.raises(PermissionError):
+        load_h1_sessions(tmp_path, "held_out_calib")
