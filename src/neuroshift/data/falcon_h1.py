@@ -148,7 +148,9 @@ def load_h1_cached(root: Path, split: str, cache_dir: Path) -> list[Session]:
         for s in sessions:
             k = s.session_id
             arrays[f"{k}|spikes"] = s.stream.spikes.astype(np.uint8)
-            arrays[f"{k}|tc"] = s.stream.trial_change
+            arrays[f"{k}|tc"] = (
+                s.stream.trial_change if s.stream.trial_change is not None else np.zeros(s.stream.n_bins, bool)
+            )
             arrays[f"{k}|kin"] = s.labels.kinematics
             arrays[f"{k}|mask"] = s.labels.eval_mask
             arrays[f"{k}|files"] = np.array(s.source_files)

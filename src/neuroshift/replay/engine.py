@@ -92,8 +92,8 @@ def replay(
         a, b = k * window, min((k + 1) * window, t_len)
         bounds[k] = (a, b)
         # Lags reach back before the window, so features are built on a context that starts
-        # n_lags - 1 bins earlier (past data only) and the window part is kept.
-        ctx = s[max(0, a - dec.cfg.n_lags + 1) : b]
+        # history_bins earlier (past data only) and the window part is kept.
+        ctx = s[max(0, a - dec.cfg.history_bins) : b]
         keep = b - a
         # (2) predict window k with the state fixed before it
         preds[a:b] = dec.predict_smoothed(ctx)[-keep:]

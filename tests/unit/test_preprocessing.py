@@ -48,8 +48,9 @@ def test_no_future_information(fn):
     assert not np.allclose(f(x)[150:], f(y)[150:])
 
 
-def test_streaming_equals_batch():
-    cfg = FeatureConfig(n_lags=3)
+@pytest.mark.parametrize("stride", [1, 4])
+def test_streaming_equals_batch(stride):
+    cfg = FeatureConfig(n_lags=3, lag_stride=stride)
     x = rng.poisson(3.0, size=(120, 4)).astype(float)
     norm = NormParams(rng.normal(size=4), rng.uniform(0.5, 2, size=4))
     batch = features_from_smoothed(smooth(x, cfg), norm, cfg)
@@ -93,3 +94,10 @@ def test_silent_channels():
     x = np.ones((10, 3))
     x[:, 1] = 0
     assert silent_channels(x).tolist() == [1]
+
+
+def test_strided_lags_are_causal_and_placed():
+    z = np.arange(20, dtype=float).reshape(10, 2)
+    out = lag_stack(z, 3, stride=2)
+    np.testing.assert_array_equal(out[5], [10, 11, 6, 7, 2, 3])
+    np.testing.assert_array_equal(out[3], [6, 7, 2, 3, 0, 0])

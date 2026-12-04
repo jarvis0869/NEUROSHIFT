@@ -32,12 +32,17 @@ def causal_filter(x: np.ndarray, kernel: np.ndarray) -> np.ndarray:
     return y
 
 
-def lag_stack(z: np.ndarray, n_lags: int) -> np.ndarray:
-    """Concatenate z[t], z[t-1], ..., z[t-n_lags+1]; missing past is zero. (T, C) -> (T, C*n_lags)."""
+def lag_stack(z: np.ndarray, n_lags: int, stride: int = 1) -> np.ndarray:
+    """Concatenate z[t], z[t-stride], ..., z[t-(n_lags-1)*stride]; missing past is zero.
+
+    (T, C) -> (T, C*n_lags).
+    """
     t_len, c = z.shape
     out = np.zeros((t_len, c * n_lags))
     for k in range(n_lags):
-        out[k:, k * c : (k + 1) * c] = z[: t_len - k]
+        d = k * stride
+        if d < t_len:
+            out[d:, k * c : (k + 1) * c] = z[: t_len - d]
     return out
 
 
@@ -59,6 +64,12 @@ class FeatureConfig:
     tau_ms: float = NEURAL_TAU_MS
     n_lags: int = 1
     bin_ms: float = 20.0
+    lag_stride: int = 1  # bins between successive lags
+
+    @property
+    def history_bins(self) -> int:
+        """Past bins (beyond the current one) that a feature at t depends on, excluding smoothing."""
+        return (self.n_lags - 1) * self.lag_stride
 
 
 def smooth(spikes: np.ndarray, cfg: FeatureConfig) -> np.ndarray:
@@ -67,7 +78,7 @@ def smooth(spikes: np.ndarray, cfg: FeatureConfig) -> np.ndarray:
 
 def features_from_smoothed(s: np.ndarray, norm: NormParams, cfg: FeatureConfig) -> np.ndarray:
     z = (s - norm.mean[None, :]) / norm.std[None, :]
-    return lag_stack(z, cfg.n_lags)
+    return lag_stack(z, cfg.n_lags, cfg.lag_stride)
 
 
 class StreamingFeatures:
@@ -81,7 +92,7 @@ class StreamingFeatures:
         self.cfg = cfg
         self.kernel = exp_kernel(cfg.tau_ms, cfg.bin_ms)
         self.raw = np.zeros((len(self.kernel), n_channels))
-        self.smoothed = np.zeros((cfg.n_lags, n_channels))
+        self.smoothed = np.zeros((cfg.history_bins + 1, n_channels))
         self.seen = 0
 
     def push(self, spikes_t: np.ndarray) -> np.ndarray:
@@ -98,4 +109,4 @@ class StreamingFeatures:
         z = (self.smoothed - norm.mean[None, :]) / norm.std[None, :]
         # Lags not yet observed must be zero after normalisation, matching lag_stack.
         z[self.seen :] = 0.0
-        return z.reshape(-1)
+        return z[:: self.cfg.lag_stride].reshape(-1)

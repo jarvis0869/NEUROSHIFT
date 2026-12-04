@@ -135,3 +135,15 @@ def test_heldout_config_refuses_unfrozen_values():
     cfg = yaml.safe_load((Path(__file__).parents[2] / "configs/h1_heldout.yaml").read_text())
     with pytest.raises(ValueError, match="unfrozen"):
         check_frozen(cfg)
+
+
+def test_strided_history_replay_equals_batch(syn):
+    from neuroshift.decoders.linear import fit_ensemble, fit_linear
+    from neuroshift.preprocessing.causal import FeatureConfig
+
+    cfg = FeatureConfig(n_lags=4, lag_stride=5)
+    dec = fit_linear(syn["train"], cfg, 5.0)
+    members = fit_ensemble(syn["train"], cfg, 5.0)
+    s = syn["test"][0].stream
+    log = replay(s, dec, members, syn["out_var"], STRATS[0], 50)
+    np.testing.assert_allclose(log.predictions, dec.predict_smoothed(smooth(s.spikes, cfg)), atol=1e-10)

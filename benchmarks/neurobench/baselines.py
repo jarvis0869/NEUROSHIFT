@@ -50,7 +50,7 @@ def oracle_predictions(session: Session, decoder: LinearDecoder, alpha: float, n
     t_len = len(y)
     edges = np.linspace(0, t_len, n_folds + 1).astype(int)
     pred = np.zeros_like(y)
-    gap = decoder.cfg.n_lags + 12  # exclude bins near the fold edge (filter + lag memory)
+    gap = decoder.cfg.history_bins + 12  # exclude bins near the fold edge (filter + lag memory)
     for i in range(n_folds):
         a, b = edges[i], edges[i + 1]
         tr = m.copy()
@@ -83,7 +83,7 @@ def oracle_pooled_predictions(
     t_len = len(y)
     edges = np.linspace(0, t_len, n_folds + 1).astype(int)
     pred = np.zeros_like(y)
-    gap = cfg.n_lags + 12
+    gap = cfg.history_bins + 12
     for i in range(n_folds):
         a, b = edges[i], edges[i + 1]
         tr = m.copy()

@@ -85,7 +85,7 @@ def update_effects(
     i.e. a change in R^2 measured against the fixed training variance.
     """
     out = []
-    lags = decoder.cfg.n_lags
+    lags = decoder.cfg.history_bins + 1
     for ev in log.events:
         if ev.action not in ("ACCEPT", "REJECT"):
             continue
