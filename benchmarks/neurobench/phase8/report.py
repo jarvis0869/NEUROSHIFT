@@ -192,11 +192,11 @@ def correction(d: Path, L: list[str]) -> None:
         for p_ in pols
         if agg[(kd, p_)]["r"]
     ]
-    below = [f"{p_} on {kd} {v:.2f}" for p_, kd, v in below if v < -1.0]
+    below_txt = [f"{p_} on {kd} {v:.2f}" for p_, kd, v in below if v < -1.0]
     fig.text(
         0,
         -0.03,
-        "Below the axis: " + "; ".join(below) + ". Oracle not defined for crosstalk.",
+        "Below the axis: " + "; ".join(below_txt) + ". Oracle not defined for crosstalk.",
         fontsize=7,
         color="#666666",
     )
