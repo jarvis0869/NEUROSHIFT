@@ -76,13 +76,13 @@ flowchart LR
 
 | Method | mean R² | worst | Δ vs static (sessions better) | harmful windows | updates / min | policy ms / s |
 |---|---|---|---|---|---|---|
-| Static | 0.120 | 0.080 | — | — | 0 | 0.18 |
+| Static | 0.120 | 0.080 | n/a | n/a | 0 | 0.18 |
 | **Ungated re-normalisation (U)** | **0.179** | **0.123** | **+0.059 (7/7)** | 16.4% | 55.0 | 1.04 |
 | Phase 1 gate (G) | 0.175 | 0.101 | +0.054 (7/7) | 15.3% | 18.6 | 2.89 |
 | Consistency gate (C4) | 0.177 | 0.122 | +0.057 (7/7) | 16.9% | 40.8 | 8.01 |
-| Per-file normalisation, non-causal (reference) | 0.176 | 0.127 | +0.056 | — | — | — |
-| Pooled, label-informed (reference) | 0.153 | 0.099 | +0.033 | — | — | — |
-| Few-shot ridge, 30 s labels (after 30 s) | 0.125 | — | U on same bins: 0.171 | — | — | — |
+| Per-file normalisation, non-causal (reference) | 0.176 | 0.127 | +0.056 | n/a | n/a | n/a |
+| Pooled, label-informed (reference) | 0.153 | 0.099 | +0.033 | n/a | n/a | n/a |
+| Few-shot ridge, 30 s labels (after 30 s) | 0.125 | n/a | U on same bins: 0.171 | n/a | n/a | n/a |
 
 Per-bin causal inference costs a median of 21 µs against a 20 ms bin. The development estimate of U's gain (+0.046, 4 folds) was close to the reserved one (+0.059).
 
