@@ -305,3 +305,7 @@ These values are fitted from source-only session-out predictions. They attenuate
 | [0.4, 0.6] | 0.869472 |
 | [0.6, 0.8] | 1.290998 |
 | [0.8, 1.0] | 2.013537 |
+
+### Mechanism of the gain improvement
+
+The source table is the least-squares amplitude correction within movement-probability bins. Its improvement is consistent with source-conditioned output under/over-scaling. It does not establish error awareness. The exact per-window squared-error identity and its dependence on the unknown label-to-prediction inner product are derived in `docs/V2_GATE1_IDENTIFIABILITY.md`. Gain preserves decoded direction and can amplify a wrong direction. Aggregate R² and equal-axis harmful-window counts have different output weighting, so their trade-off must remain visible.

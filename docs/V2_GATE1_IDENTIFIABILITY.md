@@ -70,3 +70,13 @@ These theoretical arguments and counterexamples are derived here. Relevant publi
 ## Scope of the numerical rotation experiment
 
 The committed Cayley map Q = (I-K)^(-1)(I+K), with real skew-symmetric K, has determinant positive one. Hence its search is within proper rotations and excludes reflections. Exact negative-one eigenvalues are not attainable with finite Cayley parameters. The approved numerical investigation was also local and iteration limited. Its negative result is therefore not a certificate for the entire orthogonal group, quite apart from the data-identifiability ambiguities proved above. This is an implementation/model-class limitation, not evidence that a reflection can be rejected from neural observations. No new reflection search was run after assessment.
+
+## Why output gain can help without identifying mistakes
+
+For a fixed decoded vector p and scalar g, the reduction in squared error is
+
+    ||y-p||² - ||y-gp||² = 2(g-1) y dot p - (g²-1) ||p||².
+
+Within a fixed source movement-probability bin, the unconstrained least-squares optimum is the ratio of summed y dot p to summed squared p norm, clipped at zero by the V1 gain fit. The source gain table is therefore an explicit low-dimensional readout correction, rather than evidence of error awareness. The formula also shows why it can fail: an individual window's y dot p can differ substantially from its source conditional expectation, especially for direction errors, noise or output bias.
+
+Variance-weighted aggregate R² and equal-axis training-normalised harmful-window error apply different output weights. A gain can improve the former while harming many windows in the latter. Both are reported. The observed source gain is a defensible finite improvement opportunity, but its aggregate advantage cannot supply the missing per-window utility signal.
