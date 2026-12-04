@@ -1,0 +1,76 @@
+{
+  "env": {
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "processor": "aarch64",
+    "cpu_count": 4,
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "pandas": "2.3.3",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4"
+    }
+  },
+  "git": {
+    "commit": "93328f1ae774eaa19a48f021c1d6267e24462628",
+    "dirty": true,
+    "dirty_paths": [
+      "M .gitignore",
+      " M benchmarks/neurobench/runner.py",
+      " M configs/h1_dev.yaml",
+      " M configs/h1_heldout.yaml",
+      " M docs/EXPERIMENT_PROTOCOL.md",
+      " M src/neuroshift/data/falcon_h1.py",
+      "?? data/",
+      "?? results/20261204T175055Z_smoke_synthetic/",
+      "?? results/20261204T175341Z_smoke_synthetic/",
+      "?? results/20261204T182918Z_h1_dev/",
+      "?? tests/regression/"
+    ]
+  },
+  "data": {
+    "source": "falcon_h1",
+    "train": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "test": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "test_split": "held_in_calib",
+    "manifest_sha256": "d47db694c5072a317f6725706b21eeaf70115805374c55e5868c540065e1f85b",
+    "files": {
+      "S0": [
+        "sub-HumanPitt-held-in-calib_ses-19250101T111740.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250101T112404.nwb"
+      ],
+      "S1": [
+        "sub-HumanPitt-held-in-calib_ses-19250108T110520.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250108T111022.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250108T111455.nwb"
+      ],
+      "S2": [
+        "sub-HumanPitt-held-in-calib_ses-19250113T120811.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250113T121303.nwb"
+      ],
+      "S3": [
+        "sub-HumanPitt-held-in-calib_ses-19250115T110633.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250115T111328.nwb"
+      ],
+      "S4": [
+        "sub-HumanPitt-held-in-calib_ses-19250119T113543.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250119T114045.nwb"
+      ],
+      "S5": [
+        "sub-HumanPitt-held-in-calib_ses-19250120T115044.nwb",
+        "sub-HumanPitt-held-in-calib_ses-19250120T115537.nwb"
+      ]
+    }
+  }
+}
