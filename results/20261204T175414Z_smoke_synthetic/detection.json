@@ -1,0 +1,83 @@
+[
+  {
+    "session": "syn3",
+    "score": "shift",
+    "threshold": 0.17946520021851622,
+    "auroc": 0.6259765625,
+    "auprc": 0.3750717275618587,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn3",
+    "score": "disagreement",
+    "threshold": 0.17946520021851622,
+    "auroc": 0.6650390625,
+    "auprc": 0.3011022680944738,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn3",
+    "score": "jump",
+    "threshold": 0.17946520021851622,
+    "auroc": 0.7236328125,
+    "auprc": 0.4601584949921643,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn4",
+    "score": "shift",
+    "threshold": 0.2162851462826644,
+    "auroc": 0.80078125,
+    "auprc": 0.7007297323669742,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn4",
+    "score": "disagreement",
+    "threshold": 0.2162851462826644,
+    "auroc": 0.7666015625,
+    "auprc": 0.5914092018196635,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn4",
+    "score": "jump",
+    "threshold": 0.2162851462826644,
+    "auroc": 0.828125,
+    "auprc": 0.6956404819593225,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn5",
+    "score": "shift",
+    "threshold": 0.25219027513363557,
+    "auroc": 0.591796875,
+    "auprc": 0.35765501534768607,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn5",
+    "score": "disagreement",
+    "threshold": 0.25219027513363557,
+    "auroc": 0.740234375,
+    "auprc": 0.5213545970165662,
+    "base_rate": 0.2,
+    "n": 80
+  },
+  {
+    "session": "syn5",
+    "score": "jump",
+    "threshold": 0.25219027513363557,
+    "auroc": 0.6767578125,
+    "auprc": 0.4628805013598975,
+    "base_rate": 0.2,
+    "n": 80
+  }
+]

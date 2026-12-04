@@ -1,0 +1,16 @@
+# Development protocol (EXPERIMENT_PROTOCOL.md §1): all choices are made on this run.
+name: h1_dev
+protocol: dev
+data:
+  source: falcon_h1
+  root: data/raw/000954
+  test_split: held_in_calib
+  train_sessions: [S0, S1, S2]
+  test_sessions: [S3, S4, S5]
+features: {n_lags: 1}
+alpha: 1.0
+window_bins: 50        # 1 s
+horizon_bins: 500      # 10 s
+label_budgets_s: [5, 15, 30, 60]
+ablations: true
+gate: {min_observation_bins: 500}

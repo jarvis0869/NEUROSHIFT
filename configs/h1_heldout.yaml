@@ -1,0 +1,21 @@
+# Held-out protocol. Values marked FROZEN must be copied from the development run before this
+# runs; the runner refuses to start while any is null.
+name: h1_heldout
+protocol: heldout
+data:
+  source: falcon_h1
+  root: data/raw/000954
+  test_split: held_out_calib
+  train_sessions: [S0, S1, S2, S3, S4, S5]
+  test_sessions: [S6, S7, S8, S9, S10, S11, S12]
+features: {n_lags: null}      # FROZEN
+alpha: null                   # FROZEN
+window_bins: null             # FROZEN
+horizon_bins: null            # FROZEN
+error_threshold: null         # FROZEN (80th percentile of static windowed error, dev)
+label_budgets_s: [5, 15, 30, 60]
+ablations: true
+gate:
+  min_observation_bins: null  # FROZEN
+  shift_trigger: null         # FROZEN
+  disagreement_trigger: null  # FROZEN
