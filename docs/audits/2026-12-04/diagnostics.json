@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic engineering diagnostics of preserved V1 correction behavior, not new V2 research",
+  "release_action_windows_zero_based": [
+    26
+  ],
+  "quiet_window_number_at_release_decision": [
+    9
+  ],
+  "first_effect_quiet_window": [
+    10
+  ],
+  "max_prediction_difference_when_remembered_bias_changes": 0.0,
+  "source_sha256": "f632209c94e96a2c5b2ca3291f9a1464dd867677f1d2646d156340ea48bcb168"
+}
