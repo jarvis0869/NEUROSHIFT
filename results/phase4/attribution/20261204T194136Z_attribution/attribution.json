@@ -1,0 +1,190 @@
+{
+  "features": [
+    "silent_frac_excess",
+    "log_ratio_median",
+    "log_ratio_iqr",
+    "frac_ratio_gt_e",
+    "burst_z",
+    "change_speed",
+    "recon_error",
+    "latent_mahal",
+    "dyn_residual",
+    "corr_change",
+    "rest_output_bias",
+    "p_move"
+  ],
+  "classes": [
+    "bias",
+    "drift",
+    "dropout",
+    "gain",
+    "none",
+    "remap"
+  ],
+  "tau_unknown": 0.6236286872512112,
+  "design_n": {
+    "bias": 315,
+    "drift": 315,
+    "dropout": 315,
+    "gain": 315,
+    "none": 315,
+    "remap": 315
+  },
+  "validation": {
+    "macro_f1_known": 0.7846861303594334,
+    "per_class_recall": {
+      "none": 0.9523809523809523,
+      "drift": 0.7571428571428571,
+      "gain": 0.9904761904761905,
+      "dropout": 1.0,
+      "noise": NaN,
+      "remap": 0.8333333333333334,
+      "bias": 0.7571428571428571
+    },
+    "unknown_rate_on_known": 0.07698412698412699,
+    "unseen_to_unknown_recall": 0.01904761904761905,
+    "unseen_assigned_as": {
+      "bias": 0.0,
+      "drift": 0.1380952380952381,
+      "dropout": 0.0,
+      "gain": 0.8333333333333334,
+      "none": 0.0,
+      "remap": 0.009523809523809525,
+      "unknown": 0.01904761904761905
+    },
+    "ece_top_label_known": 0.03656868416470585,
+    "confusion_known": {
+      "labels": [
+        "none",
+        "drift",
+        "gain",
+        "dropout",
+        "noise",
+        "remap",
+        "bias",
+        "unknown"
+      ],
+      "matrix": [
+        [
+          200,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          2,
+          159,
+          0,
+          0,
+          0,
+          0,
+          0,
+          49
+        ],
+        [
+          0,
+          0,
+          208,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          210,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          175,
+          2,
+          33
+        ],
+        [
+          48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          159,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "natural_unperturbed_attribution": {
+    "S4": {
+      "bias": 0.016216216216216217,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "none": 0.745945945945946,
+      "remap": 0.0,
+      "unknown": 0.23783783783783785
+    },
+    "S4_decoder_from_S0_only": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "none": 0.8702702702702703,
+      "remap": 0.008108108108108109,
+      "unknown": 0.12162162162162163
+    },
+    "S5": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "none": 0.9861495844875346,
+      "remap": 0.0,
+      "unknown": 0.013850415512465374
+    },
+    "S5_decoder_from_S0_only": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "none": 0.775623268698061,
+      "remap": 0.008310249307479225,
+      "unknown": 0.21606648199445982
+    }
+  },
+  "design_in_sample_macro_f1": 0.7960333369824102
+}

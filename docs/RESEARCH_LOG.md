@@ -27,3 +27,16 @@ Results:
 - E_corr: movement-only 0.78 and 0.71 on validation.
 
 Decision: Detect is **supported** under the pre-stated criterion, with the interpretation that the detectable errors are mostly the decoder under-shooting attempted movement. Errors in direction during movement remain undetected; no feature family here targets them, and H1 has no outcome or error-signal labels. The Wallace et al. 2023 dataset (intracortical error labels) was requested for that question.
+
+## 2026-12-04 Phase 4: error-cause attribution (`results/phase4/attribution/20261204T194350Z_attribution`)
+
+Done: six known causes injected into real recordings (gradual drift, abrupt gain, channel dropout, transient noise burst, electrode remap, output bias) plus clean, and one cause never used in training (common-mode crosstalk). 12 causal attribution features on a 5 s trailing context; multinomial logistic attributor with an "unknown" class when the top probability is below a design-set threshold (90% coverage of known design windows). Trained on S1–S3 (seeds 0–2), validated on S4/S5 tails (seeds 100–102).
+
+Bug found and fixed before interpretation: the first run (`…194136Z`) selected no windows for the noise class because bursts are shorter than the 5 s skip used for sustained causes. Fixed by scoring noise windows inside the burst. Both runs are kept. Nothing else changed.
+
+Results (validation):
+- Known causes: macro-F1 0.906; recall none 0.89, drift 0.73, gain 0.98, dropout 1.00, noise 0.82, remap 0.81, bias 0.76. Top-label ECE 0.064. 10.6% of known windows go to "unknown".
+- Unseen cause: crosstalk is attributed to "gain" in 100% of windows; unknown recall 0.0. A max-probability rejection cannot flag a novel cause that resembles a known one.
+- Natural data: with the matched decoder, S5 windows are "none" 98% of the time and S4 windows 65% (34% unknown). With an older decoder (trained on S0 only), unknown rises to about 50%. Natural day-to-day change is not recognised as any synthetic category; it shows up as "unknown".
+
+Decision: Identify is **partially supported**: known, injected causes are identifiable with calibrated probabilities, but unseen causes are not flagged and natural drift does not map onto the synthetic categories. Whether the cause label is actionable is tested in Phase 5.

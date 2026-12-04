@@ -1,0 +1,197 @@
+{
+  "features": [
+    "silent_frac_excess",
+    "log_ratio_median",
+    "log_ratio_iqr",
+    "frac_ratio_gt_e",
+    "burst_z",
+    "change_speed",
+    "recon_error",
+    "latent_mahal",
+    "dyn_residual",
+    "corr_change",
+    "rest_output_bias",
+    "p_move"
+  ],
+  "classes": [
+    "bias",
+    "drift",
+    "dropout",
+    "gain",
+    "noise",
+    "none",
+    "remap"
+  ],
+  "tau_unknown": 0.6036872519270259,
+  "design_n": {
+    "bias": 315,
+    "drift": 315,
+    "dropout": 315,
+    "gain": 315,
+    "noise": 21,
+    "none": 315,
+    "remap": 315
+  },
+  "validation": {
+    "macro_f1_known": 0.9062108410626043,
+    "per_class_recall": {
+      "none": 0.8857142857142857,
+      "drift": 0.7285714285714285,
+      "gain": 0.9809523809523809,
+      "dropout": 1.0,
+      "noise": 0.8235294117647058,
+      "remap": 0.8142857142857143,
+      "bias": 0.7571428571428571
+    },
+    "unknown_rate_on_known": 0.10649960845732184,
+    "unseen_to_unknown_recall": 0.0,
+    "unseen_assigned_as": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 1.0,
+      "noise": 0.0,
+      "none": 0.0,
+      "remap": 0.0,
+      "unknown": 0.0
+    },
+    "ece_top_label_known": 0.06369746631404305,
+    "confusion_known": {
+      "labels": [
+        "none",
+        "drift",
+        "gain",
+        "dropout",
+        "noise",
+        "remap",
+        "bias",
+        "unknown"
+      ],
+      "matrix": [
+        [
+          186,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          22
+        ],
+        [
+          1,
+          153,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        [
+          0,
+          0,
+          206,
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          210,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          171,
+          0,
+          39
+        ],
+        [
+          36,
+          0,
+          0,
+          0,
+          0,
+          0,
+          159,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "natural_unperturbed_attribution": {
+    "S4": {
+      "bias": 0.005405405405405406,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "noise": 0.0,
+      "none": 0.654054054054054,
+      "remap": 0.0,
+      "unknown": 0.34054054054054056
+    },
+    "S4_decoder_from_S0_only": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "noise": 0.0,
+      "none": 0.4756756756756757,
+      "remap": 0.008108108108108109,
+      "unknown": 0.5162162162162162
+    },
+    "S5": {
+      "bias": 0.002770083102493075,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "noise": 0.0,
+      "none": 0.9833795013850416,
+      "remap": 0.0,
+      "unknown": 0.013850415512465374
+    },
+    "S5_decoder_from_S0_only": {
+      "bias": 0.0,
+      "drift": 0.0,
+      "dropout": 0.0,
+      "gain": 0.0,
+      "noise": 0.0,
+      "none": 0.5152354570637119,
+      "remap": 0.019390581717451522,
+      "unknown": 0.46537396121883656
+    }
+  },
+  "design_in_sample_macro_f1": 0.9339738363592726
+}
