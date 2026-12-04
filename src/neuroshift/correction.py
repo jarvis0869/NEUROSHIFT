@@ -33,7 +33,8 @@ class Components:
     memory: bool = False  # Phase 6 episodic memory warm start
     oracle_cause: str | None = None  # diagnostic only: true cause from onset, bypassing the attributor
     persist: int = 5  # consecutive windows of the same attributed cause before a targeted intervention (v3)
-    release: int = 5  # windows without that cause before the intervention is released (v3)
+    release: int = 5  # see run_loop: an active intervention is released after persist + release
+    # consecutive windows without its cause, because the persistence filter also applies to "none"
     abstain_risk: float | None = None  # detection-only baseline: hold output when the previous window's
     # movement-based error risk (mean p_move) exceeds this value
 
@@ -116,7 +117,9 @@ def run_loop(
         p = raw - bias
         if comps.gain and gain is not None:
             p = p * gain(pm_bins[a:b])[:, None]
-        if hold or (comps.abstain_risk is not None and k > 0 and pm_bins[max(0, a - window) : a].mean() > comps.abstain_risk):
+        if hold or (
+            comps.abstain_risk is not None and k > 0 and pm_bins[max(0, a - window) : a].mean() > comps.abstain_risk
+        ):
             p = np.zeros_like(p)
         preds[a:b] = p
         # ---- end of window k: decide state for k+1 using data up to b
@@ -129,8 +132,11 @@ def run_loop(
             cause = "none"
         log.attributed.append(cause)
         targeted = comps.targeted or comps.oracle_cause is not None
-        # Hysteresis (v3): act on a cause only after `persist` consecutive attributions; release
-        # after `release` windows without it. Transient noise is the exception: it is acted on at once.
+        # Hysteresis (v3): act on a cause only after `persist` consecutive attributions. A change back
+        # to "none" passes the same persistence filter, so an active intervention is released after
+        # persist + release (default 10) consecutive windows without its cause. This is the behaviour
+        # that produced all Phase 5-7 results (found by tests/integration/test_self_correction.py).
+        # Transient noise is the exception: it is acted on at once.
         streak = streak + 1 if cause == prev_cause else 1
         prev_cause = cause
         mem = memory_state if (comps.memory and memory_state is not None) else None

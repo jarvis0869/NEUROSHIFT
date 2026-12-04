@@ -59,27 +59,58 @@ def main() -> None:
 
         def run_all(x, ib, y, m, scen, extra, t0=None):
             pmx = pm_bins(x, dec, ref)
-            labx = list(att.predict(attribution_features(x, dec.predict_smoothed(smooth(x, CFG)) + ib, dec, ref, ts, W)))
+            labx = list(
+                att.predict(attribution_features(x, dec.predict_smoothed(smooth(x, CFG)) + ib, dec, ref, ts, W))
+            )
             res = {}
             for name, comp in SYSTEMS.items():
-                lg = run_loop(x, dec, comp, pmx, labx, gain, ts.mean_counts, injected_bias=ib, rest_ref=rest_ref, memory_state={})
+                lg = run_loop(
+                    x, dec, comp, pmx, labx, gain, ts.mean_counts, injected_bias=ib, rest_ref=rest_ref, memory_state={}
+                )
                 res[name] = (lg, wins_err(lg.predictions, y, m, ov))
             idx = np.arange(len(x))
             for name, (lg, e) in res.items():
                 post = idx >= (t0 if t0 is not None else 0)
                 d = e - res["2_ungated_U"][1]
-                rows.append({"fold": k, "scenario": scen, **extra, "system": name, "r2": r2(lg.predictions, y, m),
-                             "r2_event": r2(lg.predictions, y, m & post) if t0 is not None else float("nan"),
-                             "r2_stable": r2(lg.predictions, y, m & ~post) if t0 is not None else float("nan"),
-                             "harmful_windows_vs_U": int(np.nansum(d > 0.02)), "helpful_windows_vs_U": int(np.nansum(d < -0.02)),
-                             "targeted_interventions": int(sum(any(a.startswith(("fill", "hold", "debias", "recall")) for a in acts) for acts in lg.interventions))})
+                rows.append(
+                    {
+                        "fold": k,
+                        "scenario": scen,
+                        **extra,
+                        "system": name,
+                        "r2": r2(lg.predictions, y, m),
+                        "r2_event": r2(lg.predictions, y, m & post) if t0 is not None else float("nan"),
+                        "r2_stable": r2(lg.predictions, y, m & ~post) if t0 is not None else float("nan"),
+                        "harmful_windows_vs_U": int(np.nansum(d > 0.02)),
+                        "helpful_windows_vs_U": int(np.nansum(d < -0.02)),
+                        "targeted_interventions": int(
+                            sum(
+                                any(a.startswith(("fill", "hold", "debias", "recall")) for a in acts)
+                                for acts in lg.interventions
+                            )
+                        ),
+                    }
+                )
 
         nat = tail(held[k], 5000)
-        run_all(nat.stream.spikes, np.zeros((nat.stream.n_bins, len(ov))), nat.labels.kinematics, nat.labels.eval_mask, "natural", {})
+        run_all(
+            nat.stream.spikes,
+            np.zeros((nat.stream.n_bins, len(ov))),
+            nat.labels.kinematics,
+            nat.labels.eval_mask,
+            "natural",
+            {},
+        )
         s_te = smooth(nat.stream.spikes, CFG)
         ref_pred = features_from_smoothed(s_te, NormParams.fit(s_te), CFG) @ dec.w + dec.b
-        rows.append({"fold": k, "scenario": "natural", "system": "R_falcon_session_norm_noncausal",
-                     "r2": r2(ref_pred, nat.labels.kinematics, nat.labels.eval_mask)})
+        rows.append(
+            {
+                "fold": k,
+                "scenario": "natural",
+                "system": "R_falcon_session_norm_noncausal",
+                "r2": r2(ref_pred, nat.labels.kinematics, nat.labels.eval_mask),
+            }
+        )
         seg = segment(held[k], 5000, 14000)
         n, c = seg.stream.spikes.shape
         y, m = seg.labels.kinematics, seg.labels.eval_mask
