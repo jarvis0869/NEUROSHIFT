@@ -8,6 +8,8 @@ The objective remains a decoder that detects, identifies, corrects, adapts, lear
 
 Recoverable decoding performance beyond V1 is currently unknown. The V1 pooled label-informed reference underperforms U and is not a ceiling. The unexplained fraction of label variance cannot be called recoverable signal. The proposed headroom analysis will estimate performance attainable by specified model classes and specified label budgets; it cannot measure an unrestricted Bayes or intention ceiling from these recordings.
 
+There is already limited evidence of improvement beyond U in V1: reaggregating the saved natural-stream Phase 5 rows gives source-trained output-gain improvements of 0.039046591 R² on S4 and 0.047901584 on S5. These familiar, assessment-informed comparisons also show harm under faults. They establish neither remaining total headroom nor independent generalisation, and the gain method remains a mandatory comparator rather than a selected V2 architecture. Source: `results/phase5/correction/20261204T195736Z_correction/rows.json`.
+
 Genuine decoding-error identification from causal neural observations is not guaranteed. Under unrestricted changes in the neural-to-intention mapping it is not identifiable. Under stable, testable structural assumptions or error-related neural signals it may become possible. H5 rejects its tested estimator, not every estimator. A failed verifier in this protocol will reject that verifier under the tested conditions, not prove that neural-only verification is universally impossible.
 
 Additional feedback is necessary when the permitted observation model leaves behaviorally different worlds indistinguishable. It need not mean extra hardware, dense velocity labels or a separate recording modality. Task outcomes, selections, sparse calibration anchors, or semantically annotated neural error activity may provide sufficient information. The amount depends on the ambiguity being resolved.
@@ -33,6 +35,8 @@ No source establishes that the proposed six-module loop is the best architecture
 ## Data firewall and preregistration
 
 The first approved milestone uses existing H1 held-in calibration S0 to S5 only. S0 to S2 supply initial training; S3 supplies method and hyperparameter selection. S4 and S5 are a locked retrospective assessment after selection. They were used in V1, so every result remains development evidence. For this assessment all common source models use S0 to S3; S4 labels do not enter the S5 decoder, selector or verifier. The old rolling-fold results remain comparators, not directly interchangeable scores.
+
+Frozen V1 means its algorithm and hyperparameters, with coefficients fitted only on the allowed source sessions. Do not reuse the final `decoder.npz`, whose fit includes S4 and S5, as a V2 assessment decoder. Match every baseline's source data, channel allocation and scored bins.
 
 S6 to S12, their raw files, their caches and private-split feedback are prohibited for development. Historical reserved artifacts remain readable only by the separate V1 audit. V2 modules must use an explicit allowlist of held-in session IDs and fail before loading any forbidden split. Do not copy or remove the original held-out cache. No FALCON submission is included.
 
