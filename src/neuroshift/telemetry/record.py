@@ -23,7 +23,7 @@ def git_state(repo: Path) -> dict[str, Any]:
         except (subprocess.CalledProcessError, FileNotFoundError):
             return ""
 
-    dirty = run("status", "--porcelain")
+    dirty = run("status", "--porcelain", "--untracked-files=no")  # untracked result files are not code changes
     return {"commit": run("rev-parse", "HEAD") or None, "dirty": bool(dirty), "dirty_paths": dirty.splitlines()}
 
 
