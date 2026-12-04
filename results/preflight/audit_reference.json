@@ -1,0 +1,66 @@
+{
+  "git": {
+    "commit": "3a81a67cd044aa16aea79ea44e6966c258266d25",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "folds": {
+    "f2": {
+      "A_pooled_refit_norm": {
+        "shift_auroc": 0.6455128205128206,
+        "disagreement_auroc": 0.6596153846153846,
+        "mean_excess": 0.019601314503498363,
+        "fraction_negative_excess": 0.20408163265306123
+      },
+      "B_pooled_training_norm": {
+        "shift_auroc": 0.6102564102564103,
+        "disagreement_auroc": 0.6012820512820513,
+        "mean_excess": 0.020767088992848893,
+        "fraction_negative_excess": 0.24489795918367346
+      }
+    },
+    "f3": {
+      "A_pooled_refit_norm": {
+        "shift_auroc": 0.6930379746835442,
+        "disagreement_auroc": 0.7177215189873417,
+        "mean_excess": 0.017177876610399476,
+        "fraction_negative_excess": 0.26262626262626265
+      },
+      "B_pooled_training_norm": {
+        "shift_auroc": 0.7278481012658228,
+        "disagreement_auroc": 0.6677215189873418,
+        "mean_excess": 0.014225285416545165,
+        "fraction_negative_excess": 0.3333333333333333
+      }
+    },
+    "f4": {
+      "A_pooled_refit_norm": {
+        "shift_auroc": 0.759090909090909,
+        "disagreement_auroc": 0.746103896103896,
+        "mean_excess": 0.029091170725648312,
+        "fraction_negative_excess": 0.32989690721649484
+      },
+      "B_pooled_training_norm": {
+        "shift_auroc": 0.7448051948051948,
+        "disagreement_auroc": 0.7428571428571428,
+        "mean_excess": 0.024892049630982852,
+        "fraction_negative_excess": 0.38144329896907214
+      }
+    },
+    "f5": {
+      "A_pooled_refit_norm": {
+        "shift_auroc": 0.5822784810126582,
+        "disagreement_auroc": 0.5575949367088608,
+        "mean_excess": 0.06457529093642164,
+        "fraction_negative_excess": 0.10101010101010101
+      },
+      "B_pooled_training_norm": {
+        "shift_auroc": 0.5645569620253165,
+        "disagreement_auroc": 0.5265822784810127,
+        "mean_excess": 0.06272945381777044,
+        "fraction_negative_excess": 0.10101010101010101
+      }
+    }
+  },
+  "doc": "Preflight audit of the H1b target (development folds only).\n\nThe pooled reference refits the normalisation on training + target neural data and the weights on\ntraining + target labels (other folds). If shift scores detect 'correctable error' only because\nthe reference re-normalised to the target session, the target partly encodes the score itself.\nVariant B keeps the training normalisation and adds only target labels. We report the shift and\ndisagreement AUROC for both targets; nothing is tuned.\n\n    python -m benchmarks.neurobench.final.audit_reference\n"
+}

@@ -1,4 +1,6 @@
-"""Single final evaluation on the reserved set S6-S12 (configs/h1_final_proposed.yaml).
+"""SUPERSEDED by benchmarks/neurobench/final/evaluate.py (kept for history).
+
+Single final evaluation (configs/h1_final_proposed.yaml).
 
 Refuses to run unless the config is approved and NEUROSHIFT_ALLOW_HELDOUT=1. Run once.
 
