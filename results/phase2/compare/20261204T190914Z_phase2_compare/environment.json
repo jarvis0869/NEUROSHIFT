@@ -1,0 +1,29 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.0.5",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "git": {
+    "commit": "a88afd01310279aac597ada0d5a393e2cd832319",
+    "dirty": true,
+    "dirty_paths": [
+      "?? results/phase2/"
+    ]
+  },
+  "decoder": {
+    "n_lags": 4,
+    "lag_stride": 8,
+    "alpha": 300000.0
+  }
+}

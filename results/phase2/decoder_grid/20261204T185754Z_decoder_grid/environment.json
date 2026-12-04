@@ -1,0 +1,31 @@
+{
+  "env": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.0.5",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.3"
+    }
+  },
+  "git": {
+    "commit": "afb95135a79050b5d78bdebe82367b755ecfb28d",
+    "dirty": true,
+    "dirty_paths": [
+      "M benchmarks/neurobench/baselines.py",
+      " M benchmarks/neurobench/metrics.py",
+      " M src/neuroshift/preprocessing/causal.py",
+      " M src/neuroshift/replay/engine.py",
+      " M tests/integration/test_replay.py",
+      " M tests/unit/test_preprocessing.py",
+      "?? benchmarks/neurobench/phase2/",
+      "?? results/phase2/"
+    ]
+  }
+}

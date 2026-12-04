@@ -82,3 +82,7 @@ Mitigation: no choice is taken from those numbers. Features, ridge strength and 
 ### Amendment A2 (2026-12-04): stream length and label budgets, from the data manifest
 
 Held-out calibration data is about 96–106 s per session (two files per session). Label budgets become {5, 10, 20, 30} s and Mode C is scored after the first 30 s. Development test streams are cropped to their first 5,000 bins (100 s) so that thresholds are set on streams of the same length as the held-out ones.
+
+### Amendment A3 (2026-12-04): Phase 2
+
+Phase 2 is pre-registered in `docs/PHASE2_PLAN.md` (rolling-origin development folds, candidate budget, selection and stopping rules, hypothesis H5). Results: `docs/PHASE2_ROOT_CAUSE.md`. Changes to the final protocol: the decoder uses 4 lags at a stride of 8 bins (alpha 3e5); H1b (excess-error events) is added; the proposed final configuration is `configs/h1_final_proposed.yaml`, which has not been approved or run. S6–S12 is described as a reserved evaluation set with documented prior exposure.

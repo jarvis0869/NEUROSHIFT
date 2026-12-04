@@ -1,0 +1,70 @@
+{
+  "features": [
+    "shift_diag",
+    "mahal_pc",
+    "log_dis_current",
+    "dlog_dis",
+    "log_incons_current",
+    "dlog_incons",
+    "step_size"
+  ],
+  "per_fold": {
+    "f2": {
+      "auroc": 0.6145404663923183,
+      "base_rate_positive": 0.6666666666666666,
+      "n": 81,
+      "univariate_auroc": {
+        "shift_diag": 0.5500685871056241,
+        "mahal_pc": 0.5452674897119342,
+        "log_dis_current": 0.5164609053497943,
+        "dlog_dis": 0.36968449931412894,
+        "log_incons_current": 0.5418381344307271,
+        "dlog_incons": 0.29903978052126196,
+        "step_size": 0.6625514403292181
+      }
+    },
+    "f3": {
+      "auroc": 0.6444444444444445,
+      "base_rate_positive": 0.7407407407407407,
+      "n": 81,
+      "univariate_auroc": {
+        "shift_diag": 0.4753968253968254,
+        "mahal_pc": 0.5103174603174604,
+        "log_dis_current": 0.4222222222222222,
+        "dlog_dis": 0.46746031746031746,
+        "log_incons_current": 0.580952380952381,
+        "dlog_incons": 0.3920634920634921,
+        "step_size": 0.5650793650793651
+      }
+    },
+    "f4": {
+      "auroc": 0.44142614601018676,
+      "base_rate_positive": 0.7654320987654321,
+      "n": 81,
+      "univariate_auroc": {
+        "shift_diag": 0.432937181663837,
+        "mahal_pc": 0.5254668930390493,
+        "log_dis_current": 0.37181663837011886,
+        "dlog_dis": 0.5874363327674025,
+        "log_incons_current": 0.39813242784380304,
+        "dlog_incons": 0.5967741935483871,
+        "step_size": 0.3378607809847199
+      }
+    },
+    "f5": {
+      "auroc": 0.4684129429892142,
+      "base_rate_positive": 0.7283950617283951,
+      "n": 81,
+      "univariate_auroc": {
+        "shift_diag": 0.5208012326656395,
+        "mahal_pc": 0.45531587057010786,
+        "log_dis_current": 0.5439137134052388,
+        "dlog_dis": 0.5847457627118644,
+        "log_incons_current": 0.5847457627118644,
+        "dlog_incons": 0.44067796610169496,
+        "step_size": 0.5208012326656395
+      }
+    }
+  },
+  "passes": false
+}

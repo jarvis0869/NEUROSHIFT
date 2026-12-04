@@ -1,0 +1,258 @@
+[
+  {
+    "fold": "f2",
+    "target": "window_error",
+    "score": "shift_diag",
+    "auroc": 0.5673076923076923,
+    "auprc": 0.25779110169490604,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f2",
+    "target": "window_error",
+    "score": "mahal_pc",
+    "auroc": 0.5794871794871795,
+    "auprc": 0.2463869918069127,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f2",
+    "target": "window_error",
+    "score": "cov_change",
+    "auroc": 0.528158295281583,
+    "auprc": 0.20801597973425529,
+    "base_rate": 0.1978021978021978
+  },
+  {
+    "fold": "f2",
+    "target": "window_error",
+    "score": "disagreement",
+    "auroc": 0.6506410256410257,
+    "auprc": 0.36324378300577986,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f2",
+    "target": "excess_over_pooled_oracle",
+    "score": "shift_diag",
+    "auroc": 0.6455128205128206,
+    "auprc": 0.32340107546949115,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f2",
+    "target": "excess_over_pooled_oracle",
+    "score": "mahal_pc",
+    "auroc": 0.6000000000000001,
+    "auprc": 0.27222603275100166,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f2",
+    "target": "excess_over_pooled_oracle",
+    "score": "cov_change",
+    "auroc": 0.497716894977169,
+    "auprc": 0.21510693419011653,
+    "base_rate": 0.1978021978021978
+  },
+  {
+    "fold": "f2",
+    "target": "excess_over_pooled_oracle",
+    "score": "disagreement",
+    "auroc": 0.6596153846153846,
+    "auprc": 0.3410269378768222,
+    "base_rate": 0.20408163265306123
+  },
+  {
+    "fold": "f3",
+    "target": "window_error",
+    "score": "shift_diag",
+    "auroc": 0.4854430379746835,
+    "auprc": 0.24973330835367527,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f3",
+    "target": "window_error",
+    "score": "mahal_pc",
+    "auroc": 0.46835443037974683,
+    "auprc": 0.23864452898926794,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f3",
+    "target": "window_error",
+    "score": "cov_change",
+    "auroc": 0.6393581081081081,
+    "auprc": 0.2941075611686227,
+    "base_rate": 0.17777777777777778
+  },
+  {
+    "fold": "f3",
+    "target": "window_error",
+    "score": "disagreement",
+    "auroc": 0.5651898734177215,
+    "auprc": 0.26091761910030764,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f3",
+    "target": "excess_over_pooled_oracle",
+    "score": "shift_diag",
+    "auroc": 0.6930379746835442,
+    "auprc": 0.34997630592003265,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f3",
+    "target": "excess_over_pooled_oracle",
+    "score": "mahal_pc",
+    "auroc": 0.6449367088607595,
+    "auprc": 0.302014603292151,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f3",
+    "target": "excess_over_pooled_oracle",
+    "score": "cov_change",
+    "auroc": 0.41821112006446415,
+    "auprc": 0.18300898432196372,
+    "base_rate": 0.18888888888888888
+  },
+  {
+    "fold": "f3",
+    "target": "excess_over_pooled_oracle",
+    "score": "disagreement",
+    "auroc": 0.7177215189873417,
+    "auprc": 0.34635552173953954,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f4",
+    "target": "window_error",
+    "score": "shift_diag",
+    "auroc": 0.36883116883116884,
+    "auprc": 0.25030022819418996,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f4",
+    "target": "window_error",
+    "score": "mahal_pc",
+    "auroc": 0.4525974025974026,
+    "auprc": 0.2454672847632297,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f4",
+    "target": "window_error",
+    "score": "cov_change",
+    "auroc": 0.5375586854460095,
+    "auprc": 0.3065905514033552,
+    "base_rate": 0.20224719101123595
+  },
+  {
+    "fold": "f4",
+    "target": "window_error",
+    "score": "disagreement",
+    "auroc": 0.45714285714285713,
+    "auprc": 0.28396388357024843,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f4",
+    "target": "excess_over_pooled_oracle",
+    "score": "shift_diag",
+    "auroc": 0.759090909090909,
+    "auprc": 0.480098448574936,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f4",
+    "target": "excess_over_pooled_oracle",
+    "score": "mahal_pc",
+    "auroc": 0.724025974025974,
+    "auprc": 0.39458737979687336,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f4",
+    "target": "excess_over_pooled_oracle",
+    "score": "cov_change",
+    "auroc": 0.5753623188405798,
+    "auprc": 0.44591100721920096,
+    "base_rate": 0.2247191011235955
+  },
+  {
+    "fold": "f4",
+    "target": "excess_over_pooled_oracle",
+    "score": "disagreement",
+    "auroc": 0.746103896103896,
+    "auprc": 0.42834340431332046,
+    "base_rate": 0.20618556701030927
+  },
+  {
+    "fold": "f5",
+    "target": "window_error",
+    "score": "shift_diag",
+    "auroc": 0.5272151898734178,
+    "auprc": 0.23406968865766953,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f5",
+    "target": "window_error",
+    "score": "mahal_pc",
+    "auroc": 0.5727848101265822,
+    "auprc": 0.25454581510450136,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f5",
+    "target": "window_error",
+    "score": "cov_change",
+    "auroc": 0.5424382716049383,
+    "auprc": 0.2670402764666985,
+    "base_rate": 0.2
+  },
+  {
+    "fold": "f5",
+    "target": "window_error",
+    "score": "disagreement",
+    "auroc": 0.49240506329113926,
+    "auprc": 0.2504186246144992,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f5",
+    "target": "excess_over_pooled_oracle",
+    "score": "shift_diag",
+    "auroc": 0.5822784810126582,
+    "auprc": 0.3457870504140602,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f5",
+    "target": "excess_over_pooled_oracle",
+    "score": "mahal_pc",
+    "auroc": 0.6012658227848101,
+    "auprc": 0.35540873174288,
+    "base_rate": 0.20202020202020202
+  },
+  {
+    "fold": "f5",
+    "target": "excess_over_pooled_oracle",
+    "score": "cov_change",
+    "auroc": 0.5012087026591459,
+    "auprc": 0.2773029244459505,
+    "base_rate": 0.18888888888888888
+  },
+  {
+    "fold": "f5",
+    "target": "excess_over_pooled_oracle",
+    "score": "disagreement",
+    "auroc": 0.5575949367088608,
+    "auprc": 0.31547828163788677,
+    "base_rate": 0.20202020202020202
+  }
+]

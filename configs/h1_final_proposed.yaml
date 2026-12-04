@@ -1,0 +1,25 @@
+# PROPOSED frozen configuration for the single final evaluation on S6-S12.
+# Status: NOT APPROVED. final_eval.py refuses to run until `approved: true` is set by the
+# reviewer AND NEUROSHIFT_ALLOW_HELDOUT=1 is exported. Source of every value:
+# results/phase2/PHASE2_REPORT.md and docs/adr/0001-phase2-model-selection.md.
+approved: false
+name: h1_final
+train_sessions: [S0, S1, S2, S3, S4, S5]     # held-in calibration
+test_sessions: [S6, S7, S8, S9, S10, S11, S12]  # held-out calibration, full streams
+decoder: {n_lags: 4, lag_stride: 8, tau_ms: 240.0, alpha: 300000.0}
+window_bins: 50
+horizon_bins: 500
+harm_margin: 0.02
+adapter: {lookback_bins: 1500, blend: 0.5, min_observation_bins: 500}
+strategies: [S_static, U_ungated, C4_consistency_tol0.0, G_phase1_gate]
+gate_G: {shift_trigger: 1.11388, disagreement_trigger: 0.00373686, min_observation_bins: 500}
+label_budgets_s: [5, 10, 20, 30]
+fewshot_alpha: 300000.0
+h1_error_threshold: 0.800638
+h1b_excess_threshold: 0.0767096
+hypotheses:
+  H1:  "a label-free score: AUROC > 0.60 for Phase 1 error events in >= 5/7 sessions"
+  H1b: "shift_diag or disagreement: AUROC > 0.60 for excess-error events in >= 5/7 sessions"
+  H2:  "U R2 > S R2 in >= 5/7 sessions"
+  H3:  "G or C4: harmful-window share < U's AND mean gain >= 50% of U's gain"
+  H4:  "U worst-session R2 >= S worst-session R2"

@@ -102,3 +102,19 @@ def test_mahalanobis_detects_known_shift(setup):
     d, ref = setup["dec"], setup["ref"]
     s = smooth(setup["test"][0].stream.spikes, d.cfg)[:500]
     assert P.mahalanobis_pc(s * 3.0, ref) > P.mahalanobis_pc(s, ref)
+
+
+def test_final_eval_refuses_unapproved_and_without_opt_in(monkeypatch):
+    from pathlib import Path
+
+    import yaml
+
+    from benchmarks.neurobench.phase2.final_eval import check_approved
+
+    cfg = yaml.safe_load((Path(__file__).parents[2] / "configs/h1_final_proposed.yaml").read_text())
+    assert cfg["approved"] is False
+    with pytest.raises(PermissionError, match="not approved"):
+        check_approved(cfg)
+    monkeypatch.delenv("NEUROSHIFT_ALLOW_HELDOUT", raising=False)
+    with pytest.raises(PermissionError, match="NEUROSHIFT_ALLOW_HELDOUT"):
+        check_approved({**cfg, "approved": True})

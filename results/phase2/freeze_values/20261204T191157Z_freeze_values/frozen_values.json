@@ -1,0 +1,7 @@
+{
+  "gate_shift_trigger": 1.1138845825759698,
+  "gate_disagreement_trigger": 0.0037368605502050055,
+  "h1_error_threshold": 0.8006383391845301,
+  "h1b_excess_threshold": 0.07670962716347085,
+  "rules": "Compute the numeric values the proposed frozen configuration needs, from development folds only.\n\nRules (fixed before computing):\n* G (Phase 1 gate) triggers: median over all development windows of the static decoder's\n  shift and disagreement scores (Phase 1 rule, pooled over folds f2-f5 instead of per stream,\n  so held-out thresholds do not depend on held-out data).\n* H1 error-event threshold: 80th percentile of pooled development static window error.\n* H1b excess-error threshold: 80th percentile of pooled development excess error over the pooled\n  oracle.\n\n    python -m benchmarks.neurobench.phase2.freeze_values\n"
+}

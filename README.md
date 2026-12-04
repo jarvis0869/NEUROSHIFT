@@ -2,7 +2,13 @@
 
 Research code for one question: can an intracortical motor decoder adapt to cross-session drift without labels, and can a label-free gate stop the updates that make it worse? Evaluated on FALCON H1 (human, open loop) with chronological replay.
 
-**Status (2026-12-04): Milestone 0 complete, Milestone 1a complete. No real-data result yet.** Start with [docs/RESEARCH_BRIEF.md](docs/RESEARCH_BRIEF.md).
+**Status (2026-12-04): development phase complete; final held-out evaluation not yet run.** Start with [docs/PHASE2_ROOT_CAUSE.md](docs/PHASE2_ROOT_CAUSE.md).
+
+Development findings so far (FALCON H1 held-in sessions only; [full report](results/phase2/PHASE2_REPORT.md)):
+
+- A causal ridge decoder with neural history that covers the 120–300 ms neural lead raises cross-session R² from 0.116 to 0.171.
+- Ungated running normalisation adds +0.046 R² (4/4 development sessions).
+- No gate tested (reliability triggers, multivariate shift triggers, CUSUM, bounded rates, output consistency) improved on ungated adaptation beyond a 0.002 tie margin. Adaptation utility was not predictable from causal features (H5 failed).
 
 | Document | Content |
 |---|---|
@@ -11,6 +17,8 @@ Research code for one question: can an intracortical motor decoder adapt to cros
 | [DATASETS](docs/DATASETS.md) | FALCON H1 facts, verified vs to-verify |
 | [EXPERIMENT_PROTOCOL](docs/EXPERIMENT_PROTOCOL.md) | Splits, causality contract, definitions, statistics |
 | [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) | Milestones and exit criteria |
+| [PHASE2_PLAN](docs/PHASE2_PLAN.md) | Phase 2 pre-registration |
+| [PHASE2_ROOT_CAUSE](docs/PHASE2_ROOT_CAUSE.md) | Root cause, redesign, model selection, proposed frozen config |
 | [LIMITATIONS](docs/LIMITATIONS.md) | What this cannot show |
 
 ## Commands

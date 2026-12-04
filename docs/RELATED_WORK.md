@@ -100,6 +100,13 @@ Conventions: "labels" means simultaneous behavioural ground truth on the new ses
 - **Uncertainty under shift:** Ovadia et al., "Can you trust your model's uncertainty?", NeurIPS 2019. Calibration that holds i.i.d. can fail under mild shift. This is why NeuroShift tests whether reliability scores predict error on held-out sessions rather than assuming they do.
 - **Selective prediction:** Geifman and El-Yaniv, "Selective classification for deep neural networks", NeurIPS 2017. Risk-coverage curves; we use the regression version.
 
+## Phase 2 additions (2026-12-04)
+
+- **FALCON's zero-shot linear baseline normalises each file with that file's own neural statistics** (`decoder_demos/sklearn_decoder.py`, `fit_sklearn_decoder`: per-file `x_mean`, `x_std` computed from calibration and evaluation files). It is label-free but non-causal within a file. NeuroShift reports it as reference R and treats causal running normalisation (U) as its online counterpart. On development data U matched or exceeded it in every fold.
+- **Wilson et al.** found that distribution-matching recalibration accumulates error over months. Our development streams are about 100 s, so they cannot test that time scale; U's benefit on H1 is a short-horizon result.
+- **Ovadia et al. 2019** report that uncertainty estimates degrade under shift. Our Phase 2 finding is narrower and complementary: on H1 the main reason reliability scores failed was the error-event definition (it selected fast-movement windows), not the scores alone.
+- **Tent** adapts normalisation statistics at test time. U is the regression analogue. Tent's entropy objective has no counterpart for a ridge decoder, and our attempt to gate updates with a label-free proxy (output consistency, C4) was indistinguishable from not gating.
+
 ## Novelty matrix
 
 ✓ = yes, ✗ = no, ~ = partly, ? = not checked.
@@ -115,5 +122,7 @@ Conventions: "labels" means simultaneous behavioural ground truth on the new ses
 | NDT2 | ✗ (few-shot) | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ |
 | Even-Chen 2017/2018 | n/a | ✓ | n/a | n/a | n/a | ~ (error decoding) | ✓ (2018) |
 | **NeuroShift (proposed)** | ✓ (Modes A, B) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ (FALCON H1) |
+
+After Phase 2, the gate itself is not supported on development data (`docs/PHASE2_ROOT_CAUSE.md`). The remaining contribution is the measurement framework and the negative and diagnostic findings.
 
 Reading the matrix honestly: NeuroShift's adaptation methods are not new. The proposed difference is the last four columns used together: an explicit, inspectable gate with rollback, evaluated by the rate of harmful updates and by whether its signals actually predict error, on public human data. The "?" cells must be checked before any claim of difference is made in the README.
