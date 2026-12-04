@@ -1,0 +1,44 @@
+{
+  "name": "h1_dev",
+  "protocol": "dev",
+  "data": {
+    "source": "falcon_h1",
+    "root": "data/raw/000954",
+    "test_split": "held_in_calib",
+    "train_sessions": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "test_sessions": [
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "max_test_bins": 5000
+  },
+  "features": {
+    "n_lags": 1
+  },
+  "alpha": 100000.0,
+  "window_bins": 50,
+  "horizon_bins": 500,
+  "label_budgets_s": [
+    5,
+    10,
+    20,
+    30
+  ],
+  "oracle_alpha": 10000.0,
+  "fewshot_alphas": [
+    10000.0,
+    100000.0,
+    1000000.0
+  ],
+  "ablations": true,
+  "gate": {
+    "min_observation_bins": 500,
+    "shift_trigger": 1.182,
+    "disagreement_trigger": 0.00398
+  }
+}
