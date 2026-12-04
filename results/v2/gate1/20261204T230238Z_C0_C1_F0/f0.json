@@ -1,0 +1,96 @@
+{
+  "scope": "F0 invariance only; neural score is not interpreted as intention accuracy",
+  "checks": [
+    {
+      "session": "S4",
+      "partition": 0,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 140,
+      "n_verifier_channels": 36
+    },
+    {
+      "session": "S5",
+      "partition": 0,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 140,
+      "n_verifier_channels": 36
+    },
+    {
+      "session": "S4",
+      "partition": 1,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S5",
+      "partition": 1,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S4",
+      "partition": 2,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S5",
+      "partition": 2,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S4",
+      "partition": 3,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S5",
+      "partition": 3,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S4",
+      "partition": 4,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    },
+    {
+      "session": "S5",
+      "partition": 4,
+      "candidate_score_max_difference": 0.0,
+      "future_neural_invariance": true,
+      "pass": true,
+      "n_neural_channels": 141,
+      "n_verifier_channels": 35
+    }
+  ],
+  "all_checks_pass": true
+}

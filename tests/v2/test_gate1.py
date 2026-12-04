@@ -257,3 +257,57 @@ def test_readout_identity_is_an_explicit_calibration_candidate(fixture):
         model.predict(f, dec, np.array([0.2, 0.3]), np.array([2.0, 3.0])), f.adaptive @ dec.w + dec.b, atol=1e-12
     )
     assert model.details["selection_candidate"] == "unchanged_source_decoder"
+
+
+@pytest.mark.parametrize("family", ["affine", "rotation", "readout", "representation", "kalman"])
+def test_each_new_prediction_component_is_causal(fixture, family):
+    rng, spikes, dec, pcs, f = fixture
+    lw = rng.normal(0, 0.2, (6, 2))
+    y = f.static @ dec.w + dec.b
+    model = fit_model(family, f, y, np.arange(24, 250), 0.01, dec, np.zeros(2), np.ones(2), (lw, np.zeros(2)), rank=2)
+    changed = spikes.copy()
+    changed[543:] += 100
+    later = prepare(changed, dec, pcs)
+    np.testing.assert_array_equal(
+        model.predict(f, dec, np.zeros(2), np.ones(2))[:543], model.predict(later, dec, np.zeros(2), np.ones(2))[:543]
+    )
+
+
+def test_reduced_rank_solver_recovers_a_known_linear_mapping(fixture):
+    _, _, dec, _, f = fixture
+    y = f.adaptive @ dec.w + dec.b
+    model = fit_model(
+        "representation",
+        f,
+        y,
+        np.arange(24, 700),
+        1e-8,
+        dec,
+        np.zeros(2),
+        np.ones(2),
+        (np.zeros((6, 2)), np.zeros(2)),
+        rank=2,
+    )
+    assert np.mean((model.predict(f, dec, np.zeros(2), np.ones(2))[24:] - y[24:]) ** 2) < 1e-10
+
+
+def test_scalar_kalman_gain_matches_independent_riccati_solution():
+    from neuroshift.v2.headroom import fit_kalman, kalman_predict
+
+    rng = np.random.default_rng(5)
+    y = np.zeros((5000, 1))
+    for i in range(1, len(y)):
+        y[i] = 0.8 * y[i - 1] + rng.normal(0, np.sqrt(0.1))
+    obs = 1.2 * y + rng.normal(0, np.sqrt(0.2), y.shape)
+    idx = np.arange(len(y))
+    params = fit_kalman(obs, y, idx, 0.001, np.zeros(1), np.ones(1))
+    a = params["a"].item()
+    h = params["h"].item()
+    q = max(float(np.mean((y[1:] - y[:-1] @ params["a"] - params["ab"]) ** 2)), 1e-6)
+    r = max(float(np.mean((obs - y @ params["h"] - params["hb"]) ** 2)), 1e-6)
+    coefficient = r * (1 - a * a) - q * h * h
+    prior = (-coefficient + np.sqrt(coefficient**2 + 4 * h * h * q * r)) / (2 * h * h)
+    expected = prior * h / (h * h * prior + r)
+    assert params["gain"].item() == pytest.approx(expected, abs=1e-7)
+    prediction = kalman_predict(obs, params)
+    assert np.mean((prediction - y) ** 2) < np.mean(y**2)
