@@ -51,5 +51,5 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 # Experiment scripts reuse names for list-then-array accumulation; library code stays fully checked.
-module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*"]
+module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*", "benchmarks.neurobench.phase8.*"]
 disable_error_code = ["assignment", "arg-type", "var-annotated"]
