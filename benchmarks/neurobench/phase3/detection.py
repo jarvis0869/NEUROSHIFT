@@ -131,7 +131,7 @@ def main() -> None:
     # 1. Single features and label-informed ceilings, design and validation.
     single: dict[str, Any] = {}
     for split, data in (("design", design), ("validation", valid)):
-        for k, d in data.items():
+        for _k, d in data.items():
             t = targets(d)
             ok = t["ok"]
             row = {}

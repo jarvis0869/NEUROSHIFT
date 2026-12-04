@@ -67,8 +67,8 @@ class DetectorReference:
         pc_var = sv[:k] ** 2 / (len(z) - 1)
         # Linear latent dynamics: l_{t+1} = A l_t, per training session.
         lat = [((x - dec.norm.mean) / dec.norm.std) @ pcs for x in sm]
-        X0 = np.concatenate([l[:-1] for l in lat])
-        X1 = np.concatenate([l[1:] for l in lat])
+        X0 = np.concatenate([lt[:-1] for lt in lat])
+        X1 = np.concatenate([lt[1:] for lt in lat])
         A = np.linalg.lstsq(X0, X1, rcond=None)[0]
         recon = np.concatenate(
             [np.mean((zz - (zz @ pcs) @ pcs.T) ** 2, axis=1) for zz in [(x - dec.norm.mean) / dec.norm.std for x in sm]]

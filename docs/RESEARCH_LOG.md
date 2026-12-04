@@ -40,3 +40,19 @@ Results (validation):
 - Natural data: with the matched decoder, S5 windows are "none" 98% of the time and S4 windows 65% (34% unknown). With an older decoder (trained on S0 only), unknown rises to about 50%. Natural day-to-day change is not recognised as any synthetic category; it shows up as "unknown".
 
 Decision: Identify is **partially supported**: known, injected causes are identifiable with calibrated probabilities, but unseen causes are not flagged and natural drift does not map onto the synthetic categories. Whether the cause label is actionable is tested in Phase 5.
+
+## 2026-12-04 Phase 5: targeted correction
+
+Policies: S, U (strongest baseline), U+gain (movement-gated output gain fitted on design, from the Phase 3 detector), T (attribution-selected interventions: fill dead channels, hold output during noise, remove rest-period output bias, freeze normalisation during noise; U otherwise), T+gain, and O (oracle cause, diagnostic). Validation: S4/S5 natural tails and perturbed segments (6 known causes + unseen crosstalk, seeds 200–202).
+
+- v1 (`…194729Z`): T lost to U on natural streams (0.221 vs 0.262 on S4). Diagnosis in two steps. First suspected a permanent dead-channel mask (fixed: masks released when a channel fires; v2 `…195107Z`, no change on natural data). Then found the real cause: two false "bias" attributions in the first 10 s switched on a permanent bias correction that fought re-normalisation.
+- v3: hysteresis from the original specification (act after 5 consecutive attributions of the same cause, release after 5 windows without it; noise acted on at once). Checked on design natural tails first (T identical to U, 0 false interventions), then one validation run (`20261204T195736Z_correction`). **v3 is validation-informed**: it was written after v1 and v2 validation results were seen.
+
+v3 validation results:
+- Natural streams: T = U exactly (0 targeted interventions); no benefit, no harm.
+- Output bias: event R² −3.68 (U) → −0.67 (T); oracle cause −0.64. U cannot correct an output-level error.
+- Noise bursts: 0.040 → 0.150; dropout: 0.209 → 0.212 with recovery 4.7 s → 2.5 s; crosstalk (unseen): 0.035 → 0.044 but 18 harmful windows vs U; drift, gain, remap: identical to U (U is already the right intervention).
+- Movement-gated gain: natural R² +0.039 (S4) and +0.048 (S5) over U, but it amplifies errors under bias, noise and crosstalk (event R² falls).
+- T matches the oracle-cause policy wherever both apply, so attribution is not the bottleneck; the intervention set is. For the causes present in natural data, re-normalisation is already the intervention.
+
+Decision: Correct is **supported on injected perturbations** (bias, noise, dropout) and **unresolved on natural data**, where no attributable, correctable cause other than drift was found. The gain correction is a separate, natural-data benefit with a robustness cost.
