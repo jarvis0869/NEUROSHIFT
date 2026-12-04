@@ -85,3 +85,17 @@ New tests (`tests/integration/test_self_correction.py`, 20 tests: causality of d
 ## Gate 1 initial run stopped for protocol compliance
 
 The first Gate 1 execution at revision `6f6e6cf` is retained under `results/v2/gate1/20261204T225858Z_C0_C1_F0`. It was interrupted when implementation review found that readout calibration omitted the protocol-required unchanged-source candidate. This is an implementation failure, not evidence against recalibration. Its partial design results, metadata and consumed CPU are preserved. The correction adds the already-approved control without changing the model families, grids, data split or assessment criteria. The replacement run accounts for the earlier CPU use.
+
+
+## Gate 1 completed on permitted H1 held-in recordings
+
+The replacement execution `results/v2/gate1/20261204T230238Z_C0_C1_F0` used clean revision `bf39aa8`, the committed configuration/data manifest and only S0 to S5. All prescribed comparison cells are recorded, including unavailable short-prefix cells. C2 and F1/F2/F3 were not executed.
+
+- S4: source gain ΔR² +0.031131942, harmful-window fraction relative to U 0.381355932.
+- S5: source gain ΔR² +0.028824507, harmful-window fraction relative to U 0.233261339.
+
+C0 did not meet its threshold in both sessions. C1's fraction is not evaluable without a positive readout denominator. Linear representation, rotation and state-space negatives are retained, including nonconverged rotation starts. The positive aggregate source-gain result does not establish safe acceptance, error identification or self-verification. The strict stopping rule is applied.
+
+The first derived analysis is preserved under `gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report`. A report-module type-annotation issue was fixed, and a replacement derived analysis added clearer failure/harm presentation under `gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report`. No raw prediction, selected fit or metric was changed. Both derived versions remain available.
+
+`docs/V2_GATE1_REPORT.md` contains complete tables and uncertainty; `docs/V2_GATE1_IDENTIFIABILITY.md` formalises the conditional impossibility and identifying assumptions; `docs/V2_GATE2_RECOMMENDATION.md` proposes an amendment and a bounded, semantically verified gain mechanism. No Gate 2 work has begun.

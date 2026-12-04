@@ -65,3 +65,8 @@ Together, the experiments can demonstrate adaptation or supervised correction he
 ## Original-source context
 
 These theoretical arguments and counterexamples are derived here. Relevant published mechanisms, checked in the approved protocol on 2026-12-04, are [Degenhart et al.](https://www.nature.com/articles/s41551-020-0542-9) for stable-channel manifold anchoring, [Karpowicz et al.](https://www.nature.com/articles/s41467-025-59652-y) for dynamics-informed alignment, [Hyvarinen et al.](https://proceedings.mlr.press/v89/hyvarinen19a.html) for identifiability under explicit auxiliary-variable assumptions, and [Wallace et al.](https://pubmed.ncbi.nlm.nih.gov/37567222/) for error-related signals in a feedback task. None is used as proof of neural-only human-intention verification in H1.
+
+
+## Scope of the numerical rotation experiment
+
+The committed Cayley map Q = (I-K)^(-1)(I+K), with real skew-symmetric K, has determinant positive one. Hence its search is within proper rotations and excludes reflections. Exact negative-one eigenvalues are not attainable with finite Cayley parameters. The approved numerical investigation was also local and iteration limited. Its negative result is therefore not a certificate for the entire orthogonal group, quite apart from the data-identifiability ambiguities proved above. This is an implementation/model-class limitation, not evidence that a reflection can be rejected from neural observations. No new reflection search was run after assessment.

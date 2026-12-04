@@ -77,3 +77,17 @@ The protocol (`docs/PHASE3_8_PROTOCOL.md`) is commit `061e55e`. All phases are s
 | Held-in and minival caches | `data/cache/h1_held_in_calib.npz`, `h1_minival.npz` (Mac and cloud) | created automatically by `load_h1_cached` |
 | Held-out cache | deleted after the reserved run | do not recreate for V2 development |
 | falcon-challenge reference clone | cloud `/tmp/ext/falcon-challenge` (gone with the session) | `git clone https://github.com/snel-repo/falcon-challenge` |
+
+
+## V2 Gate 1, approved 2026-12-04
+
+| Evidence | Code and preregistration | Recorded artifacts | Interpretation |
+|---|---|---|---|
+| Expanded C0/C1 headroom comparison | `benchmarks/neurobench/v2/gate1.py`, `src/neuroshift/v2/headroom.py`; `configs/v2/gate1.json`, `gate1_data_manifest.json`; freeze `6f6e6cf`, control correction `bf39aa8` | `results/v2/gate1/20261204T230238Z_C0_C1_F0`: rows, fits, source models, calibration models, predictions, read log, environment and resource record | Familiar S4/S5 retrospective assessment; privileged CV and labelled-prefix comparisons kept separate |
+| Interrupted run | Same first freeze `6f6e6cf` | `results/v2/gate1/20261204T225858Z_C0_C1_F0` | Stopped to include required unchanged-source candidate; partial design outputs and CPU retained |
+| Independent metrics and uncertainty | `benchmarks/neurobench/v2/report.py`, `validate.py`; `tests/v2/test_metrics.py`, `test_recorded_gate1.py` | `results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report`: metrics, CSV tables, paired block intervals, criteria and model diagnostics | C0 fails operationally; C1 denominator absent; total headroom remains unresolved |
+| Earlier derived analysis | Recorded analysis revision `8499a43` | `results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report` | Preserved, superseded presentation; same predictions and primary metrics |
+| F0 invariance and leakage | `tests/v2/test_gate1.py`, `headroom.py: gaussian_score, neural_prediction`; mathematical analysis `docs/V2_GATE1_IDENTIFIABILITY.md` | Full raw run `f0.json`, `f0_tests.xml`, `f0_tests.log`; expanded tests in final validation | Same neural evidence cannot identify arbitrary semantic readout changes; no F1 utility claim |
+| Audit findings | Normalisation-coordinate invariant, retrieval-prefix availability, preserved-loop bias overwrite and exact hysteresis tests | `tests/v2/test_gate1.py`; source-trained gain coefficients in `source_final.npz` | Distinguishes implementation flaws from model and identifiability limits; no historical rerun is relabelled |
+
+Research log: `docs/RESEARCH_LOG.md`. Complete report: `docs/V2_GATE1_REPORT.md`. Gate 2 recommendation awaits explicit approval. All earlier V1 result files and milestone tags remain unchanged.
