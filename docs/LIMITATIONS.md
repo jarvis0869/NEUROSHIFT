@@ -26,3 +26,14 @@ Status 2026-12-04: final reserved evaluation complete (`results/final/FINAL_REPO
 - **H1b was formulated after development and tested once.** Its target relies on a label-informed reference decoder, so it measures detection of recalibration-correctable error, not of decoder failure in general.
 - **The H3 verdict for the Phase 1 gate rests on a 1.1-point difference** in harmful-window share whose sign reversed between development and reserved data.
 - **Absolute decoding quality is modest.** Mean reserved R² is 0.12 (static) and 0.18 (adaptive); decoded velocities are strongly shrunk by the ridge penalty (see trajectory figure). The study is about relative changes under drift, not about a deployable decoder.
+
+## Phases 3–8 (detect, identify, correct, learn)
+
+- **Injected faults, not real ones.** Every identification, correction and learning result comes from faults added to real recordings. Their realism is unknown. No natural fault other than drift was found in H1, so these results show the mechanism works, not that it helps on real data.
+- **Detection is movement prediction.** The detector that meets the criterion predicts fast intended movement, which is when large error occurs on H1. It would not flag a decoder that fails during rest.
+- **No open-set rejection.** The unseen cause (crosstalk) was always assigned to a known class ("gain"). A system that relies on the attributor will apply the wrong correction to new fault types.
+- **Validation-informed methods.** Phase 5 v3 (hysteresis) was written after seeing v1 and v2 validation results, and Phases 6–7 build on it. S4/S5 tails are no longer clean validation data for these methods.
+- **Release rule found by testing.** Active interventions release after 10 quiet windows, not the documented 5. All results use the actual rule; the demo shows the cost (a correction held about 10 s past the fault).
+- **Memory evidence is thin.** One recurring cause, three occurrences, two seeds, a gain of about 5% in window error. Warm start across sessions hurt.
+- **Ablation trade-offs unresolved.** No single configuration beats every ablation; the movement gain improves natural data and harms faulted data.
+- **No blind external test.** FALCON's private split was not used; the submission package is untested inside the evaluator image. FALCON M2 was downloaded for external validation and then deleted for disk space before any analysis.

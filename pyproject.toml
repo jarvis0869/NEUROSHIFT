@@ -42,6 +42,7 @@ select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 "benchmarks/neurobench/phase2/report.py" = ["E501"]
 "benchmarks/neurobench/final/*.py" = ["E501"]  # figure captions and table rows
 "benchmarks/neurobench/phase7/integrated.py" = ["B023"]  # closure is called within the same loop iteration
+"benchmarks/neurobench/phase8/*.py" = ["E501"]  # table rows and printed status lines
 
 [tool.mypy]
 python_version = "3.12"

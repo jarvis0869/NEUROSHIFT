@@ -8,6 +8,18 @@ NeuroShift is a research codebase and benchmark (NeuroBench) that tests this que
 - **Gating it does not help in any material way.** No reliability gate tested beat ungated updates beyond a trivial margin. Whether an update will help could not be predicted from causal signals.
 - **The detection target changes the answer.** Label-free scores do not detect large decoding errors, which mostly mark fast movements. They do moderately detect error that labelled recalibration would remove (AUROC ≈ 0.66).
 
+Phases 3–8 then asked whether the same decoder can **detect, identify, correct and learn** from its own errors, on held-in data only ([capability matrix](docs/CAPABILITY_MATRIX.md), [technical report](docs/TECHNICAL_REPORT.md)):
+
+| Capability | Verdict | One-line evidence (validation S4/S5) |
+|---|---|---|
+| Adapt | Supported | U: +0.059 R² on reserved S6–S12, 7/7 sessions |
+| Detect | Supported, with a caveat | AUROC 0.74/0.79 for large-error windows, but by predicting fast movement |
+| Identify | Partially supported | Injected causes: macro-F1 0.91; an unseen cause is never flagged unknown |
+| Correct | Partially supported | Fixes injected bias, noise, dropout; on natural data does nothing beyond U |
+| Learn | Partially supported | Small gain on a recurring injected bias; warm start across sessions hurts |
+
+The short version: on H1 nearly all recoverable loss is drift, which label-free re-normalisation already fixes. The self-correction machinery works on injected faults and found nothing to fix in natural recordings.
+
 > **Read this before the numbers.** The reserved sessions S6–S12 are not an untouched test set. A different static decoder was scored on them once by mistake early in the project ([amendment A1](docs/EXPERIMENT_PROTOCOL.md)). Every evaluated setting was chosen on held-in sessions only, and the final run happened once under a frozen, hashed configuration ([preflight audit](docs/PREFLIGHT_AUDIT.md)). All results are offline replay of open-loop recordings; nothing here is closed-loop or clinical evidence.
 
 ## 1. Problem
@@ -87,6 +99,8 @@ All eight figures (trajectories, rolling error with adaptation events, cost, ROC
 | 1 | Reliability gate on development data: did not beat ungated adaptation; error detection at chance | tag `phase1-dev-baseline`, `results/2026*_h1_dev` |
 | 2 | Root cause: decoder ignored the neural lead; error event measured movement speed. Five pre-registered redesigns: none beat ungated beyond a 0.002 tie | [PHASE2_PLAN](docs/PHASE2_PLAN.md), [PHASE2_ROOT_CAUSE](docs/PHASE2_ROOT_CAUSE.md), [ADR 0001](docs/adr/0001-phase2-model-selection.md) |
 | Final | Preflight audit, approval commit, one run on S6–S12 | [PREFLIGHT_AUDIT](docs/PREFLIGHT_AUDIT.md), [FINAL_REPORT](results/final/FINAL_REPORT.md) |
+| 3–7 | Detect, identify, correct, learn, integrate; design S1–S3, validation S4/S5 tails; injected faults reported apart from natural data | [PHASE3_8_PROTOCOL](docs/PHASE3_8_PROTOCOL.md), [PHASES3_7_REPORT](results/PHASES3_7_REPORT.md), [RESEARCH_LOG](docs/RESEARCH_LOG.md) |
+| 8 | Tests, architecture, report, streaming demo, FALCON submission package (not submitted) | [ARCHITECTURE](docs/ARCHITECTURE.md), [TECHNICAL_REPORT](docs/TECHNICAL_REPORT.md), [submission/falcon](submission/falcon/README.md) |
 
 Limitations: [LIMITATIONS](docs/LIMITATIONS.md).
 
@@ -95,7 +109,7 @@ Limitations: [LIMITATIONS](docs/LIMITATIONS.md).
 ```
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,data]"
-pytest -q                                                    # 70+ tests; real-data tests run when data is present
+pytest -q                                                    # 95 tests; real-data tests run when data is present
 mkdir -p data/raw/000954 && dandi download -o data/raw/000954 https://dandiarchive.org/dandiset/000954/draft
 python scripts/build_manifest.py --root data/raw/000954 --out data/manifest.json
 python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml     # plumbing smoke test
@@ -107,7 +121,17 @@ NEUROSHIFT_ALLOW_HELDOUT=1 python -m benchmarks.neurobench.final.evaluate config
 python -m benchmarks.neurobench.final.verdicts results/final/<run>
 python -m benchmarks.neurobench.final.figures  results/final/<run>
 python -m benchmarks.neurobench.final.report   results/final/<run> results/phase2/compare/<run>
+# Phases 3-7 (held-in only), report, and the streaming demo
+python -m benchmarks.neurobench.phase3.detection
+python -m benchmarks.neurobench.phase4.attribution
+python -m benchmarks.neurobench.phase5.correction
+python -m benchmarks.neurobench.phase6.learning
+python -m benchmarks.neurobench.phase7.integrated
+python -m benchmarks.neurobench.phase8.report <det> <attr> <corr> <learn> <integ>   # run directories
+python -m benchmarks.neurobench.phase8.demo_stream [--realtime --speed 10]
 ```
+
+![Streaming demo](results/phase8/demo/demo_timeline.png)
 
 The held-out split cannot be loaded without `NEUROSHIFT_ALLOW_HELDOUT=1`, and the final runner keeps a one-shot attempt log. CPU only; the whole final evaluation takes about 2 minutes.
 

@@ -107,6 +107,14 @@ Conventions: "labels" means simultaneous behavioural ground truth on the new ses
 - **Ovadia et al. 2019** report that uncertainty estimates degrade under shift. Our Phase 2 finding is narrower and complementary: on H1 the main reason reliability scores failed was the error-event definition (it selected fast-movement windows), not the scores alone.
 - **Tent** adapts normalisation statistics at test time. U is the regression analogue. Tent's entropy objective has no counterpart for a ridge decoder, and our attempt to gate updates with a label-free proxy (output consistency, C4) was indistinguishable from not gating.
 
+## Phase 3–8 additions (2026-12-04, citations checked against publisher or repository pages)
+
+- **Execution-error detection in intracortical BMIs.** Wallace, Benyamini, Nason-Tomaszewski, et al., "Error detection and correction in intracortical brain–machine interfaces controlling two finger groups", J. Neural Eng. 20(4) 046037, 2023, doi 10.1088/1741-2552/acef95. They decode movements away from the target from the same motor-cortex activity that drives the Kalman filter and correct them by stopping; data (two monkeys, spiking-band power, error labels) at doi 10.7302/np99-cz36. **Relation:** the closest public test for NeuroShift's Detect capability on real error events; H1 has none. Not yet used.
+- **Label-free instability measurement in humans.** Pun, Khoshnevis, Hosman, et al., "Measuring instability in chronic human intracortical neural recordings towards stable, long-term brain-computer interfaces" (MINDFUL), Commun. Biol. 7:1363, 2024, doi 10.1038/s42003-024-06784-4. KL divergence between a reference and a current neural-feature distribution tracks decoding performance in two BrainGate2 participants and is proposed for deciding when to recalibrate. **Relation:** closest prior work to NeuroShift's latent-shift detectors. On H1, latent-shift scores (Mahalanobis, PCA reconstruction) reached validation AUROC 0.56–0.59 for window-level error; MINDFUL works at a coarser, session-to-session time scale, so the results are not in conflict.
+- **Ensemble uncertainty.** Lakshminarayanan, Pritzel, Blundell, "Simple and scalable predictive uncertainty estimation using deep ensembles", NeurIPS 2017. Basis of the bootstrap ensemble disagreement feature.
+- **Mahalanobis out-of-distribution scores.** Lee, Lee, Lee, Shin, "A simple unified framework for detecting out-of-distribution samples and adversarial attacks", NeurIPS 2018. Basis of the latent Mahalanobis feature.
+- **Online change-point detection.** Adams and MacKay, "Bayesian online changepoint detection", arXiv:0710.3742, 2007. NeuroShift uses a simpler CUSUM on reconstruction error; BOCPD is the principled alternative and was not tested.
+
 ## Novelty matrix
 
 ✓ = yes, ✗ = no, ~ = partly, ? = not checked.
@@ -121,6 +129,8 @@ Conventions: "labels" means simultaneous behavioural ground truth on the new ses
 | NoMAD | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ~ (human data in journal version, unverified) |
 | NDT2 | ✗ (few-shot) | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ |
 | Even-Chen 2017/2018 | n/a | ✓ | n/a | n/a | n/a | ~ (error decoding) | ✓ (2018) |
+| Wallace 2023 | n/a | ✓ (target known) | n/a | n/a | n/a | ✓ (execution errors) | ✗ (monkey) |
+| Pun 2024 (MINDFUL) | ✓ | ✗ | ✗ (recalibration trigger) | ✗ | ✗ | ✓ (session level) | ✓ |
 | **NeuroShift (proposed)** | ✓ (Modes A, B) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ (FALCON H1) |
 
 After Phase 2, the gate itself is not supported on development data (`docs/PHASE2_ROOT_CAUSE.md`). The remaining contribution is the measurement framework and the negative and diagnostic findings.

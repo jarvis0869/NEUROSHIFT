@@ -1,0 +1,3148 @@
+[
+ {
+  "t_s": 0,
+  "truth": "none",
+  "risk": 0.19371396579320094,
+  "attributed": "none",
+  "err_U": 0.07391773846758333,
+  "err_neuroshift": 0.07391773846758333,
+  "actions": []
+ },
+ {
+  "t_s": 1,
+  "truth": "none",
+  "risk": 0.5889980243715504,
+  "attributed": "none",
+  "err_U": 1.0452607363540467,
+  "err_neuroshift": 1.0452607363540467,
+  "actions": []
+ },
+ {
+  "t_s": 2,
+  "truth": "none",
+  "risk": 0.16496320150122334,
+  "attributed": "none",
+  "err_U": 0.0708593737262376,
+  "err_neuroshift": 0.0708593737262376,
+  "actions": []
+ },
+ {
+  "t_s": 3,
+  "truth": "none",
+  "risk": 0.5929085885747788,
+  "attributed": "none",
+  "err_U": 0.5282612812588839,
+  "err_neuroshift": 0.5282612812588839,
+  "actions": []
+ },
+ {
+  "t_s": 4,
+  "truth": "none",
+  "risk": 0.5269612221954797,
+  "attributed": "none",
+  "err_U": 0.634891432981915,
+  "err_neuroshift": 0.634891432981915,
+  "actions": []
+ },
+ {
+  "t_s": 5,
+  "truth": "none",
+  "risk": 0.7141072185577134,
+  "attributed": "none",
+  "err_U": 3.3269851576320186,
+  "err_neuroshift": 3.3269851576320186,
+  "actions": []
+ },
+ {
+  "t_s": 6,
+  "truth": "none",
+  "risk": 0.8825629680351357,
+  "attributed": "none",
+  "err_U": 1.2938396814725863,
+  "err_neuroshift": 1.2938396814725863,
+  "actions": []
+ },
+ {
+  "t_s": 7,
+  "truth": "none",
+  "risk": 0.7621140618757681,
+  "attributed": "none",
+  "err_U": 0.10767691714411108,
+  "err_neuroshift": 0.10767691714411108,
+  "actions": []
+ },
+ {
+  "t_s": 8,
+  "truth": "none",
+  "risk": 0.5689393201710297,
+  "attributed": "none",
+  "err_U": 0.0789312974775781,
+  "err_neuroshift": 0.0789312974775781,
+  "actions": []
+ },
+ {
+  "t_s": 9,
+  "truth": "none",
+  "risk": 0.47001009937087745,
+  "attributed": "none",
+  "err_U": 0.3604325493125004,
+  "err_neuroshift": 0.3604325493125004,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 10,
+  "truth": "none",
+  "risk": 0.3766989482973016,
+  "attributed": "none",
+  "err_U": 0.031215131887799754,
+  "err_neuroshift": 0.031215131887799754,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 11,
+  "truth": "none",
+  "risk": 0.5360915565511268,
+  "attributed": "none",
+  "err_U": 0.3517525650037058,
+  "err_neuroshift": 0.3517525650037058,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 12,
+  "truth": "none",
+  "risk": 0.44737767442883375,
+  "attributed": "none",
+  "err_U": 0.13404428661393625,
+  "err_neuroshift": 0.13404428661393625,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 13,
+  "truth": "none",
+  "risk": 0.8713987289530606,
+  "attributed": "none",
+  "err_U": 0.9924980354513585,
+  "err_neuroshift": 0.9924980354513585,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 14,
+  "truth": "none",
+  "risk": 0.7718710002644181,
+  "attributed": "none",
+  "err_U": 0.3792685431523202,
+  "err_neuroshift": 0.3792685431523202,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 15,
+  "truth": "none",
+  "risk": 0.5518022261169705,
+  "attributed": "none",
+  "err_U": 0.07316819733717474,
+  "err_neuroshift": 0.07316819733717474,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 16,
+  "truth": "none",
+  "risk": 0.745296303237472,
+  "attributed": "none",
+  "err_U": 0.24490998885817586,
+  "err_neuroshift": 0.24490998885817586,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 17,
+  "truth": "none",
+  "risk": 0.5409657480227357,
+  "attributed": "none",
+  "err_U": 0.10566460043953899,
+  "err_neuroshift": 0.10566460043953899,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 18,
+  "truth": "none",
+  "risk": 0.044783881401121,
+  "attributed": "none",
+  "err_U": 0.09749012082930153,
+  "err_neuroshift": 0.09749012082930153,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 19,
+  "truth": "none",
+  "risk": 0.4722333069816279,
+  "attributed": "none",
+  "err_U": 0.5078303282847151,
+  "err_neuroshift": 0.5078303282847151,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 20,
+  "truth": "none",
+  "risk": 0.18081900233291784,
+  "attributed": "none",
+  "err_U": 0.08537909469924364,
+  "err_neuroshift": 0.08537909469924364,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 21,
+  "truth": "none",
+  "risk": 0.8369573894915997,
+  "attributed": "none",
+  "err_U": 0.4567576114973874,
+  "err_neuroshift": 0.4567576114973874,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 22,
+  "truth": "none",
+  "risk": 0.2740919362472618,
+  "attributed": "none",
+  "err_U": 0.3693485345954289,
+  "err_neuroshift": 0.3693485345954289,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 23,
+  "truth": "none",
+  "risk": 0.7990991725139746,
+  "attributed": "none",
+  "err_U": 1.2167675440474433,
+  "err_neuroshift": 1.2167675440474433,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 24,
+  "truth": "none",
+  "risk": 0.6635675599738355,
+  "attributed": "none",
+  "err_U": 0.30688068316911,
+  "err_neuroshift": 0.30688068316911,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 25,
+  "truth": "none",
+  "risk": 0.1583397865666214,
+  "attributed": "none",
+  "err_U": 0.07094531240792278,
+  "err_neuroshift": 0.07094531240792278,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 26,
+  "truth": "none",
+  "risk": 0.5397641495755792,
+  "attributed": "none",
+  "err_U": 0.6333868166501807,
+  "err_neuroshift": 0.6333868166501807,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 27,
+  "truth": "none",
+  "risk": 0.5865234065926708,
+  "attributed": "none",
+  "err_U": 0.1158935140599741,
+  "err_neuroshift": 0.1158935140599741,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 28,
+  "truth": "none",
+  "risk": 0.9325174558421865,
+  "attributed": "none",
+  "err_U": 1.9666075160940597,
+  "err_neuroshift": 1.9666075160940597,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 29,
+  "truth": "none",
+  "risk": 0.9686741393170211,
+  "attributed": "none",
+  "err_U": 0.7338757300271165,
+  "err_neuroshift": 0.7338757300271165,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 30,
+  "truth": "bias",
+  "risk": 0.6610177170062588,
+  "attributed": "none",
+  "err_U": 2.378727369731678,
+  "err_neuroshift": 2.378727369731678,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 31,
+  "truth": "bias",
+  "risk": 0.6764334327123492,
+  "attributed": "none",
+  "err_U": 3.205184466064629,
+  "err_neuroshift": 3.205184466064629,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 32,
+  "truth": "bias",
+  "risk": 0.7553192097964064,
+  "attributed": "none",
+  "err_U": 3.1823794962506047,
+  "err_neuroshift": 3.1823794962506047,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 33,
+  "truth": "bias",
+  "risk": 0.4216336117448011,
+  "attributed": "bias",
+  "err_U": 2.6982661248683426,
+  "err_neuroshift": 2.6982661248683426,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 34,
+  "truth": "bias",
+  "risk": 0.0982717287853293,
+  "attributed": "bias",
+  "err_U": 2.8501616512385906,
+  "err_neuroshift": 2.8501616512385906,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 35,
+  "truth": "bias",
+  "risk": 0.8583640548962103,
+  "attributed": "bias",
+  "err_U": 2.309264542566476,
+  "err_neuroshift": 2.309264542566476,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 36,
+  "truth": "bias",
+  "risk": 0.33837302514566303,
+  "attributed": "bias",
+  "err_U": 2.357428547594672,
+  "err_neuroshift": 2.357428547594672,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 37,
+  "truth": "bias",
+  "risk": 0.17516897929148376,
+  "attributed": "bias",
+  "err_U": 3.1886378678234566,
+  "err_neuroshift": 3.1886378678234566,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 38,
+  "truth": "bias",
+  "risk": 0.5456397677015243,
+  "attributed": "bias",
+  "err_U": 4.569447497248773,
+  "err_neuroshift": 3.2749788270148272,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 39,
+  "truth": "bias",
+  "risk": 0.5329620578959766,
+  "attributed": "bias",
+  "err_U": 2.9092405065487177,
+  "err_neuroshift": 2.1507781873396676,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 40,
+  "truth": "bias",
+  "risk": 0.696562404147452,
+  "attributed": "bias",
+  "err_U": 2.345139976304499,
+  "err_neuroshift": 1.5279049290712319,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 41,
+  "truth": "bias",
+  "risk": 0.2766357347246238,
+  "attributed": "bias",
+  "err_U": 2.1859757235077106,
+  "err_neuroshift": 1.0932268633442053,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 42,
+  "truth": "bias",
+  "risk": 0.5531839154355912,
+  "attributed": "bias",
+  "err_U": 2.518808280043383,
+  "err_neuroshift": 1.2078639631978103,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 43,
+  "truth": "bias",
+  "risk": 0.5898830042226791,
+  "attributed": "bias",
+  "err_U": 2.857953577979303,
+  "err_neuroshift": 1.482611434922738,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 44,
+  "truth": "bias",
+  "risk": 0.3430393981405802,
+  "attributed": "bias",
+  "err_U": 2.045179247471619,
+  "err_neuroshift": 0.8680198244313774,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 45,
+  "truth": "bias",
+  "risk": 0.4495258494758773,
+  "attributed": "bias",
+  "err_U": 2.0892166040153635,
+  "err_neuroshift": 0.9861681684312567,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 46,
+  "truth": "bias",
+  "risk": 0.38283839479741943,
+  "attributed": "bias",
+  "err_U": 2.099719660793674,
+  "err_neuroshift": 0.9952106599795231,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 47,
+  "truth": "bias",
+  "risk": 0.5148645639690962,
+  "attributed": "bias",
+  "err_U": 3.143240446980736,
+  "err_neuroshift": 1.8480691035888808,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 48,
+  "truth": "bias",
+  "risk": 0.8003545981003475,
+  "attributed": "bias",
+  "err_U": 2.199249824242487,
+  "err_neuroshift": 0.988706625836629,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 49,
+  "truth": "bias",
+  "risk": 0.8240583671476206,
+  "attributed": "bias",
+  "err_U": NaN,
+  "err_neuroshift": NaN,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 50,
+  "truth": "bias",
+  "risk": 0.2690601208418314,
+  "attributed": "bias",
+  "err_U": 2.6120310377610054,
+  "err_neuroshift": 1.0318344554834642,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 51,
+  "truth": "bias",
+  "risk": 0.4390394002229796,
+  "attributed": "bias",
+  "err_U": 3.1213255857218507,
+  "err_neuroshift": 1.4039784296362676,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 52,
+  "truth": "bias",
+  "risk": 0.3617609523014185,
+  "attributed": "bias",
+  "err_U": 2.907767309670115,
+  "err_neuroshift": 1.1354135255673632,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 53,
+  "truth": "bias",
+  "risk": 0.09957539436324937,
+  "attributed": "bias",
+  "err_U": 2.4232663845342715,
+  "err_neuroshift": 0.6569814729044695,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 54,
+  "truth": "bias",
+  "risk": 0.6478711830693932,
+  "attributed": "bias",
+  "err_U": 3.662935401916236,
+  "err_neuroshift": 1.4798105418244352,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 55,
+  "truth": "bias",
+  "risk": 0.20468497359132773,
+  "attributed": "bias",
+  "err_U": 3.3414848965040935,
+  "err_neuroshift": 1.1303873017040555,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 56,
+  "truth": "bias",
+  "risk": 0.4752942355397057,
+  "attributed": "bias",
+  "err_U": 5.042339967806017,
+  "err_neuroshift": 2.046862996482908,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 57,
+  "truth": "bias",
+  "risk": 0.6585665394203123,
+  "attributed": "bias",
+  "err_U": 2.751656747061565,
+  "err_neuroshift": 0.6021171641527232,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 58,
+  "truth": "bias",
+  "risk": 0.3136254762889557,
+  "attributed": "bias",
+  "err_U": 2.845833204747393,
+  "err_neuroshift": 0.6117769900411955,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 59,
+  "truth": "bias",
+  "risk": 0.41276259044330366,
+  "attributed": "bias",
+  "err_U": 2.215626789789012,
+  "err_neuroshift": 0.8729631440968764,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 60,
+  "truth": "none",
+  "risk": 0.4429255789168321,
+  "attributed": "bias",
+  "err_U": 0.21890234327762267,
+  "err_neuroshift": 1.3685545361872726,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 61,
+  "truth": "none",
+  "risk": 0.12618188423875829,
+  "attributed": "bias",
+  "err_U": 0.09540233325838166,
+  "err_neuroshift": 1.066280927097887,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 62,
+  "truth": "none",
+  "risk": 0.5567045311224976,
+  "attributed": "unknown",
+  "err_U": 0.38408045275639513,
+  "err_neuroshift": 1.5721262445155455,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 63,
+  "truth": "none",
+  "risk": 0.28653272677329567,
+  "attributed": "none",
+  "err_U": 0.08437198195461858,
+  "err_neuroshift": 0.9496820932306426,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 64,
+  "truth": "none",
+  "risk": 0.6120255795635733,
+  "attributed": "none",
+  "err_U": 0.4937909191488945,
+  "err_neuroshift": 1.7606785517538424,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 65,
+  "truth": "none",
+  "risk": 0.29482893873706034,
+  "attributed": "none",
+  "err_U": 0.19626985799482066,
+  "err_neuroshift": 1.3086749991544184,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 66,
+  "truth": "none",
+  "risk": 0.44633742373917684,
+  "attributed": "none",
+  "err_U": 0.07349490676704115,
+  "err_neuroshift": 1.0564266585693243,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 67,
+  "truth": "none",
+  "risk": 0.5201693180064716,
+  "attributed": "none",
+  "err_U": 0.20703385948277414,
+  "err_neuroshift": 1.26857702263167,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 68,
+  "truth": "none",
+  "risk": 0.31911387556089155,
+  "attributed": "none",
+  "err_U": 0.7818248090760176,
+  "err_neuroshift": 2.3393675799444296,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 69,
+  "truth": "none",
+  "risk": 0.42294170532698333,
+  "attributed": "none",
+  "err_U": 0.07212070152625796,
+  "err_neuroshift": 1.1649069842820359,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 70,
+  "truth": "none",
+  "risk": 0.7528778315417185,
+  "attributed": "none",
+  "err_U": 1.5005791730918163,
+  "err_neuroshift": 1.438859686550309,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 71,
+  "truth": "none",
+  "risk": 0.11138278025801977,
+  "attributed": "none",
+  "err_U": 0.21227452605080283,
+  "err_neuroshift": 1.3857377218796099,
+  "actions": [
+   "release:bias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 72,
+  "truth": "none",
+  "risk": 0.7001094589531123,
+  "attributed": "none",
+  "err_U": 0.9041954437902344,
+  "err_neuroshift": 0.9041954437902344,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 73,
+  "truth": "none",
+  "risk": 0.44437584175199135,
+  "attributed": "none",
+  "err_U": 0.13231569397804255,
+  "err_neuroshift": 0.13231569397804255,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 74,
+  "truth": "none",
+  "risk": 0.7249277737073195,
+  "attributed": "none",
+  "err_U": 0.33027456968587166,
+  "err_neuroshift": 0.33027456968587166,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 75,
+  "truth": "none",
+  "risk": 0.5383378688633547,
+  "attributed": "none",
+  "err_U": 0.13649963079191416,
+  "err_neuroshift": 0.13649963079191416,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 76,
+  "truth": "none",
+  "risk": 0.13649128089610552,
+  "attributed": "none",
+  "err_U": 0.1449876852863801,
+  "err_neuroshift": 0.1449876852863801,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 77,
+  "truth": "none",
+  "risk": 0.552169578759669,
+  "attributed": "none",
+  "err_U": 0.8830496767883824,
+  "err_neuroshift": 0.8830496767883824,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 78,
+  "truth": "none",
+  "risk": 0.3359165383248057,
+  "attributed": "none",
+  "err_U": 0.19479287010395233,
+  "err_neuroshift": 0.19479287010395233,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 79,
+  "truth": "none",
+  "risk": 0.9527464397242642,
+  "attributed": "none",
+  "err_U": 1.8658688219903978,
+  "err_neuroshift": 1.8658688219903978,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 80,
+  "truth": "none",
+  "risk": 0.8659326822625395,
+  "attributed": "none",
+  "err_U": 0.272957416474556,
+  "err_neuroshift": 0.272957416474556,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 81,
+  "truth": "none",
+  "risk": 0.3966027423318077,
+  "attributed": "none",
+  "err_U": 0.017621616718693934,
+  "err_neuroshift": 0.017621616718693934,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 82,
+  "truth": "none",
+  "risk": 0.4251645677835237,
+  "attributed": "none",
+  "err_U": 0.12681002374142833,
+  "err_neuroshift": 0.12681002374142833,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 83,
+  "truth": "none",
+  "risk": 0.45765413344343436,
+  "attributed": "none",
+  "err_U": 0.7068317858088923,
+  "err_neuroshift": 0.7068317858088923,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 84,
+  "truth": "none",
+  "risk": 0.1138191787615888,
+  "attributed": "none",
+  "err_U": 0.02140003795230736,
+  "err_neuroshift": 0.02140003795230736,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 85,
+  "truth": "none",
+  "risk": 0.8001439038747736,
+  "attributed": "none",
+  "err_U": 0.9603770428056269,
+  "err_neuroshift": 0.9603770428056269,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 86,
+  "truth": "none",
+  "risk": 0.1976443086834226,
+  "attributed": "none",
+  "err_U": 0.14714354646429922,
+  "err_neuroshift": 0.14714354646429922,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 87,
+  "truth": "none",
+  "risk": 0.8362569845261438,
+  "attributed": "none",
+  "err_U": 1.1927021408888288,
+  "err_neuroshift": 1.1927021408888288,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 88,
+  "truth": "none",
+  "risk": 0.5142972430388774,
+  "attributed": "none",
+  "err_U": 0.13838268279198765,
+  "err_neuroshift": 0.13838268279198765,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 89,
+  "truth": "none",
+  "risk": 0.38654515296904174,
+  "attributed": "none",
+  "err_U": 0.1308811863862409,
+  "err_neuroshift": 0.1308811863862409,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 90,
+  "truth": "noise",
+  "risk": 0.9996883891394199,
+  "attributed": "noise",
+  "err_U": 11.233331786027083,
+  "err_neuroshift": 11.233331786027083,
+  "actions": [
+   "hold"
+  ]
+ },
+ {
+  "t_s": 91,
+  "truth": "noise",
+  "risk": 0.9999999999983552,
+  "attributed": "noise",
+  "err_U": 4.0578166943960206,
+  "err_neuroshift": 0.07087608346539055,
+  "actions": [
+   "hold"
+  ]
+ },
+ {
+  "t_s": 92,
+  "truth": "noise",
+  "risk": 0.9999999999994423,
+  "attributed": "unknown",
+  "err_U": 1.8945125358073414,
+  "err_neuroshift": 0.03344401296697939,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 93,
+  "truth": "noise",
+  "risk": 0.9999999697863605,
+  "attributed": "unknown",
+  "err_U": 1.6416492319899167,
+  "err_neuroshift": 4.18488425511168,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 94,
+  "truth": "noise",
+  "risk": 0.9999994749111805,
+  "attributed": "remap",
+  "err_U": 1.4962109822535554,
+  "err_neuroshift": 2.7098146262365126,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 95,
+  "truth": "none",
+  "risk": 0.8135353157292396,
+  "attributed": "remap",
+  "err_U": 3.300169830384059,
+  "err_neuroshift": 3.3151483663376258,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 96,
+  "truth": "none",
+  "risk": 0.5535307910341384,
+  "attributed": "remap",
+  "err_U": 0.08329190573445162,
+  "err_neuroshift": 0.07474705312319162,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 97,
+  "truth": "none",
+  "risk": 0.416045182136359,
+  "attributed": "remap",
+  "err_U": 0.10956526331709764,
+  "err_neuroshift": 0.10618279503064113,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 98,
+  "truth": "none",
+  "risk": 0.31163676842486715,
+  "attributed": "remap",
+  "err_U": 1.348486028334163,
+  "err_neuroshift": 1.3178705241136854,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 99,
+  "truth": "none",
+  "risk": 0.47714426010306815,
+  "attributed": "bias",
+  "err_U": 0.15908570202003952,
+  "err_neuroshift": 0.14816241548647163,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 100,
+  "truth": "none",
+  "risk": 0.15106905362227535,
+  "attributed": "unknown",
+  "err_U": 0.04455775894202123,
+  "err_neuroshift": 0.042558513048754375,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 101,
+  "truth": "none",
+  "risk": 0.5859920755974336,
+  "attributed": "unknown",
+  "err_U": 0.9486362867616094,
+  "err_neuroshift": 0.969277069888839,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 102,
+  "truth": "none",
+  "risk": 0.10892034915240925,
+  "attributed": "unknown",
+  "err_U": 0.01848821292190474,
+  "err_neuroshift": 0.012864237019464347,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 103,
+  "truth": "none",
+  "risk": 0.2117694771847923,
+  "attributed": "unknown",
+  "err_U": 0.4574747228582403,
+  "err_neuroshift": 0.4505712816177981,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 104,
+  "truth": "none",
+  "risk": 0.34584035714097994,
+  "attributed": "remap",
+  "err_U": 0.4201572634654945,
+  "err_neuroshift": 0.42710770945576526,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 105,
+  "truth": "none",
+  "risk": 0.8447788191870619,
+  "attributed": "unknown",
+  "err_U": 0.9505994954645692,
+  "err_neuroshift": 0.9382296591771145,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 106,
+  "truth": "none",
+  "risk": 0.6917433384541067,
+  "attributed": "unknown",
+  "err_U": 0.29072337131678466,
+  "err_neuroshift": 0.2895145702921567,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 107,
+  "truth": "none",
+  "risk": 0.3030282570759388,
+  "attributed": "unknown",
+  "err_U": 0.027461044921436563,
+  "err_neuroshift": 0.020380804249782506,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 108,
+  "truth": "none",
+  "risk": 0.44747499398749224,
+  "attributed": "unknown",
+  "err_U": 0.4693160487794276,
+  "err_neuroshift": 0.4421085494864433,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 109,
+  "truth": "none",
+  "risk": 0.4984087175011603,
+  "attributed": "unknown",
+  "err_U": 0.28677447299683895,
+  "err_neuroshift": 0.2646480133680579,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 110,
+  "truth": "none",
+  "risk": 0.9361240607847574,
+  "attributed": "unknown",
+  "err_U": 1.194890162117968,
+  "err_neuroshift": 1.1327904262747677,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 111,
+  "truth": "none",
+  "risk": 0.9444349562356136,
+  "attributed": "unknown",
+  "err_U": 0.6357253639853299,
+  "err_neuroshift": 0.5935587371536608,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 112,
+  "truth": "none",
+  "risk": 0.49556115540186274,
+  "attributed": "bias",
+  "err_U": 0.03709666625501086,
+  "err_neuroshift": 0.02939642086126925,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 113,
+  "truth": "none",
+  "risk": 0.7922422806519245,
+  "attributed": "bias",
+  "err_U": 0.6235139882981579,
+  "err_neuroshift": 0.5761523099076363,
+  "actions": [
+   "recall:bias",
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 114,
+  "truth": "none",
+  "risk": 0.9330526873197417,
+  "attributed": "bias",
+  "err_U": 0.9670666860439181,
+  "err_neuroshift": 0.8655156192546815,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 115,
+  "truth": "none",
+  "risk": 0.7637847129503175,
+  "attributed": "bias",
+  "err_U": 0.12101429034414979,
+  "err_neuroshift": 0.08981909339501094,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 116,
+  "truth": "none",
+  "risk": 0.1468489714310167,
+  "attributed": "unknown",
+  "err_U": 0.02146652725214272,
+  "err_neuroshift": 0.015672249991571324,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 117,
+  "truth": "none",
+  "risk": 0.4475093758935227,
+  "attributed": "unknown",
+  "err_U": 1.0642766802919514,
+  "err_neuroshift": 0.9527863014615647,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 118,
+  "truth": "none",
+  "risk": 0.19922030805500404,
+  "attributed": "unknown",
+  "err_U": 0.01773560480512536,
+  "err_neuroshift": 0.010430898989646888,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 119,
+  "truth": "none",
+  "risk": 0.16856572163910832,
+  "attributed": "unknown",
+  "err_U": 0.45423507871831,
+  "err_neuroshift": 0.44307815984782944,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 120,
+  "truth": "bias",
+  "risk": 0.32428878200491296,
+  "attributed": "unknown",
+  "err_U": 3.098275205997517,
+  "err_neuroshift": 3.010725047608125,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 121,
+  "truth": "bias",
+  "risk": 0.5395777289965403,
+  "attributed": "unknown",
+  "err_U": 2.3418269460575862,
+  "err_neuroshift": 2.2422264755668992,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 122,
+  "truth": "bias",
+  "risk": 0.7744164296495727,
+  "attributed": "unknown",
+  "err_U": 2.179276853486639,
+  "err_neuroshift": 1.950646958215464,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 123,
+  "truth": "bias",
+  "risk": 0.44174624791214856,
+  "attributed": "bias",
+  "err_U": 2.636939653335013,
+  "err_neuroshift": 2.3873722497037395,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 124,
+  "truth": "bias",
+  "risk": 0.6404408868726351,
+  "attributed": "bias",
+  "err_U": 1.9066550438599934,
+  "err_neuroshift": 1.5848697699706742,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 125,
+  "truth": "bias",
+  "risk": 0.3472127698776555,
+  "attributed": "bias",
+  "err_U": 2.303779781796517,
+  "err_neuroshift": 1.9295881414781122,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 126,
+  "truth": "bias",
+  "risk": 0.3326599633078593,
+  "attributed": "bias",
+  "err_U": 2.2766694846947537,
+  "err_neuroshift": 1.771034980366378,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 127,
+  "truth": "bias",
+  "risk": 0.5979588997078735,
+  "attributed": "bias",
+  "err_U": 2.080354000830316,
+  "err_neuroshift": 1.5392714718442169,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 128,
+  "truth": "bias",
+  "risk": 0.6098916203598678,
+  "attributed": "bias",
+  "err_U": 4.4739980712040275,
+  "err_neuroshift": 3.5157886299524352,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 129,
+  "truth": "bias",
+  "risk": 0.5635352579942878,
+  "attributed": "bias",
+  "err_U": 4.4674496322532296,
+  "err_neuroshift": 3.476861780030491,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 130,
+  "truth": "bias",
+  "risk": 0.38306952398565736,
+  "attributed": "bias",
+  "err_U": 2.638124077948033,
+  "err_neuroshift": 1.8530295425444476,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 131,
+  "truth": "bias",
+  "risk": 0.035357155420645464,
+  "attributed": "bias",
+  "err_U": 2.524423518127849,
+  "err_neuroshift": 1.6661604984325407,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 132,
+  "truth": "bias",
+  "risk": 0.49719658175450543,
+  "attributed": "bias",
+  "err_U": 2.375613152995881,
+  "err_neuroshift": 1.5915566368377592,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 133,
+  "truth": "bias",
+  "risk": 0.2584628963222027,
+  "attributed": "bias",
+  "err_U": 2.4427679199726784,
+  "err_neuroshift": 1.3254924342033814,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 134,
+  "truth": "bias",
+  "risk": 0.20049903459587284,
+  "attributed": "bias",
+  "err_U": 3.3717254161515937,
+  "err_neuroshift": 1.9652551137531555,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 135,
+  "truth": "bias",
+  "risk": 0.5750380068377151,
+  "attributed": "bias",
+  "err_U": 4.110077594625845,
+  "err_neuroshift": 2.505707324403918,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 136,
+  "truth": "bias",
+  "risk": 0.2044853838201339,
+  "attributed": "bias",
+  "err_U": 2.2524771843444102,
+  "err_neuroshift": 0.8630268838145857,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 137,
+  "truth": "bias",
+  "risk": 0.11662393830068904,
+  "attributed": "bias",
+  "err_U": 2.410543081952608,
+  "err_neuroshift": 0.8442642562656176,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 138,
+  "truth": "bias",
+  "risk": 0.595027144093772,
+  "attributed": "bias",
+  "err_U": 1.6616189992564503,
+  "err_neuroshift": 0.424528393472941,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 139,
+  "truth": "bias",
+  "risk": 0.7524680409474371,
+  "attributed": "bias",
+  "err_U": 2.295157314167485,
+  "err_neuroshift": 0.6798538400941978,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 140,
+  "truth": "bias",
+  "risk": 0.5081394018552742,
+  "attributed": "bias",
+  "err_U": 2.1003579709734,
+  "err_neuroshift": 0.5945574641608306,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 141,
+  "truth": "bias",
+  "risk": 0.5987719926534834,
+  "attributed": "bias",
+  "err_U": 2.2287514083802016,
+  "err_neuroshift": 1.018548758884727,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 142,
+  "truth": "bias",
+  "risk": 0.09387094664291468,
+  "attributed": "bias",
+  "err_U": 2.839025441995702,
+  "err_neuroshift": 0.9656319834572975,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 143,
+  "truth": "bias",
+  "risk": 0.7560922961914832,
+  "attributed": "bias",
+  "err_U": 4.933739933678282,
+  "err_neuroshift": 2.337971923928153,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 144,
+  "truth": "bias",
+  "risk": 0.5869729006716217,
+  "attributed": "bias",
+  "err_U": 2.785039326341862,
+  "err_neuroshift": 0.7385045852792208,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 145,
+  "truth": "bias",
+  "risk": 0.04831079985487879,
+  "attributed": "bias",
+  "err_U": 2.5105857425844476,
+  "err_neuroshift": 0.5937170865329037,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 146,
+  "truth": "bias",
+  "risk": 0.5691975121006128,
+  "attributed": "bias",
+  "err_U": 2.019354163954891,
+  "err_neuroshift": 0.44144360840148333,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 147,
+  "truth": "bias",
+  "risk": 0.8496943610794235,
+  "attributed": "bias",
+  "err_U": 2.3894597926509413,
+  "err_neuroshift": 0.4467228598599675,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 148,
+  "truth": "bias",
+  "risk": 0.28195438980029197,
+  "attributed": "bias",
+  "err_U": 2.6191309559138833,
+  "err_neuroshift": 0.541044197912344,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 149,
+  "truth": "bias",
+  "risk": 0.6250554895187457,
+  "attributed": "bias",
+  "err_U": 2.619430944468319,
+  "err_neuroshift": 1.1684254149064528,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 150,
+  "truth": "none",
+  "risk": 0.2116967243018468,
+  "attributed": "bias",
+  "err_U": 0.06065806399306544,
+  "err_neuroshift": 0.9614571885697335,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 151,
+  "truth": "none",
+  "risk": 0.8836448054620791,
+  "attributed": "bias",
+  "err_U": 1.7348387245913686,
+  "err_neuroshift": 1.8395851246323744,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 152,
+  "truth": "none",
+  "risk": 0.18043125122107376,
+  "attributed": "none",
+  "err_U": 0.1255317217023256,
+  "err_neuroshift": 0.8485229114236023,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 153,
+  "truth": "none",
+  "risk": 0.30716139668122766,
+  "attributed": "none",
+  "err_U": 0.04982371496427118,
+  "err_neuroshift": 1.1078733957148457,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 154,
+  "truth": "none",
+  "risk": 0.5903784540102774,
+  "attributed": "none",
+  "err_U": 0.15966139803587717,
+  "err_neuroshift": 1.3679877077770093,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 155,
+  "truth": "none",
+  "risk": 0.4750400439728397,
+  "attributed": "none",
+  "err_U": 0.6734160451313935,
+  "err_neuroshift": 2.2473390720640585,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 156,
+  "truth": "none",
+  "risk": 0.6685886114541616,
+  "attributed": "none",
+  "err_U": 1.033174579282724,
+  "err_neuroshift": 2.2015682290465337,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 157,
+  "truth": "none",
+  "risk": 0.8555680267369339,
+  "attributed": "none",
+  "err_U": 1.2814605669229149,
+  "err_neuroshift": 2.869282773364892,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 158,
+  "truth": "none",
+  "risk": 0.812585172090585,
+  "attributed": "none",
+  "err_U": 0.16681519444400278,
+  "err_neuroshift": 1.2607259204071588,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 159,
+  "truth": "none",
+  "risk": 0.2872284979240764,
+  "attributed": "none",
+  "err_U": 0.039766923316553814,
+  "err_neuroshift": 0.8030763225476887,
+  "actions": [
+   "debias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 160,
+  "truth": "none",
+  "risk": 0.6174842826909022,
+  "attributed": "none",
+  "err_U": 0.6854014490435987,
+  "err_neuroshift": 0.8905864081107845,
+  "actions": [
+   "release:bias",
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 161,
+  "truth": "none",
+  "risk": 0.530535200542256,
+  "attributed": "none",
+  "err_U": 0.46515801582169225,
+  "err_neuroshift": 0.4651580158215214,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 162,
+  "truth": "none",
+  "risk": 0.6106963790675343,
+  "attributed": "none",
+  "err_U": 0.047440328508945716,
+  "err_neuroshift": 0.04744032850895845,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 163,
+  "truth": "none",
+  "risk": 0.07532607885218372,
+  "attributed": "none",
+  "err_U": 0.04820404684919554,
+  "err_neuroshift": 0.04820404684921587,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 164,
+  "truth": "none",
+  "risk": 0.48441050085957854,
+  "attributed": "none",
+  "err_U": 0.6136084052825058,
+  "err_neuroshift": 0.6136084052824639,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 165,
+  "truth": "none",
+  "risk": 0.2288756051281873,
+  "attributed": "none",
+  "err_U": 0.12573571126893485,
+  "err_neuroshift": 0.1257357112689427,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 166,
+  "truth": "none",
+  "risk": 0.7187872493109047,
+  "attributed": "none",
+  "err_U": 0.8862146305744959,
+  "err_neuroshift": 0.8862146305744987,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 167,
+  "truth": "none",
+  "risk": 0.4780848031371051,
+  "attributed": "none",
+  "err_U": 0.18960005081735476,
+  "err_neuroshift": 0.18960005081735756,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 168,
+  "truth": "none",
+  "risk": 0.8071919333204527,
+  "attributed": "none",
+  "err_U": 1.0560100792903264,
+  "err_neuroshift": 1.0560100792903244,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 169,
+  "truth": "none",
+  "risk": 0.655900614065207,
+  "attributed": "none",
+  "err_U": 0.11453219816945723,
+  "err_neuroshift": 0.11453219816945688,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 170,
+  "truth": "none",
+  "risk": 0.37655939877016786,
+  "attributed": "none",
+  "err_U": 0.029670868571486944,
+  "err_neuroshift": 0.029670868571486975,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 171,
+  "truth": "none",
+  "risk": 0.6055181233556859,
+  "attributed": "none",
+  "err_U": 0.7573863254124361,
+  "err_neuroshift": 0.7573863254124361,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 172,
+  "truth": "none",
+  "risk": 0.37610027782018884,
+  "attributed": "none",
+  "err_U": 0.09741918615492501,
+  "err_neuroshift": 0.09741918615492506,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 173,
+  "truth": "none",
+  "risk": 0.6557757643264314,
+  "attributed": "none",
+  "err_U": 0.4767734994156133,
+  "err_neuroshift": 0.4767734994156133,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 174,
+  "truth": "none",
+  "risk": 0.6978496396978443,
+  "attributed": "none",
+  "err_U": 0.12026537071132659,
+  "err_neuroshift": 0.12026537071132659,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 175,
+  "truth": "none",
+  "risk": 0.0967189512314706,
+  "attributed": "none",
+  "err_U": 0.1344933694573083,
+  "err_neuroshift": 0.1344933694573083,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 176,
+  "truth": "none",
+  "risk": 0.5313678808536177,
+  "attributed": "none",
+  "err_U": 0.15104765352948918,
+  "err_neuroshift": 0.15104765352948918,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 177,
+  "truth": "none",
+  "risk": 0.5424050346254955,
+  "attributed": "none",
+  "err_U": 0.07937982243470199,
+  "err_neuroshift": 0.07937982243470199,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 178,
+  "truth": "none",
+  "risk": 0.20560152420262107,
+  "attributed": "none",
+  "err_U": 0.08067610918183975,
+  "err_neuroshift": 0.08067610918183976,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 179,
+  "truth": "none",
+  "risk": 0.6704409992842214,
+  "attributed": "none",
+  "err_U": 0.974848202677539,
+  "err_neuroshift": 0.974848202677539,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 180,
+  "truth": "none",
+  "risk": 0.14261490243968825,
+  "attributed": "none",
+  "err_U": 0.0679713717475293,
+  "err_neuroshift": 0.0679713717475293,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 181,
+  "truth": "none",
+  "risk": 0.6333049942339786,
+  "attributed": "none",
+  "err_U": 0.49600205923098795,
+  "err_neuroshift": 0.49600205923098795,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 182,
+  "truth": "none",
+  "risk": 0.493310734747487,
+  "attributed": "none",
+  "err_U": 0.1518058203167504,
+  "err_neuroshift": 0.1518058203167504,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 183,
+  "truth": "none",
+  "risk": 0.19592861350286347,
+  "attributed": "none",
+  "err_U": 0.03297290326345726,
+  "err_neuroshift": 0.03297290326345726,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 184,
+  "truth": "none",
+  "risk": 0.281738477600579,
+  "attributed": "none",
+  "err_U": 0.07552368454135075,
+  "err_neuroshift": 0.07552368454135075,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 185,
+  "truth": "none",
+  "risk": 0.35946532299744505,
+  "attributed": "none",
+  "err_U": 0.6205978089393716,
+  "err_neuroshift": 0.6205978089393716,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 186,
+  "truth": "none",
+  "risk": 0.6470473914627187,
+  "attributed": "none",
+  "err_U": 0.35472300212382823,
+  "err_neuroshift": 0.35472300212382823,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 187,
+  "truth": "none",
+  "risk": 0.8410311058865334,
+  "attributed": "none",
+  "err_U": 0.48282203998389045,
+  "err_neuroshift": 0.48282203998389045,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 188,
+  "truth": "none",
+  "risk": 0.4255638275800516,
+  "attributed": "none",
+  "err_U": 0.06670233484988573,
+  "err_neuroshift": 0.06670233484988573,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 189,
+  "truth": "none",
+  "risk": 0.5942357874430086,
+  "attributed": "none",
+  "err_U": 0.24196721114578493,
+  "err_neuroshift": 0.24196721114578493,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 190,
+  "truth": "none",
+  "risk": 0.5173956110316204,
+  "attributed": "none",
+  "err_U": 0.09360962553752142,
+  "err_neuroshift": 0.09360962553752142,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 191,
+  "truth": "none",
+  "risk": 0.035875919086913774,
+  "attributed": "none",
+  "err_U": 0.0505819503886402,
+  "err_neuroshift": 0.0505819503886402,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 192,
+  "truth": "none",
+  "risk": 0.48041617540065396,
+  "attributed": "none",
+  "err_U": 0.8605433158203494,
+  "err_neuroshift": 0.8605433158203494,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 193,
+  "truth": "none",
+  "risk": 0.04992767917809179,
+  "attributed": "none",
+  "err_U": 0.0658200304224659,
+  "err_neuroshift": 0.0658200304224659,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 194,
+  "truth": "none",
+  "risk": 0.7584318566439135,
+  "attributed": "none",
+  "err_U": 1.2391505064629669,
+  "err_neuroshift": 1.2391505064629669,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 195,
+  "truth": "none",
+  "risk": 0.3955833363149726,
+  "attributed": "none",
+  "err_U": 0.39793742184836617,
+  "err_neuroshift": 0.39793742184836617,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 196,
+  "truth": "none",
+  "risk": 0.21588727540272104,
+  "attributed": "none",
+  "err_U": 0.018234800801386803,
+  "err_neuroshift": 0.018234800801386803,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 197,
+  "truth": "none",
+  "risk": 0.4795619498098198,
+  "attributed": "none",
+  "err_U": 0.11449114394654664,
+  "err_neuroshift": 0.11449114394654664,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 198,
+  "truth": "none",
+  "risk": 0.748446207109471,
+  "attributed": "none",
+  "err_U": 0.6898984774129296,
+  "err_neuroshift": 0.6898984774129296,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 199,
+  "truth": "none",
+  "risk": 0.5305559394304357,
+  "attributed": "none",
+  "err_U": 0.5453261752987302,
+  "err_neuroshift": 0.5453261752987302,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 200,
+  "truth": "none",
+  "risk": 0.825727702183041,
+  "attributed": "none",
+  "err_U": 1.4995287297011757,
+  "err_neuroshift": 1.4995287297011757,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 201,
+  "truth": "none",
+  "risk": 0.49561942337661036,
+  "attributed": "none",
+  "err_U": 0.14750243249337217,
+  "err_neuroshift": 0.14750243249337217,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 202,
+  "truth": "none",
+  "risk": 0.20472393760829952,
+  "attributed": "none",
+  "err_U": 0.13369161041423874,
+  "err_neuroshift": 0.13369161041423874,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 203,
+  "truth": "none",
+  "risk": 0.6007066880864553,
+  "attributed": "none",
+  "err_U": 0.8887251029600062,
+  "err_neuroshift": 0.8887251029600062,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 204,
+  "truth": "none",
+  "risk": 0.8558362255277907,
+  "attributed": "none",
+  "err_U": 0.05437162468136934,
+  "err_neuroshift": 0.05437162468136934,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 205,
+  "truth": "none",
+  "risk": 0.1331437918814918,
+  "attributed": "none",
+  "err_U": 0.07283852077563133,
+  "err_neuroshift": 0.07283852077563133,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 206,
+  "truth": "none",
+  "risk": 0.7668155542165241,
+  "attributed": "none",
+  "err_U": 0.8033370159468205,
+  "err_neuroshift": 0.8033370159468205,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 207,
+  "truth": "none",
+  "risk": 0.3501075473585301,
+  "attributed": "none",
+  "err_U": 0.186318111104222,
+  "err_neuroshift": 0.186318111104222,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 208,
+  "truth": "none",
+  "risk": 0.4468881996289585,
+  "attributed": "none",
+  "err_U": 0.07326814675306072,
+  "err_neuroshift": 0.07326814675306072,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 209,
+  "truth": "none",
+  "risk": 0.4269402281560105,
+  "attributed": "none",
+  "err_U": 0.6924690087754894,
+  "err_neuroshift": 0.6924690087754894,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 210,
+  "truth": "none",
+  "risk": 0.7534828380795408,
+  "attributed": "none",
+  "err_U": 0.9286882078706713,
+  "err_neuroshift": 0.9286882078706713,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 211,
+  "truth": "none",
+  "risk": 0.9794474203718895,
+  "attributed": "none",
+  "err_U": 1.4626333981853652,
+  "err_neuroshift": 1.4626333981853652,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 212,
+  "truth": "none",
+  "risk": 0.6397314291326073,
+  "attributed": "none",
+  "err_U": 0.058868074734867326,
+  "err_neuroshift": 0.058868074734867326,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 213,
+  "truth": "none",
+  "risk": 0.12662336322959467,
+  "attributed": "none",
+  "err_U": 0.038333808471858785,
+  "err_neuroshift": 0.038333808471858785,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 214,
+  "truth": "none",
+  "risk": 0.8327310638419647,
+  "attributed": "none",
+  "err_U": 0.47642353579545027,
+  "err_neuroshift": 0.47642353579545027,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 215,
+  "truth": "none",
+  "risk": 0.18921239127771142,
+  "attributed": "none",
+  "err_U": 0.09282042053832884,
+  "err_neuroshift": 0.09282042053832884,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 216,
+  "truth": "none",
+  "risk": 0.6299579140534288,
+  "attributed": "none",
+  "err_U": 2.908796722451169,
+  "err_neuroshift": 2.908796722451169,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 217,
+  "truth": "none",
+  "risk": 0.28916052447542706,
+  "attributed": "none",
+  "err_U": 0.24409734902321098,
+  "err_neuroshift": 0.24409734902321098,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 218,
+  "truth": "none",
+  "risk": 0.3818004895653448,
+  "attributed": "none",
+  "err_U": 0.14654864787516367,
+  "err_neuroshift": 0.14654864787516367,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 219,
+  "truth": "none",
+  "risk": 0.7129792791094184,
+  "attributed": "none",
+  "err_U": 0.2754636471686541,
+  "err_neuroshift": 0.2754636471686541,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 220,
+  "truth": "none",
+  "risk": 0.28268111680615443,
+  "attributed": "none",
+  "err_U": 0.041360764543588995,
+  "err_neuroshift": 0.041360764543588995,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 221,
+  "truth": "none",
+  "risk": 0.35309813591500827,
+  "attributed": "none",
+  "err_U": 0.12735901143489867,
+  "err_neuroshift": 0.12735901143489867,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 222,
+  "truth": "none",
+  "risk": 0.22389648908927282,
+  "attributed": "none",
+  "err_U": 0.720424587914475,
+  "err_neuroshift": 0.720424587914475,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 223,
+  "truth": "none",
+  "risk": 0.11794362365453029,
+  "attributed": "none",
+  "err_U": 0.033519605123988695,
+  "err_neuroshift": 0.033519605123988695,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 224,
+  "truth": "none",
+  "risk": 0.7385214434824198,
+  "attributed": "none",
+  "err_U": 0.6525434971062926,
+  "err_neuroshift": 0.6525434971062926,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 225,
+  "truth": "none",
+  "risk": 0.3026274313254256,
+  "attributed": "none",
+  "err_U": 0.19486459993079747,
+  "err_neuroshift": 0.19486459993079747,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 226,
+  "truth": "none",
+  "risk": 0.8721412745441431,
+  "attributed": "none",
+  "err_U": 1.6901974729670268,
+  "err_neuroshift": 1.6901974729670268,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 227,
+  "truth": "none",
+  "risk": 0.4149573354814805,
+  "attributed": "none",
+  "err_U": 0.10679106766877948,
+  "err_neuroshift": 0.10679106766877948,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 228,
+  "truth": "none",
+  "risk": 0.19700837349336048,
+  "attributed": "none",
+  "err_U": 0.03308815602378438,
+  "err_neuroshift": 0.03308815602378438,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 229,
+  "truth": "none",
+  "risk": 0.5978241541834097,
+  "attributed": "none",
+  "err_U": 0.5977639796834385,
+  "err_neuroshift": 0.5977639796834385,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 230,
+  "truth": "none",
+  "risk": 0.32739181440005366,
+  "attributed": "none",
+  "err_U": 0.08748770651700033,
+  "err_neuroshift": 0.08748770651700033,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 231,
+  "truth": "none",
+  "risk": 0.667004880576144,
+  "attributed": "none",
+  "err_U": 0.8849621004101297,
+  "err_neuroshift": 0.8849621004101297,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 232,
+  "truth": "none",
+  "risk": 0.6600086753014537,
+  "attributed": "none",
+  "err_U": 0.1037315347182669,
+  "err_neuroshift": 0.1037315347182669,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 233,
+  "truth": "none",
+  "risk": 0.12527312102219432,
+  "attributed": "none",
+  "err_U": 0.058825252337284965,
+  "err_neuroshift": 0.058825252337284965,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 234,
+  "truth": "none",
+  "risk": 0.740037266517747,
+  "attributed": "none",
+  "err_U": 0.14260610328393175,
+  "err_neuroshift": 0.14260610328393175,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 235,
+  "truth": "none",
+  "risk": 0.4852401214095056,
+  "attributed": "none",
+  "err_U": 0.048917259558914565,
+  "err_neuroshift": 0.048917259558914565,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 236,
+  "truth": "none",
+  "risk": 0.19188300398382163,
+  "attributed": "none",
+  "err_U": 0.08697490200358488,
+  "err_neuroshift": 0.08697490200358488,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 237,
+  "truth": "none",
+  "risk": 0.811753463782993,
+  "attributed": "none",
+  "err_U": 0.9352175730617546,
+  "err_neuroshift": 0.9352175730617546,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 238,
+  "truth": "none",
+  "risk": 0.14737267594166206,
+  "attributed": "none",
+  "err_U": 0.035211944461125966,
+  "err_neuroshift": 0.035211944461125966,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 239,
+  "truth": "none",
+  "risk": 0.3938808964597042,
+  "attributed": "none",
+  "err_U": 0.4988997560374129,
+  "err_neuroshift": 0.4988997560374129,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 240,
+  "truth": "none",
+  "risk": 0.27533535188748237,
+  "attributed": "none",
+  "err_U": 0.2572885269671999,
+  "err_neuroshift": 0.2572885269671999,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 241,
+  "truth": "none",
+  "risk": 0.4337044507452115,
+  "attributed": "none",
+  "err_U": 1.9597433533713027,
+  "err_neuroshift": 1.9597433533713027,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 242,
+  "truth": "none",
+  "risk": 0.7938133692091833,
+  "attributed": "none",
+  "err_U": 2.012559985103348,
+  "err_neuroshift": 2.012559985103348,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 243,
+  "truth": "none",
+  "risk": 0.3811029553605828,
+  "attributed": "none",
+  "err_U": 0.08431931730507973,
+  "err_neuroshift": 0.08431931730507973,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 244,
+  "truth": "none",
+  "risk": 0.7529284284906957,
+  "attributed": "none",
+  "err_U": 0.4574910607389959,
+  "err_neuroshift": 0.4574910607389959,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 245,
+  "truth": "none",
+  "risk": 0.5481887472110225,
+  "attributed": "none",
+  "err_U": 0.07190501119653246,
+  "err_neuroshift": 0.07190501119653246,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 246,
+  "truth": "none",
+  "risk": 0.9172816315504404,
+  "attributed": "unknown",
+  "err_U": 0.9399349921891225,
+  "err_neuroshift": 0.9399349921891225,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 247,
+  "truth": "none",
+  "risk": 0.8758175178861518,
+  "attributed": "unknown",
+  "err_U": 0.13003491503000783,
+  "err_neuroshift": 0.13003491503000783,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 248,
+  "truth": "none",
+  "risk": 0.2465251426923859,
+  "attributed": "none",
+  "err_U": 0.07302736914492393,
+  "err_neuroshift": 0.07302736914492393,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 249,
+  "truth": "none",
+  "risk": 0.44151275274098145,
+  "attributed": "none",
+  "err_U": 0.14809580862991037,
+  "err_neuroshift": 0.14809580862991037,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 250,
+  "truth": "none",
+  "risk": 0.9515367475290943,
+  "attributed": "unknown",
+  "err_U": 0.17267177593136052,
+  "err_neuroshift": 0.17267177593136052,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 251,
+  "truth": "none",
+  "risk": 0.17529076138706032,
+  "attributed": "none",
+  "err_U": 0.05867663911309631,
+  "err_neuroshift": 0.05867663911309631,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 252,
+  "truth": "none",
+  "risk": 0.5191503139484925,
+  "attributed": "none",
+  "err_U": 0.17055286320087518,
+  "err_neuroshift": 0.17055286320087518,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 253,
+  "truth": "none",
+  "risk": 0.22150229883505226,
+  "attributed": "none",
+  "err_U": 0.74308297883605,
+  "err_neuroshift": 0.74308297883605,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 254,
+  "truth": "none",
+  "risk": 0.023499362956797203,
+  "attributed": "none",
+  "err_U": 0.041271257902638525,
+  "err_neuroshift": 0.041271257902638525,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 255,
+  "truth": "none",
+  "risk": 0.6844942344977007,
+  "attributed": "none",
+  "err_U": 0.6387014364661061,
+  "err_neuroshift": 0.6387014364661061,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 256,
+  "truth": "none",
+  "risk": 0.12114205986786204,
+  "attributed": "none",
+  "err_U": 0.0771666156825495,
+  "err_neuroshift": 0.0771666156825495,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 257,
+  "truth": "none",
+  "risk": 0.4284772966663919,
+  "attributed": "none",
+  "err_U": 0.028506933011990827,
+  "err_neuroshift": 0.028506933011990827,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 258,
+  "truth": "none",
+  "risk": 0.7039411290392502,
+  "attributed": "none",
+  "err_U": 0.196576343301768,
+  "err_neuroshift": 0.196576343301768,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 259,
+  "truth": "none",
+  "risk": 0.4022726277273726,
+  "attributed": "none",
+  "err_U": 0.1407739877874651,
+  "err_neuroshift": 0.1407739877874651,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 260,
+  "truth": "none",
+  "risk": 0.19778040708979808,
+  "attributed": "none",
+  "err_U": 0.07446689362732753,
+  "err_neuroshift": 0.07446689362732753,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 261,
+  "truth": "none",
+  "risk": 0.7115948565073917,
+  "attributed": "none",
+  "err_U": 0.6858438090923284,
+  "err_neuroshift": 0.6858438090923284,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 262,
+  "truth": "none",
+  "risk": 0.39692472961318087,
+  "attributed": "none",
+  "err_U": 0.03290817844297386,
+  "err_neuroshift": 0.03290817844297386,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 263,
+  "truth": "none",
+  "risk": 0.7193299670799327,
+  "attributed": "none",
+  "err_U": 1.1022146057844229,
+  "err_neuroshift": 1.1022146057844229,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 264,
+  "truth": "none",
+  "risk": 0.5221105500410915,
+  "attributed": "none",
+  "err_U": 0.14614608262271295,
+  "err_neuroshift": 0.14614608262271295,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 265,
+  "truth": "none",
+  "risk": 0.1369642793960238,
+  "attributed": "none",
+  "err_U": 0.031261650544472525,
+  "err_neuroshift": 0.031261650544472525,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 266,
+  "truth": "none",
+  "risk": 0.5797287204631361,
+  "attributed": "none",
+  "err_U": 0.19502697680413503,
+  "err_neuroshift": 0.19502697680413503,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 267,
+  "truth": "none",
+  "risk": 0.3431769937950687,
+  "attributed": "none",
+  "err_U": 0.9085825476127359,
+  "err_neuroshift": 0.9085825476127359,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 268,
+  "truth": "none",
+  "risk": 0.09856111082779778,
+  "attributed": "none",
+  "err_U": 0.06017903418027731,
+  "err_neuroshift": 0.06017903418027731,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 269,
+  "truth": "none",
+  "risk": 0.7134942848913128,
+  "attributed": "none",
+  "err_U": 1.36220248963439,
+  "err_neuroshift": 1.36220248963439,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 270,
+  "truth": "none",
+  "risk": 0.2817956863410633,
+  "attributed": "none",
+  "err_U": 0.08016348804586738,
+  "err_neuroshift": 0.08016348804586738,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 271,
+  "truth": "none",
+  "risk": 0.843569099196769,
+  "attributed": "none",
+  "err_U": 1.1966376970976311,
+  "err_neuroshift": 1.1966376970976311,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 272,
+  "truth": "none",
+  "risk": 0.2621003324394373,
+  "attributed": "none",
+  "err_U": 0.09607775683212944,
+  "err_neuroshift": 0.09607775683212944,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 273,
+  "truth": "none",
+  "risk": 0.7325666184617832,
+  "attributed": "none",
+  "err_U": 0.1487966188098541,
+  "err_neuroshift": 0.1487966188098541,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 274,
+  "truth": "none",
+  "risk": 0.8752487989476591,
+  "attributed": "none",
+  "err_U": 0.2329544575753317,
+  "err_neuroshift": 0.2329544575753317,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 275,
+  "truth": "none",
+  "risk": 0.5798596857584648,
+  "attributed": "none",
+  "err_U": 0.09514718284087231,
+  "err_neuroshift": 0.09514718284087231,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 276,
+  "truth": "none",
+  "risk": 0.38557358511300066,
+  "attributed": "none",
+  "err_U": 0.3450214933139579,
+  "err_neuroshift": 0.3450214933139579,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 277,
+  "truth": "none",
+  "risk": 0.6383250931794952,
+  "attributed": "none",
+  "err_U": 0.6971249443199008,
+  "err_neuroshift": 0.6971249443199008,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 278,
+  "truth": "none",
+  "risk": 0.5925986456808923,
+  "attributed": "none",
+  "err_U": 0.303156655101969,
+  "err_neuroshift": 0.303156655101969,
+  "actions": [
+   "renorm"
+  ]
+ },
+ {
+  "t_s": 279,
+  "truth": "none",
+  "risk": 0.8595379996862207,
+  "attributed": "none",
+  "err_U": 0.35064451797772933,
+  "err_neuroshift": 0.35064451797772933,
+  "actions": [
+   "renorm"
+  ]
+ }
+]
