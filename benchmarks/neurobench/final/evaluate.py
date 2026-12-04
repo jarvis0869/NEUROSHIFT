@@ -289,8 +289,8 @@ def run_final(cfg: dict[str, Any], train: list[Session], test: list[Session], ou
         },
     )
     with open(out / "events.jsonl", "w") as f:
-        for e_ in events:
-            f.write(json.dumps(e_) + "\n")
+        for rec_ in events:
+            f.write(json.dumps(rec_) + "\n")
     np.savez_compressed(out / "arrays.npz", **arrays)  # type: ignore[arg-type]
     np.savez_compressed(out / "decoder.npz", w=dec.w, b=dec.b, mean=dec.norm.mean, std=dec.norm.std)
 
