@@ -89,8 +89,12 @@ def main() -> None:
     y = np.array(y)
     att = Attributor(KNOWN).fit(X, y)
     classes = list(att.model.classes_)
-    res: dict[str, Any] = {"features": ATTR_FEATURES, "classes": classes, "tau_unknown": att.tau,
-                           "design_n": {c: int((y == c).sum()) for c in classes}}
+    res: dict[str, Any] = {
+        "features": ATTR_FEATURES,
+        "classes": classes,
+        "tau_unknown": att.tau,
+        "design_n": {c: int((y == c).sum()) for c in classes},
+    }
     # validation
     Xv, yv, natural = [], [], {}
     for k in (4, 5):
@@ -112,7 +116,9 @@ def main() -> None:
         p0 = dec0.predict_smoothed(smooth(full.stream.spikes, CFG))
         F0 = attribution_features(full.stream.spikes, p0, dec0, ref0, ts0, W)[10:]
         lab0 = att.predict(F0)
-        natural[f"{held[k].session_id}_decoder_from_S0_only"] = {c: float(np.mean(lab0 == c)) for c in classes + ["unknown"]}
+        natural[f"{held[k].session_id}_decoder_from_S0_only"] = {
+            c: float(np.mean(lab0 == c)) for c in classes + ["unknown"]
+        }
     Xv = np.concatenate(Xv)
     yv = np.array(yv)
     known = np.isin(yv, KNOWN)
@@ -125,8 +131,10 @@ def main() -> None:
         "unseen_to_unknown_recall": float(np.mean(pred[~known] == "unknown")),
         "unseen_assigned_as": {c: float(np.mean(pred[~known] == c)) for c in classes + ["unknown"]},
         "ece_top_label_known": ece_top(yv[known], proba[known], classes),
-        "confusion_known": {"labels": KNOWN + ["unknown"],
-                            "matrix": confusion_matrix(yv[known], pred[known], labels=KNOWN + ["unknown"]).tolist()},
+        "confusion_known": {
+            "labels": KNOWN + ["unknown"],
+            "matrix": confusion_matrix(yv[known], pred[known], labels=KNOWN + ["unknown"]).tolist(),
+        },
     }
     res["natural_unperturbed_attribution"] = natural
     # design (in-sample) for reference

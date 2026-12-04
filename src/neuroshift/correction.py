@@ -32,6 +32,8 @@ class Components:
     gain: bool = False  # movement-gated output gain (from Phase 3 detector)
     memory: bool = False  # Phase 6 episodic memory warm start
     oracle_cause: str | None = None  # diagnostic only: true cause from onset, bypassing the attributor
+    persist: int = 5  # consecutive windows of the same attributed cause before a targeted intervention (v3)
+    release: int = 5  # windows without that cause before the intervention is released (v3)
 
 
 @dataclass
@@ -63,11 +65,23 @@ class Log:
     interventions: list[list[str]] = field(default_factory=list)
 
 
-def run_loop(spikes: np.ndarray, dec: LinearDecoder, comps: Components, pm_bins: np.ndarray, attr_labels: list[str] | None,
-             gain: GainTable | None = None, train_mean_counts: np.ndarray | None = None, window: int = 50,
-             lookback: int = 1500, min_obs: int = 500, blend: float = 0.5, warm_norm: NormParams | None = None,
-             oracle_t0: int | None = None, injected_bias: np.ndarray | None = None,
-             rest_ref: np.ndarray | None = None) -> Log:
+def run_loop(
+    spikes: np.ndarray,
+    dec: LinearDecoder,
+    comps: Components,
+    pm_bins: np.ndarray,
+    attr_labels: list[str] | None,
+    gain: GainTable | None = None,
+    train_mean_counts: np.ndarray | None = None,
+    window: int = 50,
+    lookback: int = 1500,
+    min_obs: int = 500,
+    blend: float = 0.5,
+    warm_norm: NormParams | None = None,
+    oracle_t0: int | None = None,
+    injected_bias: np.ndarray | None = None,
+    rest_ref: np.ndarray | None = None,
+) -> Log:
     """``pm_bins``: per-bin movement probability (causal). ``attr_labels``: per-window attribution
     computed causally at window end (index k refers to the window that just ended).
     ``injected_bias``: synthetic output bias of a perturbation (added to the raw decoder output).
@@ -83,6 +97,7 @@ def run_loop(spikes: np.ndarray, dec: LinearDecoder, comps: Components, pm_bins:
     hist: list[np.ndarray] = []
     log = Log(preds)
     rest_buf: list[np.ndarray] = []
+    streak, prev_cause, active_cause, quiet = 0, None, None, 0
     for k in range(K):
         a, b = k * window, min((k + 1) * window, n)
         ctx = s[max(0, a - dec.cfg.history_bins) : b].copy()
@@ -107,6 +122,23 @@ def run_loop(spikes: np.ndarray, dec: LinearDecoder, comps: Components, pm_bins:
             cause = "none"
         log.attributed.append(cause)
         targeted = comps.targeted or comps.oracle_cause is not None
+        # Hysteresis (v3): act on a cause only after `persist` consecutive attributions; release
+        # after `release` windows without it. Transient noise is the exception: it is acted on at once.
+        streak = streak + 1 if cause == prev_cause else 1
+        prev_cause = cause
+        if comps.oracle_cause is None and cause not in ("noise",) and streak < comps.persist:
+            cause = "none" if active_cause is None else active_cause
+        if cause in ("bias", "dropout"):
+            active_cause, quiet = cause, 0
+        elif active_cause is not None and cause != "noise":
+            quiet += 1
+            if quiet >= comps.release:
+                if active_cause == "bias":
+                    bias = np.zeros_like(bias)
+                    acts.append("release:bias")
+                active_cause, quiet = None, 0
+            else:
+                cause = active_cause
         hold = targeted and comps.hold_noise and cause == "noise"
         if hold:
             acts.append("hold")
@@ -137,7 +169,9 @@ def run_loop(spikes: np.ndarray, dec: LinearDecoder, comps: Components, pm_bins:
         if comps.renorm and not skip_update and sum(len(h) for h in hist) >= min_obs:
             x = np.concatenate(hist)
             m, sd = x.mean(0), np.maximum(x.std(0), 1e-3)
-            norm = NormParams((1 - blend) * norm.mean + blend * m, np.maximum((1 - blend) * norm.std + blend * sd, 1e-3))
+            norm = NormParams(
+                (1 - blend) * norm.mean + blend * m, np.maximum((1 - blend) * norm.std + blend * sd, 1e-3)
+            )
             acts.append("renorm")
         log.interventions.append(acts)
     return log

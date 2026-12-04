@@ -26,8 +26,18 @@ from neuroshift.decoders.linear import LinearDecoder, ridge_solve, train_mask
 from neuroshift.preprocessing.causal import features_from_smoothed, smooth
 
 FEATURE_NAMES = [
-    "pred_energy", "pred_peak", "pred_jump", "ar_residual", "ens_disagreement", "latent_mahal", "recon_error",
-    "dyn_residual", "pop_rate", "pop_rate_sd", "cusum_recon", "p_move",
+    "pred_energy",
+    "pred_peak",
+    "pred_jump",
+    "ar_residual",
+    "ens_disagreement",
+    "latent_mahal",
+    "recon_error",
+    "dyn_residual",
+    "pop_rate",
+    "pop_rate_sd",
+    "cusum_recon",
+    "p_move",
 ]
 
 
@@ -46,7 +56,9 @@ class DetectorReference:
     members: list[LinearDecoder]
 
     @staticmethod
-    def build(train: list[Session], dec: LinearDecoder, n_members: int = 8, k: int = 10, seed: int = 0) -> DetectorReference:
+    def build(
+        train: list[Session], dec: LinearDecoder, n_members: int = 8, k: int = 10, seed: int = 0
+    ) -> DetectorReference:
         cfg = dec.cfg
         sm = [smooth(s.stream.spikes, cfg) for s in train]
         z = np.concatenate([(x - dec.norm.mean) / dec.norm.std for x in sm])
@@ -58,8 +70,9 @@ class DetectorReference:
         X0 = np.concatenate([l[:-1] for l in lat])
         X1 = np.concatenate([l[1:] for l in lat])
         A = np.linalg.lstsq(X0, X1, rcond=None)[0]
-        recon = np.concatenate([np.mean((zz - (zz @ pcs) @ pcs.T) ** 2, axis=1) for zz in
-                                [(x - dec.norm.mean) / dec.norm.std for x in sm]])
+        recon = np.concatenate(
+            [np.mean((zz - (zz @ pcs) @ pcs.T) ** 2, axis=1) for zz in [(x - dec.norm.mean) / dec.norm.std for x in sm]]
+        )
         # AR(2) on decoder outputs (training data, in-sample).
         outs = [dec.predict_smoothed(x) for x in sm]
         D = outs[0].shape[1]
@@ -78,7 +91,9 @@ class DetectorReference:
         idx = rng.choice(np.flatnonzero(mm), size=min(40_000, int(mm.sum())), replace=False)
         clf = LogisticRegression(C=0.01, max_iter=500).fit(Xm[idx], ym[idx])
         # Bootstrap ensemble over 10 s blocks of the training data.
-        x_all = np.concatenate([features_from_smoothed(x, dec.norm, cfg)[train_mask(s)] for s, x in zip(train, sm, strict=True)])
+        x_all = np.concatenate(
+            [features_from_smoothed(x, dec.norm, cfg)[train_mask(s)] for s, x in zip(train, sm, strict=True)]
+        )
         y_all = y_tr
         nb = len(x_all) // 500
         members = []
@@ -91,8 +106,13 @@ class DetectorReference:
         return DetectorReference(pcs, pc_var, A, ar, out_var, float(recon.mean()), float(recon.std()), clf, members)
 
 
-def window_features(stream_spikes: np.ndarray, dec: LinearDecoder, ref: DetectorReference, window: int = 50,
-                    preds: np.ndarray | None = None) -> np.ndarray:
+def window_features(
+    stream_spikes: np.ndarray,
+    dec: LinearDecoder,
+    ref: DetectorReference,
+    window: int = 50,
+    preds: np.ndarray | None = None,
+) -> np.ndarray:
     """(K, F) causal features for consecutive windows, using the decoder's normalisation.
 
     ``preds`` lets the caller pass the deployed decoder's predictions (for example after
@@ -124,8 +144,17 @@ def window_features(stream_spikes: np.ndarray, dec: LinearDecoder, ref: Detector
         zr = (recon[a:b].mean() - ref.recon_mu) / max(ref.recon_sd, 1e-9)
         cus = max(0.0, cus + zr - 0.5)
         F[k] = [
-            e.mean(), e.max(), jm, ar_res[a:b].mean(), dis[a:b].mean(),
-            float(np.mean((lat[a:b].mean(0)) ** 2 / ref.pc_var)), recon[a:b].mean(), dyn[a:b].mean(),
-            z[a:b].mean(), z[a:b].mean(axis=0).std(), cus, pm[a:b].mean(),
+            e.mean(),
+            e.max(),
+            jm,
+            ar_res[a:b].mean(),
+            dis[a:b].mean(),
+            float(np.mean((lat[a:b].mean(0)) ** 2 / ref.pc_var)),
+            recon[a:b].mean(),
+            dyn[a:b].mean(),
+            z[a:b].mean(),
+            z[a:b].mean(axis=0).std(),
+            cus,
+            pm[a:b].mean(),
         ]
     return F

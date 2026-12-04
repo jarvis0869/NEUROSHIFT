@@ -21,7 +21,7 @@ from benchmarks.neurobench.baselines import oracle_pooled_predictions
 from benchmarks.neurobench.phase2.compare import ALPHA, CFG
 from benchmarks.neurobench.phase2.root_cause import REPO, load
 from neuroshift.data.types import NeuralStream, Session, SessionLabels
-from neuroshift.decoders.linear import fit_linear, train_mask
+from neuroshift.decoders.linear import fit_linear
 from neuroshift.detection.features import FEATURE_NAMES, DetectorReference, window_features
 from neuroshift.policy.phase2 import RunningNorm, replay_policy
 from neuroshift.telemetry.record import environment, git_state, new_run_dir, write_json
@@ -40,9 +40,17 @@ FAMILIES = {
 
 def tail(s: Session, start: int) -> Session:
     return Session(
-        NeuralStream(s.session_id, s.stream.spikes[start:], s.stream.bin_s,
-                     None if s.stream.trial_change is None else s.stream.trial_change[start:], s.stream.provenance),
-        SessionLabels(s.session_id, s.labels.kinematics[start:], s.labels.eval_mask[start:]), s.split, s.source_files)
+        NeuralStream(
+            s.session_id,
+            s.stream.spikes[start:],
+            s.stream.bin_s,
+            None if s.stream.trial_change is None else s.stream.trial_change[start:],
+            s.stream.provenance,
+        ),
+        SessionLabels(s.session_id, s.labels.kinematics[start:], s.labels.eval_mask[start:]),
+        s.split,
+        s.source_files,
+    )
 
 
 def werr(pred, sess, ov, n_win):
@@ -77,15 +85,27 @@ def fold_data(held: list[Session], k: int, start: int) -> dict[str, Any]:
     F = window_features(test.stream.spikes, dec, ref, W)
     n_win = len(F)
     ov = ref.out_var
-    p_s = dec.predict_smoothed(__import__("neuroshift.preprocessing.causal", fromlist=["smooth"]).smooth(test.stream.spikes, CFG))
+    p_s = dec.predict_smoothed(
+        __import__("neuroshift.preprocessing.causal", fromlist=["smooth"]).smooth(test.stream.spikes, CFG)
+    )
     e_s, energy = werr(p_s, test, ov, n_win)
     p_u = replay_policy(test.stream, dec, RunningNorm(), W).predictions
     e_u, _ = werr(p_u, test, ov, n_win)
     F_u = window_features(test.stream.spikes, dec, ref, W, preds=p_u)
     p_ref = oracle_pooled_predictions(test, train, dec, ALPHA)
     e_r, _ = werr(p_ref, test, ov, n_win)
-    return {"session": full.session_id, "F": F, "F_u": F_u, "e_s": e_s, "e_u": e_u, "energy": energy, "e_ref": e_r,
-            "test": test, "dec": dec, "ref": ref}
+    return {
+        "session": full.session_id,
+        "F": F,
+        "F_u": F_u,
+        "e_s": e_s,
+        "e_u": e_u,
+        "energy": energy,
+        "e_ref": e_r,
+        "test": test,
+        "dec": dec,
+        "ref": ref,
+    }
 
 
 def targets(d: dict[str, Any], deployed: str = "static") -> dict[str, np.ndarray]:
@@ -119,7 +139,9 @@ def main() -> None:
                 y = t[tn][ok]
                 row[tn] = {n: auc(y, d["F"][ok, i]) for i, n in enumerate(FEATURE_NAMES)}
                 row[tn]["CEILING_true_energy"] = auc(y, d["energy"][ok])
-            row["spearman_err_energy"] = float(np.corrcoef(np.argsort(np.argsort(d["e_s"][ok])), np.argsort(np.argsort(d["energy"][ok])))[0, 1])
+            row["spearman_err_energy"] = float(
+                np.corrcoef(np.argsort(np.argsort(d["e_s"][ok])), np.argsort(np.argsort(d["energy"][ok])))[0, 1]
+            )
             row["event_rate_E_abs"] = float(t["E_abs"][ok].mean())
             single[f"{split}/{d['session']}"] = row
     res["single_features"] = single
@@ -146,8 +168,12 @@ def main() -> None:
         return [FEATURE_NAMES.index(f) for fam in fams for f in FAMILIES[fam]]
 
     variants = {
-        "all": list(FAMILIES), "output_only": ["output"], "ensemble_only": ["ensemble"], "latent_shift_only": ["latent_shift"],
-        "movement_only": ["movement"], "all_but_movement": ["output", "ensemble", "latent_shift"],
+        "all": list(FAMILIES),
+        "output_only": ["output"],
+        "ensemble_only": ["ensemble"],
+        "latent_shift_only": ["latent_shift"],
+        "movement_only": ["movement"],
+        "all_but_movement": ["output", "ensemble", "latent_shift"],
     }
     learned: dict[str, Any] = {}
     Xd, Yd, Gd = stack(design, DESIGN)
@@ -176,17 +202,32 @@ def main() -> None:
                     for g in VALID:
                         sel = Gv == g
                         y = Yv[tn][sel]
-                        fpr, tpr, _ = roc_curve(y, pv[sel]) if 0 < y.mean() < 1 else (np.array([np.nan]), np.array([np.nan]), None)
-                        val[str(g)] = {"auroc": auc(y, pv[sel]), "auprc": float(average_precision_score(y, pv[sel])) if y.any() else float("nan"),
-                                       "base_rate": float(y.mean()), "ece": ece(y.astype(float), pv[sel]),
-                                       "fpr_at_tpr80": float(np.interp(0.8, tpr, fpr)) if np.isfinite(tpr).all() else float("nan")}
+                        fpr, tpr, _ = (
+                            roc_curve(y, pv[sel])
+                            if 0 < y.mean() < 1
+                            else (np.array([np.nan]), np.array([np.nan]), None)
+                        )
+                        val[str(g)] = {
+                            "auroc": auc(y, pv[sel]),
+                            "auprc": float(average_precision_score(y, pv[sel])) if y.any() else float("nan"),
+                            "base_rate": float(y.mean()),
+                            "ece": ece(y.astype(float), pv[sel]),
+                            "fpr_at_tpr80": float(np.interp(0.8, tpr, fpr)) if np.isfinite(tpr).all() else float("nan"),
+                        }
                     learned[f"{deployed}/{tn}/{vname}/{kind}"] = {"design_loso_auroc": loso, "validation": val}
                     if vname == "all" and kind == "logreg":
                         np.savez_compressed(out / f"val_scores_{deployed}_{tn}.npz", y=Yv[tn], p=pv, g=Gv)
     res["learned"] = learned
     write_json(out / "detection.json", res)
-    np.savez_compressed(out / "windows.npz", **{f"{split}_{k}_{n}": d[n] for split, data in (("design", design), ("valid", valid))
-                                                 for k, d in data.items() for n in ("F", "F_u", "e_s", "e_u", "energy", "e_ref")})
+    np.savez_compressed(
+        out / "windows.npz",
+        **{
+            f"{split}_{k}_{n}": d[n]
+            for split, data in (("design", design), ("valid", valid))
+            for k, d in data.items()
+            for n in ("F", "F_u", "e_s", "e_u", "energy", "e_ref")
+        },
+    )
     print(out)
 
 

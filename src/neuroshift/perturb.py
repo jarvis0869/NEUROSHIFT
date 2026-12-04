@@ -53,8 +53,14 @@ class Perturbation:
         return b
 
 
-def sample(kind: str, n_bins: int, n_ch: int, out_sd: np.ndarray, rng: np.random.Generator,
-           t0_range: tuple[float, float] = (0.25, 0.5)) -> Perturbation:
+def sample(
+    kind: str,
+    n_bins: int,
+    n_ch: int,
+    out_sd: np.ndarray,
+    rng: np.random.Generator,
+    t0_range: tuple[float, float] = (0.25, 0.5),
+) -> Perturbation:
     t0 = int(rng.uniform(*t0_range) * n_bins)
     if kind == "none":
         return Perturbation(kind, t0)
@@ -64,11 +70,15 @@ def sample(kind: str, n_bins: int, n_ch: int, out_sd: np.ndarray, rng: np.random
         g = rng.uniform(1.6, 2.4) if rng.random() < 0.5 else rng.uniform(0.35, 0.6)
         return Perturbation(kind, t0, {"g": float(g)})
     if kind == "dropout":
-        return Perturbation(kind, t0, {"channels": rng.choice(n_ch, size=int(rng.uniform(0.2, 0.4) * n_ch), replace=False)})
+        return Perturbation(
+            kind, t0, {"channels": rng.choice(n_ch, size=int(rng.uniform(0.2, 0.4) * n_ch), replace=False)}
+        )
     if kind == "noise":
         return Perturbation(kind, t0, {"lam": float(rng.uniform(1.0, 3.0)), "dur": int(rng.uniform(100, 300))})
     if kind == "remap":
-        return Perturbation(kind, t0, {"channels": rng.choice(n_ch, size=int(rng.uniform(0.3, 0.5) * n_ch), replace=False)})
+        return Perturbation(
+            kind, t0, {"channels": rng.choice(n_ch, size=int(rng.uniform(0.3, 0.5) * n_ch), replace=False)}
+        )
     if kind == "bias":
         return Perturbation(kind, t0, {"b": rng.choice([-1, 1], size=len(out_sd)) * rng.uniform(1.0, 2.0) * out_sd})
     if kind == "crosstalk":
