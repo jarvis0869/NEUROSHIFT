@@ -16,8 +16,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from benchmarks.neurobench.final.figures import COLOR  # noqa: E402  (shared palette)
-
 OUT = Path("results/phase8")
 C_SEQ = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 plt.rcParams.update(
@@ -167,7 +165,10 @@ def correction(d: Path, L: list[str]) -> None:
         agg[(key, r["policy"])]["r"].append(r)
     for (key, pol), v in sorted(agg.items()):
         rs = v["r"]
-        g = lambda kk: np.nanmean([x.get(kk, np.nan) for x in rs])  # noqa: E731
+
+        def g(kk, rs=rs):
+            return np.nanmean([x.get(kk, np.nan) for x in rs])
+
         L.append(
             f"| {key} | {pol} | {f(g('r2'))} | {f(g('r2_event'))} | {f(g('r2_stable'))} | {f(g('harmful_windows_vs_U'), 1)} | "
             f"{f(g('helpful_windows_vs_U'), 1)} | {f(g('recovery_latency_s'), 1)} |"
@@ -237,7 +238,7 @@ def learning(d: Path, L: list[str]) -> None:
         "|---|---|---|---|---|",
     ]
     fig, ax = plt.subplots(figsize=(5.6, 3.2))
-    for i, (k, runs) in enumerate(r["B"].items()):
+    for k, runs in r["B"].items():
         occ = np.array([[o["mean_window_error"] for o in run["occurrences"]] for run in runs]).mean(0)
         r2e = np.array([[o["r2_event"] for o in run["occurrences"]] for run in runs]).mean(0)
         L.append(f"| {k} | {f(occ[0])} | {f(occ[1])} | {f(occ[2])} | {', '.join(f(x) for x in r2e)} |")
