@@ -1,0 +1,79 @@
+# Artifact manifest
+
+Maps each major claim to code, configuration, raw run directory, report, figure, tests and commit. Paths are relative to the repository root. All run directories are tracked. Each one contains `environment.json` or `run.json` with the git commit and dirty state at run time.
+
+To verify a claim, open the raw file listed, recompute the number with the report script, and check that the commit exists (`git show <hash> --stat`).
+
+## Reserved evaluation (FALCON H1 S6–S12, run once)
+
+| Claim | Code | Config | Raw results | Report / figure | Tests | Commit |
+|---|---|---|---|---|---|---|
+| U +0.059 R² over static, 7/7 sessions, p = 0.0156, CI [+0.039, +0.083]; static 0.120, U 0.179 | `benchmarks/neurobench/final/evaluate.py`, `final/verdicts.py`, `src/neuroshift/policy/phase2.py: RunningNorm` | `configs/h1_final.yaml` (SHA-256 `ec0bd3e0…53d1`) | `results/final/20261204T192257Z_h1_final/rows.json`, `arrays.npz`, `run.json`; ledger `results/final/ATTEMPTS.jsonl` | `results/final/FINAL_REPORT.md`, `docs/HYPOTHESIS_VERDICTS.md`; `…/figures/fig1_static_vs_adaptive.png`, `fig2_per_session_gain.png`, `fig3_trajectories.png` | `tests/integration/test_final_eval.py`, `test_phase2_policies.py::test_phase2_running_norm_matches_phase1_engine` | run code `1d3d0fc`, artifacts `86c4d71` |
+| H4: worst session 0.123 (U) vs 0.080 (static) | as above | as above | as above | `FINAL_REPORT.md` | as above | `86c4d71` |
+| Gates ≈ U: G 0.175, harmful windows 15.3% vs 16.4%, below U in 5/7; C4 0.177, 16.9% | `final/evaluate.py`, `policy/gate.py`, `policy/phase2.py: ConsistencyChecked` | `h1_final.yaml: strategies` | `rows.json`, `events.jsonl` | `FINAL_REPORT.md`; `fig4_rolling_error_events.png`, `fig8_benefit_vs_harm.png` | `tests/unit/test_gate.py` | `86c4d71` |
+| H1 not supported (best AUROC 0.56); H1b supported (disagreement 0.66, 6/7) | `final/evaluate.py`, `reliability/scores.py` | `h1_final.yaml: detection` | `detection.json` | `fig6_detection_roc_pr.png`, `HYPOTHESIS_VERDICTS.md` | `test_decoder_metrics.py::test_detection_perfect_and_random` | `86c4d71` |
+| Few-shot ridge with 30 s labels 0.125 vs U 0.171 on the same bins | `benchmarks/neurobench/baselines.py: few_shot` | `h1_final.yaml: strategies.fewshot` | `rows.json` | `fig7_supervision_budget.png` | `test_few_shot_reads_only_budget_labels` | `86c4d71` |
+| Per-bin latency median 20.9 µs, p95 31.8 µs | `final/evaluate.py` | as above | `run.json` | `fig5_performance_vs_compute.png` | n/a | `86c4d71` |
+| Preflight: H1b association not from reference re-normalisation | `final/audit_reference.py` | `configs/h1_final_proposed.yaml` | `results/preflight/audit_reference.json` | `docs/PREFLIGHT_AUDIT.md` | n/a | `18cc468` |
+
+## Phase 1 (development)
+
+| Claim | Code | Config | Raw results | Report | Tests | Commit |
+|---|---|---|---|---|---|---|
+| Phase 1 gate did not beat ungated; detection near chance | `benchmarks/neurobench/runner.py`, `src/neuroshift/replay/engine.py`, `policy/gate.py` | `configs/h1_dev.yaml` | `results/20261204T182918Z_h1_dev` (alpha 1e4, pre-tuning), `…183032Z_h1_dev`, `…183235Z_h1_dev` | `REPORT.md` in the later run dirs (the pre-tuning run has none) | `tests/integration/test_replay.py`, `tests/unit/test_gate.py` | `736b497`, `f822600`, `0b3416f`; tag `phase1-dev-baseline` |
+| Synthetic plumbing only | same | `configs/smoke_synthetic.yaml` | `results/20261204T175*_smoke_synthetic` | n/a | n/a | `93328f1`, `9e868d3` |
+
+## Phase 2 (development, rolling folds on S0–S5)
+
+| Claim | Code | Raw results | Report | Commit |
+|---|---|---|---|---|
+| Neural lead 120–300 ms; strided 4-lag decoder 0.116 → 0.171 dev R² | `phase2/root_cause.py`, `phase2/decoder_grid.py`, `preprocessing/causal.py: lag_stack` | `results/phase2/root_cause/20261204T190547Z_root_cause` (and earlier `…185539Z`), `results/phase2/decoder_grid/20261204T190702Z_decoder_grid` (and `…185754Z`) | `results/phase2/PHASE2_REPORT.md`, `docs/PHASE2_ROOT_CAUSE.md` | `a88afd0`, `3a81a67` |
+| Implementation matches FALCON (CV 0.247, minival 0.195) | `phase2/root_cause.py` (A1) | root_cause runs | same | `a88afd0` |
+| Movement-speed confound: error vs energy Spearman 0.94–0.97, energy AUROC 0.98–0.99 | `phase2/root_cause.py` | root_cause runs | same | `3a81a67` |
+| Excess-error AUROC 0.67 (became H1b) | `phase2/root_cause.py`, `baselines.py: oracle_pooled_predictions` | root_cause runs | same | `3a81a67` |
+| H5 failed: utility LOFO AUROC 0.62, 0.64, 0.44, 0.47 | `policy/phase2.py: utility_features, UtilityGated` | `results/phase2/compare/20261204T190914Z_phase2_compare` | same, `docs/adr/0001-phase2-model-selection.md` | `3a81a67` |
+| C1–C4 do not beat U; U +0.046 dev (4/4) | `phase2/compare.py`, `policy/phase2.py` | `results/phase2/compare/…190208Z`, `…190310Z`, `…190914Z` | same | `3a81a67` |
+| Frozen thresholds | `phase2/freeze_values.py` | `results/phase2/freeze_values/20261204T191157Z_freeze_values` | `configs/h1_final_proposed.yaml` | `aec5aa0` |
+
+Tests: `tests/integration/test_phase2_policies.py`, `tests/unit/test_preprocessing.py::test_strided_lags_are_causal_and_placed`, `tests/integration/test_replay.py::test_strided_history_replay_equals_batch`.
+
+## Phases 3–8 (design S1–S3, validation S4/S5 tails)
+
+The protocol (`docs/PHASE3_8_PROTOCOL.md`) is commit `061e55e`. All phases are summarised in `results/PHASES3_7_REPORT.md`, generated by `benchmarks/neurobench/phase8/report.py`. Shared tests: `tests/integration/test_self_correction.py`.
+
+| Claim | Code | Raw results | Figure | Tests (in `test_self_correction.py` unless named) | Commit |
+|---|---|---|---|---|---|
+| Detect: movement-state classifier AUROC 0.74/0.79, ECE 0.09/0.08; other families 0.45–0.65; ceiling 0.98 | `src/neuroshift/detection/features.py`, `benchmarks/neurobench/phase3/detection.py` | `results/phase3/detection/20261204T193822Z_detection/detection.json`, `windows.npz` | `results/phase8/fig_p3_detection_families.png` | `test_detection_features_are_causal`, `test_modules_do_not_read_labels` | `a36415b` |
+| Identify: macro-F1 0.906, ECE 0.064; crosstalk → gain 100%, unknown 0% | `src/neuroshift/attribution.py`, `src/neuroshift/perturb.py`, `phase4/attribution.py` | `results/phase4/attribution/20261204T194350Z_attribution/attribution.json` (bug run `…194136Z` kept) | `results/phase8/fig_p4_attribution_confusion.png` | `test_attribution_features_are_causal`, `test_attributor_unknown_threshold`, `test_perturbations_are_reproducible_and_start_at_onset` | `8efb125` |
+| Correct (v3): bias −3.68 → −0.67, noise 0.04 → 0.15, dropout 0.209 → 0.212; natural = U; crosstalk 18 harmful windows | `src/neuroshift/correction.py: run_loop, Components`, `phase5/correction.py` | `results/phase5/correction/20261204T195736Z_correction/rows.json` (v1 `…194729Z`, v2 `…195107Z` kept) | `results/phase8/fig_p5_correction_by_cause.png` | `test_correction_loop_is_causal`, `test_hysteresis_ignores_short_false_attributions`, `test_release_after_persist_plus_release_quiet_windows` | `2207e67`, `e2ac06d`, `ff061e6` |
+| Movement gain +0.039/+0.048 natural, harms under faults | `correction.py: GainTable` | same rows.json; Phase 7 rows | `fig_p7_ablation_heatmap.png` | `test_gain_table_fits_known_scale` | `ff061e6` |
+| Learn: recurring bias 1.638 → 1.552 → 1.532 with memory (memoryless 1.613, 1.616); warm start hurts the first 10 s in 3/4 sessions; no forgetting | `correction.py` (memory), `phase6/learning.py` | `results/phase6/learning/20261204T200421Z_learning/learning.json` (errored run `…200220Z` kept) | `results/phase8/fig_p6_recurring_error.png` | `test_memory_stores_on_release_and_recalls_without_waiting` | `be1adfa` |
+| Integrate: full = U = 0.267 natural; full + gain 0.310; ref 0.257; ablation trade-offs | `phase7/integrated.py: SYSTEMS` | `results/phase7/integrated/20261204T200754Z_integrated/rows.json` | `results/phase8/fig_p7_ablation_heatmap.png` | `test_components_replace_keeps_flags` | `9aec3f5` |
+| Release rule is 10 quiet windows, not 5 | `correction.py` | n/a | n/a | `test_release_after_persist_plus_release_quiet_windows` | `7f4eeb8` |
+| Streaming demo (single run, S5) | `phase8/demo_stream.py` | `results/phase8/demo/demo_log.json`, `demo_spans.json` | `results/phase8/demo/demo_timeline.png` | n/a | `7b88071` and earlier Phase 8 commits |
+| FALCON submission decoder equals offline U (1e-8) | `submission/falcon/neuroshift_decoder.py`, `decode.py`, `Dockerfile` | frozen weights `results/final/20261204T192257Z_h1_final/decoder.npz` | n/a | `tests/integration/test_falcon_submission.py` | `7e4f25a` |
+
+## Documents
+
+| Document | Content |
+|---|---|
+| `HANDOVER.md` | Full context for the next agent |
+| `AGENTS.md` | Mandatory rules |
+| `docs/CAPABILITY_MATRIX.md` | Verdict per capability |
+| `docs/TECHNICAL_REPORT.md` | Paper-style summary |
+| `docs/ARCHITECTURE.md` | System and module map |
+| `docs/RESEARCH_LOG.md` | Chronological log, including failures |
+| `docs/EXPERIMENT_PROTOCOL.md` | Original protocol and amendments A0–A3 |
+| `docs/PHASE2_PLAN.md`, `docs/PHASE3_8_PROTOCOL.md` | Pre-registrations |
+| `docs/LIMITATIONS.md` | Limitations |
+| `docs/RELATED_WORK.md` | Literature with verified citations |
+| `docs/V2_RESEARCH_BACKLOG.md` | Next research directions |
+
+## Artifacts not in Git
+
+| Artifact | Location | How to recreate |
+|---|---|---|
+| FALCON H1 raw NWB | Mac `~/code/NeuroShift/data/raw/000954` | `scripts/acquire_falcon_h1.sh` |
+| Held-in and minival caches | `data/cache/h1_held_in_calib.npz`, `h1_minival.npz` (Mac and cloud) | created automatically by `load_h1_cached` |
+| Held-out cache | deleted after the reserved run | do not recreate for V2 development |
+| falcon-challenge reference clone | cloud `/tmp/ext/falcon-challenge` (gone with the session) | `git clone https://github.com/snel-repo/falcon-challenge` |
