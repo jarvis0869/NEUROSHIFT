@@ -309,3 +309,10 @@ These values are fitted from source-only session-out predictions. They attenuate
 ### Mechanism of the gain improvement
 
 The source table is the least-squares amplitude correction within movement-probability bins. Its improvement is consistent with source-conditioned output under/over-scaling. It does not establish error awareness. The exact per-window squared-error identity and its dependence on the unknown label-to-prediction inner product are derived in `docs/V2_GATE1_IDENTIFIABILITY.md`. Gain preserves decoded direction and can amplify a wrong direction. Aggregate R² and equal-axis harmful-window counts have different output weighting, so their trade-off must remain visible.
+
+
+## Final Gate 1 verification
+
+Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
+
+Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.

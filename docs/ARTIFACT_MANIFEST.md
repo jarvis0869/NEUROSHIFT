@@ -91,3 +91,10 @@ The protocol (`docs/PHASE3_8_PROTOCOL.md`) is commit `061e55e`. All phases are s
 | Audit findings | Normalisation-coordinate invariant, retrieval-prefix availability, preserved-loop bias overwrite and exact hysteresis tests | `tests/v2/test_gate1.py`; source-trained gain coefficients in `source_final.npz` | Distinguishes implementation flaws from model and identifiability limits; no historical rerun is relabelled |
 
 Research log: `docs/RESEARCH_LOG.md`. Complete report: `docs/V2_GATE1_REPORT.md`. Gate 2 recommendation awaits explicit approval. All earlier V1 result files and milestone tags remain unchanged.
+
+
+## Final Gate 1 verification
+
+Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
+
+Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.

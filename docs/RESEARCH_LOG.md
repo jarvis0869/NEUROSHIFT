@@ -99,3 +99,10 @@ C0 did not meet its threshold in both sessions. C1's fraction is not evaluable w
 The first derived analysis is preserved under `gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report`. A report-module type-annotation issue was fixed, and a replacement derived analysis added clearer failure/harm presentation under `gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report`. No raw prediction, selected fit or metric was changed. Both derived versions remain available.
 
 `docs/V2_GATE1_REPORT.md` contains complete tables and uncertainty; `docs/V2_GATE1_IDENTIFIABILITY.md` formalises the conditional impossibility and identifying assumptions; `docs/V2_GATE2_RECOMMENDATION.md` proposes an amendment and a bounded, semantically verified gain mechanism. No Gate 2 work has begun.
+
+
+## Final Gate 1 verification
+
+Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
+
+Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.
