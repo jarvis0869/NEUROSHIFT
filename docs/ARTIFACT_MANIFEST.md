@@ -119,3 +119,8 @@ Complete report: `docs/V2_GATE2_REPORT.md`. All Gate1 and V1 results/tags remain
 `results/v2/gate2/20261205T023823Z_verification` records 156 passing tests with RuntimeWarnings raised as errors, dependency validation, lint, formatting, types, independent artifact validation and synthetic smoke. All 8312 artifact checks passed, including 404 pre-Gate-2 result files, every milestone tag, label budgets, complete feedback coverage and delayed timing.
 
 Recorded CPU across both design attempts, preflights, the single assessment, derived analysis and final checks is 1181.114 seconds. New Gate2 and engineering artifact files occupy 301234303 bytes before this small ledger. Incremental engineering/startup CPU was not individually metered; the accounting limitation is explicit. The two-hour/one-GB limits were not approached by recorded work. No new runtime dependency was introduced, and no H1 fitting followed assessment. CI is checked on the exact final pushed revision and delivered separately. Gate3 remains stopped.
+
+
+## Gate 2B proposed protocol, not an executed experiment
+
+`docs/V2_GATE2B_PROTOCOL.md` and `docs/V2_GATE2B_DATASET_REVIEW.md` are the proposed specification and primary-source dataset review. `results/v2/gate2b_protocol_review/20261205T035349Z_review` stores existing Gate2 artifact revalidation, engineering logs, source metadata and a preservation check. This directory records protocol review only: no new scientific fit, new dataset or Gate2B A/B/C result exists. A/B/C and Gate3 remain stopped pending the applicable approval gate. All earlier result directories and milestone tags are immutable.

@@ -1,0 +1,15 @@
+{
+  "status": "protocol_prepared_awaiting_owner_approval",
+  "kind": "documentation_and_existing_artifact_review",
+  "new_scientific_fits": 0,
+  "new_gate2b_experiments": 0,
+  "new_dataset_downloads": 0,
+  "baseline_commit": "df887390d98c9199f380d908b781417267039da8",
+  "retrieval_date_utc": "2026-12-05",
+  "metadata_limitations": {
+    "wallace_landing": "HTTP403; licence and sizes unverified",
+    "bnci_file_index": "HTTP403; byte totals unverified",
+    "human_error_raw_recordings": "no release verified in linked code tree"
+  },
+  "review_record_created_utc": "2026-12-05T03:53:49.580791+00:00"
+}

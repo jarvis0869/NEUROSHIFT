@@ -1,0 +1,70 @@
+{
+  "kind": "protocol_review_not_experiment",
+  "checked_at_utc": "2026-12-05T03:55:29.172751+00:00",
+  "baseline_commit": "df887390d98c9199f380d908b781417267039da8",
+  "all_checks_pass": true,
+  "checks": {
+    "all_historical_results_match": true,
+    "all_protected_tags_match": true,
+    "documentation_review_only_scope": true,
+    "configured_git_identity": true,
+    "experimental_v2_branch": true,
+    "no_em_dashes_in_new_documents": true,
+    "budget_seconds_match": true,
+    "budget_bytes_match": true,
+    "feature_dimension_sum": true
+  },
+  "historical_result_files": 745,
+  "protected_tag_objects": {
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a",
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f"
+  },
+  "tag_checks": {
+    "v1-research-baseline": true,
+    "phase1-dev-baseline": true,
+    "v0.2-adaptation-milestone": true
+  },
+  "changed_tracked_paths": [
+    "docs/ARTIFACT_MANIFEST.md",
+    "docs/RESEARCH_LOG.md"
+  ],
+  "new_paths": [
+    "docs/V2_GATE2B_DATASET_REVIEW.md",
+    "docs/V2_GATE2B_PROTOCOL.md",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/engineering_checks.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/gate2_artifact_validation.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/hahn_api.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/human_error_repo.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/human_error_tree.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/link_api.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/mindful_api.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/mindful_html.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/pytest.log",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/status.json",
+    "results/v2/gate2b_protocol_review/20261205T035349Z_review/wallace_doi.json"
+  ],
+  "evidence_json_sha256": {
+    "engineering_checks.json": "c53668eff64617eaefd0116e0a06ed750051c8386cb8f69451f2a25ef0880596",
+    "gate2_artifact_validation.json": "b307d9adc087dbaf68313d4bc20d91e7e67cdda611e4fbcc3e561520ff5459b0",
+    "hahn_api.json": "108b8d72e929dd44e80b12ace0f098f8d44d25b56a977b6e150651063b249726",
+    "historical_results.json": "6e731a880af7a3cbf9ed2efad76ba2495910b2e93645db21b50b8ee3c9e31522",
+    "human_error_repo.json": "e2567de2e295b2084ecbcab933037f8589fb6de4db5bd304590992f26d88b5ad",
+    "human_error_tree.json": "43bc0827f95a6a3b3b7b49f7768493292fda9e6d7604856675e51257a124c552",
+    "link_api.json": "1e732da8b2191e241184c49740af4698ec7d5a3f1ec720171c43ab32fcf06e42",
+    "mindful_api.json": "1bc3604a86807b62f603b0147220cdfb44328c5d3893d96afe8319687e0c9162",
+    "mindful_html.json": "17b3b4fc116e7fea2e5fc01a68417beae8ee8f39087c8d63cc182080bd8030f5",
+    "status.json": "2c125e7d0cf328d97ea3e090e74ca041d1d1b562a8a0a72e4088462a80cf914e",
+    "wallace_doi.json": "5c72d2af5f6b7ceff731710c6f1cc1c4daa340eb34b7251cca421c6a4ee1f7ed"
+  },
+  "engineering": {
+    "pytest": "156 passed; pre-edit existing test suite, no research fit",
+    "ruff": "passed",
+    "format": "passed",
+    "mypy": "passed:72 source files",
+    "pip_check": "passed; cache-permission warning only"
+  },
+  "gate2_artifact_checks": 8312,
+  "new_gate2b_experiments": 0,
+  "approval_status": "awaiting_owner"
+}
