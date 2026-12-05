@@ -106,3 +106,10 @@ The first derived analysis is preserved under `gate1_analysis/20261204T231459Z_2
 Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
 
 Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.
+
+
+## Gate 2 approval and first freeze
+
+The owner accepted Gate 1 and explicitly authorised an assessment-informed amendment: nested U residual supervision, bounded amplitude candidates, source behavior-conditioned independent-channel verification and separately reported simulated sparse feedback. Historical C0 remains failed and C1 remains not evaluable. `docs/V2_GATE2_PROTOCOL.md`, `docs/V2_GATE2_ALGORITHM.md` and `configs/v2/gate2.json` define finite grids, data roles, metrics, support rules, stopping and resource caps.
+
+Preflight `results/v2/gate2/20261205T003227Z_preflight` passed 150 tests, lint, formatting, types and dependency validation. An earlier synthetic integration test exposed empty utility-classification data; the corrected model returns an uninformative probability with zero support. The failing log is preserved. No scientific Gate 2 data were fitted before this freeze. Design selection will be committed before the single S4/S5 assessment.
