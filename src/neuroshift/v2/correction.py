@@ -124,6 +124,11 @@ def delayed_binary(probability: np.ndarray, strength: int, threshold: float = 0.
     return np.r_[0, np.where(probability[:-1] > threshold, strength, 0)].astype(int)
 
 
+def online_random(windows: int, coverage: float, strength: int, seed: int) -> np.ndarray:
+    """Prefix-invariant random control; no retrospective coverage consumes its RNG."""
+    return np.where(np.random.default_rng(seed).random(windows) < coverage, strength, 0)
+
+
 def select_predictions(bank: np.ndarray, choices: np.ndarray, window: int = 50) -> np.ndarray:
     return bank[np.arange(len(bank)), np.repeat(choices, window)[: len(bank)]]
 

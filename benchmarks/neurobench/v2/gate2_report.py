@@ -38,7 +38,12 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def probability_diagnostics(
-    target: np.ndarray, scores: dict[str, np.ndarray], energy: np.ndarray, edges: np.ndarray, valid: np.ndarray
+    target: np.ndarray,
+    scores: dict[str, np.ndarray],
+    energy: np.ndarray,
+    edges: np.ndarray,
+    valid: np.ndarray,
+    actual_loss: np.ndarray,
 ) -> dict[str, Any]:
     strata = np.searchsorted(edges, energy)
     result = {}
@@ -50,10 +55,19 @@ def probability_diagnostics(
         pooled = classification(target[valid], score[valid], score[valid])
         order = np.argsort(score[valid])
         risk = {}
+        selective_loss = {}
         for coverage in (0.2, 0.5, 0.8, 1.0):
             selected = order[: max(1, int(len(order) * coverage))]
             risk[str(coverage)] = float(target[valid][selected].mean())
-        result[name] = dict(strata=sub, pooled=pooled, macro_auroc=avg([s["auroc"] for s in sub]), risk_coverage=risk)
+            selective_loss[str(coverage)] = float(actual_loss[valid][selected].mean())
+        result[name] = dict(
+            strata=sub,
+            pooled=pooled,
+            macro_auroc=avg([s["auroc"] for s in sub]),
+            risk_coverage=risk,
+            selective_mse=selective_loss,
+            worst_error=float(actual_loss[valid].max()),
+        )
     return result
 
 
@@ -71,6 +85,8 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
     f3 = []
     uncertainty = []
     loaded: dict[tuple[str, str], dict[str, Any]] = {}
+    diagnostics = []
+    cumulative: dict[str, Any] = {}
     for sid, allocation in itertools.product(cfg["assessment"], cfg["allocations"]):
         folder = assessment / (sid + "_" + allocation)
         z = arrays(folder / "prediction_bank.npz")
@@ -98,6 +114,20 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
             rows.append(row)
             if name not in ("wrong_2x", "wrong_rotation"):
                 pred = select_predictions(other, ch)
+                diag = dict(session=sid, allocation=allocation, method=name)
+                rest = np.all(np.abs(y) < 1e-3, axis=1)
+                for label, stratum in [("rest", rest), ("movement", ~rest)]:
+                    use = m & stratum
+                    diag[label + "_bins"] = int(use.sum())
+                    diag[label + "_mse"] = float(np.mean((y[use] - pred[use]) ** 2 / var)) if use.any() else None
+                early = z["eval_mask"] & (np.arange(len(y)) < 1500)
+                diag["first30s_mse"] = float(np.mean((y[early] - pred[early]) ** 2 / var)) if early.any() else None
+                diag["axis_rmse"] = np.sqrt(np.mean((y[m] - pred[m]) ** 2, axis=0)).tolist()
+                diagnostics.append(diag)
+                if name in ("U", "fixed_selected", "verified", "retrospective_oracle"):
+                    ee = errors(y, other, m, var)
+                    losses = ee["mse"][np.arange(len(ch)), ch]
+                    cumulative[sid + "/" + allocation + "/" + name] = np.cumsum(np.where(ee["eligible"], losses, 0))
                 uncertainty.append(
                     dict(
                         session=sid,
@@ -188,7 +218,9 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
         probabilities = {name: score[name] for name in ("error", "error_movement", "error_timeshift")}
         for idx, target_name in [(5, "static_error"), (0, "active_U_error")]:
             target = e["mse"][:, idx] > b["error_cuts"][strata]
-            result = probability_diagnostics(target, probabilities, e["energy"], b["energy_edges"], e["eligible"])
+            result = probability_diagnostics(
+                target, probabilities, e["energy"], b["energy_edges"], e["eligible"], e["mse"][:, idx]
+            )
             f3.append(dict(session=sid, allocation=allocation, target=target_name, results=result))
         fb_actions = arrays(folder / "feedback_actions.npz")
         fb_rows = json.loads((folder / "feedback_rows.json").read_text())
@@ -284,7 +316,15 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
         )
         summary_f1.append(
             dict(
-                session=sid, spearman=rho, auroc=auc, baseline_auroc=base_auc, adequate_support=adequate, passes=f1pass
+                session=sid,
+                spearman=rho,
+                auroc=auc,
+                baseline_auroc=base_auc,
+                adequate_support=adequate,
+                passes=f1pass,
+                evaluation_status="evaluated"
+                if adequate and rho is not None and auc is not None
+                else "underpowered_or_undefined",
             )
         )
         by = {r["method"]: r for r in aggregates if r["session"] == sid}
@@ -304,7 +344,13 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
             and verified["harmful_share"] <= u["harmful_share"]
             and verified["worst_partition_delta"] >= -0.005
         )
-        criteria[sid] = dict(F1=f1pass, F2=f2, C2=c2, verified=verified)
+        criteria[sid] = dict(
+            F1=f1pass,
+            F2=f2,
+            C2=c2,
+            verified=verified,
+            fixed_correction_at_least_verified=by["fixed_selected"]["r2"] >= verified["r2"],
+        )
         for target in ("static_error", "active_U_error"):
             group = [r for r in f3 if r["session"] == sid and r["target"] == target]
             macro = avg([r["results"]["error"]["macro_auroc"] for r in group])
@@ -318,6 +364,9 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
                 macro_auroc=macro,
                 movement_macro_auroc=movement,
                 adequate_support=support,
+                evaluation_status="evaluated"
+                if support and macro is not None and movement is not None
+                else "underpowered_or_undefined",
                 passes=bool(
                     support and macro is not None and macro >= 0.65 and movement is not None and movement <= 0.55
                 ),
@@ -423,8 +472,67 @@ def rederive(assessment: Path, out: Path) -> dict[str, Any]:
         ("feedback_summary", feedback_summary),
     ]:
         write_csv(out / (name + ".csv"), value)
+    write_json(out / "diagnostics.json", diagnostics)
+    np.savez_compressed(out / "cumulative_error.npz", **cumulative)
+    fig, axs = plt.subplots(1, 2, figsize=(12, 4), constrained_layout=True)
+    for ax, sid in zip(axs, ("S4", "S5"), strict=True):
+        for name in ("U", "fixed_selected", "verified", "retrospective_oracle"):
+            vals = [cumulative[sid + "/p" + str(i) + "/" + name] for i in range(5)]
+            ax.plot(np.mean(vals, axis=0), label=name)
+        ax.set(title=sid, xlabel="Completed one-second window", ylabel="Cumulative normalized window loss")
+        ax.legend(fontsize=8)
+    fig.suptitle("Real H1 familiar assessments: equal-weight channel-partition means")
+    fig.savefig(out / "cumulative_error.png", dpi=160)
+    plt.close(fig)
     figure(out, aggregates, feedback_summary, summary_f1, summary_f3)
     text = report(assessment, design, rows, aggregates, summary_f1, summary_f3, feedback_summary, minimum, criteria)
+    text += "\n## Primary descriptive uncertainty\n\nIntervals below use paired 30-second moving blocks and 10000 draws. They describe these familiar sessions, with no participant-level inference.\n\n| Session / allocation / method | 95% interval for ΔR² vs matching U |\n|---|---|\n"
+    for record in uncertainty:
+        if (
+            record["allocation"] == "all"
+            and record["method"]
+            in (
+                "ungated_gain",
+                "fixed_selected",
+                "supervised_residual_10s",
+                "supervised_residual_30s",
+                "supervised_residual_60s",
+            )
+        ) or record["method"] == "verified":
+            interval = record["intervals"][1]["delta_U_ci95"]
+            text += f"| {record['session']} / {record['allocation']} / {record['method']} | [{interval[0]:+.6f}, {interval[1]:+.6f}] |\n"
+    fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
+    show = [
+        r
+        for r in uncertainty
+        if r["allocation"] == "all"
+        and r["method"]
+        in (
+            "ungated_gain",
+            "fixed_selected",
+            "supervised_residual_10s",
+            "supervised_residual_30s",
+            "supervised_residual_60s",
+        )
+    ]
+    for j, record in enumerate(show):
+        point = next(
+            r["delta_U"]
+            for r in rows
+            if r["session"] == record["session"] and r["allocation"] == "all" and r["method"] == record["method"]
+        )
+        lo, hi = record["intervals"][1]["delta_U_ci95"]
+        ax.plot([lo, hi], [j, j], color="tab:blue" if record["session"] == "S4" else "tab:orange")
+        ax.scatter([point], [j], color="black", s=12)
+    ax.set_yticks(np.arange(len(show)), [r["session"] + " " + r["method"] for r in show], fontsize=8)
+    ax.axvline(0, color="gray", ls=":")
+    ax.axvline(0.02, color="green", ls=":")
+    ax.set(
+        xlabel="ΔR² over U, descriptive 95% paired block interval",
+        title="Real H1 familiar assessments: all-channel supervised and source-only references",
+    )
+    fig.savefig(out / "headroom_intervals.png", dpi=160)
+    plt.close(fig)
     (out / "REPORT.md").write_text(text)
     ledger = dict(
         cpu_seconds=time.process_time() - start,
@@ -449,6 +557,7 @@ def figure(
         "movement_gate",
         "timeshift_gate",
         "retrospective_oracle",
+        "previous_window_label_oracle",
     ]
     for sid, color in [("S4", "tab:blue"), ("S5", "tab:orange")]:
         group = {r["method"]: r for r in rows if r["session"] == sid}
@@ -488,9 +597,14 @@ def figure(
     )
     axes[1, 0].legend(fontsize=7)
     x = np.arange(len(f1))
-    axes[1, 1].bar(x - 0.15, [r["auroc"] or 0 for r in f1], 0.3, label="Utility AUROC")
+    axes[1, 1].bar(x - 0.15, [r["auroc"] if r["auroc"] is not None else np.nan for r in f1], 0.3, label="Utility AUROC")
     d = [r for r in f3 if r["target"] == "static_error"]
-    axes[1, 1].bar(x + 0.15, [r["macro_auroc"] or 0 for r in d], 0.3, label="Energy-conditioned error AUROC")
+    axes[1, 1].bar(
+        x + 0.15,
+        [r["macro_auroc"] if r["macro_auroc"] is not None else np.nan for r in d],
+        0.3,
+        label="Energy-conditioned error AUROC",
+    )
     axes[1, 1].axhline(0.65, ls=":", color="gray")
     axes[1, 1].set_xticks(x, [r["session"] for r in f1])
     axes[1, 1].set_ylim(0, 1)
@@ -562,6 +676,7 @@ def report(
         "matched_random_0",
         "online_random_0",
         "retrospective_oracle",
+        "previous_window_label_oracle",
     ]
     for name in names:
         cells = []
@@ -571,7 +686,7 @@ def report(
         lines.append("| " + name + " | " + " | ".join(cells) + " |")
     lines += [
         "",
-        "Values above are equal-weight partition means. Every partition is retained; these are not five independent replicates. The all-channel table separately exposes the channel reservation cost. Harm means excess equal-axis source-variance loss >.02. Coverage alone is not safety, and pooled R² uses different output weights. The oracle and exact matched-coverage random reassignment use retrospective information and are nondeployable diagnostics; online random uses only design-frozen acceptance probability.",
+        "Values above are equal-weight partition means. Every partition is retained; these are not five independent replicates. The all-channel table separately exposes the channel reservation cost. Harm means excess equal-axis source-variance loss >.02. Coverage alone is not safety, and pooled R² uses different output weights. The current-window oracle uses retrospective labels; the previous-window-label oracle assumes dense immediate label feedback and diagnoses temporal persistence. Both are nondeployable information diagnostics. The exact matched-coverage random reassignment uses retrospective information and are nondeployable diagnostics; online random uses only design-frozen acceptance probability.",
         "",
         "## F1 utility ranking and F3 confounding",
         "",

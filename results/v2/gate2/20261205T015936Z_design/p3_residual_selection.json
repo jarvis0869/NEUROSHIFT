@@ -1,0 +1,182 @@
+[
+  {
+    "prefix_s": 10,
+    "lam": null,
+    "r2": 0.20894076761885583,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 10000,
+    "r2": 0.2090921363457643,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 1000,
+    "r2": 0.21028577903261425,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 100,
+    "r2": 0.21509293741708224,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 10,
+    "r2": 0.19316310344158094,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 1,
+    "r2": 0.1321861276373515,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 0.1,
+    "r2": 0.05871605328884866,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 0.01,
+    "r2": -0.10472247179663041,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 0.001,
+    "r2": -0.3665685277351667,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 10,
+    "lam": 0.0001,
+    "r2": -0.6150060770467385,
+    "calibration_bins": 447
+  },
+  {
+    "prefix_s": 30,
+    "lam": null,
+    "r2": 0.20894076761885583,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 10000,
+    "r2": 0.20903637693197952,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 1000,
+    "r2": 0.209849921912321,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 100,
+    "r2": 0.21528670495194913,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 10,
+    "r2": 0.21967177904482382,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 1,
+    "r2": 0.12317227049341428,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 0.1,
+    "r2": -0.037753413415583026,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 0.01,
+    "r2": -0.20090865486852905,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 0.001,
+    "r2": -0.2961518952681801,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 30,
+    "lam": 0.0001,
+    "r2": -0.3154853333818455,
+    "calibration_bins": 1418
+  },
+  {
+    "prefix_s": 60,
+    "lam": null,
+    "r2": 0.20894076761885583,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 10000,
+    "r2": 0.20905479433082974,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 1000,
+    "r2": 0.210039481564415,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 100,
+    "r2": 0.21737848982231323,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 10,
+    "r2": 0.23669952955468276,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 1,
+    "r2": 0.14208229922798943,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 0.1,
+    "r2": -0.15316729389460138,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 0.01,
+    "r2": -0.38003406846222587,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 0.001,
+    "r2": -0.4410819697120387,
+    "calibration_bins": 2857
+  },
+  {
+    "prefix_s": 60,
+    "lam": 0.0001,
+    "r2": -0.44858926212860784,
+    "calibration_bins": 2857
+  }
+]

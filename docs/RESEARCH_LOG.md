@@ -118,3 +118,10 @@ Preflight `results/v2/gate2/20261205T003227Z_preflight` passed 150 tests, lint, 
 ### Gate 2 first design run, invalid Gaussian control
 
 `results/v2/gate2/20261205T003338Z_design` completed in 411.055 CPU seconds but emitted RuntimeWarnings from zero variance in the intercept-only Gaussian null for a silent reserved channel. Its original status and every artifact remain unchanged. The conditional/history residual variance floors were already applied; the intercept control lacked the registered floor. Preserve this attempt, fix the control, and repeat only design before any assessment. The numerical repair does not widen a grid or add a family. The first freeze passed synthetic preflight; the real silent-channel case exposes a missing edge-case test.
+
+
+### Gate 2 replacement design and assessment freeze
+
+`results/v2/gate2/20261205T015936Z_design` completed with RuntimeWarnings raised as errors, 407.036 CPU seconds. Its complete selected settings match the preserved first design exactly; only the silent-channel intercept control variance repair changes that null. All six allocations selected cap1, no effective rate limit and fixed rho .75; residual lambda is100 for10 seconds and10 for30/60 seconds. None of the five S3 neural gates meets both safety and coverage. Preserve these negative design findings.
+
+`configs/v2/gate2_assessment.json` freezes every design artifact hash and numerical setting before S4/S5 assessment. Additional artifact integrity checks, causal RNG isolation, per-axis/stratified diagnostics and the privileged previous-window-label oracle fulfil the approved verification/oracle scope. They introduce no new fitted family. No Gate2 assessment has occurred before this freeze.

@@ -43,6 +43,7 @@ from neuroshift.v2.correction import (
     delayed_choices,
     feedback_replay,
     multiplier,
+    online_random,
     reduce_windows,
     residual_fit,
     residual_predict,
@@ -361,6 +362,9 @@ def assessment_allocation(
         add(name, np.full(windows, idx))
     add("fixed_selected", np.full(windows, setting["fixed_strength"]))
     add("retrospective_oracle", np.argmin(np.nan_to_num(e["mse"][:, :5], nan=np.inf), axis=1))
+    privileged = errors(y, q, s.labels.eval_mask, b["ys"] ** 2)
+    previous_best = np.argmin(np.nan_to_num(privileged["mse"][:, :5], nan=np.inf), axis=1)
+    add("previous_window_label_oracle", np.r_[0, previous_best[:-1]])
     # Calibration is explicitly supervised and only the committed prefix is revealed.
     for seconds in cfg["prefix_seconds"]:
         selected = setting["residual"][str(seconds)]["lam"]
@@ -420,7 +424,7 @@ def assessment_allocation(
             if len(accepted):
                 ch[rng.choice(valid_idx, len(accepted), replace=False)] = rng.permutation(accepted)
             add(f"matched_random_{seed}", ch)
-            ch = np.where(rng.random(windows) < setting["design_coverage"], setting["fixed_strength"], 0)
+            ch = online_random(windows, setting["design_coverage"], setting["fixed_strength"], seed)
             add(f"online_random_{seed}", ch)
         for name, cols in [("ranking_movement", [0, 1]), ("ranking_timeshift", [0, 1, 2, 3])]:
             probabilities[name] = read_probability(b, name).predict(p["features"][:, cols])
@@ -515,6 +519,8 @@ def run(stage: str, design: Path | None) -> Path:
         if design is None:
             raise ValueError("committed design freeze required")
         freeze = json.loads((ROOT / "configs/v2/gate2_assessment.json").read_text())
+        if sha(CONFIG) != freeze["config_sha256"] or sha(ROOT / cfg["protocol"]) != freeze["protocol_sha256"]:
+            raise ValueError("configuration or protocol differs from the assessment freeze")
         if freeze["design_path"] != str(design.relative_to(ROOT)):
             raise ValueError("wrong design freeze")
         for name, expected in freeze["sha256"].items():

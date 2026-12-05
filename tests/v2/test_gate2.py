@@ -308,6 +308,14 @@ def test_silent_reserved_channel_has_finite_gaussian_control():
             Session(NeuralStream(str(k), raw), SessionLabels(str(k), y, np.ones(600, dtype=bool)), "synthetic")
         )
     b = fit_source(sessions, np.arange(12), np.arange(12, 16))
+    altered = []
+    for s in sessions:
+        spikes = s.stream.spikes.copy()
+        spikes[:, 12:] = 50
+        altered.append(Session(NeuralStream(s.session_id, spikes), s.labels, "synthetic"))
+    other = fit_source(altered, np.arange(12), np.arange(12, 16))
+    for name in ("w", "bias", "mean", "std", "pcs", "gains", "movement_w", "movement_b"):
+        np.testing.assert_array_equal(b[name], other[name])
     params = neural_fit(sessions, b, 0.1)
     install_verifier(b, params, (np.ones(4), np.ones(4)))
     s = sessions[0]
@@ -316,3 +324,13 @@ def test_silent_reserved_channel_has_finite_gaussian_control():
     assert np.isfinite(ll).all() and np.isfinite(hl).all() and np.isfinite(il).all()
     assert params[-1][-1] == 0.01
     assert FC.history_bins == 24
+
+
+def test_online_random_prefix_does_not_use_retrospective_coverage():
+    from neuroshift.v2.correction import online_random
+
+    prefix = online_random(50, 0.4, 3, 0)
+    long = online_random(200, 0.4, 3, 0)
+    np.testing.assert_array_equal(prefix, long[:50])
+    np.testing.assert_array_equal(prefix, online_random(50, 0.4, 3, 0))
+    assert 0 < (prefix > 0).sum() < 50

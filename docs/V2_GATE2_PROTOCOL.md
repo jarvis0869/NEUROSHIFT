@@ -88,3 +88,8 @@ The done condition is a complete fit/cell ledger or explicit resource/failure re
 ## Pre-assessment implementation repair
 
 The first design run (`20261205T003338Z_design`, research revision `ed1c6b2`) completed source fitting but its intercept-only Gaussian control used an unfloored empirical variance for a silent reserved channel. The resulting log/divide RuntimeWarnings and undefined control scores invalidate that control, not the frozen conditional-score calculations. The original run is preserved. Apply the registered .01 variance floor to the intercept control as well, add a silent-channel regression test, and repeat design with RuntimeWarnings raised as errors. No family, grid, metric or selection rule changes, and no S4/S5 Gate 2 assessment was read before this repair. The replacement design must still be committed before assessment.
+
+
+## Assessment-control clarification before the second freeze
+
+Within the approved oracle-comparison scope, report both current-window retrospective best switching and a previous-window-label oracle. The latter chooses the next window using the completed previous window's fully revealed candidate losses. It assumes dense, immediate, privileged label feedback, including the initial60 seconds, and is not a deployable or neural-only result. This diagnostic distinguishes decision delay/persistence from score-ranking failure. It introduces no fitted model, search or correction family. The causal online-random control uses a dedicated seeded RNG, independent of retrospective matched-coverage reassignment. Per-axis RMSE, movement/rest loss, first30-second loss, cumulative errors and selective-MSE diagnostics fulfil the existing common evaluation contract. These clarifications occur before any Gate2 assessment.
