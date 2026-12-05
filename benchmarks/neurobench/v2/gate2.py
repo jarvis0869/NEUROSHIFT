@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import traceback
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -504,6 +505,7 @@ def assessment_allocation(
 
 
 def run(stage: str, design: Path | None) -> Path:
+    warnings.simplefilter("error", RuntimeWarning)
     cfg = json.loads(CONFIG.read_text())
     meta = json.loads((ROOT / cfg["manifest"]).read_text())
     state = git_state(ROOT)

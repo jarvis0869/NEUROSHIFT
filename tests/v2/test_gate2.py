@@ -250,3 +250,69 @@ def test_synthetic_design_to_assessment_artifacts(tmp_path):
         assert z["verified"][0] == 0
         assert np.all(z["history_only_verifier"] == 0)
     assert Budget is not None
+
+
+def test_design_thresholds_exclude_entire_block_and_embargo(monkeypatch):
+    from benchmarks.neurobench.v2 import gate2_metrics as gm
+
+    observed = []
+    original = gm.thresholds
+
+    def record(energy, error, valid):
+        observed.append(valid.copy())
+        return original(energy, error, valid)
+
+    monkeypatch.setattr(gm, "thresholds", record)
+    energy = np.linspace(0, 1, 400)
+    error = np.sin(np.arange(400)) ** 2
+    gm.cross_fitted_targets(energy, error, np.ones(400, dtype=bool))
+    for mask, block in zip(observed, np.array_split(np.arange(400), 4), strict=True):
+        assert not mask[max(0, block[0] - 10) : min(400, block[-1] + 11)].any()
+        assert mask.sum() > 0
+
+
+def test_reserved_neural_observations_are_past_only():
+    from benchmarks.neurobench.v2.gate2_models import observed
+
+    rng = np.random.default_rng(1)
+    raw = rng.poisson(1, size=(240, 16)).astype(float)
+    b = toy_bundle()
+    b.update(b_mean=np.zeros(4), b_sd=np.ones(4))
+    first = observed(raw, b)
+    raw[151:, 12:] = 1000
+    changed = observed(raw, b)
+    np.testing.assert_array_equal(first[:151], changed[:151])
+    assert not np.array_equal(first[151:], changed[151:])
+
+
+def test_silent_reserved_channel_has_finite_gaussian_control():
+    from benchmarks.neurobench.v2.gate2_models import (
+        FC,
+        fit_source,
+        inputs,
+        install_verifier,
+        neural_fit,
+        observed,
+        verifier,
+    )
+    from neuroshift.data.types import NeuralStream, Session, SessionLabels
+
+    rng = np.random.default_rng(2)
+    sessions = []
+    for k in range(3):
+        raw = rng.poisson(1, size=(600, 16)).astype(float)
+        raw[:, 15] = 0
+        y = rng.normal(size=(600, 7))
+        y[:200] = 0
+        sessions.append(
+            Session(NeuralStream(str(k), raw), SessionLabels(str(k), y, np.ones(600, dtype=bool)), "synthetic")
+        )
+    b = fit_source(sessions, np.arange(12), np.arange(12, 16))
+    params = neural_fit(sessions, b, 0.1)
+    install_verifier(b, params, (np.ones(4), np.ones(4)))
+    s = sessions[0]
+    p = inputs(s.stream.spikes, b)
+    ll, hl, il = verifier(b).scores(p["history"], observed(s.stream.spikes, b), p["u"][:, None])
+    assert np.isfinite(ll).all() and np.isfinite(hl).all() and np.isfinite(il).all()
+    assert params[-1][-1] == 0.01
+    assert FC.history_bins == 24

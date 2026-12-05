@@ -50,6 +50,7 @@ def policy_row(e: dict[str, np.ndarray], choices: np.ndarray) -> dict[str, Any]:
         r2=float(1 - sse.sum() / den.sum()),
         delta_U=float((base.sum() - sse.sum()) / den.sum()),
         axis_r2=(1 - sse / den).tolist(),
+        axis_rmse=np.sqrt(sse / e["count"].sum()).tolist(),
         scored_bins=int(e["count"].sum()),
         eligible_windows=int(ok.sum()),
         normalized_mse=float(np.nansum(mse * e["count"]) / e["count"].sum()),

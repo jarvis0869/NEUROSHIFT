@@ -1,0 +1,12 @@
+WARNING: The directory '/Users/pingashvohra/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+design all
+design p0
+design p1
+design p2
+design p3
+/private/tmp/neuroshift-gate1/src/neuroshift/v2/correction.py:86: RuntimeWarning: divide by zero encountered in log
+  np.log(2 * np.pi * self.intercept_var) + (observed - self.intercept) ** 2 / self.intercept_var, axis=1
+/private/tmp/neuroshift-gate1/src/neuroshift/v2/correction.py:86: RuntimeWarning: invalid value encountered in divide
+  np.log(2 * np.pi * self.intercept_var) + (observed - self.intercept) ** 2 / self.intercept_var, axis=1
+design p4
+RUN_DIRECTORY=/private/tmp/neuroshift-gate1/results/v2/gate2/20261205T003338Z_design

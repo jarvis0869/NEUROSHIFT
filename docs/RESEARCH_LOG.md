@@ -113,3 +113,8 @@ Recorded raw research, both derived analyses and final verification consumed 528
 The owner accepted Gate 1 and explicitly authorised an assessment-informed amendment: nested U residual supervision, bounded amplitude candidates, source behavior-conditioned independent-channel verification and separately reported simulated sparse feedback. Historical C0 remains failed and C1 remains not evaluable. `docs/V2_GATE2_PROTOCOL.md`, `docs/V2_GATE2_ALGORITHM.md` and `configs/v2/gate2.json` define finite grids, data roles, metrics, support rules, stopping and resource caps.
 
 Preflight `results/v2/gate2/20261205T003227Z_preflight` passed 150 tests, lint, formatting, types and dependency validation. An earlier synthetic integration test exposed empty utility-classification data; the corrected model returns an uninformative probability with zero support. The failing log is preserved. No scientific Gate 2 data were fitted before this freeze. Design selection will be committed before the single S4/S5 assessment.
+
+
+### Gate 2 first design run, invalid Gaussian control
+
+`results/v2/gate2/20261205T003338Z_design` completed in 411.055 CPU seconds but emitted RuntimeWarnings from zero variance in the intercept-only Gaussian null for a silent reserved channel. Its original status and every artifact remain unchanged. The conditional/history residual variance floors were already applied; the intercept control lacked the registered floor. Preserve this attempt, fix the control, and repeat only design before any assessment. The numerical repair does not widen a grid or add a family. The first freeze passed synthetic preflight; the real silent-channel case exposes a missing edge-case test.

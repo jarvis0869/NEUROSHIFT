@@ -126,7 +126,7 @@ def neural_fit(
     h, y, z, mask = np.concatenate(hs), np.concatenate(ys), np.concatenate(bs), np.concatenate(masks)
     hw, hb = ridge(h[mask], z[mask], lam)
     cw, cb = ridge(np.c_[h, y][mask], z[mask], lam)
-    return hw, hb, cw, cb, z[mask].mean(0), z[mask].var(0)
+    return hw, hb, cw, cb, z[mask].mean(0), np.maximum(z[mask].var(0), 0.01)
 
 
 def install_verifier(bundle: dict[str, Any], params: tuple[np.ndarray, ...], variances: tuple[np.ndarray, ...]) -> None:
