@@ -134,3 +134,10 @@ Preflight `results/v2/gate2/20261205T003227Z_preflight` passed 150 tests, lint, 
 `results/v2/gate2/20261205T022540Z_analysis`, analysis revision `4844cda`, recomputes all recorded metrics, criteria, uncertainty and plots from artifacts; analysis CPU117.357 seconds. The preceding launch stopped at its clean-commit precondition while artifact staging was still active; no analysis artifacts or fits were produced, and the launch log is retained with engineering verification. No post-assessment scientific revision or second assessment was run.
 
 Simulated preferences/anchors yield accuracy gains but no tested feedback profile meets joint accuracy, safety and coverage across both sessions and seeds. Error bits mostly abstain. These finite context-free controllers do not measure a universal minimum feedback rate. Neural likelihood is not evidence of intended-behavior correctness. Full interpretation and the review recommendation are in `docs/V2_GATE2_REPORT.md`; Gate3 remains stopped.
+
+
+## Final Gate 2 verification
+
+`results/v2/gate2/20261205T023823Z_verification` records 156 passing tests with RuntimeWarnings raised as errors, dependency validation, lint, formatting, types, independent artifact validation and synthetic smoke. All 8312 artifact checks passed, including 404 pre-Gate-2 result files, every milestone tag, label budgets, complete feedback coverage and delayed timing.
+
+Recorded CPU across both design attempts, preflights, the single assessment, derived analysis and final checks is 1181.114 seconds. New Gate2 and engineering artifact files occupy 301234303 bytes before this small ledger. Incremental engineering/startup CPU was not individually metered; the accounting limitation is explicit. The two-hour/one-GB limits were not approached by recorded work. No new runtime dependency was introduced, and no H1 fitting followed assessment. CI is checked on the exact final pushed revision and delivered separately. Gate3 remains stopped.

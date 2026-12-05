@@ -1,0 +1,23 @@
+import datetime,json,os,pathlib,resource,subprocess,sys
+import yaml
+r=pathlib.Path('/private/tmp/neuroshift-gate1')
+o=r/'results/v2/gate2'/(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_verification')
+o.mkdir(parents=True)
+env=os.environ.copy();env.update(XDG_CACHE_HOME='/private/tmp/neuroshift-gate1-cache',MPLCONFIGDIR='/private/tmp/neuroshift-gate1-mpl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1')
+config=yaml.safe_load((r/'configs/smoke_synthetic.yaml').read_text());config['results_dir']=str(o.relative_to(r)/'smoke')
+(o/'smoke_config.yaml').write_text(yaml.safe_dump(config,sort_keys=False))
+commands=[('dependencies',[sys.executable,'-m','pip','check']),('pytest',[sys.executable,'-m','pytest','-q','-W','error::RuntimeWarning','--junitxml',str(o/'tests.xml')]),('lint',[sys.executable,'-m','ruff','check','.']),('format',[sys.executable,'-m','ruff','format','--check','.']),('types',[sys.executable,'-m','mypy','src','benchmarks']),('artifact_validation',[sys.executable,'-W','error::RuntimeWarning','-m','benchmarks.neurobench.v2.gate2_validate',str(r/'results/v2/gate2/20261205T021025Z_assessment')]),('synthetic_smoke',[sys.executable,'-W','error::RuntimeWarning','-m','benchmarks.neurobench.runner','--config',str(o/'smoke_config.yaml')])]
+rows=[]
+revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()
+for name,cmd in commands:
+ before=resource.getrusage(resource.RUSAGE_CHILDREN)
+ with (o/(name+'.log')).open('w') as f:p=subprocess.run(cmd,cwd=r,env=env,stdout=f,stderr=subprocess.STDOUT)
+ after=resource.getrusage(resource.RUSAGE_CHILDREN)
+ row=dict(name=name,command=cmd,exit_code=p.returncode,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime)
+ rows.append(row);print(json.dumps(row),flush=True)
+ if p.returncode:
+  print((o/(name+'.log')).read_text()[-12000:],flush=True);break
+record=dict(status='passed' if len(rows)==len(commands) and all(x['exit_code']==0 for x in rows) else 'failed',stage='engineering_verification',revision=revision,commands=rows,cpu_seconds=sum(x['cpu_seconds'] for x in rows))
+(o/'resources.json').write_text(json.dumps(record,indent=2)+'\n');(o/'verification.json').write_text(json.dumps(record,indent=2)+'\n')
+print('VERIFICATION_DIRECTORY='+str(o),flush=True)
+sys.exit(0 if record['status']=='passed' else 1)

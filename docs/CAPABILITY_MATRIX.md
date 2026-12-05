@@ -36,3 +36,5 @@ The earlier V1 table is historical and retains the independent audit's qualifica
 | Integrate | Bounds, abstention and rollback are implemented with delayed causal decisions and complete logs | Components run and tests pass; autonomous trusted self-correction remains unresolved |
 
 No Gate3 independent validation has begun. The next proposed study is context-dependent semantic verification with a frozen information budget, subject to owner review.
+
+The historical V1 memory verdict remains qualified by the independent audit: its retrieval used unavailable future observations and recalled bias values were overwritten. Gate2 does not reuse that mechanism. See `docs/V2_GATE1_IDENTIFIABILITY.md` for the implementation-level distinction.

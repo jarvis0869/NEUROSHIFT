@@ -1,0 +1,50 @@
+{
+  "all_checks_pass": true,
+  "test_count": 156,
+  "artifact_checks": 8312,
+  "protected_pre_gate2_result_files": 404,
+  "comparison_rows": 346,
+  "simulated_feedback_policies": 2430,
+  "recorded_cpu_seconds": 1181.1137039999999,
+  "resource_entries": [
+    {
+      "path": "results/v2/gate2/20261205T003227Z_preflight/resources.json",
+      "cpu_seconds": 32.459621
+    },
+    {
+      "path": "results/v2/gate2/20261205T003338Z_design/resources.json",
+      "cpu_seconds": 411.05475099999995
+    },
+    {
+      "path": "results/v2/gate2/20261205T015936Z_design/resources.json",
+      "cpu_seconds": 407.035733
+    },
+    {
+      "path": "results/v2/gate2/20261205T020841Z_preflight/resources.json",
+      "cpu_seconds": 35.891065999999995
+    },
+    {
+      "path": "results/v2/gate2/20261205T021025Z_assessment/resources.json",
+      "cpu_seconds": 84.553878
+    },
+    {
+      "path": "results/v2/gate2/20261205T022540Z_analysis/resources.json",
+      "cpu_seconds": 117.51480600000001
+    },
+    {
+      "path": "results/v2/gate2/20261205T023823Z_verification/resources.json",
+      "cpu_seconds": 92.603849
+    }
+  ],
+  "artifact_bytes_before_ledger": 301234303,
+  "cpu_limit_seconds": 7200,
+  "artifact_limit_bytes": 1000000000,
+  "new_runtime_dependencies": 0,
+  "scientific_models_configs_and_protocol_unchanged_since_assessment": true,
+  "only_one_assessment": true,
+  "gate3_started": false,
+  "verification_revision": "d1ea62f016063e1180f5c9343db987e62616d66e",
+  "assessment_revision": "4f1a95e2359f267e4095e9c0704a25070b462367",
+  "design_revision": "08657fb8fce53bab0034fd8cf36567f85f5ba2cf",
+  "accounting_note": "Includes both design attempts, both recorded preflights, the single assessment, artifact analysis and final verification. Earlier incremental engineering checks, command startup and the rejected report-launch precondition were not separately metered; retained logs identify those attempts. No new H1 model was fitted after the single assessment."
+}

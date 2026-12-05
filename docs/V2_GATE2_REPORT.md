@@ -274,3 +274,10 @@ These are query counts for one partition, including the initial 60 seconds, at z
 | S5 / 60s | 7 | 7 | 6 |
 
 The registered verifier uses a linear diagonal-Gaussian model of transformed rates, preceding-bin A history and current candidate behavior. It does not test every temporal encoding relationship, neural lead, source-to-target encoding shift or nonlinear verifier. Its failure is an algorithm/model-assumption limitation under this evaluation. The unrestricted semantic nonidentifiability argument remains a separate mathematical result.
+
+
+## Final Gate 2 verification
+
+`results/v2/gate2/20261205T023823Z_verification` records 156 passing tests with RuntimeWarnings raised as errors, dependency validation, lint, formatting, types, independent artifact validation and synthetic smoke. All 8312 artifact checks passed, including 404 pre-Gate-2 result files, every milestone tag, label budgets, complete feedback coverage and delayed timing.
+
+Recorded CPU across both design attempts, preflights, the single assessment, derived analysis and final checks is 1181.114 seconds. New Gate2 and engineering artifact files occupy 301234303 bytes before this small ledger. Incremental engineering/startup CPU was not individually metered; the accounting limitation is explicit. The two-hour/one-GB limits were not approached by recorded work. No new runtime dependency was introduced, and no H1 fitting followed assessment. CI is checked on the exact final pushed revision and delivered separately. Gate3 remains stopped.
