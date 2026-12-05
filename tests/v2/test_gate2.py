@@ -334,3 +334,12 @@ def test_online_random_prefix_does_not_use_retrospective_coverage():
     np.testing.assert_array_equal(prefix, long[:50])
     np.testing.assert_array_equal(prefix, online_random(50, 0.4, 3, 0))
     assert 0 < (prefix > 0).sum() < 50
+
+
+def test_second_assessment_is_blocked_even_after_interruption(tmp_path):
+    from benchmarks.neurobench.v2.gate2 import ensure_assessment_unspent
+
+    ensure_assessment_unspent(tmp_path)
+    (tmp_path / "20261205T000000Z_assessment").mkdir()
+    with pytest.raises(PermissionError, match="already attempted"):
+        ensure_assessment_unspent(tmp_path)

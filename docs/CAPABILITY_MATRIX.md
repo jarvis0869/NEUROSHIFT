@@ -19,3 +19,20 @@ Labels: **supported** = pre-stated criterion met on validation. **Partially supp
 - **Correct on natural data:** a natural error source that U does not already handle. On H1, drift was the only one found.
 - **Learn:** longer recordings with recurring states (weeks, not 100–400 s sessions).
 - **Blind test:** FALCON's private EvalAI split. Submission package prepared in `submission/falcon/`, not submitted.
+
+
+## Gate 2 update, familiar held-in development assessments
+
+The earlier V1 table is historical and retains the independent audit's qualifications. Current Gate 2 evidence is `docs/V2_GATE2_REPORT.md`; machine tables and raw predictions/actions are linked in the artifact manifest. Gate 1 C0 remains failed and C1 not evaluable.
+
+| Capability | Gate 2 evidence | Current scope/verdict |
+|---|---|---|
+| Adapt | Frozen U is reproduced on identical source data and scoring bins | Preserved V1 capability; no new independent confirmation |
+| Correct | Source-selected bounded partial gain and 60-second supervised residual readout improve familiar-session R² | Natural decoding improvement beyond U demonstrated retrospectively; strict C2 safety fails |
+| Detect | Energy-conditioned static and active-U error scores fail F3 in both sessions | Genuine error detection beyond movement confounding not demonstrated |
+| Identify | Finite gain candidate utilities are evaluated; F1 ranking fails | Neither reliable correction identification nor physical natural-fault identification established |
+| Verify | Neural-verifier policy improves aggregate R² but harmful acceptance exceeds10%; independent-channel reservation has a decoding cost | F1 and F2 fail; held-out neural fit is not semantic verification |
+| Learn | Explicit simulated preferences/anchors/error bits update posterior or utility statistics | Actual within-session parameter updates; no tested feedback profile meets joint accuracy/safety/coverage; no real human feedback or episodic-memory claim |
+| Integrate | Bounds, abstention and rollback are implemented with delayed causal decisions and complete logs | Components run and tests pass; autonomous trusted self-correction remains unresolved |
+
+No Gate3 independent validation has begun. The next proposed study is context-dependent semantic verification with a frozen information budget, subject to owner review.

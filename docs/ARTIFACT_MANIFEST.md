@@ -98,3 +98,17 @@ Research log: `docs/RESEARCH_LOG.md`. Complete report: `docs/V2_GATE1_REPORT.md`
 Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
 
 Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.
+
+
+## Gate 2, explicitly approved amendment
+
+| Evidence | Specification/code | Artifact |
+|---|---|---|
+| Assessment-informed preregistration | `docs/V2_GATE2_PROTOCOL.md`, `docs/V2_GATE2_ALGORITHM.md`, `configs/v2/gate2.json`; initial freeze `ed1c6b2` | Source/design/assessment roles, finite fits, labels, seeds, grids, metrics and cap committed before execution |
+| First design, invalid intercept null | Research code `ed1c6b2`; control repair `08657fb` | `results/v2/gate2/20261205T003338Z_design`, original warnings/status/models preserved |
+| Repaired design and numerical freeze | Research code `08657fb`; assessment freeze `4f1a95e`; `configs/v2/gate2_assessment.json` | `results/v2/gate2/20261205T015936Z_design`; every artifact hash and selected parameter frozen before assessment |
+| Only Gate 2 assessment | `benchmarks/neurobench/v2/gate2.py`, `gate2_models.py`, `gate2_h5.py`; core `src/neuroshift/v2/correction.py`; research revision `4f1a95e` | `results/v2/gate2/20261205T021025Z_assessment`: 346 comparison rows, 2430 feedback policies, banks, supervised deltas, actions, events, feedback payloads/state updates, environment and read logs |
+| Independent rederivation and uncertainty | `benchmarks/neurobench/v2/gate2_report.py`, `gate2_metrics.py`; analysis revision `4844cda` | `results/v2/gate2/20261205T022540Z_analysis`: full tables, criteria, F1/F3, feedback grid/minimum, stratified diagnostics, block intervals, harm/cumulative/uncertainty figures |
+| Reproducibility and causal safeguards | `gate2_validate.py`, `tests/v2/test_gate2.py`, `test_recorded_gate2.py` | Artifact-only CI contract, source/decoder channel isolation, label budgets, future isolation, feedback timing, one-assessment guard and historical hashes |
+
+Complete report: `docs/V2_GATE2_REPORT.md`. All Gate1 and V1 results/tags remain immutable. Gate3 is stopped for review.

@@ -125,3 +125,12 @@ Preflight `results/v2/gate2/20261205T003227Z_preflight` passed 150 tests, lint, 
 `results/v2/gate2/20261205T015936Z_design` completed with RuntimeWarnings raised as errors, 407.036 CPU seconds. Its complete selected settings match the preserved first design exactly; only the silent-channel intercept control variance repair changes that null. All six allocations selected cap1, no effective rate limit and fixed rho .75; residual lambda is100 for10 seconds and10 for30/60 seconds. None of the five S3 neural gates meets both safety and coverage. Preserve these negative design findings.
 
 `configs/v2/gate2_assessment.json` freezes every design artifact hash and numerical setting before S4/S5 assessment. Additional artifact integrity checks, causal RNG isolation, per-axis/stratified diagnostics and the privileged previous-window-label oracle fulfil the approved verification/oracle scope. They introduce no new fitted family. No Gate2 assessment has occurred before this freeze.
+
+
+### Gate 2 single assessment and artifact analysis
+
+`results/v2/gate2/20261205T021025Z_assessment`, research revision `4f1a95e`, completed once: 346 policy/reference comparison rows and2430 separately reported simulated-feedback policies; CPU84.554 seconds. The repaired60-second supervised reference improves both familiar sessions, and source-selected bounded partial gain improves more. F1/F2/F3 and strict C2 fail; fixed correction beats the neural selector and channel reservation costs decoding accuracy. Every negative/positive/underpowered outcome is retained.
+
+`results/v2/gate2/20261205T022540Z_analysis`, analysis revision `4844cda`, recomputes all recorded metrics, criteria, uncertainty and plots from artifacts; analysis CPU117.357 seconds. The preceding launch stopped at its clean-commit precondition while artifact staging was still active; no analysis artifacts or fits were produced, and the launch log is retained with engineering verification. No post-assessment scientific revision or second assessment was run.
+
+Simulated preferences/anchors yield accuracy gains but no tested feedback profile meets joint accuracy, safety and coverage across both sessions and seeds. Error bits mostly abstain. These finite context-free controllers do not measure a universal minimum feedback rate. Neural likelihood is not evidence of intended-behavior correctness. Full interpretation and the review recommendation are in `docs/V2_GATE2_REPORT.md`; Gate3 remains stopped.

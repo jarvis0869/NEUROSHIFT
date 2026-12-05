@@ -119,6 +119,11 @@ def mask(s: Session) -> np.ndarray:
     return s.labels.eval_mask & (np.arange(s.stream.n_bins) >= 3000)
 
 
+def ensure_assessment_unspent(results: Path) -> None:
+    if any(p.is_dir() for p in results.glob("*_assessment")):
+        raise PermissionError("Gate 2 assessment already attempted; stop for owner review and an approved amendment")
+
+
 def design_allocation(
     out: Path,
     allocation: str,
@@ -516,6 +521,7 @@ def run(stage: str, design: Path | None) -> Path:
     if state["dirty"]:
         raise RuntimeError("commit protocol, code and configurations before execution")
     if stage == "assessment":
+        ensure_assessment_unspent(ROOT / "results/v2/gate2")
         if design is None:
             raise ValueError("committed design freeze required")
         freeze = json.loads((ROOT / "configs/v2/gate2_assessment.json").read_text())
