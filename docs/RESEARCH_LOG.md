@@ -343,3 +343,15 @@ The run is `results/v2/gate2c/20261206T230337Z_source2` (9 CPU s).
 - The Gate 2C development oracle gains on S2–S5 were 1.1–1.8, so a source-to-target difference remains.
 
 **Calibration factors** c_L for L = 1, 5, 25 and 50 are 2, 8, 16 and 32. Information per query grows as L/c_L: 0.5, 0.63, 1.56 and 1.56. Adjacent bins are strongly correlated, so aggregation helps up to 0.5 s and then plateaus on source.
+
+## 2026-12-06 Gate 2C amendment 2 development run (`results/v2/gate2c/*_dev2B`, one attempt, 81 CPU s)
+
+**Criteria:** D1 (small decoding gain), D3 (reversibility), D4 (aggregation) and D8 (latency) pass. D2 (harm without abstention), D5 (calibration), D6 (specificity) and D7 (fewer queries) fail.
+
+**Answer to "learned or stopped correcting?":** Gate 2C's harm reduction was mostly abstention. Coverage was 0.358 and beneficial corrections retained 0.339.
+
+**Gains:**
+- Aggregated feedback is the main gain source: NoMem +0.0058 at L = 1 against +0.0114 at L = 50.
+- Memory gives a small, non-specific benefit: RandomMem and CarryAll match Selective.
+
+**Report.** Interpretation in `docs/V2_GATE2C_A2_REPORT.md`; tables in `docs/V2_GATE2C_A2_RESULTS.md`.
