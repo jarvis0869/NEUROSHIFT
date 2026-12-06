@@ -275,3 +275,21 @@ The run is `results/v2/gate2c/20261206T223504Z_source` (28 CPU s).
 - Only one cross-type signature distance was available, so the retrieval radius h_N is 61.7, which in practice means no gating.
 
 All of these were fixed before development data were read.
+
+## 2026-12-06 Gate 2C development run (S2–S5, one attempt): findings
+
+The run is `results/v2/gate2c/20261206T223554Z_dev`; it used 389 CPU s. The report is `docs/V2_GATE2C_DEV_REPORT.md` and the generated tables are `docs/V2_GATE2C_DEV_RESULTS.md`.
+
+**Class B:**
+- No decoding improvement (ΔR² ≈ 0).
+- Selective memory cut harmful-window share from 0.456 to 0.089 over session positions (24 orders). The NoMem, CarryAll and RandomMem controls stayed flat.
+- Uncertainty-triggered feedback never withheld a query.
+- Coverage was 0.70–0.84 (over-confident).
+- Negative transfer in the contradiction scenario: Selective +0.016 against +0.066 for NoMem.
+
+**Class N:**
+- Offset, noise and crosstalk detected 12/12 (about 0.8–0.9 s); dropout and gain 0/12.
+- Median factor-analysis noise variance is 0.993, so the redundancy assumption is weak.
+- An episode-bookkeeping defect left verification and memory unexercised.
+
+**Next steps.** Not rerun under the one-shot rule; amendments are proposed for owner review.
