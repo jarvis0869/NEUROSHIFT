@@ -51,3 +51,11 @@ Source: Dryad README and `github.com/guyhwilson/nonstationarities` at commit 844
 1. **Allowlist** `datadryad.org` for this workspace (organisation owners: Admin settings, Capabilities). Cleanest; keeps data in the cloud.
 2. **Manual transit:** you download the 1.69 GB archive on the Mac, and I stage it to the cloud in parts under 400 MB, then the Mac copies are removed with your permission. Uses about 3.4 GB of Mac disk temporarily, so it needs your explicit override of the storage rule.
 3. **Wait for author contact** if they can share through a host the workspace can reach. Slowest, and uncertain: on 2026-12-06 the DANDI API was also refused by the proxy, although H1 was downloaded from DANDI earlier, so the allowlist has changed since.
+
+## 5. Approved acquisition route (2026-12-06, temporary Mac exception up to 3.4 GB)
+
+- Official source: https://datadryad.org/dataset/doi:10.5061/dryad.1jwstqk6g (version 4, Dryad version id 367433). Licence confirmed through the Dryad API: CC0-1.0. Dataset storage size 1,685,544,141 bytes including the 10.94 KB README, so the archive should be about 1,685,533,000 bytes.
+- Local placement: `~/code/NeuroShift/data/raw/prit/PRIT_paper_data.tar.gz` (already gitignored by `data/raw/`).
+- Transfer: SHA-256 on the Mac, split into parts of 350 MiB, staged to the cloud one part per call, reassembled, SHA-256 compared, then `gzip -t` and a full `tar -t` listing.
+- Per-file Dryad checksums could not be read (the files endpoint was refused), so integrity rests on the Mac-to-cloud SHA-256 match plus the gzip CRC.
+- Deletion of the Mac copies is requested only after the cloud copy verifies.

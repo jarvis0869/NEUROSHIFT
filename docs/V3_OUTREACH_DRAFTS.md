@@ -2,22 +2,24 @@
 
 Nothing has been sent. Replace `[Your name]` and `[affiliation]` before sending. Addresses marked "confirm" were not shown on a source page and must be taken from the paper's correspondence line.
 
-| # | Recipient | Address | Topic |
-|---|---|---|---|
-| 1 | Frank Willett, Guy Wilson (PRI-T) | fwillett@stanford.edu (on the paper); Guy Wilson: confirm | PRI-T bin width, threshold causality, historical decoders, MINDFUL overlap, outcome-error data |
-| 2 | Tsam Kiu Pun, Leigh Hochberg (MINDFUL) | confirm from Pun et al. 2024, Communications Biology 7:1363 | Meaning of "non-causal" threshold crossings; causal version |
-| 3 | Nick Hahn, Frank Willett (array performance release) | nickhahn26@gmail.com, fwillett@stanford.edu | MAD threshold window; target radius and trial outcome |
-| 4 | Cynthia Chestek (Wallace et al. error data) | cchestek@umich.edu | Licence; additional days of trial data with error labels |
+| # | Recipient | Address | Verified from | Topic |
+|---|---|---|---|---|
+| 1 | Frank Willett (PRI-T, last author) | fwillett@stanford.edu | Correspondence line of Wilson et al. 2025 (Nat. Biomed. Eng.); Dryad page of the array release | PRI-T bin width, threshold causality, historical decoders, MINDFUL overlap, outcome-error data |
+| 2 | Tsam Kiu Pun (MINDFUL, first author) | tsam_kiu_pun@brown.edu | Author affiliation record of Pun et al. 2024 (Commun. Biol. 7:1363, PMID 39433844) | Meaning of "non-causal" threshold crossings; causal version |
+| 3 | Nick Hahn, Frank Willett (array release) | nickhahn26@gmail.com, fwillett@stanford.edu | Dryad page doi:10.5061/dryad.x0k6djj1h | MAD threshold window; target radius and trial outcome |
+| 4 | Cynthia Chestek (Wallace et al. error data) | cchestek@umich.edu | Deep Blue README of doi:10.7302/np99-cz36 | Licence; additional days of trial data |
+
+Not verified, so not used: Guy Wilson and Leigh Hochberg. Draft 1 goes to Frank Willett only; draft 2 to Tsam Kiu Pun only.
 
 Drafts 1 and 3 both go to Frank Willett; send them as one message if you prefer.
 
 ---
 
-## 1. PRI-T (Willett, Wilson)
+## 1. PRI-T (Willett)
 
 **Subject:** Questions about the PRI-T Dryad release (doi:10.5061/dryad.1jwstqk6g)
 
-Dear Dr. Willett and Dr. Wilson,
+Dear Dr. Willett,
 
 I am [Your name], a student at [affiliation], working on an open research project on error-aware, self-correcting decoders for intracortical BCIs. I plan to use your PRI-T release and to reproduce your published baselines before testing anything new. I have a few metadata questions I could not answer from the README or the nonstationarities repository:
 
@@ -34,7 +36,7 @@ Best regards,
 
 ---
 
-## 2. MINDFUL (Pun, Hochberg)
+## 2. MINDFUL (Pun)
 
 **Subject:** Causality of threshold crossings in the MINDFUL release (doi:10.5061/dryad.n2z34tn5s)
 
