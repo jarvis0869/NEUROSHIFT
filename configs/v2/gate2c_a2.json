@@ -31,5 +31,8 @@
  "budget": {
   "cpu_seconds": 2400
  },
- "source2_freeze": null
+ "source2_freeze": {
+  "path": "results/v2/gate2c/20261206T230337Z_source2",
+  "freeze_sha256": "b0b2a3b041c62df78010719142fbf0ed2a848a676c321e9ea49259fe3c8659c8"
+ }
 }

@@ -332,3 +332,14 @@ The run is `results/v2/gate2c/20261206T223554Z_dev`; it used 389 CPU s. The repo
 **Configuration.** `configs/v2/gate2c_a2.json`.
 
 **Tests.** Two new tests cover reversibility and decay, and block aggregation. A slow synthetic smoke passed. The full suite passes with RuntimeWarnings as errors.
+
+## 2026-12-06 Gate 2C amendment 2 source freeze (S0/S1), committed before the S2–S5 run
+
+The run is `results/v2/gate2c/20261206T230337Z_source2` (9 CPU s).
+
+**The out-of-fold prior from the deployed recipe is almost the same as Gate 2C's.**
+- Amendment 2 gives 1.01, 2.41, 2.87, 2.60 and 2.09; Gate 2C's single-session-fold prior gave 0.96, 2.28, 2.83, 2.66 and 2.20.
+- So the hypothesis that single-session decoders caused the high prior is not supported. Out-of-fold gains *within* S0/S1 are genuinely about 2.4–2.9 in moving cells.
+- The Gate 2C development oracle gains on S2–S5 were 1.1–1.8, so a source-to-target difference remains.
+
+**Calibration factors** c_L for L = 1, 5, 25 and 50 are 2, 8, 16 and 32. Information per query grows as L/c_L: 0.5, 0.63, 1.56 and 1.56. Adjacent bins are strongly correlated, so aggregation helps up to 0.5 s and then plateaus on source.
