@@ -377,3 +377,11 @@ Amendment 2 is closed as a completed development experiment. Its positive and ne
 - **Splits.** Frozen in `configs/v3/splits.json` from the authors' code session list, before data access: DEV 66, VAL 22, EVAL 20, ONLINE_HOLDOUT 6.
 - **Docs.** `docs/V3_DATA_STATUS.md` (pre-download audit), `docs/V3_OUTREACH_DRAFTS.md` (four drafts, unsent), `docs/V3_PROTOCOL.md` (draft for approval).
 - **Not done.** Data audit on files and Wilson baseline reproduction; both need the download.
+
+## 2026-12-06 V3 preparation while PRI-T downloads (no data, no experiments)
+
+- **Wilson code environment.** `/home/claude/envs/wilson` (Python 3.10; numpy 1.23.5, scipy 1.12.0, scikit-learn 1.1.3, numba 0.56.4, pandas 1.5.2) runs the authors' repo at commit 844f489. scikit-learn is pinned below 1.2 because their code passes `normalize=` to `LinearRegression`.
+- **Bin width evidence.** `make_T5_optimization_dataset.ipynb` converts bins to minutes with x 0.02, so 20 ms bins are expected; the audit checks this against the session clocks.
+- **Authors' baseline setup (from code).** 73 sessions, causal half-Gaussian smoothing (sigma 2 bins), half the blocks for training, block-wise mean subtraction, screen alignment using each session's full target extent, HMM on a 20 x 20 target grid with stay probability 0.999. The screen bounds and target grid use the whole session's target positions: a label-geometry lookahead in the baseline, not in the neural features. Recorded for the reproduction report.
+- **Audit tool.** `benchmarks/neurobench/v3/prit_audit.py` with synthetic tests (`tests/v3/test_prit_audit.py`). Outcome values are computed for DEV only; held-out splits record field presence and shape only.
+- **Transfer.** `scripts/prit_reassemble_verify.sh` (SHA-256 match, gzip CRC, full tar listing).
