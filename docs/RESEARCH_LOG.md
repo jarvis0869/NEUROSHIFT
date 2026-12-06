@@ -355,3 +355,16 @@ The run is `results/v2/gate2c/20261206T230337Z_source2` (9 CPU s).
 - Memory gives a small, non-specific benefit: RandomMem and CarryAll match Selective.
 
 **Report.** Interpretation in `docs/V2_GATE2C_A2_REPORT.md`; tables in `docs/V2_GATE2C_A2_RESULTS.md`.
+
+## 2026-12-06 Amendment 2 accepted; V3 dataset feasibility review (no downloads, no H1 runs)
+
+Amendment 2 is closed as a completed development experiment. Its positive and negative findings stand as recorded above. The adaptive decoder, pooled-label learning and reversible memory are kept as research baselines. No further H1 algorithm iteration.
+
+**Review.** `docs/V3_DATASET_REVIEW.md` grades 16 datasets against eight criteria (intracortical, closed loop, targets and outcomes, longitudinal, recurrence, error activity, causal features, permissions). Only public pages and two public code repositories were read; no data was downloaded.
+
+**Recommendation (awaiting approval).**
+- Primary: Wilson et al. PRI-T (Dryad 1jwstqk6g, T5, closed-loop cursor sessions 2016 to 2021, online decoded velocity, trial success, 1.69 GB, CC0).
+- Validation: MINDFUL T5, conditional on resolving its "non-causal" threshold label.
+- Optional: Hahn/Stein decoding_T5 (11.34 GB, separate approval); Wallace error data (licence unverified).
+
+**Open items.** PRI-T bin width, session count and threshold causality; the offline-replay limit of closed-loop data (the participant's corrections cannot be replayed for a new decoder).
