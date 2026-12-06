@@ -1,0 +1,26 @@
+[
+ {
+  "session": "S2",
+  "file": "sub-HumanPitt-held-in-calib_ses-19250113T120811.nwb",
+  "sha256": "477410e16b8c1ccfcb3caba9403169ec21ab8bee35c4846376bae781003c5f92",
+  "split": "held_in_calib"
+ },
+ {
+  "session": "S2",
+  "file": "sub-HumanPitt-held-in-calib_ses-19250113T121303.nwb",
+  "sha256": "29d01954747e028dc8b91f82ece28ef11b95a1a33ab3a57e55eb5f967706419f",
+  "split": "held_in_calib"
+ },
+ {
+  "session": "S3",
+  "file": "sub-HumanPitt-held-in-calib_ses-19250115T110633.nwb",
+  "sha256": "ed0760aaa946e42f8ad812d3aef7f5faf66b21b5f2804aa77574c7f7ee853451",
+  "split": "held_in_calib"
+ },
+ {
+  "session": "S3",
+  "file": "sub-HumanPitt-held-in-calib_ses-19250115T111328.nwb",
+  "sha256": "022956ab01c8cb645e19327ba3457f2a065b30dd402bb4541e51c684d6a46e20",
+  "split": "held_in_calib"
+ }
+]

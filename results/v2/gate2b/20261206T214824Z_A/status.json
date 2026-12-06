@@ -1,0 +1,135 @@
+{
+ "stage": "A",
+ "started_utc": "2026-12-06T21:48:24.696168+00:00",
+ "status": "completed",
+ "summary": {
+  "tiers": {
+   "A0": {
+    "sessions": {
+     "S2": {
+      "criteria": {
+       "adequacy": true,
+       "spearman": false,
+       "auroc": false,
+       "exceeds_controls": false,
+       "increment_vs_movement": false,
+       "exceeds_negative_controls": false,
+       "calibration": false,
+       "interval": false
+      },
+      "passed": false
+     },
+     "S3": {
+      "criteria": {
+       "adequacy": true,
+       "spearman": false,
+       "auroc": false,
+       "exceeds_controls": false,
+       "increment_vs_movement": false,
+       "exceeds_negative_controls": false,
+       "calibration": false,
+       "interval": false
+      },
+      "passed": false
+     }
+    },
+    "passed": false
+   },
+   "A1_seed0": {
+    "sessions": {
+     "S2": {
+      "criteria": {
+       "adequacy": true,
+       "spearman": false,
+       "auroc": false,
+       "exceeds_controls": false,
+       "increment_vs_movement": false,
+       "exceeds_negative_controls": false,
+       "calibration": false,
+       "interval": false,
+       "exceeds_history": false
+      },
+      "passed": false
+     },
+     "S3": {
+      "criteria": {
+       "adequacy": true,
+       "spearman": false,
+       "auroc": false,
+       "exceeds_controls": false,
+       "increment_vs_movement": false,
+       "exceeds_negative_controls": false,
+       "calibration": false,
+       "interval": false,
+       "exceeds_history": true
+      },
+      "passed": false
+     }
+    },
+    "passed": false
+   }
+  },
+  "A_passed": false,
+  "passing_tiers": [],
+  "decision": "STOP: A failed; B and C not executed",
+  "f1_pooled": {
+   "S2": {
+    "A0": false,
+    "A1_seed0": false
+   },
+   "S3": {
+    "A0": false,
+    "A1_seed0": false
+   }
+  },
+  "f3": {
+   "S2": {
+    "U_errors_primary": false,
+    "static_errors": false
+   },
+   "S3": {
+    "U_errors_primary": false,
+    "static_errors": false
+   }
+  },
+  "a0_policy": {
+   "S2": {
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_nonneutral": 0,
+    "harmful_acceptance": null,
+    "harmful_window_share_increase": 0.0,
+    "cumulative_utility": 0.0,
+    "r2_policy": 0.1563001885215658,
+    "r2_U": 0.1563001885215658,
+    "delta_r2": 0.0,
+    "choices": {
+     "-1": 368,
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   },
+   "S3": {
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_nonneutral": 0,
+    "harmful_acceptance": null,
+    "harmful_window_share_increase": 0.0,
+    "cumulative_utility": 0.0,
+    "r2_policy": 0.1861164986245556,
+    "r2_U": 0.1861164986245556,
+    "delta_r2": 0.0,
+    "choices": {
+     "-1": 347,
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-06T21:50:19.777193+00:00"
+}

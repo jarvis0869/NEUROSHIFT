@@ -192,3 +192,25 @@ The run is `results/v2/gate2b/20261206T214544Z_source`. It used 116 CPU s, and o
 - The A0 decision policy accepts no correction on the source calibration fold (source coverage 0.0); A1 accepts 2.9%.
 
 These numbers point to A0 failing, but they do not decide the gate. The gate is decided on S2/S3 alone, under the rules frozen above.
+
+## 2026-12-06 Gate 2B Experiment A: single S2/S3 assessment, FAILED; B and C not executed
+
+- **Run:** `results/v2/gate2b/20261206T214824Z_A`. The freeze was verified by hash, only S2/S3 were read, and it used 115 CPU s. Gate 2B in total used 231 CPU s of the 3600 s A allocation.
+- **Neither tier passes on either session:**
+  - **A0 (neural-only), next 1 s ρ.75:** Spearman 0.095 (S2) and 0.198 (S3); AUROC 0.573 and 0.621.
+  - **A1 (noiseless 5 s anchors):** Spearman 0.177 and 0.184; AUROC 0.636 and 0.606.
+  - **Movement-only control:** AUROC 0.700 and 0.703.
+  - **Calibration:** ECE 0.16–0.37; 90% interval coverage 0.78–0.81.
+  - **Policy:** coverage 0–1.2%.
+- **Mechanism:**
+  - Utility beyond movement intensity does not persist to the next window. The ρ.75 utility lag-1 autocorrelation is −0.11 and −0.06 at 1 s, against 0.67 and 0.66 at 0.2 s.
+  - The privileged diagnostic gives AUROC 0.43 and 0.40 when the observed future B is used, so the alignment term A is what cannot be forecast.
+  - A previous-window label oracle is worse than U (ΔR² −0.028 and −0.008).
+- **Fixed ρ.5 still beats U** (+0.016 and +0.032 R²). The source-selected fixed ρ = 1 is worse on S2.
+- **Retained contracts:** F1 and F3 fail.
+- Explanation and recommendation are in `docs/V2_GATE2B_REPORT.md`; generated tables in `docs/V2_GATE2B_RESULTS.md`.
+- **Next steps await owner approval:**
+  - a proposed Gate 2C (a continuous movement-state-dependent correction);
+  - confirmatory data on untouched sessions (FALCON M1/H2 or MINDFUL);
+  - same-window identifying signals for verification.
+- **Not pushed.** A push from the linked Mac was blocked by a permission check. The freeze commits `66131af` and `c6ebef1` predate the target read locally.
