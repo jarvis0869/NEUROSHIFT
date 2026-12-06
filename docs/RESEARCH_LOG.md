@@ -368,3 +368,12 @@ Amendment 2 is closed as a completed development experiment. Its positive and ne
 - Optional: Hahn/Stein decoding_T5 (11.34 GB, separate approval); Wallace error data (licence unverified).
 
 **Open items.** PRI-T bin width, session count and threshold causality; the offline-replay limit of closed-loop data (the participant's corrections cannot be replayed for a new decoder).
+
+## 2026-12-06 V3: PRI-T approved; access blocked; splits frozen before data; protocol drafted
+
+- **Access.** `datadryad.org` is refused by the egress proxy in the cloud workspace and in the linked desktop VM. PRI-T is approved (CC0) but **not downloaded**. No workaround was attempted.
+- **NEMAR nm001016 (MINDFUL mirror).** CC0-1.0, but its data host is also blocked, and the BIDS conversion keeps only neural data and trial onsets (no cursor, target, decoded velocity or success). It does not resolve the limitation.
+- **Overlap.** The six 2022 PRI-T session dates match MINDFUL T5's day indices exactly (2121 to 2149). MINDFUL T5 is treated as the same recordings and held out.
+- **Splits.** Frozen in `configs/v3/splits.json` from the authors' code session list, before data access: DEV 66, VAL 22, EVAL 20, ONLINE_HOLDOUT 6.
+- **Docs.** `docs/V3_DATA_STATUS.md` (pre-download audit), `docs/V3_OUTREACH_DRAFTS.md` (four drafts, unsent), `docs/V3_PROTOCOL.md` (draft for approval).
+- **Not done.** Data audit on files and Wilson baseline reproduction; both need the download.
