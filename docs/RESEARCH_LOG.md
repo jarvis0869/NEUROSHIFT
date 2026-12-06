@@ -146,3 +146,28 @@ Recorded CPU across both design attempts, preflights, the single assessment, der
 ## Gate 2B protocol prepared, execution awaiting approval
 
 The owner accepted Gate 2 and requested a protocol before further experiments. `docs/V2_GATE2B_PROTOCOL.md` specifies causal correction-utility prediction, gated feedback learning and gated transfer on familiar development data restricted to S0–S3. Source fits use S0/S1; learner-unseen replays use S2/S3. `docs/V2_GATE2B_DATASET_REVIEW.md` verifies original publications/provider metadata and records unresolved licensing, storage and preprocessing issues. No new neural fit, A/B/C execution, dataset download or Gate3 work occurred. Historical results, source code, scientific configs and milestone tags are unchanged. Existing-artifact integrity and engineering checks are retained in `results/v2/gate2b_protocol_review/20261205T035349Z_review`. The proposal awaits explicit owner approval; previous failures are not reclassified.
+
+## 2026-12-06 Gate 2B execution resumed (Claude), implementation freeze before any S2/S3 read
+
+- **Approval.** The owner stated on 2026-12-06 that the Gate 2B protocol at `73ead37` was explicitly approved. The protocol document still carries its pre-approval status line; it is left unchanged as a historical record and the approval is recorded here and in `configs/v2/gate2b.json`.
+- **State found.** `experimental/v2` was clean at `73ead37` locally and on GitHub. Codex's unfinished Gate 2B code existed only as three uncommitted files in its own checkout (`/private/tmp/neuroshift-gate1`); they are committed verbatim in `bac88ee`. Codex's two baseline logs (3 failures from PyNWB cache creation outside its sandbox; 156 passes after redirecting the cache) were never written to disk and cannot be preserved; `results/v2/gate2b/*_baseline/status.json` records this and a fresh 156-pass baseline in this environment.
+- **Execution environment.** Cloud Linux workspace (Python 3.13, one numerical thread). The Mac Cowork shell cannot hold long jobs. Only the nine S0–S3 held-in-calib NWB files were copied there; S4/S5 and held-out files are absent, and the V1 combined cache was moved outside the repository before any Gate 2B code ran.
+- **Implementation** (no scientific settings chosen by looking at any target data):
+  - `benchmarks/neurobench/v2/gate2b.py`, the driver. Stage `source` reads S0/S1 only and writes a hashed freeze; stage `A` verifies that freeze, reads S2/S3 once and refuses a second attempt.
+  - `benchmarks/neurobench/v2/gate2b_eval.py`, evaluator metrics and a time-anchored paired moving-block bootstrap.
+  - `configs/v2/gate2b.json`: every gate number from protocol §8, written before target access.
+  - `configs/v2/gate2b_data_manifest.json`: the S0–S3 subset.
+- **Changes to Codex's files:**
+  - stage-level session firewall applied before any file access;
+  - a fix so cached decoders are no longer mutated;
+  - anchor histories for seeds 0/1/2;
+  - Python 3.10-compatible syntax;
+  - renamed shadowing loop variables.
+- **Interpretations fixed before execution**, all stated in the config:
+  - Selection uses outer folds 0 and 1 (the earliest two thirds). Final utility models fit on the honest OOF bank of those folds, in the final basis. Calibration uses fold 2.
+  - The primary AUROC score is the predicted ρ.75 utility (beneficial vs harmful, neutral excluded).
+  - Calibration requires both the beneficial and harm heads to pass.
+  - F3 scores the completed current window.
+  - Anchor history resets at recording breaks.
+- **Known limitation of the nesting.** The 35 s embargo applied at three levels (outer fold, inner fold, gain OOF fold) leaves some innermost gain decoders very small: 174–3,900 S0/S1 bins. The gain table falls back to 1 in movement bins with fewer than 200 bins. This weakens the inner banks used for model selection; it cannot leak target information.
+- **Tests.** 12 new tests, including an end-to-end synthetic run of both stages. The full suite gives 168 passed with RuntimeWarnings as errors; lint, format and mypy are clean.

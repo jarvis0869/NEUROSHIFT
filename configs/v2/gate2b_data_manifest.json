@@ -1,0 +1,75 @@
+{
+ "scope": "Gate 2B: held-in-calib S0-S3 only (protocol section 3). Subset of configs/v2/gate1_data_manifest.json; S4/S5/held-out are absent.",
+ "split": "held_in_calib",
+ "files": [
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250101T111740.nwb",
+   "sha256": "f8af652a31228f08b26ff8a7ecfd2a6bd05a345e368da8c98be649229f80adb2",
+   "session": "S0",
+   "part": 1,
+   "n_bins": 10819
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250101T112404.nwb",
+   "sha256": "b946c4cf49f00c2ea8f0051481765ed090294e3e1e5a035cc5716ad93aa052b2",
+   "session": "S0",
+   "part": 2,
+   "n_bins": 6456
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T110520.nwb",
+   "sha256": "8a09f6ead8a44776d2cee62850ff489bd16b1323799c986cad070dad784a2b83",
+   "session": "S1",
+   "part": 1,
+   "n_bins": 12233
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T111022.nwb",
+   "sha256": "9398f27c6164e84a379c4a0b8d40d8acf642659c175b9411d4573147881c0e68",
+   "session": "S1",
+   "part": 2,
+   "n_bins": 6786
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T111455.nwb",
+   "sha256": "3a093dd558a7c5b3dbb38eaa1bb1699742a4b865066a336e65c5fe3abdfdd861",
+   "session": "S1",
+   "part": 3,
+   "n_bins": 6505
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250113T120811.nwb",
+   "sha256": "477410e16b8c1ccfcb3caba9403169ec21ab8bee35c4846376bae781003c5f92",
+   "session": "S2",
+   "part": 1,
+   "n_bins": 11646
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250113T121303.nwb",
+   "sha256": "29d01954747e028dc8b91f82ece28ef11b95a1a33ab3a57e55eb5f967706419f",
+   "session": "S2",
+   "part": 2,
+   "n_bins": 11732
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250115T110633.nwb",
+   "sha256": "ed0760aaa946e42f8ad812d3aef7f5faf66b21b5f2804aa77574c7f7ee853451",
+   "session": "S3",
+   "part": 1,
+   "n_bins": 10071
+  },
+  {
+   "file": "sub-HumanPitt-held-in-calib_ses-19250115T111328.nwb",
+   "sha256": "022956ab01c8cb645e19327ba3457f2a065b30dd402bb4541e51c684d6a46e20",
+   "session": "S3",
+   "part": 2,
+   "n_bins": 12267
+  }
+ ],
+ "session_bins": {
+  "S0": 17275,
+  "S1": 25524,
+  "S2": 23378,
+  "S3": 22338
+ }
+}
