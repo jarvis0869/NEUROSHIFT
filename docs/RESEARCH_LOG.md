@@ -171,3 +171,24 @@ The owner accepted Gate 2 and requested a protocol before further experiments. `
   - Anchor history resets at recording breaks.
 - **Known limitation of the nesting.** The 35 s embargo applied at three levels (outer fold, inner fold, gain OOF fold) leaves some innermost gain decoders very small: 174–3,900 S0/S1 bins. The gain table falls back to 1 in movement bins with fewer than 200 bins. This weakens the inner banks used for model selection; it cannot leak target information.
 - **Tests.** 12 new tests, including an end-to-end synthetic run of both stages. The full suite gives 168 passed with RuntimeWarnings as errors; lint, format and mypy are clean.
+
+## 2026-12-06 Gate 2B source freeze (S0/S1 only), committed before any S2/S3 read
+
+The run is `results/v2/gate2b/20261206T214544Z_source`. It used 116 CPU s, and only S0/S1 files appear in its read log. The freeze hash is recorded in `configs/v2/gate2b.json:source_freeze`.
+
+**Selected models:**
+- A0 (neural-only): linear, penalty 10.
+- A1 (with anchor history): factorised, penalty 1.
+- The honest OOF bank holds 324 fit windows and 175 calibration windows.
+- Best source fixed correction: ρ = 1.0.
+- Frozen B prior strength: 100 for both tiers.
+- Prefix penalties: no change at 10 s and 30 s, 10 at 60 s.
+
+**Source-only facts recorded before target access:**
+- On the source calibration fold, A0's next-window ρ.75 AUROC is 0.670 (Spearman 0.342). The movement-only control scores 0.692, so A0 does not beat its nuisance control even on source.
+- A1 reaches 0.738 (Spearman 0.404), against 0.547 for history-only.
+- The lag-1 autocorrelation of ρ.75 utility across consecutive 1 s windows is −0.09, so utility does not persist from one window to the next.
+- The optimal candidate changes in 60% of consecutive window pairs.
+- The A0 decision policy accepts no correction on the source calibration fold (source coverage 0.0); A1 accepts 2.9%.
+
+These numbers point to A0 failing, but they do not decide the gate. The gate is decided on S2/S3 alone, under the rules frozen above.

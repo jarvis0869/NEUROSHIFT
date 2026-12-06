@@ -1,0 +1,339 @@
+{
+ "selected": {
+  "A0": {
+   "family": "linear",
+   "penalty": 10.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "A1": {
+   "family": "factorised",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "movement": {
+   "family": "additive",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "time": {
+   "family": "linear",
+   "penalty": 10.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "history": {
+   "family": "linear",
+   "penalty": 0.1,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "nuisance": {
+   "family": "additive",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "nuisance_direction": {
+   "family": "linear",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "nuisance_dynamics": {
+   "family": "linear",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "nuisance_ensemble": {
+   "family": "linear",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_activity": {
+   "family": "factorised",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_dynamics": {
+   "family": "linear",
+   "penalty": 10.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_direction": {
+   "family": "linear",
+   "penalty": 10.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_adaptation": {
+   "family": "linear",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_ensemble": {
+   "family": "additive",
+   "penalty": 10.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  },
+  "without_time": {
+   "family": "linear",
+   "penalty": 1.0,
+   "fit_windows": 324,
+   "calibration_windows": 175
+  }
+ },
+ "best_fixed_rho": 1.0,
+ "bernoulli_coverage": {
+  "A0": 0.0,
+  "A1": 0.02857142857142857
+ },
+ "prefix_penalty": {
+  "10": "no_change",
+  "30": "no_change",
+  "60": 10.0
+ },
+ "prefix_source_error": {
+  "10_no_change": 0.8653422378213644,
+  "10_1.0": 1.067389859811457,
+  "10_10.0": 1.0602207706780808,
+  "10_100.0": 1.0754272910337606,
+  "30_no_change": 0.8469544640605244,
+  "30_1.0": 0.9978175385413897,
+  "30_10.0": 0.877815985364346,
+  "30_100.0": 0.853784501837706,
+  "60_no_change": 0.8528460818549123,
+  "60_1.0": 0.9790604987625043,
+  "60_10.0": 0.8109313641279007,
+  "60_100.0": 0.8375051581968614
+ },
+ "B_prior": {
+  "A0": {
+   "effective_prior": 100,
+   "trials": [
+    {
+     "strength": 1,
+     "mse": 0.01514595346097838
+    },
+    {
+     "strength": 10,
+     "mse": 0.014156430667618158
+    },
+    {
+     "strength": 100,
+     "mse": 0.011018146554810884
+    }
+   ]
+  },
+  "A1": {
+   "effective_prior": 100,
+   "trials": [
+    {
+     "strength": 1,
+     "mse": 0.013457122887422707
+    },
+    {
+     "strength": 10,
+     "mse": 0.013004898519525394
+    },
+    {
+     "strength": 100,
+     "mse": 0.010837316540172596
+    }
+   ]
+  }
+ },
+ "source_calibration_fold": {
+  "A0": {
+   "spearman": 0.34165696372592924,
+   "auroc": 0.6697191697191697
+  },
+  "A1": {
+   "spearman": 0.4038916256157636,
+   "auroc": 0.7380952380952381
+  },
+  "movement": {
+   "spearman": 0.3019278996865204,
+   "auroc": 0.6923076923076923
+  },
+  "time": {
+   "spearman": 0.053676963123959615,
+   "auroc": 0.5866910866910867
+  },
+  "history": {
+   "spearman": 0.012684729064039408,
+   "auroc": 0.5470085470085471
+  }
+ },
+ "source_utility_autocorrelation": {
+  "50_future": {
+   "n_pairs": 483,
+   "rho75_lag1_corr": -0.09228848363168835,
+   "transitions": {
+    "states": [
+     "harmful",
+     "neutral",
+     "beneficial"
+    ],
+    "counts": [
+     [
+      8,
+      17,
+      31
+     ],
+     [
+      29,
+      53,
+      96
+     ],
+     [
+      18,
+      106,
+      125
+     ]
+    ]
+   },
+   "optimal_turnover": 0.6045548654244306
+  },
+  "10_future": {
+   "n_pairs": 2456,
+   "rho75_lag1_corr": 0.626208900536383,
+   "transitions": {
+    "states": [
+     "harmful",
+     "neutral",
+     "beneficial"
+    ],
+    "counts": [
+     [
+      240,
+      162,
+      111
+     ],
+     [
+      189,
+      617,
+      175
+     ],
+     [
+      82,
+      196,
+      684
+     ]
+    ]
+   },
+   "optimal_turnover": 0.40920195439739415
+  },
+  "250_future": {
+   "n_pairs": 90,
+   "rho75_lag1_corr": -0.16850385914430083,
+   "transitions": {
+    "states": [
+     "harmful",
+     "neutral",
+     "beneficial"
+    ],
+    "counts": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      3,
+      16
+     ],
+     [
+      1,
+      16,
+      53
+     ]
+    ]
+   },
+   "optimal_turnover": 0.35555555555555557
+  },
+  "50_current": {
+   "n_pairs": 483,
+   "rho75_lag1_corr": -0.09228848363168835,
+   "transitions": {
+    "states": [
+     "harmful",
+     "neutral",
+     "beneficial"
+    ],
+    "counts": [
+     [
+      8,
+      17,
+      31
+     ],
+     [
+      29,
+      53,
+      96
+     ],
+     [
+      18,
+      106,
+      125
+     ]
+    ]
+   },
+   "optimal_turnover": 0.6045548654244306
+  }
+ },
+ "bank_windows": {
+  "50_future": 499,
+  "10_future": 2493,
+  "250_future": 97,
+  "50_current": 499
+ },
+ "f3_thresholds": [
+  0.033009560622839884,
+  0.2147111005517419,
+  0.6278228422705218,
+  1.4286202504901175,
+  2.8610430722907965
+ ],
+ "read_log": [
+  {
+   "session": "S0",
+   "file": "sub-HumanPitt-held-in-calib_ses-19250101T111740.nwb",
+   "sha256": "f8af652a31228f08b26ff8a7ecfd2a6bd05a345e368da8c98be649229f80adb2",
+   "split": "held_in_calib"
+  },
+  {
+   "session": "S0",
+   "file": "sub-HumanPitt-held-in-calib_ses-19250101T112404.nwb",
+   "sha256": "b946c4cf49f00c2ea8f0051481765ed090294e3e1e5a035cc5716ad93aa052b2",
+   "split": "held_in_calib"
+  },
+  {
+   "session": "S1",
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T110520.nwb",
+   "sha256": "8a09f6ead8a44776d2cee62850ff489bd16b1323799c986cad070dad784a2b83",
+   "split": "held_in_calib"
+  },
+  {
+   "session": "S1",
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T111022.nwb",
+   "sha256": "9398f27c6164e84a379c4a0b8d40d8acf642659c175b9411d4573147881c0e68",
+   "split": "held_in_calib"
+  },
+  {
+   "session": "S1",
+   "file": "sub-HumanPitt-held-in-calib_ses-19250108T111455.nwb",
+   "sha256": "3a093dd558a7c5b3dbb38eaa1bb1699742a4b865066a336e65c5fe3abdfdd861",
+   "split": "held_in_calib"
+  }
+ ]
+}

@@ -164,5 +164,9 @@
   "total_bytes": 1000000000,
   "threads": 1
  },
- "source_freeze": null
+ "source_freeze": {
+  "path": "results/v2/gate2b/20261206T214544Z_source",
+  "freeze_sha256": "eaddd9de9c0f60de1deacd8f8e434793811dc5b5fd615327ea9ac8e292714b72",
+  "committed_before_target_access": true
+ }
 }
