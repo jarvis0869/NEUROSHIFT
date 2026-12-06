@@ -1,0 +1,109 @@
+{
+ "name": "gate2c_development",
+ "protocol": "docs/V2_GATE2C_PROTOCOL.md",
+ "approval": "Owner approval 2026-12-06: Gate 2C direction, H1 S0-S5 development experiments; LINK and MINDFUL conditionally approved pending verification (not acquired).",
+ "evidence_class": "development only (familiar H1 sessions); cannot pass any confirmatory criterion",
+ "splits": {
+  "source": [
+   "S0",
+   "S1"
+  ],
+  "development": [
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "chronological_order": [
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "permutations": "all 24 orders of S2-S5 (robustness)"
+ },
+ "B": {
+  "cells": 5,
+  "cell_feature": "trailing 1 s mean inferred movement probability; source quintile edges",
+  "min_prior_sd": 0.1,
+  "forget_grid": [
+   0.0,
+   0.0001,
+   0.001
+  ],
+  "v_query": 0.0025,
+  "query_every_bins": 250,
+  "delay_bins": 250,
+  "min_verify": 3,
+  "z90": 1.645,
+  "memory_discount": 0.25,
+  "abstain_weight": 0.1,
+  "harmful_weight": 0.5,
+  "retrieve_at_bin": 1500,
+  "prior": "mean of two honest source folds (decoder on one source session, gains on the other); variance max(half squared fold difference, 0.1^2)",
+  "scenarios": {
+   "contradiction": "S4 decoder output x0.5 (injected output-space distortion, synthetic)",
+   "context_change": "S5 +Poisson(0.6/bin) on 30% channels (injected neural shift, synthetic)"
+  }
+ },
+ "N": {
+  "k": 10,
+  "half_life": 50,
+  "rls_half_life": 250,
+  "huber": 3.0,
+  "a_min": 0.2,
+  "q_max": 4.0,
+  "release_bins": 100,
+  "verify_after": 50,
+  "max_faulty_frac": 0.25,
+  "false_flags_per_10min": 1.0,
+  "faults": {
+   "dropout": [
+    0.1,
+    1000
+   ],
+   "gain": [
+    0.15,
+    1000
+   ],
+   "offset": [
+    0.15,
+    1000
+   ],
+   "noise": [
+    0.1,
+    250
+   ],
+   "crosstalk_unseen": [
+    0.2,
+    1000
+   ]
+  },
+  "onsets": [
+   4000,
+   7000,
+   10000
+  ],
+  "control_onset": 13000,
+  "psi_floor": 0.05,
+  "tau_grid": "2-30 step 0.25, 30-200 step 1 (first value meeting the false-flag target)",
+  "pre_freeze_change": "psi floor 0.05 and wider tau grid, decided on the synthetic smoke before any H1 read (tau hit the old grid maximum of 30); per-channel empirical innovation scale and winsorisation at 6 SD (tau reached 126 on synthetic after the first fix); added the EW mean test (the protocol's EW mean statistic) because the variance test alone detected no sustained dropout/gain/offset on synthetic; threshold rule also requires <=0.1% clean time above threshold (crossing counts alone accepted a statistic that never fell below it)",
+  "e_clip": 6.0,
+  "innovation_scale": "per-channel robust empirical SD of clean source innovations (median-based)",
+  "detection": "flag if EW mean squared innovation > tau (variance test) OR |EW mean innovation|/clean SD > tau_mean (mean test); each test gets half of the 1 per 10 min clean false-flag budget",
+  "threshold_rule": "smallest grid value with clean rising crossings <= half budget per 10 min AND clean time above threshold <= 0.1%"
+ },
+ "criteria_reference": "docs/V2_GATE2C_PROTOCOL.md section 4 (reported on development data; confirmatory pass impossible on H1)",
+ "stopping": [
+  "forbidden session read",
+  "label leakage or causality test failure",
+  "hash/config mismatch",
+  "RuntimeWarning",
+  "CPU allocation"
+ ],
+ "budget": {
+  "dev_cpu_seconds": 3600,
+  "bytes": 300000000
+ },
+ "source_freeze": null
+}

@@ -243,3 +243,19 @@ Each owner-listed study was checked against its original source (review §7). Th
 - H1 can test the learning mechanism but cannot provide same-window semantic signals.
 
 **Protocol changes.** Feedback-efficiency arms F0–F6 were added, including a random matched-budget arm, along with an F-eff criterion and a 0.2 s diagnostic (S1). Nothing has been run.
+
+## 2026-12-06 Gate 2C implementation freeze (development; H1 S0–S5 only)
+
+- **Approval.** The owner approved the Gate 2C direction and H1 development work. LINK and MINDFUL are approved conditionally. Their conditions are not met (`docs/V2_GATE2C_DATA_STATUS.md`): licence and causality are unverified, and the cloud workspace cannot reach DANDI or Dryad. Nothing was downloaded.
+- **Implementation:**
+  - `src/neuroshift/v2/bcm.py` holds the class B five-cell conjugate gain table (exactly RLS on one-hot context, covariance retained), prequential verification on pre-update and deployed predictions, the three feedback rules (periodic, uncertainty, random matched) and similarity-gated memory with harmful-cell suspension. It also holds the class N factor-analysis observer: closed-form leave-one-out prediction, EW variance and mean tests, per-channel affine RLS, label-free verification and episodic memory, inside an exact re-implementation of V1 U.
+  - The driver is `benchmarks/neurobench/v2/gate2c.py`; the configuration is `configs/v2/gate2c.json`; the data manifest is `configs/v2/gate2c_data_manifest.json`.
+- **Pre-freeze changes made on synthetic data only**, before any H1 read and all recorded in the config:
+  - noise-variance floor of 0.05;
+  - wider threshold grid;
+  - per-channel empirical innovation scale with winsorisation at 6 SD;
+  - an added EW mean test;
+  - a threshold rule that also requires at most 0.1% of clean time above threshold.
+
+  Reason: the original variance-only statistic produced a threshold of 30 to 126, or a degenerate threshold of 1, on synthetic data. After these fixes the synthetic observer detected noise bursts (12/12) but not sustained dropout, gain or offset. Iteration stopped there to avoid fitting the detector to synthetic data.
+- **Tests:** 175 passed and 1 skipped (the slow smoke, which passed separately), with RuntimeWarnings as errors; lint and type checks are clean.

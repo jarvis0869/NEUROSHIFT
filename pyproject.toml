@@ -45,7 +45,8 @@ select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 "benchmarks/neurobench/final/*.py" = ["E501"]  # figure captions and table rows
 "benchmarks/neurobench/phase7/integrated.py" = ["B023"]  # closure is called within the same loop iteration
 "benchmarks/neurobench/phase8/*.py" = ["E501"]  # table rows and printed status lines
-"benchmarks/neurobench/v2/gate2b.py" = ["B023", "E501"]  # bootstrap closures are called within the same loop iteration
+"benchmarks/neurobench/v2/gate2b.py" = ["B023", "E501"]
+"benchmarks/neurobench/v2/gate2c.py" = ["B023", "E501"]  # closures are used within the same iteration  # bootstrap closures are called within the same loop iteration
 
 [tool.mypy]
 python_version = "3.12"
@@ -55,5 +56,5 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 # Experiment scripts reuse names for list-then-array accumulation; library code stays fully checked.
-module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*", "benchmarks.neurobench.phase8.*", "benchmarks.neurobench.v2.gate2b", "benchmarks.neurobench.v2.gate2b_data"]
+module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*", "benchmarks.neurobench.phase8.*", "benchmarks.neurobench.v2.gate2b", "benchmarks.neurobench.v2.gate2b_data", "benchmarks.neurobench.v2.gate2c"]
 disable_error_code = ["assignment", "arg-type", "var-annotated"]
