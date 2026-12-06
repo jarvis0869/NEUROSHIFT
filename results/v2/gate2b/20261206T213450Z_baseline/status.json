@@ -1,0 +1,30 @@
+{
+ "stage": "baseline_before_implementation",
+ "commit": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+ "packages": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "pynwb": "4.2.0",
+  "pandas": "3.0.5",
+  "matplotlib": "3.11.2"
+ },
+ "pytest_result": "156 passed in 15.09s",
+ "codex_logs": {
+  "status": "not recoverable",
+  "detail": "Codex reported 3 baseline failures from PyNWB cache creation outside its sandbox and 156 passes after redirecting the cache. Neither log was written to disk; Codex's checkout (/private/tmp/neuroshift-gate1) holds only an empty .pytest_cache lastfailed record ({}), consistent with the final passing run."
+ },
+ "codex_uncommitted_files": [
+  "benchmarks/neurobench/v2/gate2b_data.py",
+  "benchmarks/neurobench/v2/gate2b_models.py",
+  "src/neuroshift/v2/predictability.py"
+ ],
+ "data_present": [
+  "S0",
+  "S1",
+  "S2",
+  "S3 held-in-calib NWB only; S4/S5/held-out absent from this workspace"
+ ]
+}
