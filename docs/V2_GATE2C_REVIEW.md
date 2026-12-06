@@ -94,3 +94,55 @@ Metadata below comes from `docs/V2_GATE2B_DATASET_REVIEW.md` (retrieved 2026-12-
 | FALCON M2 (DANDI 000953) | Same-benchmark replication of the class B arm | Untouched; about 6–15 GB; disk constraint |
 
 H1 alone can test the *mechanism*: class N on injected faults, class B with simulated anchors. It cannot test autonomy on real faults, or verification with free task feedback.
+
+## 7. Owner-listed studies, checked against the original sources (2026-12-06)
+
+| Study (verified source) | What it did | Algorithm | Information it needed | Limits | Relevance to NeuroShift |
+|---|---|---|---|---|---|
+| Gontier et al., closed-loop error damping (PMC13160010, doi 10.64898/2026.02.25.707999, posted 2026-02-26) | Four people with intracortical arrays, 2D center-out cursor. Detects kinematic errors (cursor moving away from target) from motor-cortex activity, up to about 80 ms before onset, and damps velocity online | Naive Bayes on 80 ms windows of firing rates and kinematics (the abstract says "linear classifier"); fixed threshold 0.85; on detection, velocity × 0.3 | **Task targets** to define errors; one labelled online block per day; daily recalibration | Damps rather than corrects direction; recalibrated daily; no learning across days; gains significant mainly for one participant; data release not stated (code only) | Shows real pre-error motor-cortex signals at sub-second scale *in closed loop with targets*. A damping factor is a bounded output-gain correction, the same family NeuroShift tests. No memory or parameter reuse |
+| Insular error network, self-correcting intracranial BCI (bioRxiv 10.1101/2025.11.17.688824; the Nature Communications URL could not be retrieved and its publication record was not verified) | Ten epilepsy patients with sEEG; grasp-triggered lane switching in a game; insula and prefrontal error responses | LSTM motor decoder; error decoder is LDA on high-frequency activity in the 1 s after each action, threshold capped at 5% false positives; on detection the action is undone | Discrete actions with clear outcomes; an error decoder trained on a previous session | End-of-trial errors only, not continuous magnitude; online correction in only two participants; no numeric online gain reported; data/code not stated | Error-related activity exists outside motor cortex and supports detect-and-undo for discrete actions. Not continuous motor correction; no learning of correction parameters |
+| Gürel & Mehring 2012, unsupervised adaptation (PMC3499737, Front. Neurosci., doi 10.3389/fnins.2012.00164) | Purely **simulated** user (optimal feedback control); no neural data | RLS (forgetting 1 or 0.995) on a log-linear model of −log cost versus decoder parameters; ε-greedy exploration (0.4); updates every 4 s | Unsupervised control-signal costs or binary error flags; error flags must be more than 50% reliable | Simulation only; supervised adaptation remained best; error noise was assumed | Shows RLS can learn from cost or error feedback in principle. It is also an exploration-based (bandit-like) learner, which needs action-dependent feedback |
+| Fidêncio et al. 2025, contextual bandits with ErrP feedback (PMC12174104, Front. Hum. Neurosci., doi 10.3389/fnhum.2025.1569411) | EEG motor-imagery left/right; LinUCB and NeuralUCB, reward = no ErrP | Contextual bandit, two actions, EEG band-power context | ErrP labels **assumed perfect** (true labels used as reward) | Offline streaming only; noise effect untested; results dominated by one subject | A bandit is justified when only the executed action's outcome is observed. That is not the case in replayed open-loop data |
+| pitt-rnel/error_signal_analysis (GitHub; reviewed in `V2_GATE2B_DATASET_REVIEW.md`) | Analysis code for Gontier et al. | MATLAB/processing scripts | Recordings not in the repository | No recordings and no explicit licence | Code reference only |
+| MINDFUL (Pun et al. 2024; Dryad doi 10.5061/dryad.n2z34tn5s; reviewed earlier) | Human closed-loop cursor; target vectors, decoded velocity, outcomes; T5 6 sessions/28 days, T11 15 sessions/142 days | Instability metric (KL divergence) | Fixed decoders, task blocks | Released threshold crossings are non-causal; CC0; about 412 MB | **Best accessible source of targets and outcomes** for intention-proxy feedback and outcome-based verification |
+| CORP, Fan et al. (NeurIPS 2023; arXiv 2311.03611; data on Dryad doi 10.5061/dryad.hqbzkh1p6, 3.57 GB) | One participant, handwriting brain-to-text, 403 days, accuracy 93.84% without manual recalibration | RNN decoder retrained online by SGD on **language-model-corrected** outputs (pseudo-labels); replay buffer against forgetting | Strong language prior; discrete text output | Discrete communication, not continuous motor; relies on an LM; one participant | The strongest existing demonstration of continual self-recalibration. Its "minimal feedback" is structure in the output space (language). Using an LM in the loop is excluded for NeuroShift, and the continuous-motor analogue is task/kinematic structure |
+| PRI-T (Wilson et al., Nat. Biomed. Eng. 2025; in `RELATED_WORK.md`) | Long-term unsupervised cursor recalibration | HMM that infers targets from task structure | Known target layout | Needs task structure | Target-informed pseudo-labels; continuous-motor counterpart of CORP |
+| NoMAD (Karpowicz et al., Nat. Commun. 2025; in `RELATED_WORK.md`) | Latent-dynamics alignment for stability | Dynamics model plus distribution alignment | Unlabelled neural data | Alignment can drift and is not verified per correction | Unsupervised input-space stabilisation; a stronger alternative to U for class N drift |
+| Wallace et al. 2023 (verified in V1) | Monkey finger BMI; detects execution errors and corrects them by stopping | Linear decoding of error from motor-cortex features | Targets and error labels | Two monkeys; licence/size unverified | Real labelled errors for testing detection |
+
+**What has already been demonstrated:**
+- error detection from neural activity (Even-Chen, Wallace, Gontier, insular sEEG);
+- detect-and-act correction by damping, stopping or undoing;
+- continual self-recalibration from task or language structure (RTI, PRI-T, CORP), including replay to avoid forgetting;
+- continuous RLS/Kalman decoder adaptation (Dangi);
+- carrying decoder weights across days (Silversmith);
+- bandits from error feedback, simulated or offline (Gürel & Mehring, Fidêncio).
+
+**What I did not find in these sources.** None of them demonstrates, for continuous motor decoding, a mechanism that:
+- (a) stores *learned correction parameters together with their verified outcomes*;
+- (b) retrieves them *selectively* by context similarity, abstaining when nothing similar exists and refusing previously harmful corrections;
+- (c) shows, against a random-memory control and a matched-budget random-query control, a *reduction in the feedback needed* and in *repeated harmful corrections* on unseen sessions.
+
+This was a targeted check, not a systematic review. The open question is therefore stated as a question, not as a novelty claim: **does verified, selective reuse of learned correction parameters reduce feedback requirements and repeated harm in continuous intracortical motor decoding, beyond continual recalibration without memory?**
+
+## 8. RLS versus simpler alternatives (mathematical equivalences)
+
+For a context-conditioned gain with one-hot context features φ_t = e_{c_t} ⊗ U_t, the objectives below are related as follows:
+
+- **RLS with forgetting factor λ = 1 and initial P₀ = v₀I** gives *exactly* the per-cell conjugate Gaussian posterior of §2. The RLS matrix P is the posterior covariance (scaled by σ²). The "correction table" and "RLS" are therefore the same estimator in this design. The table form is O(1) per update, against O(d²) for general RLS.
+- **Forgetting factor λ < 1** is equivalent to adding process noise (a random-walk Kalman filter), with effective memory ≈ 1/(1 − λ) samples. It trades *retention* against *tracking*. Retention across sessions comes from storing (θ, P) and reusing them as a prior, not from λ.
+- **Regularised online regression (MAP)** has the same mean, with no calibrated uncertainty unless P is kept.
+- **Exponentially weighted statistics** (EW ratio Σ U'MY / Σ U'MU) give the same mean as RLS with forgetting and no prior. Without a prior they cannot express "not enough evidence yet".
+
+**Decision.** Implement the per-cell conjugate form (RLS on one-hot context), keeping P. Report EW-ratio and MAP-without-P as ablations. If they match, the uncertainty is not earning its place, and that is reported.
+
+**LinUCB / contextual bandits.** These are justified only when the outcome of the *executed* correction alone is observed and exploration is needed. Simulated anchors on recorded data reveal every candidate's loss (full information). Bandits are therefore **not used** on H1, LINK or MINDFUL replay. They become relevant only with live closed-loop error feedback on the executed action, which is out of scope here.
+
+## 9. Shorter time scales, and what H1 can and cannot provide
+
+- The 0.67 autocorrelation of utility at 0.2 s is computed from labels. It says a correction that is good now tends to stay good for about 0.2 s. Exploiting that requires knowing *now* that it is good, which means a same-window signal.
+- In closed-loop tasks, such signals exist: pre-error motor-cortex activity about 80 ms ahead of kinematic errors (Gontier), insular and prefrontal error responses after discrete actions, and target geometry (ReFIT/PRI-T).
+- **H1 is open-loop**: attempted movements are cued and the participant does not see the decoder's output. There is no reason to expect interaction-error activity, and the "target" is the cue, which is the label itself.
+- **Conclusion:** H1 is sufficient to test the *learning mechanism* (memory, RLS, feedback efficiency) with simulated anchors and injected faults. It is **insufficient** for autonomous semantic detection or verification of output-space errors.
+- Shortening the window helps only when a same-window identifying signal exists. On H1, a 0.2 s horizon is included as a labelled diagnostic, not a success route.
+- Among accessible datasets, MINDFUL is the closed-loop candidate with targets and outcomes. Gontier's and the insular study's recordings are not verified as released.

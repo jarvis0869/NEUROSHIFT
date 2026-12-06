@@ -56,6 +56,21 @@ All operations are causal, run per 20 ms bin on one CPU core, and use no labels 
 | RandomMem (negative control) | Retrieves a random stored episode, or permutes the cell mapping of the retrieved prior |
 | Oracle (not deployable) | True fault parameters, or the per-session label-fitted g*(c) |
 | Gate 2B selector | Retained failed baseline, reported only |
+| EW-ratio / MAP-without-P | Ablations: same mean as RLS, without retained uncertainty (review §8) |
+
+**Feedback-efficiency arms** (class B; every arm has the same anchor simulator, delay and decoder):
+
+| Arm | Learning | Retained experience | Query rule |
+|---|---|---|---|
+| F0 no learning | none (U, or Fixed) | none | none |
+| F1 learning, no retention | per-cell RLS reset every session | none | periodic, every 5 s |
+| F2 continual | per-cell RLS carried within and across sessions (CarryAll) | all | periodic |
+| F3 selective reuse | per-cell RLS with similarity-gated, verified retrieval | selective | periodic |
+| F4 uncertainty-triggered | F3 | selective | query only if v_c > v_q |
+| F5 random, matched budget | F3 | selective | random query times, **same query count per session as F4** |
+| F6 uncertainty, no memory | F1 | none | v_c > v_q |
+
+F4 against F5 separates "where to ask" from "how many labels". F4 against F6 separates "experience" from "querying". Improvement from more labels alone is never counted as learning: every learning claim compares arms at equal query counts or reports gain per query.
 
 ## 2. Data roles
 
@@ -86,6 +101,7 @@ All operations are causal, run per 20 ms bin on one CPU core, and use no labels 
   - Confirmatory runs use LINK sessions with natural faults *and* the same injections.
   - Natural LINK channel changes are scored with label-based ΔR² only, since their ground-truth parameters are unknown.
 - **B1, learning with minimal feedback across sessions.** Chronological sessions, identical anchor simulator and budget for every arm.
+- **S1, shorter horizon (H1, diagnostic only).** The same class B mechanism with 0.2 s context cells and decisions, reported against the 1 s version. Not eligible for any success criterion on H1, which has no same-window signal (review §9).
 - **T1, task-informed (MINDFUL).** Pseudo-anchors versus explicit anchors versus none. Outcome metrics are time-to-target and path efficiency, with targets as an independent verification signal. Exploratory unless the causal audit passes.
 
 **Separating learning from earlier detection.** Every recovery metric is aligned to the *detection time* of each occurrence. Learning means a smaller post-detection error integral, faster parameter convergence (|θ̂ − θ|), fewer queries or fewer repeated harms on the 2nd and 3rd occurrences, at equal or better detection delay. A shorter delay alone does not count.
@@ -110,6 +126,7 @@ All operations are causal, run per 20 ms bin on one CPU core, and use no labels 
 | B-feedback | Less feedback | Queries to reach 90% of NoMem's final session gain are ≥ 30% fewer for Selective than NoMem (uncertainty arm), paired lower bound > 0; RandomMem not better than NoMem; queries per session decrease with session index for Selective (Spearman upper bound < 0) |
 | B-uncertainty | Recognise uncertainty | Central 90% posterior-predictive intervals for anchor-level utility cover 0.85–0.95 |
 | B-verify | Verify | Cells declared "harmful" by the prequential test have oracle g* on the U side (\|g* − 1\| < \|m − 1\| or opposite sign) with precision ≥ 0.8 |
+| F-eff | Feedback efficiency | Cumulative learning benefit per query (area under ΔR² vs queries) for F4 ≥ 1.3 × F6 and ≥ F5 at equal query count, paired lower bound > 0 |
 | RT | Real-time | Per-bin latency p99 ≤ 1 ms on one core (V1 reference median 21 µs); memory ≤ 10 MB |
 
 Claims are made per capability. A failed criterion is reported with the same prominence as a pass. Passing B-feedback but not B-improve, for example, would mean memory saves queries but does not improve decoding.

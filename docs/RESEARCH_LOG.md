@@ -228,3 +228,18 @@ The owner kept the research question and asked for simpler algorithms that learn
 **Memory.** Memory is a similarity-gated, verified Bayesian prior that abstains when nothing similar is stored. It has explicit negative controls (CarryAll, RandomMem).
 
 **Status.** Nothing has been run or downloaded. The protocol, the H1 development work and the LINK and MINDFUL acquisitions all await approval.
+
+## 2026-12-06 Gate 2C review extended with owner-listed studies
+
+Each owner-listed study was checked against its original source (review §7). The Nature Communications URL for the insular study could not be retrieved, so its bioRxiv preprint was reviewed and the journal record remains unverified.
+
+**Findings:**
+- Error signals, detect-and-act correction and continual self-recalibration from task or language structure already exist.
+- None of the sources reviewed shows selective, verified reuse of learned correction parameters that reduces feedback and repeated harm in continuous motor decoding. This was a targeted check, not a systematic review.
+
+**Design decisions:**
+- RLS on one-hot context, keeping P, is the same estimator as the per-cell conjugate correction table.
+- LinUCB is not justified on replayed full-information feedback.
+- H1 can test the learning mechanism but cannot provide same-window semantic signals.
+
+**Protocol changes.** Feedback-efficiency arms F0–F6 were added, including a random matched-budget arm, along with an F-eff criterion and a 0.2 s diagnostic (S1). Nothing has been run.
