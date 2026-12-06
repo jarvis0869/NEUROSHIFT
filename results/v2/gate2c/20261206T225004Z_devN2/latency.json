@@ -1,0 +1,22 @@
+{
+ "U_only": {
+  "median_us": 10.64599996425386,
+  "p99_us": 1110.4330899888737,
+  "max_us": 1348.5849999597121,
+  "bins": 23378
+ },
+ "U_plus_classN": {
+  "median_us": 204.37099999526254,
+  "p99_us": 1106.4202500608642,
+  "max_us": 1721.4040000226305,
+  "bins": 23378
+ },
+ "classB_session_replay": {
+  "total_s": 0.0057284980000531505,
+  "per_bin_us": 0.2450559500404341,
+  "anchors": 91,
+  "note": "event-driven replay including the feedback simulator; deployed per-bin work is one gain lookup and a 7-vector scale"
+ },
+ "classN_overhead_median_us": 193.72500003100868,
+ "budget_note": "bin period 20 ms = 20000 us; Python single thread on the cloud workspace CPU"
+}

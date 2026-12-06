@@ -303,3 +303,20 @@ The run is `results/v2/gate2c/20261206T223554Z_dev`; it used 389 CPU s. The repo
 **Unchanged.** Detector thresholds, observer, frozen source artifacts and fault schedule are all unchanged. Per-bin wall-time instrumentation was added (`timing=True`); it does not affect outputs.
 
 **Rerun scope.** Rerun only the class N development experiment (stage `devN2`, one attempt) on S2–S5. The original run `results/v2/gate2c/20261206T223554Z_dev` is preserved unchanged.
+
+## 2026-12-06 Gate 2C class N rerun (amendment 1; `results/v2/gate2c/*_devN2`, one attempt, 403 CPU s)
+
+- **Detection:** unchanged (offset, noise and crosstalk 12/12 at 0.8–0.9 s; dropout and gain 0/12).
+- **False alarms:** with episodes now counted separately, clean multi-channel flag events are 1.28–4.03 per 10 min, above the 1 per 10 min target.
+- **Identification:** offset is mostly labelled "noise" (128/132 channel labels), and crosstalk is labelled "noise" rather than unresolved. Identification fails.
+- **Verification:** the sham (affine gain ×3) is accepted as often as real corrections (offset 40/49). Most corrections are imputations, which the label-free check accepts whenever fault evidence persists, so verification is insensitive. It fails.
+- **Memory:** retrievals occur (10–13 per fault type) and abstain correctly on different-fault controls (0/27 retrievals). Post-detection excess on occurrences 2–3 is equal for Selective, NoMem and RandomMem (for example noise 0.028, 0.028 and 0.026). No learning effect: imputation dominates and makes the stored affine parameters irrelevant.
+- **Latency (S2, Python, one thread):**
+  - U alone: median 10.6 µs per bin, p99 1.11 ms.
+  - U plus class N: median 204 µs, p99 1.11 ms; class N overhead median 194 µs against a 20 ms bin.
+  - The p99 criterion (≤ 1 ms) is narrowly missed by both, from interpreter jitter.
+  - Class B replay costs 0.25 µs per bin.
+
+## 2026-12-06 Gate 2C amendment 2 protocol committed (before any amendment-2 learning run)
+
+`docs/V2_GATE2C_AMENDMENT2.md`: deployed-recipe out-of-fold prior, reversible and decaying harm memory, aggregated block feedback, one-factor uncertainty calibration, fixed-schedule feedback only, a decision decomposition and development criteria D1–D8.
