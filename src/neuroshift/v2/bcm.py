@@ -15,6 +15,7 @@ handled by the caller.
 
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -341,7 +342,8 @@ def run_stream(
     memory: list[Episode] | None = None,
     mode: str = "none",
     rng: np.random.Generator | None = None,
-    sham: tuple[int, int, float] | None = None,
+    sham: tuple[int, float] | None = None,
+    timing: bool = False,
 ) -> dict[str, Any]:
     """Per-bin V1 U decoding on (optionally) observer-corrected smoothed rates.
 
@@ -364,10 +366,12 @@ def run_stream(
     theta = np.tile([1.0, 0.0], (c, 1))
     cov = np.tile(np.eye(2) * 10.0, (c, 1, 1))
     events: list[dict[str, Any]] = []
-    current: dict[str, Any] | None = None
+    open_eps: list[dict[str, Any]] = []  # amendment 1: each episode closes when its own channels are released
     store = memory if memory is not None else []
     rng = rng or np.random.default_rng(0)
+    tim = np.zeros(n) if timing else None
     for t in range(n):
+        t_start = time.perf_counter() if timing else 0.0
         s = sm[t]
         if obs is not None:
             z = (s - mean) / std
@@ -391,18 +395,15 @@ def run_stream(
             if newly.any() and (active.sum() + newly.sum()) <= cfg.max_faulty_frac * c:
                 active |= newly
                 since[newly] = 0
-                if current is None:
-                    current = dict(
-                        start=t,
-                        channels=set(np.flatnonzero(newly).tolist()),
-                        retrieved=None,
-                        verified=None,
-                        labels=None,
-                    )
-                elif t - current["start"] <= cfg.group_bins:
-                    current["channels"] |= set(np.flatnonzero(newly).tolist())
-            if current is not None and current["retrieved"] is None and t - current["start"] == cfg.retrieve_after:
-                current["retrieved"] = retrieve_episode(current, theta, cq, store, obs.h, cfg, mode, rng, cov)
+                ch_new = set(np.flatnonzero(newly).tolist())
+                recent = [e for e in open_eps if t - e["start"] <= cfg.group_bins]
+                if recent:
+                    recent[-1]["channels"] |= ch_new
+                else:
+                    open_eps.append(dict(start=t, channels=ch_new, retrieved=None, verified=None, labels=None))
+            for ep in open_eps:
+                if ep["retrieved"] is None and t - ep["start"] == cfg.retrieve_after:
+                    ep["retrieved"] = retrieve_episode(ep, theta, cq, store, obs.h, cfg, mode, rng, cov)
             since[active] += 1
             quiet = np.where(active & (m2 < obs.tau / 2) & (tm < obs.tau_mean / 2), quiet + 1, 0)
             released = active & (quiet >= cfg.release_bins)
@@ -414,37 +415,35 @@ def run_stream(
             zc[affine] = (z[affine] - b_[affine]) / a_[affine]
             imp = active & ~affine
             zc[imp] = pred[imp]
-            if current is not None and current["verified"] is None and t - current["start"] == cfg.verify_after:
-                ch = np.array(sorted(current["channels"]))
-                corr_res = (zc[ch] - pred[ch]) / sd[ch]
-                ok_aff = affine[ch] & (np.abs(corr_res) < 3.0) & (cq[ch] <= obs.tau)
-                ok_imp = imp[ch] & evidence[ch]  # imputation is consistent while the fault evidence persists
-                current["verified"] = bool(np.mean(ok_aff | ok_imp) >= 0.5)
-                current["labels"] = [type_label(float(a_[i]), float(b_[i]), float(cq[i])) for i in ch]
-                current["signature"] = np.c_[a_[ch], b_[ch], np.log(np.maximum(cq[ch], 1e-6))]
-                current["affine_frac"] = float(np.mean(affine[ch]))
-                current["theta"] = np.c_[a_[ch], b_[ch]]
-                current["cov"] = cov[ch].copy()
+            for ep in open_eps:
+                if ep["verified"] is None and t - ep["start"] == cfg.verify_after:
+                    ch = np.array(sorted(ep["channels"]))
+                    corr_res = (zc[ch] - pred[ch]) / sd[ch]
+                    ok_aff = affine[ch] & (np.abs(corr_res) < 3.0) & (cq[ch] <= obs.tau)
+                    ok_imp = imp[ch] & evidence[ch]  # imputation is consistent while the fault evidence persists
+                    ep["verified"] = bool(np.mean(ok_aff | ok_imp) >= 0.5)
+                    ep["labels"] = [type_label(float(a_[i]), float(b_[i]), float(cq[i])) for i in ch]
+                    ep["signature"] = np.c_[a_[ch], b_[ch], np.log(np.maximum(cq[ch], 1e-6))]
+                    ep["affine_frac"] = float(np.mean(affine[ch]))
+                    ep["theta"] = np.c_[a_[ch], b_[ch]]
+                    ep["cov"] = cov[ch].copy()
             if released.any():
                 active &= ~released
                 theta[released] = [1.0, 0.0]
                 cov[released] = np.eye(2) * 10.0
-            if current is not None and not active.any() and t - current["start"] > cfg.verify_after:
-                current["end"] = t
-                events.append(current)
-                if current.get("signature") is not None:
-                    ch = np.array(sorted(current["channels"]))
-                    store.append(
-                        Episode(
-                            ch,
-                            current["signature"],
-                            current["theta"],
-                            current["cov"],
-                            bool(current["verified"]),
-                            current["labels"],
+            still = []
+            for ep in open_eps:
+                ch = np.array(sorted(ep["channels"]))
+                if not active[ch].any() and t - ep["start"] > cfg.verify_after:
+                    ep["end"] = t
+                    events.append(ep)
+                    if ep.get("signature") is not None:
+                        store.append(
+                            Episode(ch, ep["signature"], ep["theta"], ep["cov"], bool(ep["verified"]), ep["labels"])
                         )
-                    )
-                current = None
+                else:
+                    still.append(ep)
+            open_eps = still
             s_corr = mean + std * zc
             flags[t] = active  # type: ignore[index]
         else:
@@ -458,10 +457,12 @@ def run_stream(
             h = hist[max(0, t + 1 - 1500) : t + 1]
             mean = 0.5 * mean + 0.5 * h.mean(0)
             std = np.maximum(0.5 * std + 0.5 * np.maximum(h.std(0), 1e-3), 1e-3)
-    if current is not None:
-        current["end"] = n
-        events.append(current)
-    return dict(pred=out, flags=flags, events=events, memory=store)
+        if tim is not None:
+            tim[t] = time.perf_counter() - t_start
+    for ep in open_eps:
+        ep["end"] = n
+        events.append(ep)
+    return dict(pred=out, flags=flags, events=events, memory=store, bin_seconds=tim)
 
 
 def retrieve_episode(

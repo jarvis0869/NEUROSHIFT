@@ -150,3 +150,22 @@ def test_firewall_rejects_before_access(monkeypatch):
     for ids, stage in ((["S6"], "dev"), (["S2"], "source"), (["S0"], "dev"), (["S12"], "source")):
         with pytest.raises(PermissionError):
             g.read(ids, stage, [])
+
+
+def test_episodes_close_independently_amendment1():
+    """A persistent fault on one channel set must not keep a transient episode on another set open."""
+    rng = np.random.default_rng(4)
+    c, n = 40, 4000
+    lat = rng.normal(size=(n, 3))
+    lam = rng.normal(size=(c, 3)) * 0.8
+    z = lat @ lam.T + rng.normal(size=(n, c)) * 0.5
+    obs = bcm.Observer(
+        lam, np.full(c, 0.25), np.zeros(c), tau=6.0, scale=np.ones(c), tau_mean=6.0, m1_sd=np.full(c, 0.1)
+    )
+    z[1000:, :3] += 4.0  # persistent offset on channels 0-2
+    z[2000:2300, 10:13] += rng.normal(0, 6, (300, 3))  # transient noise on channels 10-12
+    w, b = np.zeros((4 * c, 7)), np.zeros(7)
+    r = bcm.run_stream(z, w, b, np.zeros(c), np.ones(c), obs, bcm.NConfig())
+    eps = [e for e in r["events"] if set(e["channels"]) & {10, 11, 12}]
+    assert eps and eps[0]["end"] < n  # closed although channels 0-2 stay flagged
+    assert eps[0]["verified"] is not None

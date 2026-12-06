@@ -293,3 +293,13 @@ The run is `results/v2/gate2c/20261206T223554Z_dev`; it used 389 CPU s. The repo
 - An episode-bookkeeping defect left verification and memory unexercised.
 
 **Next steps.** Not rerun under the one-shot rule; amendments are proposed for owner review.
+
+## 2026-12-06 Gate 2C amendment 1 (owner-approved): class N episode bookkeeping fix, committed before the rerun
+
+**Defect.** An episode closed only when no channel anywhere was flagged.
+
+**Fix.** Each episode closes when its own channels are released. Overlapping episodes are tracked independently. A new test covers this.
+
+**Unchanged.** Detector thresholds, observer, frozen source artifacts and fault schedule are all unchanged. Per-bin wall-time instrumentation was added (`timing=True`); it does not affect outputs.
+
+**Rerun scope.** Rerun only the class N development experiment (stage `devN2`, one attempt) on S2–S5. The original run `results/v2/gate2c/20261206T223554Z_dev` is preserved unchanged.

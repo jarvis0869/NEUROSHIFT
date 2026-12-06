@@ -36,7 +36,7 @@ REPO = Path(__file__).resolve().parents[3]
 CFG = REPO / "configs/v2/gate2c.json"
 MANIFEST = REPO / "configs/v2/gate2c_data_manifest.json"
 RESULTS = REPO / "results/v2/gate2c"
-STAGES = {"source": ("S0", "S1"), "dev": ("S2", "S3", "S4", "S5")}
+STAGES = {"source": ("S0", "S1"), "dev": ("S2", "S3", "S4", "S5"), "devN2": ("S2", "S3", "S4", "S5")}
 SCORE_FROM = 3000
 
 
@@ -700,11 +700,77 @@ def summarise_N(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def stage_devN2(out: Path, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Amendment 1: rerun only the channel-fault experiment with per-episode bookkeeping; same frozen observer."""
+    if [p for p in RESULTS.glob("*_devN2") if p != out]:
+        raise PermissionError("class N amendment-1 rerun already attempted; stop for review")
+    with open(verify_freeze(cfg) / "frozen.pkl", "rb") as fh:
+        fz = pickle.load(fh)
+    log: list[dict[str, Any]] = []
+    ss = read(list(STAGES["devN2"]), "devN2", log)
+    sessions = {}
+    for s in ss:
+        t = neural_trace(s.stream.spikes, fz["final"])
+        sessions[s.session_id] = dict(
+            s=s,
+            u=t["u"],
+            cell=cells_of(t["pm"], fz["cell_edges"]),
+            sm=smooth(s.stream.spikes, FC),
+            edges=edges_of(s.session_id),
+        )
+    res_n = experiment_N(sessions, fz, cfg)
+    dump(out / "N_rows.json", res_n)
+    lat = latency(sessions["S2"], fz, cfg)
+    dump(out / "latency.json", lat)
+    dump(out / "read_log.json", log)
+    return dict(N=res_n["summary"], latency=lat)
+
+
+def latency(v: dict[str, Any], fz: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Per-bin wall time of the full causal loop (U only vs U + class N observer), and class B decision cost."""
+    final, nc = fz["final"], bcm.NConfig(k=cfg["N"]["k"], half_life=cfg["N"]["half_life"])
+    out: dict[str, Any] = {}
+    for name, obs in (("U_only", None), ("U_plus_classN", fz["observer"])):
+        tim = bcm.run_stream(v["sm"], final["w"], final["bias"], final["mean"], final["std"], obs, nc, timing=True)[
+            "bin_seconds"
+        ]
+        out[name] = dict(
+            median_us=float(np.median(tim) * 1e6),
+            p99_us=float(np.quantile(tim, 0.99) * 1e6),
+            max_us=float(tim.max() * 1e6),
+            bins=len(tim),
+        )
+    t0 = time.perf_counter()
+    r = bcm.session_B(
+        v["u"],
+        v["cell"],
+        v["edges"],
+        v["s"].labels.kinematics,
+        v["s"].labels.eval_mask,
+        fz["minv"],
+        fz["m0"],
+        fz["v0"],
+        fz["sigma2"],
+        bcm.BConfig(forget=fz["forget"]),
+        "periodic",
+        np.random.default_rng(0),
+    )
+    out["classB_session_replay"] = dict(
+        total_s=time.perf_counter() - t0,
+        per_bin_us=(time.perf_counter() - t0) / len(v["u"]) * 1e6,
+        anchors=len(r["anchors"]),
+        note="event-driven replay including the feedback simulator; deployed per-bin work is one gain lookup and a 7-vector scale",
+    )
+    out["classN_overhead_median_us"] = out["U_plus_classN"]["median_us"] - out["U_only"]["median_us"]
+    out["budget_note"] = "bin period 20 ms = 20000 us; Python single thread on the cloud workspace CPU"
+    return out
+
+
 # --------------------------------------------------------------------------------- entry
 def main() -> None:
     stage = sys.argv[1]
-    if stage not in ("source", "dev"):
-        raise SystemExit("usage: gate2c source|dev")
+    if stage not in ("source", "dev", "devN2"):
+        raise SystemExit("usage: gate2c source|dev|devN2")
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         if os.environ.get(var) != "1":
             raise SystemExit(f"set {var}=1")
@@ -729,7 +795,7 @@ def main() -> None:
     status: dict[str, Any] = dict(stage=stage, started_utc=datetime.now(UTC).isoformat())
     t0, w0 = cpu(), time.monotonic()
     try:
-        res = stage_source(out, cfg) if stage == "source" else stage_dev(out, cfg)
+        res = {"source": stage_source, "dev": stage_dev, "devN2": stage_devN2}[stage](out, cfg)
         status.update(status="completed", summary="see *_summary/*_rows.json" if stage == "dev" else res)
     except BaseException as exc:
         status.update(status="failed", error=repr(exc), traceback=traceback.format_exc())
