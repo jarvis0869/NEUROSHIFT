@@ -1,0 +1,35 @@
+{
+ "name": "gate2c_amendment2",
+ "protocol": "docs/V2_GATE2C_AMENDMENT2.md",
+ "approval": "Owner approval 2026-12-06 of amendment directions 2-8; protocol committed before runs.",
+ "evidence_class": "development only (H1 S2-S5 third use)",
+ "base_freeze": "configs/v2/gate2c.json:source_freeze (final decoder, cells, minv, key radius, forgetting)",
+ "B": {
+  "block_lengths": [
+   1,
+   5,
+   25,
+   50
+  ],
+  "primary_block": 25,
+  "c_grid": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "min_prior_sd": 0.1,
+  "min_verify": 3,
+  "memory_half_life_sessions": 2.0,
+  "memory_discount": 0.25,
+  "reversible": true,
+  "feedback": "fixed 5 s schedule only"
+ },
+ "budget": {
+  "cpu_seconds": 2400
+ },
+ "source2_freeze": null
+}

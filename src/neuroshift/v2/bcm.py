@@ -47,6 +47,7 @@ class Evidence:
     num: np.ndarray
     harmful: np.ndarray
     key: np.ndarray | None = None
+    stats: np.ndarray | None = None  # amendment 2: per-cell (n, sum d, sum d^2) of shadow benefits
 
     @staticmethod
     def empty(n: int) -> Evidence:
@@ -62,6 +63,8 @@ class BState:
     stats: np.ndarray  # per cell: n, sum d, sum d^2 of shadow pre-update benefits
     status: np.ndarray  # 0 unverified, 1 verified, -1 harmful
     log: list[dict[str, Any]] = field(default_factory=list)
+    prior_stats: np.ndarray | None = None  # amendment 2: remembered benefit pseudo-observations
+    reversible: bool = False
 
     def deployed_gain(self) -> np.ndarray:
         g = np.clip(self.m, 0.0, 2.0)
@@ -98,6 +101,8 @@ def verify(st: BState, c: int, d: float, cfg: BConfig) -> None:
     """Prequential test of the pre-update posterior mean on a newly arrived anchor (before it updates anything)."""
     s = st.stats[c]
     s += [1, d, d * d]
+    if st.reversible and st.prior_stats is not None:
+        s = s + st.prior_stats[c]  # pooled remembered + new evidence; status recomputed every arrival
     n = s[0]
     if n < cfg.min_verify:
         return
@@ -105,7 +110,9 @@ def verify(st: BState, c: int, d: float, cfg: BConfig) -> None:
     sd = np.sqrt(max(s[2] / n - mean**2, 1e-12) * n / (n - 1))
     lo, hi = mean - cfg.z90 * sd / np.sqrt(n), mean + cfg.z90 * sd / np.sqrt(n)
     st.status[c] = 1 if lo > 0 else (-1 if hi < 0 else 0)
-    if st.status[c] == -1:
+    if st.reversible:
+        st.ev.harmful[c] = st.status[c] == -1  # reversible: the record follows the current evidence
+    elif st.status[c] == -1:
         st.ev.harmful[c] = True
 
 
@@ -125,6 +132,9 @@ def session_B(
     retrieve: Any = None,
     random_slots: np.ndarray | None = None,
     learn: bool = True,
+    block: int = 1,
+    c_inflate: float = 1.0,
+    reversible: bool = False,
 ) -> dict[str, Any]:
     """Event-driven replay of one session.
 
@@ -134,11 +144,14 @@ def session_B(
     """
     n = len(u)
     st = prior_state(m0, v0)
+    st.reversible = reversible
+    st.prior_stats = np.zeros((cfg.n_cells, 3))
     pred = np.empty_like(u)
     gains_at = np.empty(n)
     slots = [t for t in range(cfg.query_every - 1, n, cfg.query_every)]
     queries, skipped, last = [], 0, 0
     trajectory: list[tuple[int, np.ndarray]] = [(0, st.m.copy())]
+    queries_arrived: list[int] = []
     rset = set(random_slots.tolist()) if random_slots is not None else set()
     sset = set(slots)
     dlog: list[dict[str, Any]] = []
@@ -152,41 +165,46 @@ def session_B(
             pred[last:upto] = gains_at[last:upto, None] * u[last:upto]
             last = upto
 
-    arrivals: dict[int, list[int]] = {}
+    arrivals: dict[int, list[np.ndarray]] = {}
     for t in range(n):
         if t in arrivals:
             fill(t + 1)  # bins up to and including t were decided before this payload existed
-            for i in arrivals.pop(t):
-                c = int(cell[i])
-                x = float(u[i] @ (minv * u[i]))
-                z = float(u[i] @ (minv * payload[i]))
-                # Prequential: shadow benefit of the *pre-update* posterior mean, and deployed benefit at bin i.
-                g_pre = float(np.clip(st.m[c], 0, 2))
-                d_shadow = float(
-                    np.sum(minv * (payload[i] - u[i]) ** 2) - np.sum(minv * (payload[i] - g_pre * u[i]) ** 2)
-                )
-                d_dep = float(np.sum(minv * (payload[i] - u[i]) ** 2) - np.sum(minv * (payload[i] - pred[i]) ** 2))
-                mean, var = st.m[c] * x, st.v[c] * x * x + sigma2[c] * x
-                dlog.append(
-                    dict(
-                        t=t,
-                        anchor=i,
-                        cell=c,
-                        d_shadow=d_shadow,
-                        d_deployed=d_dep,
-                        covered=bool(abs(z - mean) <= 1.645 * np.sqrt(var)),
-                        m_before=st.m[c],
-                        v_before=st.v[c],
+            for blk in arrivals.pop(t):
+                for c in np.unique(cell[blk]):
+                    bb = blk[cell[blk] == c]
+                    c = int(c)
+                    x = float(np.sum(u[bb] * minv * u[bb]))
+                    z = float(np.sum(u[bb] * minv * payload[bb]))
+                    lu = np.sum(minv * (payload[bb] - u[bb]) ** 2, axis=1)
+                    # Prequential: pre-update posterior mean (shadow) and the deployed predictions (already issued).
+                    g_pre = float(np.clip(st.m[c], 0, 2))
+                    d_shadow = float(np.mean(lu - np.sum(minv * (payload[bb] - g_pre * u[bb]) ** 2, axis=1)))
+                    d_dep = float(np.mean(lu - np.sum(minv * (payload[bb] - pred[bb]) ** 2, axis=1)))
+                    s2 = c_inflate * sigma2[c]
+                    mean, var = st.m[c] * x, st.v[c] * x * x + s2 * x
+                    dlog.append(
+                        dict(
+                            t=t,
+                            anchor=int(bb[-1]),
+                            bins=len(bb),
+                            cell=c,
+                            d_shadow=d_shadow,
+                            d_deployed=d_dep,
+                            covered=bool(abs(z - mean) <= 1.645 * np.sqrt(var)),
+                            m_before=st.m[c],
+                            v_before=st.v[c],
+                        )
                     )
-                )
-                if learn:
-                    verify(st, c, d_shadow, cfg)
-                    update(st, c, x, z, sigma2[c], cfg.forget)
-                    trajectory.append((len(dlog), st.m.copy()))
+                    if learn:
+                        verify(st, c, d_shadow, cfg)
+                        update(st, c, x, z, s2, cfg.forget)
+                    dlog[-1]["status_after"] = int(st.status[c])
+                queries_arrived.append(t)
+                trajectory.append((len(queries_arrived), st.m.copy()))
         if retrieve is not None and t == cfg.retrieve_at:
             fill(t + 1)
             retrieve(st, t)
-            trajectory.append((len(dlog), st.m.copy()))
+            trajectory.append((len(queries_arrived), st.m.copy()))
         if t in sset or t in rset:
             ask = {"periodic": t in sset, "none": False, "uncertainty": False, "random": t in rset}[rule]
             win = slice(t - 49, t + 1)
@@ -199,9 +217,17 @@ def session_B(
                 if len(ok) == 0 or arr >= n or part[arr] != part[t]:
                     skipped += 1
                 else:
-                    i = int(rng.choice(ok))
-                    arrivals.setdefault(arr, []).append(i)
-                    queries.append(t)
+                    if block <= 1:
+                        blk = np.array([int(rng.choice(ok))])
+                    else:
+                        start = t - 49 + int(rng.integers(0, 50 - block + 1)) if block < 50 else t - 49
+                        blk = np.arange(start, start + block)
+                        blk = blk[valid[blk]]
+                    if len(blk) == 0:
+                        skipped += 1
+                    else:
+                        arrivals.setdefault(arr, []).append(blk)
+                        queries.append(t)
     fill(n)
     return dict(
         pred=pred,
@@ -249,6 +275,52 @@ def pooled_memory(
             if wi >= cfg.harmful_w:
                 suspend |= e.harmful
     return np.asarray(prec), np.asarray(num), suspend, rec | dict(abstained=False, suspended=suspend.tolist())
+
+
+def pooled_memory_a2(
+    store: list[Evidence],
+    key: np.ndarray,
+    h: float,
+    cfg: BConfig,
+    mode: str,
+    rng: np.random.Generator,
+    half_life: float,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
+    """Amendment 2: similarity x discount x age decay; returns gain evidence and benefit pseudo-observations.
+
+    mode: selective | carry_all (weight 1, no decay) | random (selective with permuted cell mapping).
+    """
+    n = cfg.n_cells
+    zero = (np.zeros(n), np.zeros(n), np.zeros((n, 3)))
+    if not store:
+        return (*zero, dict(abstained=True, reason="empty"))
+    d = np.array([np.linalg.norm(key - e.key) for e in store])
+    age = np.arange(len(store), 0, -1)
+    if mode == "carry_all":
+        w = np.ones(len(store))
+    else:
+        w = np.exp(-(d**2) / (2 * h * h)) * (0.5 ** (age / half_life) if np.isfinite(half_life) else 1.0)
+    rec: dict[str, Any] = dict(distances=d.tolist(), weights=w.tolist())
+    if mode != "carry_all" and np.exp(-(d**2) / (2 * h * h)).max() < cfg.abstain_w:
+        return (*zero, rec | dict(abstained=True, reason="no similar session"))
+    k = cfg.discount
+    prec = np.sum([wi * k * e.prec for wi, e in zip(w, store, strict=True)], axis=0)
+    num = np.sum([wi * k * e.num for wi, e in zip(w, store, strict=True)], axis=0)
+    stats = np.sum(
+        [wi * k * (e.stats if e.stats is not None else np.zeros((n, 3))) for wi, e in zip(w, store, strict=True)],
+        axis=0,
+    )
+    if mode == "random":
+        perm = rng.permutation(n)
+        prec, num, stats = prec[perm], num[perm], stats[perm]
+    return prec, num, stats, rec | dict(abstained=False)
+
+
+def apply_memory_a2(
+    st: BState, m0: np.ndarray, v0: np.ndarray, prec: np.ndarray, num: np.ndarray, stats: np.ndarray
+) -> None:
+    apply_memory(st, m0, v0, prec, num, np.zeros(len(m0), bool))
+    st.prior_stats = stats.copy()
 
 
 # ----------------------------------------------------------------------------------------- class N

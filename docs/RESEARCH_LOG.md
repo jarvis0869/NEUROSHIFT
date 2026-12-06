@@ -320,3 +320,15 @@ The run is `results/v2/gate2c/20261206T223554Z_dev`; it used 389 CPU s. The repo
 ## 2026-12-06 Gate 2C amendment 2 protocol committed (before any amendment-2 learning run)
 
 `docs/V2_GATE2C_AMENDMENT2.md`: deployed-recipe out-of-fold prior, reversible and decaying harm memory, aggregated block feedback, one-factor uncertainty calibration, fixed-schedule feedback only, a decision decomposition and development criteria D1–D8.
+
+## 2026-12-06 Gate 2C amendment 2 implementation freeze (before any amendment-2 run)
+
+**Library.** `bcm.session_B` gains block feedback (L bins per query), a variance-inflation factor c_L, reversible pooled harm evidence, and a per-anchor status log. `pooled_memory_a2` adds similarity × discount × age decay and returns benefit pseudo-observations; `apply_memory_a2` applies them.
+
+**Driver.** `benchmarks/neurobench/v2/gate2c_a2.py` has two stages:
+- `source2`: S0/S1 only; out-of-fold prior and c_L calibration;
+- `dev2B`: S2–S5, one attempt; arms, scenarios, the decision decomposition and criteria D1–D8.
+
+**Configuration.** `configs/v2/gate2c_a2.json`.
+
+**Tests.** Two new tests cover reversibility and decay, and block aggregation. A slow synthetic smoke passed. The full suite passes with RuntimeWarnings as errors.

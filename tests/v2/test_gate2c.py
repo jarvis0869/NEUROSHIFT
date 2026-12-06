@@ -169,3 +169,60 @@ def test_episodes_close_independently_amendment1():
     eps = [e for e in r["events"] if set(e["channels"]) & {10, 11, 12}]
     assert eps and eps[0]["end"] < n  # closed although channels 0-2 stay flagged
     assert eps[0]["verified"] is not None
+
+
+def test_amendment2_harm_memory_is_reversible_and_decays():
+    cfg = bcm.BConfig()
+    st = bcm.prior_state(np.ones(5), np.full(5, 0.01))
+    st.reversible = True
+    st.prior_stats = np.zeros((5, 3))
+    st.prior_stats[2] = [10, -5.0, 10 * 0.5**2 + 2.5]  # remembered: harmful in cell 2
+    bcm.verify(st, 2, -0.5, cfg)
+    assert st.status[2] == -1 and st.deployed_gain()[2] == 1.0
+    for _ in range(60):  # reliable new evidence that the correction now helps
+        bcm.verify(st, 2, 0.6, cfg)
+    assert st.status[2] == 1 and not st.ev.harmful[2]  # eligible again
+    store = [bcm.Evidence(np.ones(5), np.ones(5), np.zeros(5, bool), np.zeros(3), np.ones((5, 3))) for _ in range(3)]
+    _, _, stats, rec = bcm.pooled_memory_a2(store, np.zeros(3), 1.0, cfg, "selective", np.random.default_rng(0), 2.0)
+    assert rec["weights"][0] < rec["weights"][1] < rec["weights"][2]  # older sessions decay
+    _, _, _, rec2 = bcm.pooled_memory_a2(store, np.full(3, 50.0), 1.0, cfg, "selective", np.random.default_rng(0), 2.0)
+    assert rec2["abstained"]
+
+
+def test_amendment2_block_feedback_aggregates_bins():
+    u, cell, y, valid, minv = _b_inputs()
+    cell[:] = 0
+    edges = np.array([0, len(u)])
+    r1 = bcm.session_B(
+        u,
+        cell,
+        edges,
+        y,
+        valid,
+        minv,
+        np.ones(5),
+        np.full(5, 0.09),
+        np.full(5, 0.09),
+        bcm.BConfig(),
+        "periodic",
+        np.random.default_rng(0),
+        block=1,
+    )
+    r25 = bcm.session_B(
+        u,
+        cell,
+        edges,
+        y,
+        valid,
+        minv,
+        np.ones(5),
+        np.full(5, 0.09),
+        np.full(5, 0.09),
+        bcm.BConfig(),
+        "periodic",
+        np.random.default_rng(0),
+        block=25,
+    )
+    assert all(a["bins"] == 25 for a in r25["anchors"]) and all(a["bins"] == 1 for a in r1["anchors"])
+    assert r25["state"].v[0] < r1["state"].v[0]  # more information per query
+    assert abs(r25["state"].m[0] - 1.3) < abs(r1["state"].m[0] - 1.3) + 0.02
