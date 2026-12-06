@@ -259,3 +259,19 @@ Each owner-listed study was checked against its original source (review §7). Th
 
   Reason: the original variance-only statistic produced a threshold of 30 to 126, or a degenerate threshold of 1, on synthetic data. After these fixes the synthetic observer detected noise bursts (12/12) but not sustained dropout, gain or offset. Iteration stopped there to avoid fitting the detector to synthetic data.
 - **Tests:** 175 passed and 1 skipped (the slow smoke, which passed separately), with RuntimeWarnings as errors; lint and type checks are clean.
+
+## 2026-12-06 Gate 2C source freeze (S0/S1), committed before any S2–S5 Gate 2C read
+
+The run is `results/v2/gate2c/20261206T223504Z_source` (28 CPU s).
+
+**Class B:**
+- Cell edges come from the inferred movement probability.
+- The fold-honest prior gains are 0.96, 2.28, 2.83, 2.66 and 2.20, with prior SD 0.14–0.53. These come from single-session decoders, which are more strongly shrunk than the S0∪S1 decoder, so they probably overstate the gain the final decoder needs. That is recorded as a limitation, not changed.
+- Forgetting 0.001 was selected; the session-key radius h is 9.28.
+
+**Class N:**
+- The variance threshold is 19.75 and the mean threshold 8.0.
+- The median factor-analysis noise variance is **0.993**: the 10-factor model explains almost none of a channel's U-normalised variance. That weakens the redundancy assumption the observer needs.
+- Only one cross-type signature distance was available, so the retrieval radius h_N is 61.7, which in practice means no gating.
+
+All of these were fixed before development data were read.

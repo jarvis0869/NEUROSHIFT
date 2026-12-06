@@ -105,5 +105,8 @@
   "dev_cpu_seconds": 3600,
   "bytes": 300000000
  },
- "source_freeze": null
+ "source_freeze": {
+  "path": "results/v2/gate2c/20261206T223504Z_source",
+  "freeze_sha256": "0f1b7ff8003a83f7ef5bd58423da2f51893191d7193720933af539f9577b7026"
+ }
 }
