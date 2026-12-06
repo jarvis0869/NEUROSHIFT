@@ -214,3 +214,17 @@ These numbers point to A0 failing, but they do not decide the gate. The gate is 
   - confirmatory data on untouched sessions (FALCON M1/H2 or MINDFUL);
   - same-window identifying signals for verification.
 - **Not pushed.** A push from the linked Mac was blocked by a permission check. The freeze commits `66131af` and `c6ebef1` predate the target read locally.
+
+## 2026-12-06 Gate 2C redesign proposed (no experiments)
+
+The owner kept the research question and asked for simpler algorithms that learn from previous mistakes. `docs/V2_GATE2C_REVIEW.md` reviews the evidence, the mathematics and the literature; `docs/V2_GATE2C_PROTOCOL.md` pre-registers the proposed experiments.
+
+**Main reformulation.** Gate 2B forecast the per-window utility term A_{k+1}, which does not persist from one window to the next. The new design instead estimates the stable movement-conditioned mean gain g*(c) by pooling feedback, and applies its posterior mean as a continuous correction.
+
+**Error classes.** Errors are split into two classes:
+- **Class N (neural-observation faults):** identifiable without labels through channel redundancy, and verifiable through innovations.
+- **Class B (output space):** needs feedback; verified prequentially.
+
+**Memory.** Memory is a similarity-gated, verified Bayesian prior that abstains when nothing similar is stored. It has explicit negative controls (CarryAll, RandomMem).
+
+**Status.** Nothing has been run or downloaded. The protocol, the H1 development work and the LINK and MINDFUL acquisitions all await approval.
