@@ -1,0 +1,1588 @@
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2.py:94:22
+   |
+92 |         with np.load(OLD/(date+".npz"),allow_pickle=False) as f:
+93 |             trials=f["trials"]
+94 |         n=len(trials);q=min(n//5,20);nf=int(row["future_count"])
+   |                      ^
+95 |         # Exact array-shape bound, including a worst-case target change every paid bin.
+96 |         trial_bytes=n*(16*2*8+16*8+8+2*8+2*8+2*8+8)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2.py:94:37
+   |
+92 |         with np.load(OLD/(date+".npz"),allow_pickle=False) as f:
+93 |             trials=f["trials"]
+94 |         n=len(trials);q=min(n//5,20);nf=int(row["future_count"])
+   |                                     ^
+95 |         # Exact array-shape bound, including a worst-case target change every paid bin.
+96 |         trial_bytes=n*(16*2*8+16*8+8+2*8+2*8+2*8+8)
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:104:27
+    |
+102 |         shape_bytes+=(q+1)*(193+3+3+5)*2*8
+103 |         # ZIP/NPY headers, small JSON and read/event ledgers are covered by the20 MB margin.
+104 |         total+=shape_bytes;details.append(dict(date=date,array_byte_bound=shape_bytes,queries=q,future_bins=nf))
+    |                           ^
+105 |     if total>cfg["budget"]["allocations_bytes"]["retained"]:
+106 |         raise OSError("preflight retention plan exceeds frozen700 MB; do not start")
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:114:39
+    |
+112 | def reproduce(date: str, rows: list[dict], arrays: dict) -> dict:
+113 |     old={r["arm"]:r for r in json.loads((OLD/"rows.json").read_text()) if r["date"]==date}
+114 |     current={r["arm"]:r for r in rows};maximum=0.;checks=0
+    |                                       ^
+115 |     for new,prior in [("F10","P07"),("A10","P03"),("L10","P02"),("U00","P08")]:
+116 |         for field in ["prequential_r2","future_r2","prequential_angle","future_angle","count","future_count"]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:114:50
+    |
+112 | def reproduce(date: str, rows: list[dict], arrays: dict) -> dict:
+113 |     old={r["arm"]:r for r in json.loads((OLD/"rows.json").read_text()) if r["date"]==date}
+114 |     current={r["arm"]:r for r in rows};maximum=0.;checks=0
+    |                                                  ^
+115 |     for new,prior in [("F10","P07"),("A10","P03"),("L10","P02"),("U00","P08")]:
+116 |         for field in ["prequential_r2","future_r2","prequential_angle","future_angle","count","future_count"]:
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:119:30
+    |
+117 |             a,b=current[new][field],old[prior][field]
+118 |             if a is None or b is None:
+119 |                 if a is not b:raise AssertionError("reproduction missing-score mismatch")
+    |                              ^
+120 |             else:
+121 |                 maximum=max(maximum,abs(a-b))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:122:33
+    |
+120 |             else:
+121 |                 maximum=max(maximum,abs(a-b))
+122 |                 if abs(a-b)>1e-8:raise AssertionError(f"A1 reproduction failed {date}/{new}/{field}")
+    |                                 ^
+123 |             checks+=1
+124 |         for field in ["sum_y","sum_yy","future_sum_y","future_sum_yy"]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:125:95
+    |
+123 |             checks+=1
+124 |         for field in ["sum_y","sum_yy","future_sum_y","future_sum_yy"]:
+125 |             np.testing.assert_allclose(current[new][field],old[prior][field],rtol=0,atol=1e-8);checks+=1
+    |                                                                                               ^
+126 |     with np.load(OLD/(date+".npz"),allow_pickle=False) as f:
+127 |         for family,arm in [("full","P07"),("affine","P03"),("legacy","P02"),("quadratic","P04")]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:128:41
+    |
+126 |     with np.load(OLD/(date+".npz"),allow_pickle=False) as f:
+127 |         for family,arm in [("full","P07"),("affine","P03"),("legacy","P02"),("quadratic","P04")]:
+128 |             expected=f[arm+"_snapshots"];actual=arrays[family+"_snapshots"][:len(expected)]
+    |                                         ^
+129 |             np.testing.assert_allclose(actual,expected,rtol=0,atol=1e-8)
+130 |             maximum=max(maximum,float(np.max(np.abs(actual-expected))));checks+=len(expected)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:130:72
+    |
+128 |             expected=f[arm+"_snapshots"];actual=arrays[family+"_snapshots"][:len(expected)]
+129 |             np.testing.assert_allclose(actual,expected,rtol=0,atol=1e-8)
+130 |             maximum=max(maximum,float(np.max(np.abs(actual-expected))));checks+=len(expected)
+    |                                                                        ^
+131 |         np.testing.assert_array_equal(arrays["trials"],f["trials"])
+132 |         np.testing.assert_array_equal(arrays["target_trial_counts"],f["target_trial_counts"])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:138:27
+    |
+136 | def latency(n, frozen: dict) -> dict:
+137 |     model=StreamingFull(frozen,frozen["full_source"])
+138 |     if len(n.counts)<11000:raise ValueError("latency source too short")
+    |                           ^
+139 |     samples=[]
+140 |     for i in range(11000):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:141:33
+    |
+139 |     samples=[]
+140 |     for i in range(11000):
+141 |         t=time.perf_counter_ns();model.predict(n.counts[i],int(n.blocks[i]));elapsed=(time.perf_counter_ns()-t)/1e6
+    |                                 ^
+142 |         if i>=1000:samples.append(elapsed)
+143 |     result=dict(source_bins=10000,warmup_bins=1000,p50_ms=float(np.quantile(samples,.5)),
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:141:77
+    |
+139 |     samples=[]
+140 |     for i in range(11000):
+141 |         t=time.perf_counter_ns();model.predict(n.counts[i],int(n.blocks[i]));elapsed=(time.perf_counter_ns()-t)/1e6
+    |                                                                             ^
+142 |         if i>=1000:samples.append(elapsed)
+143 |     result=dict(source_bins=10000,warmup_bins=1000,p50_ms=float(np.quantile(samples,.5)),
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:142:19
+    |
+140 |     for i in range(11000):
+141 |         t=time.perf_counter_ns();model.predict(n.counts[i],int(n.blocks[i]));elapsed=(time.perf_counter_ns()-t)/1e6
+142 |         if i>=1000:samples.append(elapsed)
+    |                   ^
+143 |     result=dict(source_bins=10000,warmup_bins=1000,p50_ms=float(np.quantile(samples,.5)),
+144 |                 p95_ms=float(np.quantile(samples,.95)),p99_ms=float(np.quantile(samples,.99)),
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:147:27
+    |
+145 |                 include="192-channel causal preprocessing and folded initial full-neural map",
+146 |                 exclude=["I/O","feedback updates","hardware scheduling"],source_labels_used=False)
+147 |     if result["p95_ms"]>=1:raise RuntimeError("registered source inference p95 failed")
+    |                           ^
+148 |     return result
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:154:53
+    |
+152 |     n,labels=load_role(root,manifest,cfg,"latency",cfg["data"]["source_latency_only_date"],reads)
+153 |     del labels
+154 |     write_json(out/"latency.json",latency(n,frozen));del n
+    |                                                     ^
+155 |     all_rows=[];empty=[];reproductions=[]
+156 |     archived=json.loads((OLD/"rows.json").read_text())
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:155:16
+    |
+153 |     del labels
+154 |     write_json(out/"latency.json",latency(n,frozen));del n
+155 |     all_rows=[];empty=[];reproductions=[]
+    |                ^
+156 |     archived=json.loads((OLD/"rows.json").read_text())
+157 |     for date in cfg["data"]["assessment_dates"]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:155:25
+    |
+153 |     del labels
+154 |     write_json(out/"latency.json",latency(n,frozen));del n
+155 |     all_rows=[];empty=[];reproductions=[]
+    |                         ^
+156 |     archived=json.loads((OLD/"rows.json").read_text())
+157 |     for date in cfg["data"]["assessment_dates"]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:179:45
+    |
+177 |             all_rows.extend(rows)
+178 |             print(date,"scored",len(rows),"future",expected,flush=True)
+179 |         write_json(out/"rows.json",all_rows);write_json(out/"unevaluable.json",empty)
+    |                                             ^
+180 |         write_json(out/"read_log.json",reads);write_json(out/"reproduction.json",reproductions)
+181 |         del c,n,y
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:180:46
+    |
+178 |             print(date,"scored",len(rows),"future",expected,flush=True)
+179 |         write_json(out/"rows.json",all_rows);write_json(out/"unevaluable.json",empty)
+180 |         write_json(out/"read_log.json",reads);write_json(out/"reproduction.json",reproductions)
+    |                                              ^
+181 |         del c,n,y
+182 |         budget.check(1)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:184:50
+    |
+182 |         budget.check(1)
+183 |     actual=[r["date"] for r in all_rows if r["arm"]=="F20" and r["queries"]>=10]
+184 |     if actual != cfg["data"]["whole_panel_dates"]:raise RuntimeError("fixed whole-session panel changed")
+    |                                                  ^
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:191:39
+    |
+189 |     parser.add_argument("--data-root",type=Path,required=True)
+190 |     args=parser.parse_args()
+191 |     cfg=json.loads(CONFIG.read_text());contract=json.loads(CONTRACT.read_text())
+    |                                       ^
+192 |     if contract["approved_scope"]!="one_primary_only" or contract["proposal_commit"]!="7dd2460dd9a360da85a647252121d00541e42e13":
+193 |         raise PermissionError("owner approval mismatch")
+    |
+
+E501 Line too long (129 > 120)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:192:121
+    |
+190 |     args=parser.parse_args()
+191 |     cfg=json.loads(CONFIG.read_text());contract=json.loads(CONTRACT.read_text())
+192 |     if contract["approved_scope"]!="one_primary_only" or contract["proposal_commit"]!="7dd2460dd9a360da85a647252121d00541e42e13":
+    |                                                                                                                         ^^^^^^^^^
+193 |         raise PermissionError("owner approval mismatch")
+194 |     for name,digest in contract["bound_sha256"].items():
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:195:37
+    |
+193 |         raise PermissionError("owner approval mismatch")
+194 |     for name,digest in contract["bound_sha256"].items():
+195 |         if sha256(ROOT/name)!=digest:raise ValueError("execution-bound file changed: "+name)
+    |                                     ^
+196 |     state=git_state(ROOT)
+197 |     if state["dirty"] or not state["commit"]:raise RuntimeError("commit complete implementation/config/test freeze first")
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:197:45
+    |
+195 |         if sha256(ROOT/name)!=digest:raise ValueError("execution-bound file changed: "+name)
+196 |     state=git_state(ROOT)
+197 |     if state["dirty"] or not state["commit"]:raise RuntimeError("commit complete implementation/config/test freeze first")
+    |                                             ^
+198 |     if (BASE/"ATTEMPT.json").exists() or list(BASE.glob("*_primary")):
+199 |         raise RuntimeError("one-attempt guard: no retry")
+    |
+
+E501 Line too long (122 > 120)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:197:121
+    |
+195 |         if sha256(ROOT/name)!=digest:raise ValueError("execution-bound file changed: "+name)
+196 |     state=git_state(ROOT)
+197 |     if state["dirty"] or not state["commit"]:raise RuntimeError("commit complete implementation/config/test freeze first")
+    |                                                                                                                         ^^
+198 |     if (BASE/"ATTEMPT.json").exists() or list(BASE.glob("*_primary")):
+199 |         raise RuntimeError("one-attempt guard: no retry")
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:203:37
+    |
+201 |         raise PermissionError("not the approved existing restoration")
+202 |     preflight=json.loads((ROOT/contract["preflight"]).read_text())
+203 |     if preflight["status"]!="passed":raise PermissionError("storage preflight must pass")
+    |                                     ^
+204 |     manifest=read_manifest(ROOT/cfg["data"]["manifest"])
+205 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as source:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:207:36
+    |
+205 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as source:
+206 |         frozen={k:source[k] for k in source.files}
+207 |     out=new_run_dir(BASE,"primary");claim_attempt(BASE,out,state);budget=Budget();reads=[]
+    |                                    ^
+208 |     write_json(out/"environment.json",dict(git=state,environment=environment(),contract=sha256(CONTRACT),
+209 |                proposal=sha256(CONFIG),frozen_source=cfg["frozen_source"],threads=1,source_fits=0))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:207:66
+    |
+205 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as source:
+206 |         frozen={k:source[k] for k in source.files}
+207 |     out=new_run_dir(BASE,"primary");claim_attempt(BASE,out,state);budget=Budget();reads=[]
+    |                                                                  ^
+208 |     write_json(out/"environment.json",dict(git=state,environment=environment(),contract=sha256(CONTRACT),
+209 |                proposal=sha256(CONFIG),frozen_source=cfg["frozen_source"],threads=1,source_fits=0))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:207:82
+    |
+205 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as source:
+206 |         frozen={k:source[k] for k in source.files}
+207 |     out=new_run_dir(BASE,"primary");claim_attempt(BASE,out,state);budget=Budget();reads=[]
+    |                                                                                  ^
+208 |     write_json(out/"environment.json",dict(git=state,environment=environment(),contract=sha256(CONTRACT),
+209 |                proposal=sha256(CONFIG),frozen_source=cfg["frozen_source"],threads=1,source_fits=0))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:211:41
+    |
+209 |                proposal=sha256(CONFIG),frozen_source=cfg["frozen_source"],threads=1,source_fits=0))
+210 |     try:
+211 |         with threadpool_limits(limits=1):primary(cfg,args.data_root,manifest,frozen,out,budget,reads)
+    |                                         ^
+212 |         write_json(out/"status.json",dict(status="completed",stage="primary",secondary_executed=False,
+213 |                    source_fits=0,protected_recordings_opened=0,owner_review_required=True))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:216:87
+    |
+214 |     except BaseException as exc:
+215 |         write_json(out/"status.json",dict(status="failed",error=str(exc),traceback=traceback.format_exc(),
+216 |                    source_fits=0,secondary_executed=False,owner_review_required=True));raise
+    |                                                                                       ^
+217 |     finally:
+218 |         signal.setitimer(signal.ITIMER_PROF,0)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:219:46
+    |
+217 |     finally:
+218 |         signal.setitimer(signal.ITIMER_PROF,0)
+219 |         write_json(out/"read_log.json",reads);write_json(out/"resources.json",budget.record());print(out,flush=True)
+    |                                              ^
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:219:95
+    |
+217 |     finally:
+218 |         signal.setitimer(signal.ITIMER_PROF,0)
+219 |         write_json(out/"read_log.json",reads);write_json(out/"resources.json",budget.record());print(out,flush=True)
+    |                                                                                               ^
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2.py:222:24
+    |
+222 | if __name__=="__main__":main()
+    |                        ^
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:16:49
+   |
+15 | def matrix(vector: np.ndarray, width: int) -> np.ndarray:
+16 |     a=np.zeros((*vector.shape[:-1],width,width));i,j=np.triu_indices(width)
+   |                                                 ^
+17 |     a[...,i,j]=vector;a[...,j,i]=vector
+18 |     return a
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:17:22
+   |
+15 | def matrix(vector: np.ndarray, width: int) -> np.ndarray:
+16 |     a=np.zeros((*vector.shape[:-1],width,width));i,j=np.triu_indices(width)
+17 |     a[...,i,j]=vector;a[...,j,i]=vector
+   |                      ^
+18 |     return a
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:22:40
+   |
+21 | def score(sse: np.ndarray, sy: np.ndarray, yy: np.ndarray, n: int) -> float | None:
+22 |     if n<2 or np.any(yy-sy**2/n<=1e-10):return None
+   |                                        ^
+23 |     return float(np.mean(1-sse/(yy-sy**2/n)))
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:27:47
+   |
+26 | def independent(path: Path, rows: dict, frozen: dict, diagnostic: dict) -> dict:
+27 |     with np.load(path,allow_pickle=False) as f:a={k:f[k] for k in f.files}
+   |                                               ^
+28 |     identity=np.array([[1.,0.],[0.,1.],[0.,0.]])
+29 |     initial=dict(full=frozen["full_source"],affine=frozen["theta_source"],legacy=identity,
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:34:25
+   |
+32 |     for family,prior in initial.items():
+33 |         source="affine" if family=="legacy" else family
+34 |         width=len(prior);penalty=np.ones(width)
+   |                         ^
+35 |         if family=="full":penalty[:]=10
+36 |         if family=="quadratic":penalty[3:]=10
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:35:26
+   |
+33 |         source="affine" if family=="legacy" else family
+34 |         width=len(prior);penalty=np.ones(width)
+35 |         if family=="full":penalty[:]=10
+   |                          ^
+36 |         if family=="quadratic":penalty[3:]=10
+37 |         precision=np.diag(penalty);eta=penalty[:,None]*prior
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:36:31
+   |
+34 |         width=len(prior);penalty=np.ones(width)
+35 |         if family=="full":penalty[:]=10
+36 |         if family=="quadratic":penalty[3:]=10
+   |                               ^
+37 |         precision=np.diag(penalty);eta=penalty[:,None]*prior
+38 |         grams=matrix(a[source+"_query_xx"],width)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:37:35
+   |
+35 |         if family=="full":penalty[:]=10
+36 |         if family=="quadratic":penalty[3:]=10
+37 |         precision=np.diag(penalty);eta=penalty[:,None]*prior
+   |                                   ^
+38 |         grams=matrix(a[source+"_query_xx"],width)
+39 |         for k,snapshot in enumerate(a[family+"_snapshots"]):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:46:64
+   |
+44 |                     eta+=a[source+"_query_xy"][k-1]/(n*float(frozen["noise"]))
+45 |             expected=np.linalg.solve(precision,eta)
+46 |             difference=float(np.max(np.abs(expected-snapshot)));maxcoef=max(maxcoef,difference)
+   |                                                                ^
+47 |             if difference>1e-8:raise AssertionError("independent update mismatch")
+48 |             checks+=1
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:47:31
+   |
+45 |             expected=np.linalg.solve(precision,eta)
+46 |             difference=float(np.max(np.abs(expected-snapshot)));maxcoef=max(maxcoef,difference)
+47 |             if difference>1e-8:raise AssertionError("independent update mismatch")
+   |                               ^
+48 |             checks+=1
+49 |     for arm in ARMS:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:50:22
+   |
+48 |             checks+=1
+49 |     for arm in ARMS:
+50 |         if arm=="U00":family,cap="full",0
+   |                      ^
+51 |         else:family={"F":"full","A":"affine","L":"legacy","Q":"quadratic"}[arm[0]];cap=int(arm[1:])
+52 |         name="affine" if family=="legacy" else family
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:51:13
+   |
+49 |     for arm in ARMS:
+50 |         if arm=="U00":family,cap="full",0
+51 |         else:family={"F":"full","A":"affine","L":"legacy","Q":"quadratic"}[arm[0]];cap=int(arm[1:])
+   |             ^
+52 |         name="affine" if family=="legacy" else family
+53 |         width=len(initial[family]);grams=matrix(a[name+"_interval_xx"],width)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:51:83
+   |
+49 |     for arm in ARMS:
+50 |         if arm=="U00":family,cap="full",0
+51 |         else:family={"F":"full","A":"affine","L":"legacy","Q":"quadratic"}[arm[0]];cap=int(arm[1:])
+   |                                                                                   ^
+52 |         name="affine" if family=="legacy" else family
+53 |         width=len(initial[family]);grams=matrix(a[name+"_interval_xx"],width)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:53:35
+   |
+51 |         else:family={"F":"full","A":"affine","L":"legacy","Q":"quadratic"}[arm[0]];cap=int(arm[1:])
+52 |         name="affine" if family=="legacy" else family
+53 |         width=len(initial[family]);grams=matrix(a[name+"_interval_xx"],width)
+   |                                   ^
+54 |         ss=np.zeros(2)
+55 |         for i,gram in enumerate(grams):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:58:44
+   |
+56 |             c=np.zeros((193,2)) if arm=="U00" else a[family+"_snapshots"][min(i,cap)]
+57 |             ss+=np.diag(c.T@gram@c)-2*np.sum(c*a[name+"_interval_xy"][i],axis=0)+a[name+"_interval_residual_yy"][i]
+58 |         sy=a[name+"_interval_sum_y"].sum(0);yy=a[name+"_interval_yy"].sum(0);n=int(a[name+"_interval_count"].sum())
+   |                                            ^
+59 |         recovered=score(ss,sy,yy,n);observed=rows[arm]["prequential_r2"]
+60 |         if recovered is None or observed is None:assert recovered is observed
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:58:77
+   |
+56 |             c=np.zeros((193,2)) if arm=="U00" else a[family+"_snapshots"][min(i,cap)]
+57 |             ss+=np.diag(c.T@gram@c)-2*np.sum(c*a[name+"_interval_xy"][i],axis=0)+a[name+"_interval_residual_yy"][i]
+58 |         sy=a[name+"_interval_sum_y"].sum(0);yy=a[name+"_interval_yy"].sum(0);n=int(a[name+"_interval_count"].sum())
+   |                                                                             ^
+59 |         recovered=score(ss,sy,yy,n);observed=rows[arm]["prequential_r2"]
+60 |         if recovered is None or observed is None:assert recovered is observed
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:59:36
+   |
+57 |             ss+=np.diag(c.T@gram@c)-2*np.sum(c*a[name+"_interval_xy"][i],axis=0)+a[name+"_interval_residual_yy"][i]
+58 |         sy=a[name+"_interval_sum_y"].sum(0);yy=a[name+"_interval_yy"].sum(0);n=int(a[name+"_interval_count"].sum())
+59 |         recovered=score(ss,sy,yy,n);observed=rows[arm]["prequential_r2"]
+   |                                    ^
+60 |         if recovered is None or observed is None:assert recovered is observed
+61 |         else:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:60:49
+   |
+58 |         sy=a[name+"_interval_sum_y"].sum(0);yy=a[name+"_interval_yy"].sum(0);n=int(a[name+"_interval_count"].sum())
+59 |         recovered=score(ss,sy,yy,n);observed=rows[arm]["prequential_r2"]
+60 |         if recovered is None or observed is None:assert recovered is observed
+   |                                                 ^
+61 |         else:
+62 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:62:47
+   |
+60 |         if recovered is None or observed is None:assert recovered is observed
+61 |         else:
+62 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+   |                                               ^
+63 |             if difference>1e-8:raise AssertionError("whole-session sufficient-statistic metric mismatch")
+64 |         checks+=1
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:63:31
+   |
+61 |         else:
+62 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+63 |             if difference>1e-8:raise AssertionError("whole-session sufficient-statistic metric mismatch")
+   |                               ^
+64 |         checks+=1
+65 |     truth=a["future_y"];v=a["future_v"];counts=a["target_trial_counts"][100:]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:65:24
+   |
+63 |             if difference>1e-8:raise AssertionError("whole-session sufficient-statistic metric mismatch")
+64 |         checks+=1
+65 |     truth=a["future_y"];v=a["future_v"];counts=a["target_trial_counts"][100:]
+   |                        ^
+66 |     phi=np.c_[v,np.ones(len(v))]
+67 |     raw_quad=np.c_[v[:,0]**2-v[:,1]**2,2*v[:,0]*v[:,1]]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:65:40
+   |
+63 |             if difference>1e-8:raise AssertionError("whole-session sufficient-statistic metric mismatch")
+64 |         checks+=1
+65 |     truth=a["future_y"];v=a["future_v"];counts=a["target_trial_counts"][100:]
+   |                                        ^
+66 |     phi=np.c_[v,np.ones(len(v))]
+67 |     raw_quad=np.c_[v[:,0]**2-v[:,1]**2,2*v[:,0]*v[:,1]]
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:72:31
+   |
+70 |     for arm in ARMS:
+71 |         cap=0 if arm=="U00" else int(arm[1:])
+72 |         if arm.startswith("F"):pred=a["future_prediction"][:,BUDGETS.index(cap)]
+   |                               ^
+73 |         elif arm=="U00":pred=v
+74 |         else:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:73:24
+   |
+71 |         cap=0 if arm=="U00" else int(arm[1:])
+72 |         if arm.startswith("F"):pred=a["future_prediction"][:,BUDGETS.index(cap)]
+73 |         elif arm=="U00":pred=v
+   |                        ^
+74 |         else:
+75 |             family={"A":"affine","L":"legacy","Q":"quadratic"}[arm[0]]
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:80:49
+   |
+78 |         recovered=score(np.sum((pred-truth)**2,axis=0),truth.sum(0),np.sum(truth**2,axis=0),len(truth))
+79 |         observed=rows[arm]["future_r2"]
+80 |         if recovered is None or observed is None:assert recovered is observed
+   |                                                 ^
+81 |         else:
+82 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:82:47
+   |
+80 |         if recovered is None or observed is None:assert recovered is observed
+81 |         else:
+82 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+   |                                               ^
+83 |             if difference>1e-8:raise AssertionError("complete-future R2 mismatch")
+84 |         offset=0;angles=[]
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:83:31
+   |
+81 |         else:
+82 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+83 |             if difference>1e-8:raise AssertionError("complete-future R2 mismatch")
+   |                               ^
+84 |         offset=0;angles=[]
+85 |         for n in counts:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:84:17
+   |
+82 |             difference=abs(recovered-observed);maxmetric=max(maxmetric,difference)
+83 |             if difference>1e-8:raise AssertionError("complete-future R2 mismatch")
+84 |         offset=0;angles=[]
+   |                 ^
+85 |         for n in counts:
+86 |             n=int(n)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:94:28
+   |
+92 |         assert offset==len(truth)
+93 |         expected=float(np.mean(angles)) if angles else None
+94 |         if expected is None:assert rows[arm]["future_angle"] is None
+   |                            ^
+95 |         else:np.testing.assert_allclose(expected,rows[arm]["future_angle"],rtol=0,atol=1e-8)
+96 |         checks+=2
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_audit.py:95:13
+   |
+93 |         expected=float(np.mean(angles)) if angles else None
+94 |         if expected is None:assert rows[arm]["future_angle"] is None
+95 |         else:np.testing.assert_allclose(expected,rows[arm]["future_angle"],rtol=0,atol=1e-8)
+   |             ^
+96 |         checks+=2
+97 |     for i,event in enumerate(diagnostic["feedback"],1):
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:98:40
+    |
+ 96 |         checks+=2
+ 97 |     for i,event in enumerate(diagnostic["feedback"],1):
+ 98 |         starts=a[f"query{i:02}_starts"];targets=a[f"query{i:02}_targets"];cursor=a[f"query{i:02}_cursor"]
+    |                                        ^
+ 99 |         target=targets[np.searchsorted(starts,np.arange(len(cursor)),side="right")-1]
+100 |         delta=target-cursor;length=np.linalg.norm(delta,axis=1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:98:74
+    |
+ 96 |         checks+=2
+ 97 |     for i,event in enumerate(diagnostic["feedback"],1):
+ 98 |         starts=a[f"query{i:02}_starts"];targets=a[f"query{i:02}_targets"];cursor=a[f"query{i:02}_cursor"]
+    |                                                                          ^
+ 99 |         target=targets[np.searchsorted(starts,np.arange(len(cursor)),side="right")-1]
+100 |         delta=target-cursor;length=np.linalg.norm(delta,axis=1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:100:28
+    |
+ 98 |         starts=a[f"query{i:02}_starts"];targets=a[f"query{i:02}_targets"];cursor=a[f"query{i:02}_cursor"]
+ 99 |         target=targets[np.searchsorted(starts,np.arange(len(cursor)),side="right")-1]
+100 |         delta=target-cursor;length=np.linalg.norm(delta,axis=1)
+    |                            ^
+101 |         valid=np.isfinite(delta).all(1)&(length>1e-8)
+102 |         direction=np.zeros_like(delta);direction[valid]=delta[valid]/length[valid,None]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:102:39
+    |
+100 |         delta=target-cursor;length=np.linalg.norm(delta,axis=1)
+101 |         valid=np.isfinite(delta).all(1)&(length>1e-8)
+102 |         direction=np.zeros_like(delta);direction[valid]=delta[valid]/length[valid,None]
+    |                                       ^
+103 |         assert event["derived_direction_sha256"]==hashlib.sha256(direction.tobytes()+valid.tobytes()).hexdigest()
+104 |         assert event["index"]==5*i-1
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:113:31
+    |
+111 |         checks+=7
+112 |     for arm in ARMS:
+113 |         k=rows[arm]["queries"];paid=diagnostic["feedback"][:k]
+    |                               ^
+114 |         for key in ["target_scalars","target_change_indices","derived_label_vectors","compressed_target_payload_bytes",
+115 |                     "materialized_label_array_bytes","duration_seconds"]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:116:98
+    |
+114 |         for key in ["target_scalars","target_change_indices","derived_label_vectors","compressed_target_payload_bytes",
+115 |                     "materialized_label_array_bytes","duration_seconds"]:
+116 |             np.testing.assert_allclose(rows[arm][key],sum(e[key] for e in paid),rtol=0,atol=1e-8);checks+=1
+    |                                                                                                  ^
+117 |     return dict(checks=checks,maximum_coefficient_difference=maxcoef,maximum_R2_difference=maxmetric,
+118 |                 future_angles="all sixteen traces from complete saved predictions or saved v and frozen coefficients",
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_audit.py:125:51
+    |
+124 | def audit_run(run: Path, frozen: dict) -> dict:
+125 |     rows=json.loads((run/"rows.json").read_text());records=[]
+    |                                                   ^
+126 |     for date in sorted({r["date"] for r in rows}):
+127 |         table={r["arm"]:r for r in rows if r["date"]==date}
+    |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:46:38
+   |
+44 |     folds = [fold(models["full"].snapshots[0], f)]
+45 |     nt = len(c.trials)
+46 |     ss = np.zeros((nt, len(ARMS), 2)); angles = np.full((nt, len(ARMS)), np.nan)
+   |                                      ^
+47 |     counts = np.zeros(nt, int); sums = np.zeros((nt,2)); squares = np.zeros((nt,2))
+48 |     arrays: dict = dict(trials=c.trials, trial_ids=c.ids)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:47:31
+   |
+45 |     nt = len(c.trials)
+46 |     ss = np.zeros((nt, len(ARMS), 2)); angles = np.full((nt, len(ARMS)), np.nan)
+47 |     counts = np.zeros(nt, int); sums = np.zeros((nt,2)); squares = np.zeros((nt,2))
+   |                               ^
+48 |     arrays: dict = dict(trials=c.trials, trial_ids=c.ids)
+49 |     events, future_pred, future_y, future_v = [], [], [], []
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:47:56
+   |
+45 |     nt = len(c.trials)
+46 |     ss = np.zeros((nt, len(ARMS), 2)); angles = np.full((nt, len(ARMS)), np.nan)
+47 |     counts = np.zeros(nt, int); sums = np.zeros((nt,2)); squares = np.zeros((nt,2))
+   |                                                        ^
+48 |     arrays: dict = dict(trials=c.trials, trial_ids=c.ids)
+49 |     events, future_pred, future_y, future_v = [], [], [], []
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:69:31
+   |
+67 |         valid = c.labels.valid[a:b]
+68 |         truth = c.labels.direction[a:b][valid]
+69 |         counts[i] = len(truth); sums[i] = truth.sum(0); squares[i] = np.sum(truth**2,axis=0)
+   |                               ^
+70 |         for j,arm in enumerate(ARMS):
+71 |             output = pred[arm][valid]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:69:55
+   |
+67 |         valid = c.labels.valid[a:b]
+68 |         truth = c.labels.direction[a:b][valid]
+69 |         counts[i] = len(truth); sums[i] = truth.sum(0); squares[i] = np.sum(truth**2,axis=0)
+   |                                                       ^
+70 |         for j,arm in enumerate(ARMS):
+71 |             output = pred[arm][valid]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:80:35
+   |
+78 |         if i >= 100:
+79 |             future_pred.append(np.stack([pred[f"F{k:02}"][valid] for k in BUDGETS],axis=1))
+80 |             future_y.append(truth); future_v.append(c.v[a:b][valid])
+   |                                   ^
+81 |         if (i+1)%5 or i>=100:
+82 |             continue
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_eval.py:93:41
+   |
+91 |             if family != "legacy":
+92 |                 query_stats[name].append(stats)
+93 |         folding = time.perf_counter_ns();folds.append(fold(models["full"].learner.coef,f))
+   |                                         ^
+94 |         elapsed = (time.perf_counter_ns()-folding)/1e6
+95 |         models["full"].events[-1]["fold_ms"] = elapsed
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_eval.py:112:59
+    |
+110 |         future = records[-1] if nt>100 else stat(x,target,c.labels.direction,c.labels.valid,c.trials[:0])
+111 |         for key in records[0]:
+112 |             values = np.asarray([s[key] for s in records]);fv=np.asarray(future[key])
+    |                                                           ^
+113 |             if key=="xx":
+114 |                 values,fv=pack(values),pack(fv)
+    |
+
+E501 Line too long (139 > 120)
+   --> benchmarks/neurobench/v3/gate3c_a2_eval.py:119:121
+    |
+117 | …
+118 | …(0,x.shape[1],2)
+119 | …ly]]) if query_stats[family] else np.empty((0,) if key=="count" else shape)
+    |                                                          ^^^^^^^^^^^^^^^^^^^
+120 | …xx" else value
+121 | …
+    |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:25:20
+   |
+23 | def evaluate(rows: list[dict], cfg: dict, timing: dict, completed: bool = True) -> dict:
+24 |     table: dict = {}
+25 |     for row in rows:table.setdefault(row["date"],{})[row["arm"]]=row
+   |                    ^
+26 |     dates=cfg["data"]["future_panel_dates"];whole=cfg["data"]["whole_panel_dates"]
+27 |     actual=[d for d in cfg["data"]["assessment_dates"] if d in table and table[d]["F20"]["future_eligible"]]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:26:44
+   |
+24 |     table: dict = {}
+25 |     for row in rows:table.setdefault(row["date"],{})[row["arm"]]=row
+26 |     dates=cfg["data"]["future_panel_dates"];whole=cfg["data"]["whole_panel_dates"]
+   |                                            ^
+27 |     actual=[d for d in cfg["data"]["assessment_dates"] if d in table and table[d]["F20"]["future_eligible"]]
+28 |     actual_whole=[d for d in cfg["data"]["assessment_dates"] if d in table and table[d]["F20"]["queries"]>=10]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:52:44
+   |
+51 | def accounting(run: Path, rows: list[dict], cfg: dict) -> tuple[dict,dict]:
+52 |     dates=sorted({r["date"] for r in rows});events=[];timings={};conditions={}
+   |                                            ^
+53 |     for date in dates:
+54 |         d=json.loads((run/(date+"_diagnostics.json")).read_text())
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:52:54
+   |
+51 | def accounting(run: Path, rows: list[dict], cfg: dict) -> tuple[dict,dict]:
+52 |     dates=sorted({r["date"] for r in rows});events=[];timings={};conditions={}
+   |                                                      ^
+53 |     for date in dates:
+54 |         d=json.loads((run/(date+"_diagnostics.json")).read_text())
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:52:65
+   |
+51 | def accounting(run: Path, rows: list[dict], cfg: dict) -> tuple[dict,dict]:
+52 |     dates=sorted({r["date"] for r in rows});events=[];timings={};conditions={}
+   |                                                                 ^
+53 |     for date in dates:
+54 |         d=json.loads((run/(date+"_diagnostics.json")).read_text())
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:90:39
+   |
+89 | def analyse(run: Path,out: Path) -> dict:
+90 |     cfg=json.loads(CONFIG.read_text());rows=json.loads((run/"rows.json").read_text())
+   |                                       ^
+91 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as f:frozen={k:f[k] for k in f.files}
+92 |     audit=audit_run(run,frozen);write_json(out/"independent_audit.json",audit)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:91:76
+   |
+89 | def analyse(run: Path,out: Path) -> dict:
+90 |     cfg=json.loads(CONFIG.read_text());rows=json.loads((run/"rows.json").read_text())
+91 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as f:frozen={k:f[k] for k in f.files}
+   |                                                                            ^
+92 |     audit=audit_run(run,frozen);write_json(out/"independent_audit.json",audit)
+93 |     completed=json.loads((run/"status.json").read_text())["status"]=="completed"
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:92:32
+   |
+90 |     cfg=json.loads(CONFIG.read_text());rows=json.loads((run/"rows.json").read_text())
+91 |     with np.load(ROOT/cfg["frozen_source"]["path"],allow_pickle=False) as f:frozen={k:f[k] for k in f.files}
+92 |     audit=audit_run(run,frozen);write_json(out/"independent_audit.json",audit)
+   |                                ^
+93 |     completed=json.loads((run/"status.json").read_text())["status"]=="completed"
+94 |     timing=json.loads((run/"latency.json").read_text())
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:95:45
+   |
+93 |     completed=json.loads((run/"status.json").read_text())["status"]=="completed"
+94 |     timing=json.loads((run/"latency.json").read_text())
+95 |     gate=evaluate(rows,cfg,timing,completed);write_json(out/"gate.json",gate)
+   |                                             ^
+96 |     cost,diagnostics=accounting(run,rows,cfg);write_json(out/"feedback_accounting.json",cost)
+97 |     write_json(out/"numerical_latency.json",diagnostics)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v3/gate3c_a2_report.py:96:46
+   |
+94 |     timing=json.loads((run/"latency.json").read_text())
+95 |     gate=evaluate(rows,cfg,timing,completed);write_json(out/"gate.json",gate)
+96 |     cost,diagnostics=accounting(run,rows,cfg);write_json(out/"feedback_accounting.json",cost)
+   |                                              ^
+97 |     write_json(out/"numerical_latency.json",diagnostics)
+98 |     fields=["date","arm","cap","queries","label_access","prequential_r2","future_r2","future_angle",
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:102:93
+    |
+100 |             "derived_label_vectors","compressed_target_payload_bytes","materialized_label_array_bytes","duration_seconds"]
+101 |     with (out/"session_comparisons.csv").open("w",newline="") as h:
+102 |         writer=csv.DictWriter(h,fieldnames=fields,extrasaction="ignore",lineterminator="\n");writer.writeheader();writer.writerows(ro…
+    |                                                                                             ^
+103 |     if gate["status"]=="unevaluable":
+104 |         (out/"REPORT.md").write_text('# A2 primary unevaluable\n\n'+gate["reason"]+'\nPreserve the attempt; no retry or retuning. Sto…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:102:114
+    |
+100 |             "derived_label_vectors","compressed_target_payload_bytes","materialized_label_array_bytes","duration_seconds"]
+101 |     with (out/"session_comparisons.csv").open("w",newline="") as h:
+102 |         writer=csv.DictWriter(h,fieldnames=fields,extrasaction="ignore",lineterminator="\n");writer.writeheader();writer.writerows(ro…
+    |                                                                                                                  ^
+103 |     if gate["status"]=="unevaluable":
+104 |         (out/"REPORT.md").write_text('# A2 primary unevaluable\n\n'+gate["reason"]+'\nPreserve the attempt; no retry or retuning. Sto…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:104:157
+    |
+102 | …);writer.writeheader();writer.writerows(rows)
+103 | …
+104 | …rve the attempt; no retry or retuning. Stop for owner review.\n');return gate
+    |                                                                   ^
+105 | …**. All results are familiar one-participant DEV replay with simulated task-target feedback. No source fit, memory, verifier, detect…
+106 | … Absolute floor |\n|---|---:|---:|---:|---:|---:|---|\n'
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:110:43
+    |
+108 |         text+=f'| {arm} | {m["mean_R2"]:.6f} | {m["median_R2"]:.6f} | {m["fraction_positive"]:.3f} | {m["mean_angle"]:.3f} | {m["whol…
+109 |     text+='\n| F20 minus control | Mean gain | IID 95% | Block-five 95% | Pass |\n|---|---:|---|---|---|\n'
+110 |     for arm,c in gate["contrasts"].items():text+=f'| {arm} | {c["mean_gain"]:.6f} | {c["iid_CI"]} | {c["block5_CI"]} | {c["passed"]} …
+    |                                           ^
+111 |     text+='\nAll six budget points use the same44 dates and future trials101 onward. Whole-session results use the fixed52-date panel…
+112 |     text+='| Full-neural budget | Mean target scalars | Mean change indices | Mean derived vectors | Mean materialized label bytes |\…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:127:75
+    |
+125 |         axes[1].plot(payload,means,marker="o",label=label)
+126 |     for ax in axes:
+127 |         ax.axhline(.2,color="black",ls="--",label="Registered mean floor");ax.set_ylabel("Mean future R²");ax.legend()
+    |                                                                           ^
+128 |     axes[0].set_xlabel("Paid queries");axes[1].set_xlabel("Mean actual target-coordinate scalars")
+129 |     fig.suptitle("PRI-T DEV real recordings, simulated feedback; identical future bins")
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:127:107
+    |
+125 |         axes[1].plot(payload,means,marker="o",label=label)
+126 |     for ax in axes:
+127 |         ax.axhline(.2,color="black",ls="--",label="Registered mean floor");ax.set_ylabel("Mean future R²");ax.legend()
+    |                                                                                                           ^
+128 |     axes[0].set_xlabel("Paid queries");axes[1].set_xlabel("Mean actual target-coordinate scalars")
+129 |     fig.suptitle("PRI-T DEV real recordings, simulated feedback; identical future bins")
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:128:39
+    |
+126 |     for ax in axes:
+127 |         ax.axhline(.2,color="black",ls="--",label="Registered mean floor");ax.set_ylabel("Mean future R²");ax.legend()
+128 |     axes[0].set_xlabel("Paid queries");axes[1].set_xlabel("Mean actual target-coordinate scalars")
+    |                                       ^
+129 |     fig.suptitle("PRI-T DEV real recordings, simulated feedback; identical future bins")
+130 |     fig.tight_layout();fig.savefig(out/"learning_curve.png",dpi=160);plt.close(fig)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:130:23
+    |
+128 |     axes[0].set_xlabel("Paid queries");axes[1].set_xlabel("Mean actual target-coordinate scalars")
+129 |     fig.suptitle("PRI-T DEV real recordings, simulated feedback; identical future bins")
+130 |     fig.tight_layout();fig.savefig(out/"learning_curve.png",dpi=160);plt.close(fig)
+    |                       ^
+131 |     return gate
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:130:69
+    |
+128 |     axes[0].set_xlabel("Paid queries");axes[1].set_xlabel("Mean actual target-coordinate scalars")
+129 |     fig.suptitle("PRI-T DEV real recordings, simulated feedback; identical future bins")
+130 |     fig.tight_layout();fig.savefig(out/"learning_curve.png",dpi=160);plt.close(fig)
+    |                                                                     ^
+131 |     return gate
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:135:56
+    |
+134 | def main() -> None:
+135 |     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("run",type=Path);args=parser.parse_args()
+    |                                                        ^
+136 |     run=args.run.resolve()
+137 |     if not run.is_relative_to(BASE.resolve()) or not run.name.endswith("_primary"):raise PermissionError("not an A2 primary run")
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:135:93
+    |
+134 | def main() -> None:
+135 |     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("run",type=Path);args=parser.parse_args()
+    |                                                                                             ^
+136 |     run=args.run.resolve()
+137 |     if not run.is_relative_to(BASE.resolve()) or not run.name.endswith("_primary"):raise PermissionError("not an A2 primary run")
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:137:83
+    |
+135 |     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("run",type=Path);args=parser.parse_args()
+136 |     run=args.run.resolve()
+137 |     if not run.is_relative_to(BASE.resolve()) or not run.name.endswith("_primary"):raise PermissionError("not an A2 primary run")
+    |                                                                                   ^
+138 |     if list(BASE.glob("*_analysis")):raise RuntimeError("artifact analysis already attempted; preserve all outcomes")
+139 |     out=new_run_dir(BASE,"analysis");started=cpu()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:138:37
+    |
+136 |     run=args.run.resolve()
+137 |     if not run.is_relative_to(BASE.resolve()) or not run.name.endswith("_primary"):raise PermissionError("not an A2 primary run")
+138 |     if list(BASE.glob("*_analysis")):raise RuntimeError("artifact analysis already attempted; preserve all outcomes")
+    |                                     ^
+139 |     out=new_run_dir(BASE,"analysis");started=cpu()
+140 |     signal.signal(signal.SIGPROF,lambda *_: (_ for _ in ()).throw(TimeoutError("analysis CPU allocation exhausted")))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:139:37
+    |
+137 |     if not run.is_relative_to(BASE.resolve()) or not run.name.endswith("_primary"):raise PermissionError("not an A2 primary run")
+138 |     if list(BASE.glob("*_analysis")):raise RuntimeError("artifact analysis already attempted; preserve all outcomes")
+139 |     out=new_run_dir(BASE,"analysis");started=cpu()
+    |                                     ^
+140 |     signal.signal(signal.SIGPROF,lambda *_: (_ for _ in ()).throw(TimeoutError("analysis CPU allocation exhausted")))
+141 |     signal.setitimer(signal.ITIMER_PROF,max(.001,1000-cpu()))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:144:30
+    |
+142 |     write_json(out/"environment.json",dict(git=git_state(ROOT),environment=environment(),run=str(run),contract=str(CONTRACT)))
+143 |     try:
+144 |         gate=analyse(run,out);write_json(out/"status.json",dict(status="completed",primary_status=gate["status"],owner_review_require…
+    |                              ^
+145 |     except BaseException as exc:
+146 |         import traceback
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:147:108
+    |
+145 |     except BaseException as exc:
+146 |         import traceback
+147 |         write_json(out/"status.json",dict(status="failed",error=str(exc),traceback=traceback.format_exc()));raise
+    |                                                                                                            ^
+148 |     finally:
+149 |         signal.setitimer(signal.ITIMER_PROF,0);write_json(out/"resources.json",dict(stage="analysis",cpu_seconds=cpu()-started,
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:149:47
+    |
+147 |         write_json(out/"status.json",dict(status="failed",error=str(exc),traceback=traceback.format_exc()));raise
+148 |     finally:
+149 |         signal.setitimer(signal.ITIMER_PROF,0);write_json(out/"resources.json",dict(stage="analysis",cpu_seconds=cpu()-started,
+    |                                               ^
+150 |                     engineering_reserve_charged_once=1600,source_fits=0,raw_recordings_opened=0,secondary_experiments=0));print(out)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:150:122
+    |
+148 |     finally:
+149 |         signal.setitimer(signal.ITIMER_PROF,0);write_json(out/"resources.json",dict(stage="analysis",cpu_seconds=cpu()-started,
+150 |                     engineering_reserve_charged_once=1600,source_fits=0,raw_recordings_opened=0,secondary_experiments=0));print(out)
+    |                                                                                                                          ^
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v3/gate3c_a2_report.py:153:24
+    |
+153 | if __name__=="__main__":main()
+    |                        ^
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:32:33
+   |
+31 | def case(f, nt=110):
+32 |     rng=np.random.default_rng(9);cal,length=36,6;n=cal+nt*length
+   |                                 ^
+33 |     counts=rng.poisson(2,(n,192)).astype(float);blocks=np.r_[np.zeros(cal),np.ones(n-cal)].astype(int)
+34 |     x=causal_features(counts,blocks,f["source_mean"])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:32:49
+   |
+31 | def case(f, nt=110):
+32 |     rng=np.random.default_rng(9);cal,length=36,6;n=cal+nt*length
+   |                                                 ^
+33 |     counts=rng.poisson(2,(n,192)).astype(float);blocks=np.r_[np.zeros(cal),np.ones(n-cal)].astype(int)
+34 |     x=causal_features(counts,blocks,f["source_mean"])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:33:48
+   |
+31 | def case(f, nt=110):
+32 |     rng=np.random.default_rng(9);cal,length=36,6;n=cal+nt*length
+33 |     counts=rng.poisson(2,(n,192)).astype(float);blocks=np.r_[np.zeros(cal),np.ones(n-cal)].astype(int)
+   |                                                ^
+34 |     x=causal_features(counts,blocks,f["source_mean"])
+35 |     cursor=rng.normal(size=(n,2));target=cursor+50*rng.normal(size=(n,2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:35:34
+   |
+33 |     counts=rng.poisson(2,(n,192)).astype(float);blocks=np.r_[np.zeros(cal),np.ones(n-cal)].astype(int)
+34 |     x=causal_features(counts,blocks,f["source_mean"])
+35 |     cursor=rng.normal(size=(n,2));target=cursor+50*rng.normal(size=(n,2))
+   |                                  ^
+36 |     delta=target-cursor;y=delta/np.linalg.norm(delta,axis=1)[:,None]
+37 |     trials=np.c_[cal+np.arange(nt)*length,cal+(np.arange(nt)+1)*length]
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:36:24
+   |
+34 |     x=causal_features(counts,blocks,f["source_mean"])
+35 |     cursor=rng.normal(size=(n,2));target=cursor+50*rng.normal(size=(n,2))
+36 |     delta=target-cursor;y=delta/np.linalg.norm(delta,axis=1)[:,None]
+   |                        ^
+37 |     trials=np.c_[cal+np.arange(nt)*length,cal+(np.arange(nt)+1)*length]
+38 |     neural=NeuralRecording("2016-10-12",counts,cursor,blocks,trials,np.arange(n)*20,x@f["w"],np.arange(nt),[])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:43:19
+   |
+42 | def test_folded_and_streaming_equal_canonical_and_no_update_is_source(frozen):
+43 |     c=case(frozen);coef=frozen["full_source"]
+   |                   ^
+44 |     w,b=fold(coef,frozen)
+45 |     expected=c.v+np.c_[(c.x-frozen["mean"])/frozen["scale"],np.ones(len(c.x))]@coef
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:55:33
+   |
+54 | def test_mean_trial_variance_preconditioning_and_old_ten_query_equivalence(frozen):
+55 |     rng=np.random.default_rng(2);prior=frozen["full_source"]
+   |                                 ^
+56 |     path=RidgePath.create(prior,np.full(193,10.),float(frozen["noise"]))
+57 |     old=TrialRidge(prior,np.full(193,10.),float(frozen["noise"]))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:58:29
+   |
+56 |     path=RidgePath.create(prior,np.full(193,10.),float(frozen["noise"]))
+57 |     old=TrialRidge(prior,np.full(193,10.),float(frozen["noise"]))
+58 |     precision=np.eye(193)*10;information=10*prior
+   |                             ^
+59 |     for i in range(10):
+60 |         x=rng.normal(size=(4+i,193));y=rng.normal(size=(4+i,2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:60:37
+   |
+58 |     precision=np.eye(193)*10;information=10*prior
+59 |     for i in range(10):
+60 |         x=rng.normal(size=(4+i,193));y=rng.normal(size=(4+i,2))
+   |                                     ^
+61 |         e=PaidTrial(i,i*20,i*20+len(x)-1,i*20+len(x)-1,y,np.ones(len(x),bool),2,1)
+62 |         path.observe(x,e);old.observe(x,e,e.available)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:62:26
+   |
+60 |         x=rng.normal(size=(4+i,193));y=rng.normal(size=(4+i,2))
+61 |         e=PaidTrial(i,i*20,i*20+len(x)-1,i*20+len(x)-1,y,np.ones(len(x),bool),2,1)
+62 |         path.observe(x,e);old.observe(x,e,e.available)
+   |                          ^
+63 |         precision+=x.T@x/(len(x)*float(frozen["noise"]))
+64 |         information+=x.T@y/(len(x)*float(frozen["noise"]))
+   |
+
+E701 Multiple statements on one line (colon)
+  --> tests/v3/test_gate3c_a2.py:68:40
+   |
+66 |     np.testing.assert_allclose(path.snapshots[-1],np.linalg.solve(precision,information),rtol=0,atol=1e-12)
+67 |     assert path.events[-1]["jitter"]==0
+68 |     with pytest.raises(PermissionError):path.coefficient(10,path.learner.clock)
+   |                                        ^
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:72:19
+   |
+71 | def test_packed_statistics_and_complete_synthetic_reconstruction(frozen,tmp_path):
+72 |     c=case(frozen);rows,a,d=run_case(c,frozen)
+   |                   ^
+73 |     m=np.arange(18,dtype=float).reshape(2,3,3);m=m+m.swapaxes(-1,-2)
+74 |     np.testing.assert_array_equal(unpack(pack(m),3),m)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:73:47
+   |
+71 | def test_packed_statistics_and_complete_synthetic_reconstruction(frozen,tmp_path):
+72 |     c=case(frozen);rows,a,d=run_case(c,frozen)
+73 |     m=np.arange(18,dtype=float).reshape(2,3,3);m=m+m.swapaxes(-1,-2)
+   |                                               ^
+74 |     np.testing.assert_array_equal(unpack(pack(m),3),m)
+75 |     path=tmp_path/"synthetic.npz";np.savez_compressed(path,**a)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:75:34
+   |
+73 |     m=np.arange(18,dtype=float).reshape(2,3,3);m=m+m.swapaxes(-1,-2)
+74 |     np.testing.assert_array_equal(unpack(pack(m),3),m)
+75 |     path=tmp_path/"synthetic.npz";np.savez_compressed(path,**a)
+   |                                  ^
+76 |     result=independent(path,{r["arm"]:r for r in rows},frozen,d)
+77 |     assert result["checks"]>300 and result["maximum_R2_difference"]<1e-8
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:84:19
+   |
+83 | def test_prefix_freezing_hidden_labels_and_future_neural_causality(frozen):
+84 |     c=case(frozen);_,a,d=run_case(c,frozen)
+   |                   ^
+85 |     other=copy.deepcopy(c)
+86 |     queried={e["index"] for e in d["feedback"]}
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:89:50
+   |
+87 |     for i,(start,end) in enumerate(c.trials):
+88 |         if i not in queried:
+89 |             other.labels.direction[start:end]*=-1;other.labels.valid[start:end]=False
+   |                                                  ^
+90 |     _,b,_=run_case(other,frozen)
+91 |     np.testing.assert_array_equal(a["full_snapshots"],b["full_snapshots"])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:92:27
+   |
+90 |     _,b,_=run_case(other,frozen)
+91 |     np.testing.assert_array_equal(a["full_snapshots"],b["full_snapshots"])
+92 |     other=copy.deepcopy(c);start,end=c.trials[9]
+   |                           ^
+93 |     other.labels.direction[start:end]*=-1
+94 |     _,b,_=run_case(other,frozen)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:97:27
+   |
+95 |     np.testing.assert_array_equal(a["future_prediction"][:,1],b["future_prediction"][:,1])
+96 |     assert not np.array_equal(a["full_snapshots"][-1],b["full_snapshots"][-1])
+97 |     other=copy.deepcopy(c);cut=int(c.trials[20,0]);other.neural.counts[cut:]+=50
+   |                           ^
+98 |     other=prepare(other.neural,other.labels,dict(mean=frozen["source_mean"],w=frozen["w"]))
+99 |     _,b,_=run_case(other,frozen)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v3/test_gate3c_a2.py:97:51
+   |
+95 |     np.testing.assert_array_equal(a["future_prediction"][:,1],b["future_prediction"][:,1])
+96 |     assert not np.array_equal(a["full_snapshots"][-1],b["full_snapshots"][-1])
+97 |     other=copy.deepcopy(c);cut=int(c.trials[20,0]);other.neural.counts[cut:]+=50
+   |                                                   ^
+98 |     other=prepare(other.neural,other.labels,dict(mean=frozen["source_mean"],w=frozen["w"]))
+99 |     _,b,_=run_case(other,frozen)
+   |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:107:44
+    |
+105 |     broker=BudgetBroker(c.trials,c.ids,c.labels.direction,c.labels.valid,c.labels.target,c.neural.cursor)
+106 |     for index in [-1,0,100,104]:
+107 |         with pytest.raises(PermissionError):broker.reveal(index,100000)
+    |                                            ^
+108 |     a,b=c.trials[4]
+109 |     with pytest.raises(PermissionError):broker.reveal(4,int(b-2))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:109:40
+    |
+107 |         with pytest.raises(PermissionError):broker.reveal(index,100000)
+108 |     a,b=c.trials[4]
+109 |     with pytest.raises(PermissionError):broker.reveal(4,int(b-2))
+    |                                        ^
+110 |     event,record,payload=broker.reveal(4,int(b-1))
+111 |     assert record["materialized_label_array_bytes"]==event.y.nbytes+event.valid.nbytes
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:113:40
+    |
+111 |     assert record["materialized_label_array_bytes"]==event.y.nbytes+event.valid.nbytes
+112 |     assert len(payload["starts"])*2==event.target_scalars
+113 |     with pytest.raises(PermissionError):broker.reveal(4,int(b-1))
+    |                                        ^
+114 |     model=RidgePath.create(np.zeros((3,2)),np.ones(3),.2)
+115 |     empty=PaidTrial(0,0,2,2,np.zeros((3,2)),np.zeros(3,bool),2,1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:124:46
+    |
+122 |     ("primary","2016-10-05"),("primary","2022-06-08"),("secondary","2016-10-12")])
+123 | def test_role_rejection_precedes_any_filesystem_or_loader(role,date,monkeypatch):
+124 |     cfg=json.loads(runner.CONFIG.read_text());called=[]
+    |                                              ^
+125 |     monkeypatch.setattr(runner,"load_dev",lambda *a:called.append(a))
+126 |     with pytest.raises(PermissionError):runner.load_role(Path('/never/open'),{},cfg,role,date,[])
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:126:40
+    |
+124 |     cfg=json.loads(runner.CONFIG.read_text());called=[]
+125 |     monkeypatch.setattr(runner,"load_dev",lambda *a:called.append(a))
+126 |     with pytest.raises(PermissionError):runner.load_role(Path('/never/open'),{},cfg,role,date,[])
+    |                                        ^
+127 |     assert not called
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:132:37
+    |
+130 | def test_hard_limits_and_one_attempt_guard(tmp_path):
+131 |     runner.check_limits(2999,699999999)
+132 |     with pytest.raises(TimeoutError):runner.check_limits(3001,0)
+    |                                     ^
+133 |     with pytest.raises(OSError):runner.check_limits(0,699999999,2)
+134 |     base=tmp_path/"runs";out=base/"synthetic_primary";out.mkdir(parents=True)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:133:32
+    |
+131 |     runner.check_limits(2999,699999999)
+132 |     with pytest.raises(TimeoutError):runner.check_limits(3001,0)
+133 |     with pytest.raises(OSError):runner.check_limits(0,699999999,2)
+    |                                ^
+134 |     base=tmp_path/"runs";out=base/"synthetic_primary";out.mkdir(parents=True)
+135 |     runner.claim_attempt(base,out,{"commit":"synthetic"})
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:134:25
+    |
+132 |     with pytest.raises(TimeoutError):runner.check_limits(3001,0)
+133 |     with pytest.raises(OSError):runner.check_limits(0,699999999,2)
+134 |     base=tmp_path/"runs";out=base/"synthetic_primary";out.mkdir(parents=True)
+    |                         ^
+135 |     runner.claim_attempt(base,out,{"commit":"synthetic"})
+136 |     with pytest.raises(FileExistsError):runner.claim_attempt(base,out,{"commit":"synthetic"})
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:134:54
+    |
+132 |     with pytest.raises(TimeoutError):runner.check_limits(3001,0)
+133 |     with pytest.raises(OSError):runner.check_limits(0,699999999,2)
+134 |     base=tmp_path/"runs";out=base/"synthetic_primary";out.mkdir(parents=True)
+    |                                                      ^
+135 |     runner.claim_attempt(base,out,{"commit":"synthetic"})
+136 |     with pytest.raises(FileExistsError):runner.claim_attempt(base,out,{"commit":"synthetic"})
+    |
+
+E701 Multiple statements on one line (colon)
+   --> tests/v3/test_gate3c_a2.py:136:40
+    |
+134 |     base=tmp_path/"runs";out=base/"synthetic_primary";out.mkdir(parents=True)
+135 |     runner.claim_attempt(base,out,{"commit":"synthetic"})
+136 |     with pytest.raises(FileExistsError):runner.claim_attempt(base,out,{"commit":"synthetic"})
+    |                                        ^
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:151:61
+    |
+150 | def test_primary_floor_and_panel_cannot_be_rescued_by_diagnostic_budget():
+151 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));dates=cfg["data"]["future_panel_dates"][:31]
+    |                                                             ^
+152 |     cfg["data"].update(assessment_dates=dates,future_panel_dates=dates,whole_panel_dates=dates)
+153 |     rows=[]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:166:19
+    |
+164 | def test_artifact_report_path_on_synthetic_only(frozen,tmp_path,monkeypatch):
+165 |     from benchmarks.neurobench.v3 import gate3c_a2_report as report
+166 |     c=case(frozen);rows,arrays,diagnostic=run_case(c,frozen)
+    |                   ^
+167 |     run=tmp_path/"synthetic_primary";out=tmp_path/"analysis";run.mkdir();out.mkdir()
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:167:37
+    |
+165 |     from benchmarks.neurobench.v3 import gate3c_a2_report as report
+166 |     c=case(frozen);rows,arrays,diagnostic=run_case(c,frozen)
+167 |     run=tmp_path/"synthetic_primary";out=tmp_path/"analysis";run.mkdir();out.mkdir()
+    |                                     ^
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:167:61
+    |
+165 |     from benchmarks.neurobench.v3 import gate3c_a2_report as report
+166 |     c=case(frozen);rows,arrays,diagnostic=run_case(c,frozen)
+167 |     run=tmp_path/"synthetic_primary";out=tmp_path/"analysis";run.mkdir();out.mkdir()
+    |                                                             ^
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:167:73
+    |
+165 |     from benchmarks.neurobench.v3 import gate3c_a2_report as report
+166 |     c=case(frozen);rows,arrays,diagnostic=run_case(c,frozen)
+167 |     run=tmp_path/"synthetic_primary";out=tmp_path/"analysis";run.mkdir();out.mkdir()
+    |                                                                         ^
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:169:67
+    |
+167 |     run=tmp_path/"synthetic_primary";out=tmp_path/"analysis";run.mkdir();out.mkdir()
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+    |                                                                   ^
+170 |     write_json(run/'status.json',dict(status='completed'));write_json(run/'latency.json',dict(p95_ms=.1))
+171 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));cfg['data'].update(assessment_dates=[c.neural.date],future_panel_dates=[…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:170:59
+    |
+168 |     np.savez_compressed(run/(c.neural.date+'.npz'),**arrays)
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+170 |     write_json(run/'status.json',dict(status='completed'));write_json(run/'latency.json',dict(p95_ms=.1))
+    |                                                           ^
+171 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));cfg['data'].update(assessment_dates=[c.neural.date],future_panel_dates=[…
+172 |     config=tmp_path/'config.json';write_json(config,cfg);monkeypatch.setattr(report,'CONFIG',config)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:171:61
+    |
+169 |     write_json(run/(c.neural.date+'_diagnostics.json'),diagnostic);write_json(run/'rows.json',rows)
+170 |     write_json(run/'status.json',dict(status='completed'));write_json(run/'latency.json',dict(p95_ms=.1))
+171 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));cfg['data'].update(assessment_dates=[c.neural.date],future_panel_dates=[…
+    |                                                             ^
+172 |     config=tmp_path/'config.json';write_json(config,cfg);monkeypatch.setattr(report,'CONFIG',config)
+173 |     assert analyse(run,out)['status']=='unevaluable'
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:172:34
+    |
+170 |     write_json(run/'status.json',dict(status='completed'));write_json(run/'latency.json',dict(p95_ms=.1))
+171 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));cfg['data'].update(assessment_dates=[c.neural.date],future_panel_dates=[…
+172 |     config=tmp_path/'config.json';write_json(config,cfg);monkeypatch.setattr(report,'CONFIG',config)
+    |                                  ^
+173 |     assert analyse(run,out)['status']=='unevaluable'
+174 |     assert json.loads((out/'independent_audit.json').read_text())['status']=='passed'
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v3/test_gate3c_a2.py:172:57
+    |
+170 |     write_json(run/'status.json',dict(status='completed'));write_json(run/'latency.json',dict(p95_ms=.1))
+171 |     cfg=copy.deepcopy(json.loads(runner.CONFIG.read_text()));cfg['data'].update(assessment_dates=[c.neural.date],future_panel_dates=[…
+172 |     config=tmp_path/'config.json';write_json(config,cfg);monkeypatch.setattr(report,'CONFIG',config)
+    |                                                         ^
+173 |     assert analyse(run,out)['status']=='unevaluable'
+174 |     assert json.loads((out/'independent_audit.json').read_text())['status']=='passed'
+    |
+
+Found 151 errors (2 fixed, 149 remaining).

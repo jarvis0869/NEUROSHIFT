@@ -1,0 +1,11 @@
+benchmarks/neurobench/v3/gate3c_a2_audit.py:129: error: Incompatible types in assignment (expression has type "float | None", variable has type "ndarray[Any, Any]")  [assignment]
+benchmarks/neurobench/v3/gate3c_a2.py:182: error: Unsupported operand types for <= ("int" and "object")  [operator]
+benchmarks/neurobench/v3/gate3c_a2.py:265: error: Need type annotation for "reads" (hint: "reads: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a2_report.py:54: error: Unsupported operand types for <= ("float" and "object")  [operator]
+benchmarks/neurobench/v3/gate3c_a2_report.py:54: error: Value of type "object" is not indexable  [index]
+benchmarks/neurobench/v3/gate3c_a2_report.py:74: error: Need type annotation for "events" (hint: "events: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a2_report.py:75: error: Need type annotation for "timings" (hint: "timings: dict[<type>, <type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a2_report.py:76: error: Need type annotation for "conditions" (hint: "conditions: dict[<type>, <type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a2_report.py:84: error: Need type annotation for "summaries" (hint: "summaries: dict[<type>, <type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a2_report.py:106: error: Need type annotation for "historical" (hint: "historical: list[<type>] = ...")  [var-annotated]
+Found 10 errors in 3 files (checked 104 source files)

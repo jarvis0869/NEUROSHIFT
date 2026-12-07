@@ -186,3 +186,8 @@ The one frozen primary completed55 registered accesses,53 scoring dates and742 c
 ## Gate 3C Amendment 2 proposal, awaiting approval
 
 The accepted negative A1 checkpoint `2b85d5e` and all results/tags remain preserved. `docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md`, `configs/v3/gate3c_amendment2.json` and `docs/V3_GATE3C_AMENDMENT2_GRID.csv` freeze one full-neural residual ridge setting, sixteen replay traces and four archival rows. `docs/V3_GATE3C_A2_ANALYSIS.md` and `docs/V3_GATE3C_A2_MATHEMATICS.md` disclose information budgets, conditional geometric interpretation, remaining absolute gaps and efficient learning. `results/protocol_review/20261207T171525Z_gate3c_amendment2` retains artifact-only computations/input hashes and engineering evidence. No A2 scientific fit or recording read exists; no primary success, memory, verifier or validation advance is claimed.
+
+
+## Gate3C Amendment2 implementation and approved attempt boundary
+
+`docs/V3_GATE3C_A2_EXECUTION.md`, `configs/v3/gate3c_a2_execution.json`, `src/neuroshift/v3/budgeted.py` and `benchmarks/neurobench/v3/gate3c_a2*.py` implement the frozen primary without new source fitting. `tests/v3/test_gate3c_a2.py` covers canonical/folded/streaming equality, original ten-query updates, paid-prefix isolation, causality, role guards, empty/short/zero-valid data, hard limits and independent artifact reconstruction. Metadata-only storage and pre-data engineering records: `results/v3/gate3c_a2/20261207T175941Z_engineering`. Execution starts only from a committed complete freeze and produces one preserved primary run; protected data remain closed.

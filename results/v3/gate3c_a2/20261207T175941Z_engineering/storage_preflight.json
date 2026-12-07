@@ -1,0 +1,329 @@
+{
+  "status": "passed",
+  "retained_upper_bound_bytes": 644656688,
+  "retained_cap_bytes": 700000000,
+  "margin_bytes": 20000000,
+  "dates": [
+    {
+      "date": "2016-10-12",
+      "array_byte_bound": 17544056,
+      "queries": 20,
+      "future_bins": 81274
+    },
+    {
+      "date": "2016-10-13",
+      "array_byte_bound": 15231576,
+      "queries": 20,
+      "future_bins": 64233
+    },
+    {
+      "date": "2016-10-17",
+      "array_byte_bound": 6285904,
+      "queries": 19,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-10-19",
+      "array_byte_bound": 5347640,
+      "queries": 16,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-10-24",
+      "array_byte_bound": 13292280,
+      "queries": 20,
+      "future_bins": 49582
+    },
+    {
+      "date": "2016-10-26",
+      "array_byte_bound": 10477048,
+      "queries": 20,
+      "future_bins": 28715
+    },
+    {
+      "date": "2016-10-31",
+      "array_byte_bound": 12742576,
+      "queries": 20,
+      "future_bins": 45827
+    },
+    {
+      "date": "2016-12-06",
+      "array_byte_bound": 5662664,
+      "queries": 17,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-12-08",
+      "array_byte_bound": 5664392,
+      "queries": 17,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-12-15",
+      "array_byte_bound": 11571336,
+      "queries": 20,
+      "future_bins": 37100
+    },
+    {
+      "date": "2016-12-16",
+      "array_byte_bound": 4724936,
+      "queries": 14,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-12-19",
+      "array_byte_bound": 3473424,
+      "queries": 10,
+      "future_bins": 0
+    },
+    {
+      "date": "2016-12-21",
+      "array_byte_bound": 12690608,
+      "queries": 20,
+      "future_bins": 45792
+    },
+    {
+      "date": "2017-01-04",
+      "array_byte_bound": 4728264,
+      "queries": 14,
+      "future_bins": 0
+    },
+    {
+      "date": "2017-01-30",
+      "array_byte_bound": 7480736,
+      "queries": 20,
+      "future_bins": 6447
+    },
+    {
+      "date": "2017-02-15",
+      "array_byte_bound": 10513456,
+      "queries": 20,
+      "future_bins": 29186
+    },
+    {
+      "date": "2017-02-22",
+      "array_byte_bound": 9747296,
+      "queries": 20,
+      "future_bins": 23539
+    },
+    {
+      "date": "2017-03-30",
+      "array_byte_bound": 11204440,
+      "queries": 20,
+      "future_bins": 34766
+    },
+    {
+      "date": "2017-04-26",
+      "array_byte_bound": 11139104,
+      "queries": 20,
+      "future_bins": 33879
+    },
+    {
+      "date": "2017-05-24",
+      "array_byte_bound": 10002664,
+      "queries": 20,
+      "future_bins": 25274
+    },
+    {
+      "date": "2017-05-31",
+      "array_byte_bound": 7702584,
+      "queries": 20,
+      "future_bins": 8159
+    },
+    {
+      "date": "2017-07-07",
+      "array_byte_bound": 7566856,
+      "queries": 20,
+      "future_bins": 7142
+    },
+    {
+      "date": "2017-07-31",
+      "array_byte_bound": 10703072,
+      "queries": 20,
+      "future_bins": 30669
+    },
+    {
+      "date": "2017-08-04",
+      "array_byte_bound": 3154192,
+      "queries": 9,
+      "future_bins": 0
+    },
+    {
+      "date": "2017-08-07",
+      "array_byte_bound": 9123488,
+      "queries": 20,
+      "future_bins": 18862
+    },
+    {
+      "date": "2017-09-20",
+      "array_byte_bound": 21147944,
+      "queries": 20,
+      "future_bins": 109731
+    },
+    {
+      "date": "2017-12-27",
+      "array_byte_bound": 11873832,
+      "queries": 20,
+      "future_bins": 39457
+    },
+    {
+      "date": "2018-01-08",
+      "array_byte_bound": 19895032,
+      "queries": 20,
+      "future_bins": 101061
+    },
+    {
+      "date": "2018-01-17",
+      "array_byte_bound": 14055088,
+      "queries": 20,
+      "future_bins": 56632
+    },
+    {
+      "date": "2018-01-19",
+      "array_byte_bound": 10062984,
+      "queries": 20,
+      "future_bins": 25516
+    },
+    {
+      "date": "2018-01-22",
+      "array_byte_bound": 10533424,
+      "queries": 20,
+      "future_bins": 29305
+    },
+    {
+      "date": "2018-01-24",
+      "array_byte_bound": 6875240,
+      "queries": 20,
+      "future_bins": 1691
+    },
+    {
+      "date": "2018-04-09",
+      "array_byte_bound": 9303832,
+      "queries": 20,
+      "future_bins": 19979
+    },
+    {
+      "date": "2018-04-16",
+      "array_byte_bound": 5354464,
+      "queries": 16,
+      "future_bins": 0
+    },
+    {
+      "date": "2018-04-18",
+      "array_byte_bound": 7557864,
+      "queries": 20,
+      "future_bins": 7066
+    },
+    {
+      "date": "2018-05-14",
+      "array_byte_bound": 7474952,
+      "queries": 20,
+      "future_bins": 6391
+    },
+    {
+      "date": "2018-06-11",
+      "array_byte_bound": 6938288,
+      "queries": 20,
+      "future_bins": 2509
+    },
+    {
+      "date": "2018-06-27",
+      "array_byte_bound": 7810416,
+      "queries": 20,
+      "future_bins": 8939
+    },
+    {
+      "date": "2018-07-02",
+      "array_byte_bound": 26510192,
+      "queries": 20,
+      "future_bins": 151648
+    },
+    {
+      "date": "2018-07-06",
+      "array_byte_bound": 18617232,
+      "queries": 20,
+      "future_bins": 91140
+    },
+    {
+      "date": "2018-07-11",
+      "array_byte_bound": 23764424,
+      "queries": 20,
+      "future_bins": 131150
+    },
+    {
+      "date": "2018-07-25",
+      "array_byte_bound": 15701736,
+      "queries": 20,
+      "future_bins": 68405
+    },
+    {
+      "date": "2018-07-27",
+      "array_byte_bound": 23354768,
+      "queries": 20,
+      "future_bins": 127591
+    },
+    {
+      "date": "2018-08-06",
+      "array_byte_bound": 25849064,
+      "queries": 20,
+      "future_bins": 146986
+    },
+    {
+      "date": "2018-08-08",
+      "array_byte_bound": 19364024,
+      "queries": 20,
+      "future_bins": 97065
+    },
+    {
+      "date": "2018-08-22",
+      "array_byte_bound": 14917552,
+      "queries": 20,
+      "future_bins": 62425
+    },
+    {
+      "date": "2018-09-17",
+      "array_byte_bound": 15352992,
+      "queries": 20,
+      "future_bins": 65695
+    },
+    {
+      "date": "2018-10-24",
+      "array_byte_bound": 13411168,
+      "queries": 20,
+      "future_bins": 50913
+    },
+    {
+      "date": "2018-11-21",
+      "array_byte_bound": 7252976,
+      "queries": 20,
+      "future_bins": 4822
+    },
+    {
+      "date": "2018-11-28",
+      "array_byte_bound": 10910408,
+      "queries": 20,
+      "future_bins": 32301
+    },
+    {
+      "date": "2018-12-12",
+      "array_byte_bound": 7153472,
+      "queries": 20,
+      "future_bins": 3942
+    },
+    {
+      "date": "2018-12-17",
+      "array_byte_bound": 22645384,
+      "queries": 20,
+      "future_bins": 121810
+    },
+    {
+      "date": "2018-12-19",
+      "array_byte_bound": 13193344,
+      "queries": 20,
+      "future_bins": 49739
+    }
+  ],
+  "raw_recordings_opened": 0,
+  "source_fits": 0,
+  "data_hashes": "copied from approved manifest/contract, no raw stat/hash in preflight"
+}

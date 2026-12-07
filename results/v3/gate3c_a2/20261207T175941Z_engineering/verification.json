@@ -1,0 +1,17 @@
+{
+  "status": "predata_engineering_passed",
+  "tests_passed": 247,
+  "existing_skips": 4,
+  "synthetic_A2_tests": 16,
+  "bound_files_verified": 154,
+  "historical_result_blobs_preserved": 1332,
+  "new_runtime_dependencies": 0,
+  "raw_recordings_opened": 0,
+  "real_source_fits": 0,
+  "secondary_experiments": 0,
+  "storage_preflight": "passed",
+  "retained_upper_bound_bytes": 644656688,
+  "owner_approved_proposal": "7dd2460dd9a360da85a647252121d00541e42e13",
+  "engineering_failures": "Initial formatting and type errors preserved and repaired; no scientific attempt yet.",
+  "source_paths": "Actual commands use explicit current-clone PYTHONPATH; new modules imported by all16 synthetic tests."
+}

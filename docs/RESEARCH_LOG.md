@@ -474,3 +474,8 @@ The one frozen primary completed55 registered accesses,53 scoring dates and742 c
 ## 2026-12-07: Gate 3C Amendment 2 proposal, no execution
 
 Owner accepted A1 checkpoint `2b85d5e` as a completed negative primary. Artifact-only coefficient geometry and saved-design diagnostics motivate one unchanged full-neural residual ridge family at a fixed 0/1/2/5/10/20 calibration curve; F20 is the only primary. No new scientific fit, raw recording read, dataset acquisition or secondary experiment occurred. `docs/V3_GATE3C_A2_ANALYSIS.md` separates observed representation/regularization evidence from unresolved label/timing/prior confounds; `docs/V3_GATE3C_A2_MATHEMATICS.md` derives the sufficient-statistic learner and folded inference; `docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md` and JSON/grid specify unchanged absolute floors, cost justification, identical future bins and a two-CPU-hour/one-GB cap. Stop for explicit approval before implementation or raw access. Proposal-review evidence: `results/protocol_review/20261207T171525Z_gate3c_amendment2`.
+
+
+## Gate3C Amendment2 approved implementation freeze
+
+The owner approved unchanged primary execution at `7dd2460`. Additive budgeted ridge/evaluator/independent-reader modules implement the sixteen replay traces and four archival references with no source refit, new architecture or secondary path. `configs/v3/gate3c_a2_execution.json` binds source, input, code, tests, seeds, budget and metadata-only storage preflight before raw access. Synthetic failures/type/lint repairs and passing tests are retained under `results/v3/gate3c_a2/20261207T175941Z_engineering`. No A2 recording has yet been opened. The inherited A1 negative primary and all artifacts/tags are immutable.
