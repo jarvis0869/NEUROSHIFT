@@ -1,0 +1,7 @@
+{
+  "initial_additional_invocation": "ModuleNotFoundError neuroshift.v3 before collection because PYTHONPATH omitted and older editable checkout was selected.",
+  "first_offline_repair": "Failed before install: declared setuptools build backend absent in that venv when build isolation disabled. Log preserved.",
+  "repair": "Reinstalled this local project with --no-deps and declared build isolation. No runtime dependency version changed, no dataset downloaded.",
+  "verification": "Correct-source and installed-project checks each passed8 tests; full post-run suite passed222 tests/four existing skips.",
+  "scientific_impact": "none; both scientific commands explicitly set PYTHONPATH=src:. and model files stayed hash-bound. No scientific attempt repeated."
+}

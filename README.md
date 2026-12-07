@@ -8,6 +8,14 @@ NeuroShift is an ongoing research codebase and benchmark, NeuroBench. Its object
 
 The long-term goal includes detecting, identifying, correcting, adapting, learning and verifying errors. The complete autonomous loop has **not** been demonstrated. There is no clinical, hardware or new closed-loop intervention result.
 
+## Latest development: Gate 3C Amendment 1 primary
+
+The fixed rank-two neural-residual candidate **failed** its absolute-performance gate: mean future R² -0.043427 and mean trial angular error 79.0°, versus required R² ≥0.20 and angle ≤60°. Its increment over matched affine/output-only controls was small and uncertain.
+
+The matched ten-query full-neural ridge control reached R² 0.164430, demonstrating a stronger development candidate but still missing the absolute floor. The privileged first-block ridge reference reached 0.233942 with substantially more labels. These access conditions cannot be conflated. No secondary memory, acquisition or verification experiment ran. [Full primary report](docs/V3_GATE3C_A1_REPORT.md) · [registered verdict and intervals](results/v3/gate3c_a1/20261207T154133Z_analysis/gate.json).
+
+Owner review is required before further research. All results below remain the accepted earlier Gate 3C record.
+
 ## Current evidence: V3 Gate 3C
 
 Gate 3C is an accepted, completed development experiment with mixed outcomes. It replays real PRI-T T5 recordings offline and simulates revealing targets from completed trials. Task direction is a surrogate for intention, not a measurement of what the participant meant.
@@ -95,6 +103,6 @@ Existing skips cover unavailable raw H1 checks and an optional slow synthetic te
 
 `experimental/v2` contains the full accepted research. At the publication audit's starting checkpoint, GitHub's default `main` was 48 commits behind it and contained no V3 result files. The proposed history-preserving integration is prepared for review; `main` and the default-branch setting are not changed before merge approval.
 
-The next scientific priority is stronger absolute decoding, with pooled learning and carefully controlled feedback acquisition. The [focused Gate 3C amendment proposal](docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md) freezes one rank-two neural-residual setting, an absolute-performance-first primary gate and conditional diagnostics. It awaits explicit owner approval. No new amendment experiment, independent validation, evaluation or hardware work is authorized by this README.
+The next scientific priority is stronger absolute decoding, with pooled learning and carefully controlled feedback acquisition. The [focused amendment proposal](docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md) remains preserved. Its separately approved primary attempt is complete and failed, as documented in the [primary report](docs/V3_GATE3C_A1_REPORT.md) and [execution contract](docs/V3_GATE3C_A1_EXECUTION.md). Owner review is required before any further research. No secondary experiment, independent validation, evaluation or hardware work is authorized by this README.
 
 The previous README remains available [as a historical snapshot](docs/history/README_before_publication.md) and in Git history. The repository's existing MIT licence and historical attribution are retained; no new runtime dependency is added by this publication milestone.

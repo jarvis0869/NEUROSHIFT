@@ -1,0 +1,91 @@
+{
+  "primary_status": "failed",
+  "contrasts": {
+    "P07_minus_P01": {
+      "mean": 0.20785656142972106,
+      "iid_CI": [
+        0.15248259823727076,
+        0.2593631651942946
+      ],
+      "block5_CI": [
+        0.14252383389961462,
+        0.2636221338896596
+      ]
+    },
+    "P07_minus_P03": {
+      "mean": 0.21653781315793638,
+      "iid_CI": [
+        0.16077006876408143,
+        0.26758689162427707
+      ],
+      "block5_CI": [
+        0.14933380442841435,
+        0.27575881269283575
+      ]
+    },
+    "P07_minus_P06": {
+      "mean": 0.39045381633909265,
+      "iid_CI": [
+        0.3200484196048347,
+        0.45947991507217106
+      ],
+      "block5_CI": [
+        0.27136884018736085,
+        0.500925232334197
+      ]
+    },
+    "P13_minus_P07": {
+      "mean": 0.06951245832711077,
+      "iid_CI": [
+        0.02863774370271954,
+        0.10831012219696955
+      ],
+      "block5_CI": [
+        0.032746554934075564,
+        0.10522032682851094
+      ]
+    },
+    "P13_minus_P12": {
+      "mean": 1.1963785125001787,
+      "iid_CI": [
+        -0.08349309310873247,
+        3.725588741510864
+      ],
+      "block5_CI": [
+        -0.09216672820116992,
+        3.7231353529840336
+      ]
+    }
+  },
+  "numerical_max_conditions": {
+    "P01": 102.34471685231574,
+    "P02": 24.163520821827003,
+    "P03": 24.163520821827003,
+    "P04": 181.01839603012502,
+    "P07": 7506.222749477068
+  },
+  "clipping_fraction_median": 0.0,
+  "clipping_fraction_max": 0.0016738806979575275,
+  "current_feedback_actual_payload_means": {
+    "target_scalars": 31.39622641509434,
+    "target_change_indices": 15.69811320754717,
+    "derived_label_vectors": 1105.1509433962265
+  },
+  "privileged_first_block_label_vectors_mean": 12767.735849056604,
+  "privileged_target_scalar_count_status": "not retained; no raw reread performed; these references are explicitly not information-matched",
+  "future_rms_prediction_norms": {
+    "P01": 0.37013737721097223,
+    "P02": 0.33489941814336066,
+    "P03": 0.3349216338891243,
+    "P04": 0.3381783806176425,
+    "P07": 0.7040942347085232
+  },
+  "worst_OLS_date": "2018-11-28",
+  "worst_OLS_future_R2": -54.8903688742315,
+  "same_date_ridge_future_R2": 0.24688221045612863,
+  "same_date_OLS_rank": 192,
+  "same_date_OLS_retained_condition": 286.7821535134556,
+  "secondary_executed": false,
+  "raw_recordings_opened": 0,
+  "new_model_fits": 0
+}

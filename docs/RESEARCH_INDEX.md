@@ -31,6 +31,10 @@ Some historical directory names differ from stage labels; consult the [artifact 
 
 Publication recovery is not another experiment. No accepted result, threshold, split, parameter or scientific protocol is changed. [Reproducibility instructions](REPRODUCIBILITY.md) focus on stored-artifact reconstruction without raw data or protected-session access.
 
-## Pending development proposal
+## Amendment proposal and approval history
 
-[Gate 3C Amendment 1](V3_GATE3C_AMENDMENT1_PROTOCOL.md) and its [frozen comparison grid](V3_GATE3C_AMENDMENT1_GRID.csv) propose one fixed rank-two neural-residual candidate and an absolute-performance-first gate. Pooled memory, movement-matched feedback and one verification/calibration panel are conditional secondary diagnostics, not evidence of demonstrated capabilities. [Configuration](../configs/v3/gate3c_amendment1.json) and [proposal hashes](protocol_reviews/gate3c_amendment1_freeze.json) are frozen for owner review; no new real-data experiment or recording access is approved. The branch incorporates publication checkpoint `bd234e5`.
+[Gate 3C Amendment 1](V3_GATE3C_AMENDMENT1_PROTOCOL.md) and its [frozen comparison grid](V3_GATE3C_AMENDMENT1_GRID.csv) propose one fixed rank-two neural-residual candidate and an absolute-performance-first gate. Pooled memory, movement-matched feedback and one verification/calibration panel are conditional secondary diagnostics, not evidence of demonstrated capabilities. [Configuration](../configs/v3/gate3c_amendment1.json) and [proposal hashes](protocol_reviews/gate3c_amendment1_freeze.json) were frozen before approval. The subsequent [execution contract](V3_GATE3C_A1_EXECUTION.md) records primary-only approval; its completed negative result is linked below. Secondary execution remains unapproved. The branch incorporates publication checkpoint `bd234e5`.
+
+## Gate 3C Amendment 1 completed primary, owner review
+
+The [primary report](V3_GATE3C_A1_REPORT.md) records the failed absolute gate and all14 controls, with [registered verdicts](../results/v3/gate3c_a1/20261207T154133Z_analysis/gate.json), [session table](../results/v3/gate3c_a1/20261207T154133Z_analysis/session_comparisons.csv), [independent reconstruction](../results/v3/gate3c_a1/20261207T154133Z_analysis/independent_audit.json), [primary-only diagnostics](../results/v3/gate3c_a1/20261207T155102Z_primary_diagnostics/diagnostics.json) and [artifact hashes](V3_GATE3C_A1_ARTIFACTS.json). Source/primary access was approved separately from the preserved proposal snapshot. No secondary stage was run or authorized.

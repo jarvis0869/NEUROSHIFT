@@ -24,3 +24,7 @@ python -m benchmarks.neurobench.v3.gate3c_a1_report --run PRIMARY_DIRECTORY --so
 Existing and new synthetic tests cover exact constrained B=0 nesting, batch equivalence, coordinate-consistent preconditioning, rank-deficient penalized systems, streaming causality, hidden-label/mask isolation, payload and timing guards, phase allowlists, and a complete synthetic source/primary/artifact-audit path. Older memory and prospective-verifier invariants remain tested without implementing a secondary stage. All implementation failures found before data access are preserved as engineering evidence.
 
 Source diagnostics expose a calibrated task surrogate only, not human-intention correctness. Primary failure or success both return to owner review. No independent validation, closed-loop claim, clinical claim, secondary experiment or hardware work is authorized by this contract.
+
+## Final environment verification
+
+The actual scientific commands explicitly set `PYTHONPATH=src:.` and one numerical thread. A later auxiliary test invocation without that setting selected an old editable checkout and failed before collection. Reinstalling this local project with its declared isolated build backend (`pip install --no-deps -e .`) repaired the editable path without changing runtime dependencies; eight installed-project checks then passed. This packaging repair did not repeat a scientific stage or modify any bound model/configuration file. Both failed and successful engineering records are retained.

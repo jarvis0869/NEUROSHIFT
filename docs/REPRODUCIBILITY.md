@@ -69,3 +69,24 @@ Never open PRI-T VAL/EVAL/online holdouts, FALCON reserved raw recordings or pri
 The [recovery manifest](publication/RECOVERED_FILES.json) records SHA256 values for byte-preserved external evidence. Older delivered reports and failed checks remain archived, with the canonical current report identified separately. Archived `.py.txt` files preserve one-off helper source, including historical paths; they are not supported current drivers. The three unexecuted Gate 2B drafts are not evidence that an experiment ran.
 
 The [accepted-result manifest](publication/ACCEPTED_RESULTS.json) records all 1,088 result blobs through accepted Gate 3C. The publication regression checks their Git identities, retained ancestry, archived evidence hashes and research-index links. No raw dataset, credential, cache or dependency environment is required for those checks.
+
+## Gate 3C Amendment 1 failed primary
+
+The approved primary completed once and failed; secondary panels remain closed. [Execution contract](V3_GATE3C_A1_EXECUTION.md), [report](V3_GATE3C_A1_REPORT.md) and [artifact hashes](V3_GATE3C_A1_ARTIFACTS.json) identify the fixed code and data roles. No raw recording is required for this reconstruction:
+
+```python
+from pathlib import Path
+from benchmarks.neurobench.v3.gate3c_a1_report import analyse
+
+out = Path("/tmp/neuroshift-a1-independent-review")
+out.mkdir(exist_ok=False)
+gate = analyse(
+    Path("results/v3/gate3c_a1/20261207T153623Z_primary"),
+    Path("results/v3/gate3c_a1/20261207T153547Z_source"),
+    out,
+)
+assert gate["status"] == "failed"
+assert gate["secondary_authorized"] is False
+```
+
+The reader reconstructs learned updates and sufficient-statistic metrics; complete candidate future predictions/targets reconstruct angular error. Fixed references have aggregate-score checks and retained fit coefficients, with the scope limitation stated in the report. Synthetic and stored-artifact checks run with `pytest -q tests/v3/test_gate3c_a1.py tests/regression/test_gate3c_a1_artifacts.py`. Do not delete attempt directories or rerun source/primary: one-attempt guards intentionally reject repeats. A new algorithm, calibration budget, secondary panel or raw replication needs explicit approval.

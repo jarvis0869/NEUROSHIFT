@@ -1,0 +1,15 @@
+{
+  "status": "within_approved_budget",
+  "measured_source_primary_cpu_seconds": 152.92917500000001,
+  "measured_artifact_analysis_cpu_seconds": 6.794014000000001,
+  "engineering_cpu_charged_once": 1600,
+  "total_charged_cpu_seconds": 1759.723189,
+  "cpu_ceiling": 7200,
+  "source_primary_allocation": 3000,
+  "analysis_allocation": 1000,
+  "new_research_artifact_bytes": 398692755,
+  "artifact_ceiling": 1000000000,
+  "new_projection_cache_bytes": 0,
+  "secondary_cpu_seconds": 0,
+  "reserve_semantics": "1600 is one cumulative conservative engineering charge, not a per-stage measured charge. Local measured checks and final CI duration retained separately."
+}

@@ -1,0 +1,24 @@
+Obtaining file:///private/tmp/neuroshift-v3-takeover
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: neuroshift
+  Building editable for neuroshift (pyproject.toml): started
+  Building editable for neuroshift (pyproject.toml): finished with status 'done'
+  Created wheel for neuroshift: filename=neuroshift-0.1.0-0.editable-py3-none-any.whl size=8430 sha256=8418a6a63cda481e800fea60e0d3eb9970396717055c3df534cf67770978b466
+  Stored in directory: /private/var/folders/vj/dd5j22cn2wz34pd7j37wds3m0000gn/T/pip-ephem-wheel-cache-mjx6ct7v/wheels/9b/5a/4a/9d8e12e83cffa067ab1c108d3e5ec07ee5b9fd8b1162e2d58c
+Successfully built neuroshift
+Installing collected packages: neuroshift
+  Attempting uninstall: neuroshift
+    Found existing installation: neuroshift 0.1.0
+    Uninstalling neuroshift-0.1.0:
+      Successfully uninstalled neuroshift-0.1.0
+Successfully installed neuroshift-0.1.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3
+[notice] To update, run: /private/tmp/neuroshift-gate1-env/bin/python -m pip install --upgrade pip
