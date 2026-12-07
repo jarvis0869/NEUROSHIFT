@@ -411,3 +411,7 @@ Owner explicitly accepted Gate3A/3B and approved development Gate3C. The local c
 ## Gate3C source calibration freeze
 
 `results/v3/gate3c/20261207T013055Z_source` completed on the six registered DEV source dates at implementation commit `ad5ddd7`. The finite source grid selected forgetting 1.0, joint interval factor 2 and neural-key radius 2.4289205140542456. Source CPU was 55.063081 seconds. These fitted settings and hashes are committed before reading the remaining 55 DEV sessions. No independent validation or protected outcomes were accessed.
+
+## Approved pre-data invocation retry
+
+The DEV invocation `results/v3/gate3c/20261207T013607Z_dev` failed before loading the frozen pickle or reading any DEV recording: a relative CLI freeze path was passed to an absolute-path provenance check. Its empty read log, traceback and 3.239344 CPU seconds remain immutable. The owner explicitly answered "Approve unchanged-method retry". The repair canonicalizes paths and rejects external freeze paths before creating an attempt. An explicit retry option permits only this single failed, zero-read predecessor; any recording read, result rows, completed predecessor or second retry is rejected. No algorithm, source fit, configuration, metric, threshold or split changed.

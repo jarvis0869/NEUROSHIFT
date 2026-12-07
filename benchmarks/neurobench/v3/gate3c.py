@@ -409,14 +409,35 @@ def main() -> None:
     ap.add_argument("--stage", choices=["source", "dev"], required=True)
     ap.add_argument("--data-root", type=Path, required=True)
     ap.add_argument("--freeze", type=Path)
+    ap.add_argument(
+        "--approved-predata-retry", type=Path, help="owner-approved retry of a failed, zero-read DEV invocation"
+    )
     args = ap.parse_args()
+    if args.freeze is not None:
+        args.freeze = args.freeze.resolve()
+        if not args.freeze.is_relative_to(ROOT):
+            raise ValueError("source freeze must be inside the repository")
     cfg = json.loads(CONFIG.read_text())
     manifest = read_manifest(MANIFEST)
     state = git_state(ROOT)
     if state["dirty"] or not state["commit"]:
         raise RuntimeError("commit code/config/data hashes before execution")
-    if any(p.name.endswith("_" + args.stage) for p in RESULTS.glob("*")):
-        raise RuntimeError("one-attempt guard: stage already attempted")
+    attempted = [p for p in RESULTS.glob("*") if p.name.endswith("_" + args.stage)]
+    if attempted:
+        prior = args.approved_predata_retry
+        if args.stage != "dev" or prior is None or len(attempted) != 1 or prior.resolve() != attempted[0].resolve():
+            raise RuntimeError("one-attempt guard: stage already attempted")
+        prior_status = json.loads((prior / "status.json").read_text())
+        prior_reads = json.loads((prior / "read_log.json").read_text())
+        if (
+            prior_status["status"] != "failed"
+            or prior_reads != []
+            or any(prior.glob("*rows*"))
+            or any(prior.glob("*.npz"))
+        ):
+            raise RuntimeError("retry requires a failed invocation with zero recording reads and no experimental rows")
+    elif args.approved_predata_retry is not None:
+        raise ValueError("retry predecessor does not exist")
     if args.stage == "dev" and args.freeze is None:
         raise ValueError("source freeze required")
     out = new_run_dir(RESULTS, args.stage)
@@ -430,6 +451,9 @@ def main() -> None:
             config_sha256=sha256(CONFIG),
             manifest_sha256=sha256(MANIFEST),
             thread_limit=1,
+            approved_predata_retry=str(args.approved_predata_retry)
+            if args.approved_predata_retry is not None
+            else None,
         ),
     )
     write_json(out / "config.json", cfg)

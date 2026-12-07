@@ -221,3 +221,109 @@ def test_rls_covariance_tracks_information_not_unrevealed_semantics():
     b.observe(s.xx[0], -s.xy[0], 12)
     np.testing.assert_array_equal(a.covariance, b.covariance)
     assert not np.array_equal(a.coefficients, b.coefficients)
+
+
+def test_cli_normalizes_freeze_before_any_recording_access(monkeypatch, tmp_path):
+    import json
+    import sys
+
+    from benchmarks.neurobench.v3 import gate3c
+
+    monkeypatch.chdir(tmp_path)
+    freeze = tmp_path / "source"
+    freeze.mkdir()
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"budget": {}}))
+    monkeypatch.setattr(gate3c, "ROOT", tmp_path)
+    monkeypatch.setattr(gate3c, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(gate3c, "CONFIG", config)
+    monkeypatch.setattr(gate3c, "read_manifest", lambda _: {})
+    monkeypatch.setattr(gate3c, "git_state", lambda _: {"commit": "fixture", "dirty": False})
+    monkeypatch.setattr(gate3c, "sha256", lambda _: "fixture")
+
+    class SyntheticBudget:
+        def __init__(self, *args):
+            pass
+
+        def record(self):
+            return {"synthetic_test": True}
+
+    def synthetic_develop(cfg, data_root, manifest, path, out, budget, reads):
+        assert path == freeze
+        assert path.is_absolute()
+        assert reads == []
+
+    monkeypatch.setattr(gate3c, "Budget", SyntheticBudget)
+    monkeypatch.setattr(gate3c, "develop", synthetic_develop)
+    monkeypatch.setattr(sys, "argv", ["gate3c", "--stage", "dev", "--data-root", "missing", "--freeze", "source"])
+    gate3c.main()
+    with pytest.raises(RuntimeError, match="one-attempt guard"):
+        gate3c.main()
+    # An owner-approved zero-read invocation repair can run once, while retaining its predecessor.
+    prior = next((tmp_path / "results").iterdir())
+    (prior / "status.json").write_text(json.dumps({"status": "failed"}))
+
+    def retry_directory(root, name):
+        out = root / "retry_dev"
+        out.mkdir()
+        return out
+
+    monkeypatch.setattr(gate3c, "new_run_dir", retry_directory)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "gate3c",
+            "--stage",
+            "dev",
+            "--data-root",
+            "missing",
+            "--freeze",
+            "source",
+            "--approved-predata-retry",
+            str(prior),
+        ],
+    )
+    gate3c.main()
+    assert prior.exists()
+    with pytest.raises(RuntimeError, match="one-attempt guard"):
+        gate3c.main()
+
+
+def test_cli_rejects_external_freeze_before_creating_attempt(monkeypatch, tmp_path):
+    import sys
+
+    from benchmarks.neurobench.v3 import gate3c
+
+    root = tmp_path / "repo"
+    root.mkdir()
+    monkeypatch.setattr(gate3c, "ROOT", root)
+    monkeypatch.setattr(sys, "argv", ["gate3c", "--stage", "dev", "--data-root", "missing", "--freeze", str(tmp_path)])
+    with pytest.raises(ValueError, match="inside the repository"):
+        gate3c.main()
+    assert not (root / "results").exists()
+
+
+def test_retry_cannot_override_completed_or_data_read_attempt(monkeypatch, tmp_path):
+    import json
+    import sys
+
+    from benchmarks.neurobench.v3 import gate3c
+
+    prior = tmp_path / "results" / "fixture_dev"
+    prior.mkdir(parents=True)
+    config = tmp_path / "config.json"
+    config.write_text("{}")
+    monkeypatch.setattr(gate3c, "ROOT", tmp_path)
+    monkeypatch.setattr(gate3c, "RESULTS", prior.parent)
+    monkeypatch.setattr(gate3c, "CONFIG", config)
+    monkeypatch.setattr(gate3c, "read_manifest", lambda _: {})
+    monkeypatch.setattr(gate3c, "git_state", lambda _: {"commit": "fixture", "dirty": False})
+    monkeypatch.setattr(
+        sys, "argv", ["gate3c", "--stage", "dev", "--data-root", "missing", "--approved-predata-retry", str(prior)]
+    )
+    for status, reads in [("completed", []), ("failed", [{"date": "fixture"}])]:
+        (prior / "status.json").write_text(json.dumps({"status": status}))
+        (prior / "read_log.json").write_text(json.dumps(reads))
+        with pytest.raises(RuntimeError, match="zero recording reads"):
+            gate3c.main()
