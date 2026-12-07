@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import copy
 import json
+import runpy
 from pathlib import Path
 
 import pytest
 
-from scripts.check_gate3c_amendment2 import CONFIG, check, validate_config
+ROOT = Path(__file__).resolve().parents[2]
+PROPOSAL = runpy.run_path(str(ROOT / "scripts/check_gate3c_amendment2.py"))
+CONFIG, check, validate_config = (PROPOSAL[name] for name in ["CONFIG", "check", "validate_config"])
 
 
 def test_proposal_preserves_negative_checkpoint_without_raw_access(monkeypatch):

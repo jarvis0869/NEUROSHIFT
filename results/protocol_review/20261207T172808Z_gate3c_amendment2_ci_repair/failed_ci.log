@@ -1,0 +1,28 @@
+test	Run pytest -q -W error::RuntimeWarning	﻿2026-12-07T17:26:49.2102849Z ##[group]Run pytest -q -W error::RuntimeWarning
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2103171Z [36;1mpytest -q -W error::RuntimeWarning[0m
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2132386Z shell: /usr/bin/bash -e {0}
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2132588Z env:
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2132973Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2133308Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2133645Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2133949Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2134243Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2134539Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:49.2134792Z ##[endgroup]
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8778036Z 
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8778759Z ==================================== ERRORS ====================================
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8779316Z _____ ERROR collecting tests/regression/test_gate3c_amendment2_protocol.py _____
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8780164Z ImportError while importing test module '/home/runner/work/NEUROSHIFT/NEUROSHIFT/tests/regression/test_gate3c_amendment2_protocol.py'.
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8780933Z Hint: make sure your test modules/packages have valid Python names.
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8781350Z Traceback:
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8781824Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py:90: in import_module
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8782474Z     return _bootstrap._gcd_import(name[level:], package, level)
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8782902Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8783368Z tests/regression/test_gate3c_amendment2_protocol.py:11: in <module>
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8783956Z     from scripts.check_gate3c_amendment2 import CONFIG, check, validate_config
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8784368Z E   ModuleNotFoundError: No module named 'scripts'
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8784657Z =========================== short test summary info ============================
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8784976Z ERROR tests/regression/test_gate3c_amendment2_protocol.py
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8785296Z !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:51.8785572Z 1 error in 2.26s
+test	Run pytest -q -W error::RuntimeWarning	2026-12-07T17:26:52.1079332Z ##[error]Process completed with exit code 2.

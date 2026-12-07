@@ -1,0 +1,8 @@
+{
+  "file": "failed_ci.log",
+  "sha256": "9c365fce8a253ecfa4d976bda3ca4fe73886311f9b48944c0926ab517944d80d",
+  "reason": "Exact GitHub failed-step log contains a timestamp followed by one space on its empty output line12. Preserve original bytes; strict whitespace checks exclude only this archival log, not active code/configuration/protocol.",
+  "trailing_whitespace_lines": [
+    12
+  ]
+}
