@@ -1,0 +1,223 @@
+"""Gate3C synthetic algebra, causal access and independent reconstruction tests."""
+
+from __future__ import annotations
+
+import copy
+from pathlib import Path
+
+import numpy as np
+import pytest
+from sklearn.metrics import r2_score
+
+from benchmarks.neurobench.v3.gate3c_models import (
+    Prepared,
+    detailed_metrics,
+    hmm_pseudolabels,
+    profile_score,
+)
+from neuroshift.v3.data import causal_features, load_dev
+from neuroshift.v3.learning import IDENTITY, AffineRLS, Evidence, Feedback, VerifiedLearner, choose_memory
+from neuroshift.v3.replay import FeedbackBroker, replay_trials, trial_statistics
+
+
+def synthetic(n_trials=140, length=12):
+    rng = np.random.default_rng(4)
+    velocity = rng.normal(size=(n_trials * length, 2)) * 0.3
+    phi = np.c_[velocity, np.ones(len(velocity))]
+    theta = np.array([[1.2, 0.3], [-0.1, 0.8], [0.2, -0.15]])
+    labels = phi @ theta
+    valid = np.ones(len(labels), bool)
+    trials = np.c_[np.arange(n_trials) * length, (np.arange(n_trials) + 1) * length]
+    stat = trial_statistics(velocity, labels, valid, np.tile([1.0, 2.0], (len(labels), 1)), trials, np.arange(n_trials))
+    return velocity, labels, stat, trials, valid
+
+
+def test_rls_equals_mean_normalized_batch_and_parameter_learning():
+    v, y, s, _, _ = synthetic()
+    model = AffineRLS(noise=0.2)
+    for i in range(10):
+        model.observe(s.xx[i], s.xy[i], int(s.count[i]))
+    precision = np.eye(3) + sum(s.xx[i] / (s.count[i] * 0.2) for i in range(10))
+    information = IDENTITY + sum(s.xy[i] / (s.count[i] * 0.2) for i in range(10))
+    np.testing.assert_allclose(model.coefficients, np.linalg.solve(precision, information), atol=1e-12)
+    assert np.linalg.norm(model.coefficients - IDENTITY) > 0.01
+    assert np.linalg.eigvalsh(model.covariance).min() > 0
+    assert np.mean((np.c_[v, np.ones(len(v))] @ model.coefficients - y) ** 2) < np.mean((v - y) ** 2)
+
+
+def test_feedback_is_not_an_earlier_trigger_and_requires_later_verification():
+    _, _, s, _, _ = synthetic()
+    learner = VerifiedLearner(AffineRLS())
+    event = Feedback(0, 0, 11, 11, s.xx[0], s.xy[0], s.yy[0], 12, 2, 12)
+    with pytest.raises(PermissionError):
+        learner.observe(event, 10)
+    learner.observe(event, 11)
+    np.testing.assert_array_equal(learner.deployed, IDENTITY)
+    assert np.linalg.norm(learner.rls.coefficients - IDENTITY) > 0.001
+    learner.observe(Feedback(1, 12, 23, 23, s.xx[1], s.xy[1], s.yy[1], 12, 2, 12), 23)
+    assert learner.events[-1]["pending_verdict"] == "accepted"
+    assert not np.array_equal(learner.deployed, IDENTITY)
+    with pytest.raises(PermissionError):
+        learner.predict(np.ones((1, 2)), 23)
+    learner.predict(np.ones((1, 2)), 24)
+
+
+def test_unrevealed_labels_cannot_change_query_or_outputs():
+    _, _, s, _, _ = synthetic()
+    a = replay_trials(s, [], 1.0, 1.0, "uncertainty", 0)
+    changed = copy.deepcopy(s)
+    # Fixed opportunities can reveal only one trial within each completed five-trial pool.
+    unqueried = np.array(sorted(set(range(len(s.ids))) - set(a["queries"])))
+    changed.xy[unqueried] += 100
+    changed.yy[unqueried] += 1000
+    changed.count[unqueried] = 1
+    b = replay_trials(changed, [], 1.0, 1.0, "uncertainty", 0)
+    assert a["queries"] == b["queries"]
+    np.testing.assert_array_equal(a["deployment"], b["deployment"])
+
+
+def test_future_observations_and_feedback_do_not_change_prefix():
+    _, _, s, _, _ = synthetic()
+    a = replay_trials(s, [], 1.0, 1.0, "uncertainty", 0)
+    changed = copy.deepcopy(s)
+    changed.query_xx[30:] *= 20
+    changed.xx[30:] *= 20
+    changed.xy[30:] -= 100
+    b = replay_trials(changed, [], 1.0, 1.0, "uncertainty", 0)
+    np.testing.assert_array_equal(a["deployment"][:30], b["deployment"][:30])
+    assert a["queries"][:6] == b["queries"][:6]
+
+
+def test_budgets_payload_and_complete_trial_availability():
+    _, _, s, _, _ = synthetic()
+    broker = FeedbackBroker(s, 1)
+    with pytest.raises(PermissionError):
+        broker.reveal(0, 10)
+    broker.reveal(0, 11)
+    with pytest.raises(PermissionError):
+        broker.reveal(0, 11)
+    with pytest.raises(PermissionError):
+        broker.reveal(1, 23)
+    for schedule in ["fixed", "random", "uncertainty"]:
+        r = replay_trials(s, [], 1.0, 1.0, schedule, 2)
+        assert len(r["queries"]) == 20
+        assert r["target_scalars"] == 40
+        assert r["derived_label_vectors"] == 240
+        assert all(e["effective_after"] >= e["available"] for e in r["events"])
+
+
+def test_memory_load_reuses_weights_has_time_guard_and_fallback():
+    _, _, s, _, _ = synthetic()
+    r = AffineRLS()
+    r.observe(s.xx[0], s.xy[0], 12)
+    e = Evidence(np.zeros(10), r.precision - np.eye(3), r.information - IDENTITY, 100, "past", 1)
+    choices = choose_memory([e], np.zeros(10), "selective", 1.0, np.random.default_rng(0))
+    fresh = AffineRLS()
+    with pytest.raises(PermissionError):
+        fresh.load(choices, 100)
+    fresh = AffineRLS()
+    fresh.load(choices, 101)
+    np.testing.assert_allclose(fresh.coefficients, r.coefficients)
+    assert not np.array_equal(VerifiedLearner(fresh).deployed, IDENTITY)
+    assert not choose_memory([e], np.ones(10) * 10, "selective", 1.0, np.random.default_rng(0))
+    random = choose_memory([e], np.zeros(10), "random", 1.0, np.random.default_rng(0))
+    assert random[0][1] == choices[0][1]
+
+
+def test_trial_sufficient_metric_matches_raw_predictions():
+    v, y, s, tr, valid = synthetic()
+    run = replay_trials(s, [], 1.0, 1.0, "fixed", 0)
+    p = Prepared("synthetic", v, y, y, valid, tr, np.arange(len(tr)), s, {}, np.zeros(10), len(v))
+    got = profile_score(p, run, 10)
+    theta = run["deployment"].copy()
+    theta[50:] = run["coefficients"][10]
+    pred = np.concatenate([np.c_[v[a:b], np.ones(b - a)] @ t for (a, b), t in zip(tr, theta, strict=True)])
+    assert abs(got["r2"] - r2_score(y, pred)) < 1e-12
+    metrics = detailed_metrics(p, run, 10, 1.0, 1.0)
+    assert metrics["interval_total"].sum() == len(y)
+    for rec in metrics["samples"]:
+        error = (np.array(rec["phi"]) @ np.array(rec["theta"]) - np.array(rec["y"])) ** 2
+        np.testing.assert_allclose(error.sum(0), rec["squared_error"], atol=1e-12)
+
+
+def test_filter_uses_previous_block_and_no_future_spikes():
+    rng = np.random.default_rng(0)
+    counts = rng.poisson(2, size=(200, 192)).astype(float)
+    blocks = np.repeat([0, 1], 100)
+    a = causal_features(counts, blocks, np.zeros(192))
+    future = counts.copy()
+    future[70:] += 100
+    b = causal_features(future, blocks, np.zeros(192))
+    np.testing.assert_array_equal(a[:70], b[:70])
+    future = counts.copy()
+    future[100:] += 1000
+    b = causal_features(future, blocks, np.zeros(192))
+    np.testing.assert_array_equal(a[:100], b[:100])
+
+
+def test_hmm_forward_filter_has_no_target_input_and_future_invariance():
+    rng = np.random.default_rng(0)
+    cur = rng.normal(size=(60, 2))
+    v = rng.normal(size=(60, 2))
+    grid = rng.normal(size=(16, 2))
+    a, _ = hmm_pseudolabels(cur, v, grid)
+    v[35:] *= -50
+    b, _ = hmm_pseudolabels(cur, v, grid)
+    np.testing.assert_array_equal(a[:35], b[:35])
+
+
+def test_heldout_rejected_before_any_file_operation(monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("filesystem accessed")
+
+    monkeypatch.setattr(Path, "stat", forbidden)
+    m = {"files": [{"date": "2016-09-26", "split": "DEV"}]}
+    for date in ["2019-01-09", "2021-04-26", "2022-05-16", "2022-06-08"]:
+        with pytest.raises(PermissionError):
+            load_dev(Path("/does-not-exist"), m, date)
+
+
+def test_complete_synthetic_path_and_streaming_equivalence():
+    from benchmarks.neurobench.v3.gate3c_models import fit_reference, prepare_session
+    from neuroshift.v3.data import NeuralRecording, StreamingBase, TaskLabels
+
+    rng = np.random.default_rng(44)
+    size = 1800
+    counts = rng.poisson(2.0, size=(size, 192)).astype(float)
+    cursor = rng.normal(size=(size, 2))
+    target = np.repeat(rng.normal(size=(150, 2)) * 3, 12, axis=0)
+    diff = target - cursor
+    direction = diff / np.linalg.norm(diff, axis=1, keepdims=True)
+    trials = np.c_[np.arange(150) * 12, (np.arange(150) + 1) * 12]
+    blocks = np.repeat([0, 1, 2], 600)
+    neural = NeuralRecording(
+        "synthetic", counts, cursor, blocks, trials, np.arange(size) * 20, np.zeros((size, 2)), np.arange(150), []
+    )
+    labels = TaskLabels(target, direction, np.ones(size, bool), np.ones(150))
+    reference = fit_reference(neural, labels, 2.0)
+    p = prepare_session(neural, labels, reference, 2.0)
+    streaming = StreamingBase(reference["w"], reference["mean"])
+    predicted = np.array([streaming.step(c, int(b), IDENTITY) for c, b in zip(counts, blocks, strict=True)])
+    np.testing.assert_allclose(predicted, p.velocity, rtol=1e-11, atol=1e-11)
+    run = replay_trials(p.stats, [], 1.0, float(reference["noise"]), "fixed", 0)
+    assert len(run["coefficients"]) == 21
+    result = profile_score(p, run, 10)
+    assert np.isfinite(result["r2"])
+    details = detailed_metrics(p, run, 10, float(reference["noise"]), 1.0)
+    assert details["interval_total"].sum() > 0
+    # Same raw observations with future target labels changed cannot change neural predictions.
+    changed = copy.deepcopy(labels)
+    changed.target[1000:] *= -10
+    changed.direction[1000:] *= -1
+    q = prepare_session(neural, changed, reference, 2.0)
+    np.testing.assert_array_equal(p.velocity, q.velocity)
+    np.testing.assert_array_equal(p.pseudo_y, q.pseudo_y)
+
+
+def test_rls_covariance_tracks_information_not_unrevealed_semantics():
+    _, _, s, _, _ = synthetic()
+    a, b = AffineRLS(), AffineRLS()
+    a.observe(s.xx[0], s.xy[0], 12)
+    b.observe(s.xx[0], -s.xy[0], 12)
+    np.testing.assert_array_equal(a.covariance, b.covariance)
+    assert not np.array_equal(a.coefficients, b.coefficients)

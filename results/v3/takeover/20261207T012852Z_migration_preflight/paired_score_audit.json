@@ -1,0 +1,34 @@
+{
+  "linear_pairs": 861,
+  "nondegenerate_pair_union": 820,
+  "degenerate_pair_union": 41,
+  "methods": {
+    "norecal": {
+      "degenerate_entries": 5,
+      "median_abs_error": 2.451582825635512e-09,
+      "nondegenerate_max_abs_error": 2.997556836081827e-08,
+      "degenerate_max_rel_error": 0.0012712809475230226,
+      "nondegenerate_pair_median_r2": -0.16374690686490673
+    },
+    "meanrecal": {
+      "degenerate_entries": 5,
+      "median_abs_error": 2.2745749728159126e-09,
+      "nondegenerate_max_abs_error": 2.5693733973763955e-08,
+      "degenerate_max_rel_error": 0.0012712800654529222,
+      "nondegenerate_pair_median_r2": -0.0765356447591421
+    },
+    "suprecal": {
+      "degenerate_entries": 36,
+      "median_abs_error": 1.8882035934808528e-09,
+      "nondegenerate_max_abs_error": 2.181799618750091e-08,
+      "degenerate_max_rel_error": 0.0011978080546128265,
+      "nondegenerate_pair_median_r2": 0.3957449585222743
+    }
+  },
+  "hmm_pairs": 40,
+  "hmm_median_abs_error": 1.5148958476540741e-09,
+  "hmm_max_abs_error": 5.174975505228829e-05,
+  "hmm_beats_mean_r": 36,
+  "all_pairs_chronological": true,
+  "identifiability_limit": "Stored scalar agreement rederived; predictions, authors source and environment not in these artifacts."
+}

@@ -400,3 +400,10 @@ Amendment 2 is closed as a completed development experiment. Its positive and ne
 - Five deviations from the released code, all needed to run it, are documented; the match confirms the HMM weighting fix.
 - DEV levels (820 non-degenerate pairs): R^2 median no-recal -0.164, mean-recal -0.077, supervised 0.396; on the HMM subset, HMM r 0.192 vs mean-recal 0.105.
 - Caveat: the authors' HMM hyperparameters were tuned over sessions that include our VAL and EVAL periods.
+
+
+## V3 takeover and Gate3C implementation freeze
+
+Owner explicitly accepted Gate3A/3B and approved development Gate3C. The local checkpoint `bd1b5af` and its15 unpublished commits are preserved. An existing Dryad ZIP restored61 DEV recordings without a download; its compressed prefix matches the historical truncated archive and full ZIP/gzip verification passes. Additional online holdouts are recorded in an additive config; original splits and every previous result remain unchanged.
+
+`docs/V3_GATE3C_EXECUTION.md`, `configs/v3/gate3c.json` and `configs/v3/dev_data_manifest.json` freeze the causal implementation, source roles, information budgets and comparison rules before fitting. `results/v3/takeover/20261207T012852Z_migration_preflight` records migration, score-arithmetic verification, restoration and engineering preflight. Source selection will be committed before the55-session development replay; validation/evaluation remain closed.
