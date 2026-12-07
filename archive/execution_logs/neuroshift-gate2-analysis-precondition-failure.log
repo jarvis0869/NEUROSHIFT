@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate2_report.py", line 765, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate2_report.py", line 753, in main
+    raise RuntimeError("commit analysis code first")
+RuntimeError: commit analysis code first

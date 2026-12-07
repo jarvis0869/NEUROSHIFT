@@ -1,0 +1,50 @@
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+base = Path(__file__).resolve().parents[1]
+repo = base / 'work/NeuroShift'
+python = base / 'work/clean-venv/bin/python'
+out = base / 'outputs'
+cwd = base / 'work/verification-run'
+cwd.mkdir(exist_ok=True)
+env = os.environ.copy()
+env.pop('NEUROSHIFT_ALLOW_HELDOUT', None)
+env.pop('PYTHONPATH', None)
+env['XDG_CACHE_HOME'] = str(base / 'work/cache')
+env['MPLCONFIGDIR'] = str(base / 'work/mpl-cache')
+for key in ('XDG_CACHE_HOME', 'MPLCONFIGDIR'):
+    Path(env[key]).mkdir(exist_ok=True)
+# JSON is also valid YAML. Preserve the supplied smoke settings except output destination.
+r = subprocess.run([str(python), '-c', 'import json,yaml,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))))', str(repo/'configs/smoke_synthetic.yaml')], capture_output=True, text=True, check=True)
+config = json.loads(r.stdout)
+config['results_dir'] = str(out/'clean-smoke')
+config_path = out/'clean-smoke-config.json'
+config_path.write_text(json.dumps(config, indent=2)+'\n')
+commands = [
+    ('installed-package', ['-c', 'import neuroshift,benchmarks.neurobench.audit_v1 as a;print(neuroshift.__file__);print(a.__file__);assert "clean-venv" in neuroshift.__file__'], cwd),
+    ('pip-check', ['-m', 'pip', 'check'], cwd),
+    ('pytest', ['-m', 'pytest', '--import-mode=importlib', '-q', '-W', 'error::RuntimeWarning', str(repo/'tests')], cwd),
+    ('lint', ['-m', 'ruff', 'check', '.'], repo),
+    ('format', ['-m', 'ruff', 'format', '--check', '.'], repo),
+    ('types', ['-m', 'mypy', 'src', 'benchmarks'], repo),
+    ('smoke', ['-m', 'benchmarks.neurobench.runner', '--config', str(config_path)], cwd),
+]
+records=[]
+for name, args, directory in commands:
+    start=time.perf_counter()
+    result=subprocess.run([str(python), *args], cwd=directory, env=env, capture_output=True, text=True)
+    log=out/f'clean-{name}.log'
+    log.write_text(result.stdout+result.stderr)
+    record={'name':name, 'argv':[str(python),*args], 'cwd':str(directory), 'exit_code':result.returncode, 'duration_seconds':time.perf_counter()-start, 'log':str(log)}
+    records.append(record)
+    print(json.dumps({'name':name,'exit_code':result.returncode}), flush=True)
+freeze=subprocess.run([str(python),'-m','pip','freeze','--all'],capture_output=True,text=True,check=True)
+(out/'clean-environment.txt').write_text(freeze.stdout)
+result={'all_checks_pass':all(r['exit_code']==0 for r in records),'commands':records,'scope':'Installed wheel, synthetic benchmark, synthetic tests, stored V1 artifact audit and held-in-only raw regression tests. No V2 research or held-out raw loading.', 'held_in_files_exposed':len(list((repo/'data/raw/000954').glob('*.nwb'))), 'held_out_files_exposed':0}
+(out/'engineering-verification.json').write_text(json.dumps(result,indent=2)+'\n')
+if not result['all_checks_pass']:
+    sys.exit(1)

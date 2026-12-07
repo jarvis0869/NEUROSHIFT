@@ -1,0 +1,29 @@
+{
+  "id": 187003,
+  "identifier": "doi:10.5061/dryad.x0k6djj1h",
+  "title": "Data from: Performance of intracortical microelectrode arrays in people with implanted brain-computer interfaces over a 20-year period",
+  "storageSize": 84729840092,
+  "license": "https://spdx.org/licenses/CC0-1.0.html",
+  "versionNumber": 6,
+  "_links": {
+    "self": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.x0k6djj1h"
+    },
+    "stash:versions": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.x0k6djj1h/versions"
+    },
+    "stash:version": {
+      "href": "/api/v2/versions/462702"
+    },
+    "stash:download": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.x0k6djj1h/download"
+    },
+    "curies": [
+      {
+        "name": "stash",
+        "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+        "templated": "true"
+      }
+    ]
+  }
+}

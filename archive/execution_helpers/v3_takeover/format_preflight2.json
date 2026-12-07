@@ -1,0 +1,1628 @@
+{
+  "kind": "format_and_hash_preflight_no_fitted_models",
+  "rows": [
+    {
+      "date": "2016-09-26",
+      "status": "ok",
+      "bins": 50889,
+      "retained_trials": 522,
+      "excluded": [
+        {
+          "trial": 189,
+          "start": 16332,
+          "end": 16419,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 523,
+          "start": 50802,
+          "end": 50890,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-09-28",
+      "status": "ok",
+      "bins": 80197,
+      "retained_trials": 791,
+      "excluded": [
+        {
+          "trial": 88,
+          "start": 8668,
+          "end": 8756,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 248,
+          "start": 23863,
+          "end": 23960,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 536,
+          "start": 50746,
+          "end": 50850,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 586,
+          "start": 56610,
+          "end": 56773,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 629,
+          "start": 62534,
+          "end": 62694,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-03",
+      "status": "ok",
+      "bins": 53434,
+      "retained_trials": 494,
+      "excluded": [
+        {
+          "trial": 72,
+          "start": 8777,
+          "end": 8881,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 160,
+          "start": 17634,
+          "end": 17710,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 257,
+          "start": 26517,
+          "end": 26610,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 332,
+          "start": 35255,
+          "end": 35417,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 498,
+          "start": 53293,
+          "end": 53435,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-05",
+      "status": "ok",
+      "bins": 60082,
+      "retained_trials": 896,
+      "excluded": [
+        {
+          "trial": 124,
+          "start": 8883,
+          "end": 8942,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 229,
+          "start": 17707,
+          "end": 17812,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 418,
+          "start": 31027,
+          "end": 31135,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 518,
+          "start": 37000,
+          "end": 37105,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 779,
+          "start": 54042,
+          "end": 54110,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 901,
+          "start": 59974,
+          "end": 60083,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-07",
+      "status": "ok",
+      "bins": 84816,
+      "retained_trials": 1249,
+      "excluded": [
+        {
+          "trial": 102,
+          "start": 8808,
+          "end": 8874,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 346,
+          "start": 26572,
+          "end": 26716,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 398,
+          "start": 30294,
+          "end": 30365,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 607,
+          "start": 43901,
+          "end": 43959,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 715,
+          "start": 49857,
+          "end": 49914,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 986,
+          "start": 66926,
+          "end": 66968,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-10",
+      "status": "ok",
+      "bins": 114170,
+      "retained_trials": 1635,
+      "excluded": [
+        {
+          "trial": 94,
+          "start": 11614,
+          "end": 11690,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 565,
+          "start": 40515,
+          "end": 40577,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 651,
+          "start": 46507,
+          "end": 46569,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 742,
+          "start": 52496,
+          "end": 52559,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 992,
+          "start": 70426,
+          "end": 70487,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1141,
+          "start": 82314,
+          "end": 82432,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1230,
+          "start": 88350,
+          "end": 88413,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1344,
+          "start": 96553,
+          "end": 96608,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-12",
+      "status": "ok",
+      "bins": 99121,
+      "retained_trials": 1354,
+      "excluded": [
+        {
+          "trial": 91,
+          "start": 8846,
+          "end": 8917,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 296,
+          "start": 23641,
+          "end": 23696,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 463,
+          "start": 35540,
+          "end": 35606,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 544,
+          "start": 41473,
+          "end": 41528,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 896,
+          "start": 65323,
+          "end": 65405,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1021,
+          "start": 75200,
+          "end": 75275,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1202,
+          "start": 87149,
+          "end": 87211,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-13",
+      "status": "ok",
+      "bins": 80371,
+      "retained_trials": 1132,
+      "excluded": [
+        {
+          "trial": 128,
+          "start": 8843,
+          "end": 8902,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 219,
+          "start": 14776,
+          "end": 14844,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 317,
+          "start": 20783,
+          "end": 20831,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 476,
+          "start": 32635,
+          "end": 32722,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 648,
+          "start": 44606,
+          "end": 44636,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 729,
+          "start": 50420,
+          "end": 50536,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 810,
+          "start": 56355,
+          "end": 56463,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 899,
+          "start": 62388,
+          "end": 62456,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 988,
+          "start": 68387,
+          "end": 68452,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1061,
+          "start": 74294,
+          "end": 74390,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1142,
+          "start": 80320,
+          "end": 80372,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-17",
+      "status": "ok",
+      "bins": 14877,
+      "retained_trials": 203,
+      "excluded": []
+    },
+    {
+      "date": "2016-10-19",
+      "status": "ok",
+      "bins": 14870,
+      "retained_trials": 193,
+      "excluded": []
+    },
+    {
+      "date": "2016-10-24",
+      "status": "ok",
+      "bins": 65679,
+      "retained_trials": 982,
+      "excluded": [
+        {
+          "trial": 124,
+          "start": 8843,
+          "end": 8918,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 431,
+          "start": 29668,
+          "end": 29738,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 529,
+          "start": 35674,
+          "end": 35737,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 717,
+          "start": 47669,
+          "end": 47720,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 820,
+          "start": 53654,
+          "end": 53704,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 905,
+          "start": 59670,
+          "end": 59703,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 988,
+          "start": 65608,
+          "end": 65680,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-26",
+      "status": "ok",
+      "bins": 44614,
+      "retained_trials": 620,
+      "excluded": [
+        {
+          "trial": 94,
+          "start": 8767,
+          "end": 8834,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 180,
+          "start": 14707,
+          "end": 14784,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 272,
+          "start": 20635,
+          "end": 20702,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 451,
+          "start": 32634,
+          "end": 32682,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 624,
+          "start": 44542,
+          "end": 44615,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-10-31",
+      "status": "ok",
+      "bins": 62145,
+      "retained_trials": 794,
+      "excluded": [
+        {
+          "trial": 94,
+          "start": 8870,
+          "end": 8941,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 180,
+          "start": 14768,
+          "end": 14892,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 316,
+          "start": 23650,
+          "end": 23724,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 567,
+          "start": 47247,
+          "end": 47308,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 798,
+          "start": 62079,
+          "end": 62146,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-12-06",
+      "status": "ok",
+      "bins": 14773,
+      "retained_trials": 176,
+      "excluded": []
+    },
+    {
+      "date": "2016-12-08",
+      "status": "ok",
+      "bins": 14807,
+      "retained_trials": 165,
+      "excluded": []
+    },
+    {
+      "date": "2016-12-15",
+      "status": "ok",
+      "bins": 56467,
+      "retained_trials": 621,
+      "excluded": [
+        {
+          "trial": 149,
+          "start": 14743,
+          "end": 14801,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 265,
+          "start": 26666,
+          "end": 26732,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 381,
+          "start": 38458,
+          "end": 38606,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 543,
+          "start": 50375,
+          "end": 50507,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 625,
+          "start": 56372,
+          "end": 56468,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-12-16",
+      "status": "ok",
+      "bins": 14767,
+      "retained_trials": 153,
+      "excluded": [
+        {
+          "trial": 82,
+          "start": 8735,
+          "end": 8838,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 154,
+          "start": 14741,
+          "end": 14768,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-12-19",
+      "status": "ok",
+      "bins": 14653,
+      "retained_trials": 113,
+      "excluded": [
+        {
+          "trial": 60,
+          "start": 8654,
+          "end": 8752,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 114,
+          "start": 14520,
+          "end": 14654,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2016-12-21",
+      "status": "ok",
+      "bins": 63617,
+      "retained_trials": 673,
+      "excluded": [
+        {
+          "trial": 69,
+          "start": 8660,
+          "end": 8732,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 155,
+          "start": 14646,
+          "end": 14699,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 221,
+          "start": 23389,
+          "end": 23467,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 297,
+          "start": 29410,
+          "end": 29457,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 384,
+          "start": 36671,
+          "end": 36802,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 520,
+          "start": 51580,
+          "end": 51696,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 597,
+          "start": 57560,
+          "end": 57626,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 680,
+          "start": 63522,
+          "end": 63618,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-01-04",
+      "status": "ok",
+      "bins": 14659,
+      "retained_trials": 143,
+      "excluded": [
+        {
+          "trial": 143,
+          "start": 14599,
+          "end": 14660,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-01-30",
+      "status": "ok",
+      "bins": 29643,
+      "retained_trials": 358,
+      "excluded": [
+        {
+          "trial": 178,
+          "start": 14757,
+          "end": 14820,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 359,
+          "start": 29591,
+          "end": 29644,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-02-15",
+      "status": "ok",
+      "bins": 46564,
+      "retained_trials": 541,
+      "excluded": [
+        {
+          "trial": 90,
+          "start": 8733,
+          "end": 8806,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 266,
+          "start": 23582,
+          "end": 23668,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 415,
+          "start": 36703,
+          "end": 36790,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 446,
+          "start": 39235,
+          "end": 39287,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2017-02-22",
+      "status": "ok",
+      "bins": 40352,
+      "retained_trials": 450,
+      "excluded": [
+        {
+          "trial": 312,
+          "start": 28363,
+          "end": 28441,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 384,
+          "start": 34347,
+          "end": 34408,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2017-03-30",
+      "status": "ok",
+      "bins": 59176,
+      "retained_trials": 513,
+      "excluded": [
+        {
+          "trial": 365,
+          "start": 44254,
+          "end": 44381,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 514,
+          "start": 59090,
+          "end": 59177,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-04-26",
+      "status": "ok",
+      "bins": 59904,
+      "retained_trials": 648,
+      "excluded": [
+        {
+          "trial": 194,
+          "start": 14725,
+          "end": 14826,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 333,
+          "start": 29854,
+          "end": 29987,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 516,
+          "start": 44731,
+          "end": 44795,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 651,
+          "start": 59737,
+          "end": 59905,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-05-24",
+      "status": "ok",
+      "bins": 59578,
+      "retained_trials": 320,
+      "excluded": [
+        {
+          "trial": 247,
+          "start": 44398,
+          "end": 44600,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 321,
+          "start": 59389,
+          "end": 59579,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-05-31",
+      "status": "ok",
+      "bins": 29572,
+      "retained_trials": 307,
+      "excluded": [
+        {
+          "trial": 88,
+          "start": 14927,
+          "end": 15058,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 308,
+          "start": 29515,
+          "end": 29573,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-07-07",
+      "status": "ok",
+      "bins": 26915,
+      "retained_trials": 279,
+      "excluded": [
+        {
+          "trial": 94,
+          "start": 11300,
+          "end": 11801,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2017-07-31",
+      "status": "ok",
+      "bins": 60456,
+      "retained_trials": 432,
+      "excluded": [
+        {
+          "trial": 77,
+          "start": 15100,
+          "end": 15151,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 323,
+          "start": 45218,
+          "end": 45371,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2017-08-04",
+      "status": "ok",
+      "bins": 19903,
+      "retained_trials": 182,
+      "excluded": [
+        {
+          "trial": 134,
+          "start": 14932,
+          "end": 15113,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2017-08-07",
+      "status": "ok",
+      "bins": 45384,
+      "retained_trials": 327,
+      "excluded": [
+        {
+          "trial": 63,
+          "start": 14941,
+          "end": 15147,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 328,
+          "start": 45312,
+          "end": 45385,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-09-20",
+      "status": "ok",
+      "bins": 136093,
+      "retained_trials": 1233,
+      "excluded": [
+        {
+          "trial": 76,
+          "start": 14548,
+          "end": 15029,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 222,
+          "start": 30112,
+          "end": 30210,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 364,
+          "start": 45193,
+          "end": 45342,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 839,
+          "start": 90637,
+          "end": 90735,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 971,
+          "start": 105764,
+          "end": 105899,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1103,
+          "start": 120833,
+          "end": 120943,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1239,
+          "start": 135895,
+          "end": 136094,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2017-12-27",
+      "status": "ok",
+      "bins": 66995,
+      "retained_trials": 605,
+      "excluded": [
+        {
+          "trial": 227,
+          "start": 30120,
+          "end": 30248,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 561,
+          "start": 60295,
+          "end": 60351,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 604,
+          "start": 65338,
+          "end": 65466,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 608,
+          "start": 66494,
+          "end": 66996,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-08",
+      "status": "ok",
+      "bins": 118504,
+      "retained_trials": 948,
+      "excluded": [
+        {
+          "trial": 503,
+          "start": 38376,
+          "end": 38437,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 513,
+          "start": 41372,
+          "end": 41709,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 548,
+          "start": 53416,
+          "end": 53917,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 582,
+          "start": 63895,
+          "end": 64396,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 618,
+          "start": 75586,
+          "end": 76087,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 704,
+          "start": 89779,
+          "end": 89880,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-17",
+      "status": "ok",
+      "bins": 78561,
+      "retained_trials": 823,
+      "excluded": [
+        {
+          "trial": 259,
+          "start": 15127,
+          "end": 15189,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 558,
+          "start": 41111,
+          "end": 41613,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 628,
+          "start": 53427,
+          "end": 53677,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 730,
+          "start": 66095,
+          "end": 66198,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-19",
+      "status": "ok",
+      "bins": 58455,
+      "retained_trials": 610,
+      "excluded": [
+        {
+          "trial": 283,
+          "start": 15175,
+          "end": 15224,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 611,
+          "start": 58301,
+          "end": 58456,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-22",
+      "status": "ok",
+      "bins": 55707,
+      "retained_trials": 714,
+      "excluded": [
+        {
+          "trial": 291,
+          "start": 15187,
+          "end": 15243,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 416,
+          "start": 28874,
+          "end": 28998,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 592,
+          "start": 43082,
+          "end": 43178,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-01-24",
+      "status": "ok",
+      "bins": 29790,
+      "retained_trials": 227,
+      "excluded": []
+    },
+    {
+      "date": "2018-04-09",
+      "status": "ok",
+      "bins": 45406,
+      "retained_trials": 550,
+      "excluded": [
+        {
+          "trial": 550,
+          "start": 45306,
+          "end": 45407,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-04-16",
+      "status": "ok",
+      "bins": 21545,
+      "retained_trials": 232,
+      "excluded": [
+        {
+          "trial": 148,
+          "start": 14975,
+          "end": 15062,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-04-18",
+      "status": "ok",
+      "bins": 22710,
+      "retained_trials": 274,
+      "excluded": [
+        {
+          "trial": 87,
+          "start": 7449,
+          "end": 7547,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 275,
+          "start": 22606,
+          "end": 22711,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-04-23",
+      "status": "ok",
+      "bins": 10928,
+      "retained_trials": 149,
+      "excluded": [
+        {
+          "trial": 149,
+          "start": 10837,
+          "end": 10929,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-05-14",
+      "status": "ok",
+      "bins": 25701,
+      "retained_trials": 239,
+      "excluded": [
+        {
+          "trial": 239,
+          "start": 25620,
+          "end": 25702,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-06-11",
+      "status": "ok",
+      "bins": 21147,
+      "retained_trials": 339,
+      "excluded": [
+        {
+          "trial": 197,
+          "start": 12577,
+          "end": 12634,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-06-25",
+      "status": "ok",
+      "bins": 15207,
+      "retained_trials": 258,
+      "excluded": [
+        {
+          "trial": 258,
+          "start": 15165,
+          "end": 15208,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-06-27",
+      "status": "ok",
+      "bins": 20288,
+      "retained_trials": 306,
+      "excluded": [
+        {
+          "trial": 63,
+          "start": 5000,
+          "end": 5054,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 307,
+          "start": 20224,
+          "end": 20289,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-07-02",
+      "status": "ok",
+      "bins": 193844,
+      "retained_trials": 1031,
+      "excluded": [
+        {
+          "trial": 228,
+          "start": 29634,
+          "end": 29994,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 394,
+          "start": 59806,
+          "end": 60039,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 642,
+          "start": 104886,
+          "end": 105034,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 859,
+          "start": 149583,
+          "end": 149758,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 913,
+          "start": 163938,
+          "end": 164439,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 975,
+          "start": 178727,
+          "end": 179228,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 1037,
+          "start": 193599,
+          "end": 193845,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-07-06",
+      "status": "ok",
+      "bins": 133866,
+      "retained_trials": 547,
+      "excluded": [
+        {
+          "trial": 53,
+          "start": 14428,
+          "end": 14723,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 160,
+          "start": 43559,
+          "end": 43844,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 488,
+          "start": 118287,
+          "end": 118797,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-07-11",
+      "status": "ok",
+      "bins": 178551,
+      "retained_trials": 702,
+      "excluded": [
+        {
+          "trial": 204,
+          "start": 15091,
+          "end": 15168,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 254,
+          "start": 30016,
+          "end": 30189,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 612,
+          "start": 148701,
+          "end": 149058,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-07-25",
+      "status": "ok",
+      "bins": 90712,
+      "retained_trials": 987,
+      "excluded": [
+        {
+          "trial": 135,
+          "start": 14995,
+          "end": 15093,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 353,
+          "start": 30137,
+          "end": 30230,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-07-27",
+      "status": "ok",
+      "bins": 180116,
+      "retained_trials": 923,
+      "excluded": [
+        {
+          "trial": 258,
+          "start": 59804,
+          "end": 59993,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 401,
+          "start": 89851,
+          "end": 90164,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 771,
+          "start": 150153,
+          "end": 150248,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-08-06",
+      "status": "ok",
+      "bins": 193729,
+      "retained_trials": 866,
+      "excluded": [
+        {
+          "trial": 199,
+          "start": 14999,
+          "end": 15122,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 406,
+          "start": 74232,
+          "end": 74633,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 634,
+          "start": 134099,
+          "end": 134219,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 750,
+          "start": 163995,
+          "end": 164221,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-08-08",
+      "status": "ok",
+      "bins": 133959,
+      "retained_trials": 653,
+      "excluded": [
+        {
+          "trial": 130,
+          "start": 29356,
+          "end": 29765,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 510,
+          "start": 103862,
+          "end": 104112,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-08-22",
+      "status": "ok",
+      "bins": 90534,
+      "retained_trials": 825,
+      "excluded": [
+        {
+          "trial": 106,
+          "start": 14905,
+          "end": 15050,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 528,
+          "start": 60276,
+          "end": 60341,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 640,
+          "start": 75246,
+          "end": 75386,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 828,
+          "start": 90440,
+          "end": 90535,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-09-17",
+      "status": "ok",
+      "bins": 90779,
+      "retained_trials": 941,
+      "excluded": [
+        {
+          "trial": 276,
+          "start": 30150,
+          "end": 30233,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 426,
+          "start": 45275,
+          "end": 45400,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 603,
+          "start": 60335,
+          "end": 60510,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-10-24",
+      "status": "ok",
+      "bins": 75774,
+      "retained_trials": 816,
+      "excluded": [
+        {
+          "trial": 123,
+          "start": 15033,
+          "end": 15151,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 275,
+          "start": 30262,
+          "end": 30377,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-11-21",
+      "status": "ok",
+      "bins": 26441,
+      "retained_trials": 382,
+      "excluded": []
+    },
+    {
+      "date": "2018-11-28",
+      "status": "ok",
+      "bins": 59265,
+      "retained_trials": 535,
+      "excluded": [
+        {
+          "trial": 386,
+          "start": 44307,
+          "end": 44432,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 536,
+          "start": 59149,
+          "end": 59266,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-12-12",
+      "status": "ok",
+      "bins": 29827,
+      "retained_trials": 270,
+      "excluded": [
+        {
+          "trial": 138,
+          "start": 14572,
+          "end": 14649,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 271,
+          "start": 29724,
+          "end": 29828,
+          "reason": "incomplete_or_out_of_bounds"
+        }
+      ]
+    },
+    {
+      "date": "2018-12-17",
+      "status": "ok",
+      "bins": 149361,
+      "retained_trials": 1079,
+      "excluded": [
+        {
+          "trial": 206,
+          "start": 29767,
+          "end": 29865,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 335,
+          "start": 44778,
+          "end": 44905,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 580,
+          "start": 74809,
+          "end": 74914,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 742,
+          "start": 103716,
+          "end": 103980,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 863,
+          "start": 118929,
+          "end": 119076,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 981,
+          "start": 134089,
+          "end": 134194,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    },
+    {
+      "date": "2018-12-19",
+      "status": "ok",
+      "bins": 75591,
+      "retained_trials": 620,
+      "excluded": [
+        {
+          "trial": 91,
+          "start": 14952,
+          "end": 15132,
+          "reason": "recording_block_boundary"
+        },
+        {
+          "trial": 489,
+          "start": 60369,
+          "end": 60460,
+          "reason": "recording_block_boundary"
+        }
+      ]
+    }
+  ],
+  "cpu_seconds": 6.788464
+}

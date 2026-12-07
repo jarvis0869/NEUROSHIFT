@@ -1,0 +1,32 @@
+# Research index
+
+This index describes the accepted record through Gate 3C. A method appearing in a protocol or source snapshot is not necessarily implemented, evaluated or successful. Historical documents retain their original wording; later independent audits qualify earlier claims without changing the run artifacts.
+
+| Stage | Report and mathematics | Specification | Canonical results |
+|---|---|---|---|
+| V1 | [Final](../results/final/FINAL_REPORT.md), [technical report](TECHNICAL_REPORT.md), [independent audit](INDEPENDENT_AUDIT.md) | [Original protocol](EXPERIMENT_PROTOCOL.md), [phase 2](PHASE2_PLAN.md), [phases 3–8](PHASE3_8_PROTOCOL.md) | [Frozen evaluation](../results/final/20261204T192257Z_h1_final), [phases 3–7](../results/PHASES3_7_REPORT.md), [figures](../results/phase8) |
+| V2 Gate 1 | [Report](V2_GATE1_REPORT.md), [identifiability](V2_GATE1_IDENTIFIABILITY.md) | [C/F protocol](V2_C_F_PROTOCOL.md) | [Run and failed attempt](../results/v2/gate1), [derived analyses](../results/v2/gate1_analysis), [verification](../results/v2/gate1_validation) |
+| V2 Gate 2 | [Report](V2_GATE2_REPORT.md), [algorithm](V2_GATE2_ALGORITHM.md) | [Protocol](V2_GATE2_PROTOCOL.md) | [Design attempts, assessment and analysis](../results/v2/gate2) |
+| V2 Gate 2B | [Report](V2_GATE2B_REPORT.md), [generated results](V2_GATE2B_RESULTS.md), [dataset review](V2_GATE2B_DATASET_REVIEW.md) | [Protocol](V2_GATE2B_PROTOCOL.md) | [Source and Experiment A, later-gate skip records](../results/v2/gate2b) |
+| V2 Gate 2C | [DEV report](V2_GATE2C_DEV_REPORT.md), [generated results](V2_GATE2C_DEV_RESULTS.md) | [Protocol](V2_GATE2C_PROTOCOL.md) | [Gate 2C](../results/v2/gate2c) |
+| V2 Gate 2C Amendment 2 | [Report](V2_GATE2C_A2_REPORT.md), [generated results](V2_GATE2C_A2_RESULTS.md) | [Amendment](V2_GATE2C_AMENDMENT2.md) | [Amendment 2](../results/v2/gate2c) |
+| V3 Gates 3A/3B | [Data audit](V3_GATE3A_AUDIT.md), [baseline](V3_GATE3B_BASELINE.md), [migration verification](V3_MIGRATION_VERIFICATION.md) | [Original V3 protocol](V3_PROTOCOL.md), [frozen splits](../configs/v3/splits.json) | [Data audit](../results/v3/gate3a), [DEV scalar reproduction](../results/v3/gate3b) |
+| V3 Gate 3C | [Comprehensive report](V3_GATE3C_REPORT.md), [mathematics](V3_GATE3C_MATHEMATICS.md) | [Execution contract and approved restarts](V3_GATE3C_EXECUTION.md), [config](../configs/v3/gate3c.json), [DEV hashes](../configs/v3/dev_data_manifest.json) | [All attempts](../results/v3/gate3c), [analyses and figures](../results/v3/gate3c_analysis), [engineering and migration](../results/v3/takeover) |
+
+Some historical directory names differ from stage labels; consult the [artifact manifest](ARTIFACT_MANIFEST.md) for exact claims and file paths. A protocol's original draft status is not silently rewritten: subsequent explicit approval records and execution contracts govern the accepted work.
+
+## Gate 3C direct evidence
+
+- [Completed replay status](../results/v3/gate3c/20261207T015102Z_dev/status.json), [access log](../results/v3/gate3c/20261207T015102Z_dev/read_log.json), [unevaluable dates](../results/v3/gate3c/20261207T015102Z_dev/unevaluable_sessions.json).
+- [Primary criteria and intervals](../results/v3/gate3c_analysis/20261207T020547Z_artifact_analysis/summary.json).
+- [All 2,279 comparison cells, original/corrected payload fields](../results/v3/gate3c_analysis/20261207T021853Z_control_audit/comparison_cells.csv).
+- [Session comparisons](../results/v3/gate3c_analysis/20261207T020004Z_complete_audit/session_comparisons.csv), [independent reconstruction](../results/v3/gate3c_analysis/20261207T020004Z_complete_audit/independent_audit.json), [additional control reconstruction](../results/v3/gate3c_analysis/20261207T021853Z_control_audit/controls.json).
+- [Future learning curves](../results/v3/gate3c_analysis/20261207T020004Z_complete_audit/feedback_curves.png), [all stored calibration diagnostics](../results/v3/gate3c_analysis/20261207T020004Z_complete_audit/calibration.png). The calibration figure includes the nine-query fallback; primary ten-query coverage uses 52 eligible dates in the summary.
+- [Original relative-path failure](../results/v3/gate3c/20261207T013607Z_dev/status.json), [interrupted empty-session replay](../results/v3/gate3c/20261207T013844Z_dev/status.json), [failed report attempts](../results/v3/gate3c_analysis).
+- [Successful engineering checks](../results/v3/takeover/20261207T022000Z_final_engineering/checks.json), [preserved earlier failing test](../results/v3/takeover/20261207T020244Z_report_repair/pre_restart_check_command.log), [historical integrity](../results/v3/takeover/20261207T022036Z_final_integrity/verification.json).
+
+## Recovered evidence
+
+[Recovered files](publication/RECOVERED_FILES.json) maps 112 external delivered files and the source/helper snapshots to canonical or archival locations. It distinguishes missing files from exact duplicates and older versions already present in Git history. [Local inventory](publication/LOCAL_INVENTORY.json) records branch/bundle coverage and exclusions. [Archive guide](../archive/README.md) explains the inactive drafts and historical source snapshots.
+
+Publication recovery is not another experiment. No accepted result, threshold, split, parameter or scientific protocol is changed. [Reproducibility instructions](REPRODUCIBILITY.md) focus on stored-artifact reconstruction without raw data or protected-session access.

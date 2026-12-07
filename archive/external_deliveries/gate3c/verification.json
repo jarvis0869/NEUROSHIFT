@@ -1,0 +1,57 @@
+{
+  "status": "Gate3C DEV completed; stopped for owner review",
+  "verified_at_utc": "2026-12-07T02:32:19.428755+00:00",
+  "final_commit": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+  "branch": "experimental/v2",
+  "original_repository": "/Users/pingashvohra/code/NeuroShift",
+  "data_root": "/Users/pingashvohra/code/NeuroShift/data/raw/prit/restored_dev",
+  "data_downloaded": false,
+  "conditions": {
+    "ci_passed_exact_revision": true,
+    "all_local_checks_passed": true,
+    "204_tests_and4_existing_skips": true,
+    "204_tests_in_clean_ci": true,
+    "source_checkout_clean": true,
+    "original_tracked_changes_absent": true,
+    "original_sync_bundles_preserved": true,
+    "original_and_remote_at_final_head": true,
+    "protected_remote_tags_unchanged": true,
+    "historical_integrity_passed": true,
+    "source_data_and_model_hashes_preserved": true,
+    "complete_comparison_table": true,
+    "primary_reconstruction_passed": true,
+    "extra_controls_reconstructed": true,
+    "no_validation_or_evaluation": true,
+    "review_stop_preserved": true,
+    "no_new_runtime_dependency": true,
+    "no_raw_secrets_or_transfer_bundles_committed": true
+  },
+  "all_passed": true,
+  "ci_url": "https://github.com/jarvis0869/NEUROSHIFT/actions/runs/47735524213",
+  "criteria": {
+    "V3-1_detect": false,
+    "V3-2_correct": true,
+    "V3-3_query_efficiency": true,
+    "V3-4_remember": false,
+    "V3-5_verify": false,
+    "V3-6_calibrate_DEV_indication": false
+  },
+  "scientific_stage_cpu_seconds": 725.905346,
+  "new_result_artifact_bytes_at_integrity_check": 122552309,
+  "restored_mat_bytes": 262315125,
+  "ci_nonblocking_warning": "checkout@v4/setup-python@v5 target deprecated Node20 and were forced to Node24; all steps passed. Future action-version maintenance remains.",
+  "scientific_limits": [
+    "One participant and one shared source reference; familiar DEV dates",
+    "Simulated target feedback and offline replay, not intervention or measured intention",
+    "Raw threshold-RMS estimation timing unresolved",
+    "Published displacement baseline not directly comparable to unit-direction replay",
+    "Poor absolute R2 despite positive relative correction and acquisition results",
+    "No movement-matched acquisition policy was preregistered"
+  ],
+  "further_approval_required": [
+    "Gate3D validation",
+    "Evaluation/online-holdout outcomes",
+    "Additional experimental families/amendments",
+    "Hardware or external submission"
+  ]
+}

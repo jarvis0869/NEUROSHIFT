@@ -1,0 +1,23 @@
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from neuroshift.correction import Components, run_loop
+from neuroshift.decoders.linear import LinearDecoder
+from neuroshift.preprocessing.causal import FeatureConfig, NormParams
+
+base=Path(__file__).resolve().parents[1]
+dec=LinearDecoder(FeatureConfig(),NormParams(np.zeros(2),np.ones(2)),np.zeros((2,2)),np.zeros(2))
+spikes=np.ones((2000,2))
+labels=['none']*10+['bias']*8+['none']*30
+log=run_loop(spikes,dec,Components(targeted=True),np.zeros(len(spikes)),labels,injected_bias=np.ones((len(spikes),2)))
+quiet_start=18
+release=[i for i,acts in enumerate(log.interventions) if 'release:bias' in acts]
+predictions=[]
+for remembered in (1,9999):
+    recalled=run_loop(spikes,dec,Components(targeted=True,memory=True),np.zeros(len(spikes)),labels,injected_bias=np.ones((len(spikes),2)),memory_state={'bias':np.full(2,remembered)})
+    predictions.append(recalled.predictions)
+result={'scope':'Synthetic engineering diagnostics of preserved V1 correction behavior, not new V2 research','release_action_windows_zero_based':release,'quiet_window_number_at_release_decision':[i-quiet_start+1 for i in release], 'first_effect_quiet_window':[i-quiet_start+2 for i in release], 'max_prediction_difference_when_remembered_bias_changes':float(np.max(np.abs(predictions[0]-predictions[1]))), 'source_sha256':hashlib.sha256((base/'work/NeuroShift/src/neuroshift/correction.py').read_bytes()).hexdigest()}
+(base/'outputs/audit-diagnostics.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result))

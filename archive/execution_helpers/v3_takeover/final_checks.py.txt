@@ -1,0 +1,20 @@
+"""Sequential final engineering checks with measured child CPU and immutable logs."""
+import json,os,resource,subprocess,time
+from pathlib import Path
+from neuroshift.telemetry.record import new_run_dir,write_json,git_state,environment
+root=Path('/private/tmp/neuroshift-v3-takeover')
+out=new_run_dir(root/'results/v3/takeover','final_engineering')
+write_json(out/'environment.json',{'git':git_state(root),'environment':environment()})
+python='/private/tmp/neuroshift-gate1-env/bin/python'
+checks=[('pytest',[python,'-m','pytest','-q','-W','error::RuntimeWarning']),('lint',[python,'-m','ruff','check','.']),('format',[python,'-m','ruff','format','--check','.']),('types',[python,'-m','mypy','src','benchmarks']),('dependencies',[python,'-m','pip','check']),('smoke',[python,'-m','benchmarks.neurobench.runner','--config','configs/smoke_synthetic.yaml'])]
+records=[]
+for name,cmd in checks:
+ before=resource.getrusage(resource.RUSAGE_CHILDREN);t=time.monotonic()
+ with (out/(name+'.log')).open('w') as f:r=subprocess.run(cmd,cwd=root,env=os.environ.copy(),stdout=f,stderr=subprocess.STDOUT)
+ after=resource.getrusage(resource.RUSAGE_CHILDREN)
+ records.append({'name':name,'command':cmd,'exit_code':r.returncode,'cpu_seconds':after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,'wall_seconds':time.monotonic()-t})
+ write_json(out/'checks.json',records)
+ print(name,r.returncode,flush=True)
+ if r.returncode: raise SystemExit(r.returncode)
+Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/v3_takeover/final_checks_path.txt').write_text(str(out))
+print(out)

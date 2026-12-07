@@ -1,0 +1,16 @@
+{
+  "deliverables": {
+    "INDEPENDENT_AUDIT.md": "b5016107fc2bc42bded8899d615a3206b555acca531f501fb05aa4d767e4aa98",
+    "V2_C_F_PROTOCOL.md": "85f90634adec96667539ac16afeb7da842f00706b91bd654709d2ac450c99667",
+    "v1-audit-final-evidence.json": "3cced0120c00010d3ac1fa26ec00113c904edff372da4dc03928a1280c3c3097",
+    "audit-diagnostics.json": "3cf7dbc507357e5594113bd553495ddaf503bce671df593dd395c1e9d0f49e6e",
+    "engineering-verification.json": "d17c1efcb7523fe20fe90bff56cde15d84ab2cacfc23a161ae79d8e9ce52755d"
+  },
+  "audit_checks_passed": 273,
+  "v1_results_unchanged": 164,
+  "main_ci": "https://github.com/jarvis0869/NEUROSHIFT/actions/runs/47426264413",
+  "v2_experiments_run": false,
+  "v2_head": "4056313b28766cd9d07fbe42ab4cac84ce0f6c06",
+  "local_checkout_clean": true,
+  "v2_ci": "https://github.com/jarvis0869/NEUROSHIFT/actions/runs/47426989056"
+}

@@ -1,0 +1,11 @@
+import json,os,resource,subprocess,sys,time
+from pathlib import Path
+out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
+start=time.monotonic(); old=resource.getrusage(resource.RUSAGE_CHILDREN)
+env=os.environ.copy();env.update(VECLIB_MAXIMUM_THREADS='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',XDG_CACHE_HOME='/private/tmp/neuroshift-gate1-cache',MPLCONFIGDIR='/private/tmp/neuroshift-gate1-mpl')
+with (out/'command.log').open('w') as f:
+ p=subprocess.run(sys.argv[2:],stdout=f,stderr=subprocess.STDOUT,env=env)
+r=resource.getrusage(resource.RUSAGE_CHILDREN)
+x={'command':sys.argv[2:],'exit_code':p.returncode,'cpu_seconds':r.ru_utime+r.ru_stime-old.ru_utime-old.ru_stime,'wall_seconds':time.monotonic()-start}
+(out/'command.json').write_text(json.dumps(x,indent=2)+'\n');print(json.dumps(x),flush=True)
+sys.exit(p.returncode)

@@ -1,0 +1,19 @@
+..................................................................ss.... [ 35%]
+........................................................................ [ 71%]
+............................ss.......................F....               [100%]
+=================================== FAILURES ===================================
+___________ test_interrupted_development_is_not_promoted_or_retried ____________
+
+tmp_path = PosixPath('/private/var/folders/vj/dd5j22cn2wz34pd7j37wds3m0000gn/T/pytest-of-pingashvohra/pytest-70/test_interrupted_development_i0')
+
+>   ???
+E   AssertionError: assert 3 == 2
+E    +  where 3 = len([PosixPath('/private/tmp/neuroshift-v3-takeover/results/v3/gate3c/20261207T013844Z_dev'), PosixPath('/private/tmp/neur...gate3c/20261207T015102Z_dev'), PosixPath('/private/tmp/neuroshift-v3-takeover/results/v3/gate3c/20261207T013607Z_dev')])
+E    +    where [PosixPath('/private/tmp/neuroshift-v3-takeover/results/v3/gate3c/20261207T013844Z_dev'), PosixPath('/private/tmp/neur...gate3c/20261207T015102Z_dev'), PosixPath('/private/tmp/neuroshift-v3-takeover/results/v3/gate3c/20261207T013607Z_dev')] = list(<map object at 0x111eafb80>)
+E    +      where <map object at 0x111eafb80> = glob('*_dev')
+E    +        where glob = PosixPath('/private/tmp/neuroshift-v3-takeover/results/v3/gate3c').glob
+
+tests/v3/test_gate3c_artifacts.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/v3/test_gate3c_artifacts.py::test_interrupted_development_is_not_promoted_or_retried
+1 failed, 197 passed, 4 skipped in 215.75s (0:03:35)

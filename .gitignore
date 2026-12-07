@@ -8,3 +8,7 @@ __pycache__/
 data/cache/
 build/
 dist/
+.sync/
+.env
+.env.*
+!.env.example

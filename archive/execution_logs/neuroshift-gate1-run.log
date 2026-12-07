@@ -1,0 +1,27 @@
+S3 affine finished
+S3 rotation finished
+S3 readout finished
+S3 representation finished
+/private/tmp/neuroshift-gate1/results/v2/gate1/20261204T225858Z_C0_C1_F0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py", line 645, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py", line 599, in main
+    r, ff = evaluate_session(source[3], initial, cfg, out, budget)
+            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py", line 452, in evaluate_session
+    lam, inner = inner_select(family, privileged, y, cal, b, cfg, budget)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py", line 334, in inner_select
+    score = r2(y, m.predict(f, b["dec"], b["ym"], b["ys"]), va)
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-gate1/src/neuroshift/v2/headroom.py", line 100, in predict
+    return kalman_predict(f.latent, p) * ys + ym
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-gate1/src/neuroshift/v2/headroom.py", line 246, in kalman_predict
+    out[i] = state
+    ~~~^^^
+KeyboardInterrupt

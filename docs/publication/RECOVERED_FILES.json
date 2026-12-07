@@ -1,0 +1,1926 @@
+{
+  "baseline": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+  "external_outputs": [
+    {
+      "source_alias": "CodexThread/outputs/INDEPENDENT_AUDIT.md",
+      "bytes": 16357,
+      "sha256": "b5016107fc2bc42bded8899d615a3206b555acca531f501fb05aa4d767e4aa98",
+      "git_blob": "e302aeef1c0128cc834996d65027b723025b31b4",
+      "equivalent_tracked_paths": [
+        "docs/INDEPENDENT_AUDIT.md"
+      ],
+      "historical_path": "docs/INDEPENDENT_AUDIT.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/INDEPENDENT_AUDIT.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/V2_C_F_PROTOCOL.md",
+      "bytes": 30160,
+      "sha256": "85f90634adec96667539ac16afeb7da842f00706b91bd654709d2ac450c99667",
+      "git_blob": "ff388ac284c54f79d72bc3705f335a30890edbae",
+      "equivalent_tracked_paths": [
+        "docs/V2_C_F_PROTOCOL.md"
+      ],
+      "historical_path": "docs/V2_C_F_PROTOCOL.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_C_F_PROTOCOL.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/audit-diagnostics.json",
+      "bytes": 416,
+      "sha256": "3cf7dbc507357e5594113bd553495ddaf503bce671df593dd395c1e9d0f49e6e",
+      "git_blob": "4dc72389bdd28d23b02557281e1e72f79d5bfb0c",
+      "equivalent_tracked_paths": [
+        "docs/audits/2026-12-04/diagnostics.json"
+      ],
+      "historical_path": "docs/audits/2026-12-04/diagnostics.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/audits/2026-12-04/diagnostics.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-environment.txt",
+      "bytes": 818,
+      "sha256": "543127061a62143d0ae243cd4690125d0ea79a4862aad993766c886188472a88",
+      "git_blob": "117b4778be5a00ca50bc675831a34381bb1465e5",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-environment.txt",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-final-install.log",
+      "bytes": 1381,
+      "sha256": "ba037777d16f318210cb99060f54b82920123ff2ad1a6f7a4375ef5df107abd7",
+      "git_blob": "58f22a3989fdd99b621101af28265c73fad1b7b8",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-final-install.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-format.log",
+      "bytes": 28,
+      "sha256": "e540c8427c224fd685bda71cb704448f5f98f01496a5ad22e5c656a56a0955ae",
+      "git_blob": "ce59beafc12bed2f6a18e29797c81aafff6bb3ca",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-format.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-install.log",
+      "bytes": 10424,
+      "sha256": "db6df215028fea832524b82537f3a406af5a24e84ffcae50a1c61775016b15b6",
+      "git_blob": "83eee2036e18ad38e384cec1144268a1548c6e83",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-install.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-installed-package.log",
+      "bytes": 305,
+      "sha256": "90b6176c4ac153059be8fd480dfc7ba1fa66565cb84442027e7557fbfdf5782c",
+      "git_blob": "79b340765effc8a718942680504b01f58f79e31f",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-installed-package.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-lint.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "git_blob": "1f5f344d054fae10f39140fb7199c99321d9190a",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/environment_lint-report.log",
+        "results/v2/gate1_validation/20261204T235129Z_verification/ruff.log",
+        "results/v2/gate2/20261205T003227Z_preflight/lint.log",
+        "results/v2/gate2/20261205T020841Z_preflight/lint.log",
+        "results/v2/gate2/20261205T023823Z_verification/lint.log",
+        "results/v3/takeover/20261207T021000Z_final_engineering/lint.log",
+        "results/v3/takeover/20261207T022000Z_final_engineering/lint.log"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/environment_lint-report.log",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/environment_lint-report.log",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-pip-check.log",
+      "bytes": 310,
+      "sha256": "3f445c21887f91bae3e77cd5a9f66507f3fca29b619d8fc61ff31daaaab4b775",
+      "git_blob": "c98d0f3de21d9217d1d38b1fddea59654a503eba",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-pip-check.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-pytest.log",
+      "bytes": 181,
+      "sha256": "0831a8a0ae660c7ea96709b761efda33a5a1e5ca7751bd59a86b7f0239618b20",
+      "git_blob": "294b44038476c362811885f79cac0ce3c631ae7c",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-pytest.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-reinstall.log",
+      "bytes": 1381,
+      "sha256": "29f665d1991dc6194fcb85b6ff3dab7cf8df7e61a8c1331badc00d5525cc231d",
+      "git_blob": "a291753c5181654cb1100642365083766142e631",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-reinstall.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/config.json",
+      "bytes": 527,
+      "sha256": "18eeb41eb5f79ffddfedba91185fb9b0be69d122f06b9970fc40f26a3fbdc94f",
+      "git_blob": "328fc232880afb416299588d7f2ac17bc4608389",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/config.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/decoder.npz",
+      "bytes": 3818,
+      "sha256": "e0ea81728c12817e09785e6f51119fa6dce490fc6d49213870e3d5c06c3694c0",
+      "git_blob": "f0661a277f6ef3ac856100a4ee3195ad3479efa2",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/decoder.npz",
+        "results/20261207T021312Z_smoke_synthetic/decoder.npz",
+        "results/20261207T022325Z_smoke_synthetic/decoder.npz",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/decoder.npz",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/decoder.npz"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/decoder.npz",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/decoder.npz",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/detection.json",
+      "bytes": 2271,
+      "sha256": "9c6d778c263b1f00a8fb3d51e9a1a0ceffb8c639b1a07b2ee9f4b3b3095aa427",
+      "git_blob": "437a174cbc80de049a4a7d9bfd41753f9eefeace",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/detection.json",
+        "results/20261207T021312Z_smoke_synthetic/detection.json",
+        "results/20261207T022325Z_smoke_synthetic/detection.json",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/detection.json",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/detection.json"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/detection.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/detection.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/effects.json",
+      "bytes": 215013,
+      "sha256": "307e21632018da491c4bbc13b4622c0d717677818bae90e5b654497f51644cf7",
+      "git_blob": "f303eb4bf7c7f13c6d6caa3aa167d0cac9a6c70f",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/effects.json",
+        "results/20261207T021312Z_smoke_synthetic/effects.json",
+        "results/20261207T022325Z_smoke_synthetic/effects.json",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/effects.json",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/effects.json"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/effects.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/effects.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/environment.json",
+      "bytes": 508,
+      "sha256": "76bbb5d4b5b1c3f1e47891eb7631307c1b1f2a6e34900af27e7345c9b59a6472",
+      "git_blob": "1b55a7090e28fb74953e4403a5dea9d9ade41304",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/environment.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/events.jsonl",
+      "bytes": 253122,
+      "sha256": "a33d5ea286f7f801e21e4e569fbc75821b363016cd9b7ff862deafaa3f61d8ec",
+      "git_blob": "0485bb2f3944c84aab168d922da7fd3e24701aa7",
+      "equivalent_tracked_paths": [
+        "results/20261204T175055Z_smoke_synthetic/events.jsonl",
+        "results/20261204T175341Z_smoke_synthetic/events.jsonl",
+        "results/20261204T175414Z_smoke_synthetic/events.jsonl",
+        "results/20261207T012618Z_smoke_synthetic/events.jsonl",
+        "results/20261207T021312Z_smoke_synthetic/events.jsonl",
+        "results/20261207T022325Z_smoke_synthetic/events.jsonl",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/events.jsonl",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/events.jsonl"
+      ],
+      "historical_path": "results/20261204T175055Z_smoke_synthetic/events.jsonl",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/events.jsonl",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/predictions.npz",
+      "bytes": 631993,
+      "sha256": "f25534bf6a77af7cd5c360acd9bbf9c26478100c5c7ba81de1830bf0d2253120",
+      "git_blob": "0f58cd0177e9fc8d099ec34ec78e5585ba93ac2a",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/predictions.npz",
+        "results/20261207T021312Z_smoke_synthetic/predictions.npz",
+        "results/20261207T022325Z_smoke_synthetic/predictions.npz",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/predictions.npz",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/predictions.npz"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/predictions.npz",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/predictions.npz",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/run.json",
+      "bytes": 219,
+      "sha256": "c9906eeff2c246c2ef40490c8c98c08e4439bb311466d4281abd657b78104eb7",
+      "git_blob": "1eda206c7c4fdb14b40c3c78c9e9915df64a2e8c",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/run.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/sessions.json",
+      "bytes": 25327,
+      "sha256": "67bf086eab911bb9928edb975b73154027e56192fa062060fa871675fde2b958",
+      "git_blob": "933fe39d22c4f6f200fe66b2f7a7034788db9b55",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/sessions.json",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn3.npz",
+      "bytes": 3795,
+      "sha256": "06a8bf6dc29aceb92b9e3a8584ef84b329b902e315aae04a0bb9c8f8c57a92b4",
+      "git_blob": "f64e30c4301989b8a9c415515f815ac8964f8b4b",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/windows_syn3.npz",
+        "results/20261207T021312Z_smoke_synthetic/windows_syn3.npz",
+        "results/20261207T022325Z_smoke_synthetic/windows_syn3.npz",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/windows_syn3.npz",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/windows_syn3.npz"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/windows_syn3.npz",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn3.npz",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn4.npz",
+      "bytes": 3800,
+      "sha256": "7dfc242d50ad30b6d43698e84e375573bc6db30fef5a71539c0605895f240401",
+      "git_blob": "67c7d521fdc7cc51db124a7e5b522001d7b4dd3b",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/windows_syn4.npz",
+        "results/20261207T021312Z_smoke_synthetic/windows_syn4.npz",
+        "results/20261207T022325Z_smoke_synthetic/windows_syn4.npz",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/windows_syn4.npz",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/windows_syn4.npz"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/windows_syn4.npz",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn4.npz",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn5.npz",
+      "bytes": 3799,
+      "sha256": "78aa2806c4fc27e2beeae12c28cf0b811ab6ab47d4857b065dbf56a542744b81",
+      "git_blob": "d85da009b52473ec3ee75a2f81b33ac3437c9974",
+      "equivalent_tracked_paths": [
+        "results/20261207T012618Z_smoke_synthetic/windows_syn5.npz",
+        "results/20261207T021312Z_smoke_synthetic/windows_syn5.npz",
+        "results/20261207T022325Z_smoke_synthetic/windows_syn5.npz",
+        "results/v2/gate1_validation/20261204T235129Z_verification/smoke/20261205T000005Z_smoke_synthetic/windows_syn5.npz",
+        "results/v2/gate2/20261205T023823Z_verification/smoke/20261205T024009Z_smoke_synthetic/windows_syn5.npz"
+      ],
+      "historical_path": "results/20261207T012618Z_smoke_synthetic/windows_syn5.npz",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "archive/external_deliveries/clean-smoke/20261204T210849Z_smoke_synthetic/windows_syn5.npz",
+      "disposition": "recovered complete prior synthetic engineering-only run; not a new experiment"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke-config.json",
+      "bytes": 528,
+      "sha256": "d03f7b563903576ad01d36fd54b4970637b03a3435589b005348f7f12f8cf09c",
+      "git_blob": "1059dba17da27d524de634f2635c7d31d034fd71",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke-config.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-smoke.log",
+      "bytes": 132,
+      "sha256": "c7593e35f18ecdb3359c333273b9c0ece82db7f8b80c806bcf072127ffa034be",
+      "git_blob": "5b8c7a0d75d63ccddbaa2be0f04a22783dbbae0d",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-smoke.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/clean-types.log",
+      "bytes": 44,
+      "sha256": "960745a059df2e6bf5556b518f6404c7707247bf3da084d48c3008145eb95a5d",
+      "git_blob": "a5ea4ba44c3dbc324c6214e3e0870b8025640aae",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/clean-types.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/delivery-manifest.json",
+      "bytes": 867,
+      "sha256": "fa424823ddaf94ac58fe06cf4327b2fb94ec091f1103eeb46cb1a7e3681079ad",
+      "git_blob": "3384d87c217881fb0c06bc686917965e6b9d5b87",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/delivery-manifest.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/engineering-pytest-final.log",
+      "bytes": 181,
+      "sha256": "4bb57546439fa8f6e1bda303761c7516838e27c4b04525a1699ba446e88f597d",
+      "git_blob": "49f1648a581d38d1b620b42bf62550303d721273",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/engineering-pytest-final.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/engineering-pytest.log",
+      "bytes": 9368,
+      "sha256": "70ba2d8d2d782145ab38e9e3b81b2d9bbfcc7d032cd257f0c065437e2b21f88c",
+      "git_blob": "2c76cab41942e9bf8d107a57b3bf9fcc4bcb5af0",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/engineering-pytest.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/engineering-verification.json",
+      "bytes": 10743,
+      "sha256": "d17c1efcb7523fe20fe90bff56cde15d84ab2cacfc23a161ae79d8e9ce52755d",
+      "git_blob": "27616180c704834ecc881407ce4f4b4eb7df0e58",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/engineering-verification.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/EXECUTION_FREEZE.md",
+      "bytes": 3987,
+      "sha256": "be35071b4a784f1679bfb4c01debe40cb7c7be94e78a09f5e5a8e9e82010a029",
+      "git_blob": "0a7378e66ce60364bfa300493baf4c9e38f2e4c7",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE1_EXECUTION.md"
+      ],
+      "historical_path": "docs/V2_GATE1_EXECUTION.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE1_EXECUTION.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/GATE1_REPORT.md",
+      "bytes": 30971,
+      "sha256": "499cba5c7aa2182ab606f3dd116f19c754fadd429a504fdae4d02dace2dd5411",
+      "git_blob": "55636f6d8811d280668ce9a9ab32de33136fabe5",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate1/GATE1_REPORT.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/GATE2_RECOMMENDATION.md",
+      "bytes": 6360,
+      "sha256": "f25eb5241ad46f6d5516bbf12f2f1d33c4bae5e50429f940db7b96b448eddf2f",
+      "git_blob": "f338a0a15735096c13088ffef7d112da151188ad",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE2_RECOMMENDATION.md"
+      ],
+      "historical_path": "docs/V2_GATE2_RECOMMENDATION.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE2_RECOMMENDATION.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/IDENTIFIABILITY.md",
+      "bytes": 12447,
+      "sha256": "eeda7b725489bc9d0a06ac057cb91372ec24336f3b94fc39971a677339094482",
+      "git_blob": "8d3ba11b0297f633c197cd52103af425f68e1283",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE1_IDENTIFIABILITY.md"
+      ],
+      "historical_path": "docs/V2_GATE1_IDENTIFIABILITY.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE1_IDENTIFIABILITY.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/README.md",
+      "bytes": 2547,
+      "sha256": "ca6811a6006f0609c7edc92861a23af28e6918cdc23fd2f27e5a29b9cb96c692",
+      "git_blob": "e8e76cdabecdc439ff106f7a77512baec410e8da",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate1/README.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/artifact_validation.json",
+      "bytes": 34180,
+      "sha256": "d568b436819b00a6dee3d8ccaa25015b92fa11cecd553fc9f44eed50d34e9d72",
+      "git_blob": "a055ad087581cbaa8819bae2898c17b259ab6b59",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/artifact_validation.json",
+        "results/v2/gate1_validation/20261204T235129Z_verification/artifact_validation.log"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/artifact_validation.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/artifact_validation.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/ci.json",
+      "bytes": 1672,
+      "sha256": "e06d9f3a9cb0ecdbba2de5bbcfd5899537e5228bb7ad0ca8b9bda1071af3bcde",
+      "git_blob": "2efb26005d6c407cc424998f8cac24e868aa8df7",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate1/ci.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/ci.log",
+      "bytes": 54981,
+      "sha256": "abe5258262677dedd9d7eb24b652ef7e46862ce246d948b276227e26aaa92a5e",
+      "git_blob": "361cff3af1f255b2843e53f702c253dc9f7fbbd4",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate1/ci.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/criteria.json",
+      "bytes": 2113,
+      "sha256": "57d9ac4eccdf3485c83cff2199d1212d6670ca1d4aef2f9a735ee153d80352cc",
+      "git_blob": "aa75ee8a29a36a8e1991e1c808cc8371f004089a",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/criteria.json",
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/criteria.json"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/criteria.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/criteria.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/delivery.json",
+      "bytes": 2602,
+      "sha256": "a6e46184827dabad9f53552aadaa83d27db079da1e251c27e82d6f519bd2c0d3",
+      "git_blob": "3b56ca0cde601f399be7992230145578f061f85c",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate1/delivery.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/evidence.json",
+      "bytes": 2586,
+      "sha256": "4c726b9f110f883c1161fe867ea8030cd5a061e1d94f8ff8d0812102a82b4efc",
+      "git_blob": "30eaddde95af19ae907d09c8af31ef808d6d4daa",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/evidence.json"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/evidence.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/evidence.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/headroom.csv",
+      "bytes": 43433,
+      "sha256": "47f87c70bcbbefe9fe40c850090e1fcb400afd0a1be12652ae6daf84150a4c4c",
+      "git_blob": "ea6f545085c2f0d8bcf0ba3368504a5c91cb5d8d",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/headroom.csv",
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/headroom.csv"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/headroom.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/headroom.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/headroom.png",
+      "bytes": 103235,
+      "sha256": "70a08c17e57f39cb5eddc853b64007d1d4a4a1a2309d5263c5856c0b4f3366ca",
+      "git_blob": "206d8c9e8520f983b8334d4c6a6128360b20fdb9",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/headroom.png"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/headroom.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/headroom.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/metrics.json",
+      "bytes": 440873,
+      "sha256": "274c7963779b29857c00f941ca557a92babfe4f43c1c7b27bba1759f2928f85c",
+      "git_blob": "08ed4204afe3c1d55b56ba59cef10651d6176038",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/metrics.json",
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/metrics.json"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/metrics.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/metrics.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/model_diagnostics.json",
+      "bytes": 3416,
+      "sha256": "e92761ae02d1bc965917b17c6eb6df905e3ff767716073e3fc028fbbc111d7cd",
+      "git_blob": "5c1d02eb4e3667160ea1a2a9f93d078183140bbf",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/model_diagnostics.json",
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/model_diagnostics.json"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/model_diagnostics.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/model_diagnostics.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/pytest.log",
+      "bytes": 181,
+      "sha256": "9b4f51330576199325ec651e192fd712a855e033523c8f709845139729bce8c8",
+      "git_blob": "7223e79e6c9358138672673dd7cbfce09d252ddd",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/pytest.log"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/pytest.log",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/pytest.log",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/rotation_convergence.json",
+      "bytes": 14995,
+      "sha256": "221888a21194647223042da55cec00f952f1641c5539098941b11225af566a0d",
+      "git_blob": "27fd91d25843d5d5c9fec9da242985aed58215c2",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/rotation_convergence.json",
+        "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/rotation_convergence.json"
+      ],
+      "historical_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/rotation_convergence.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/rotation_convergence.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/tests.xml",
+      "bytes": 16361,
+      "sha256": "79b2d5bf7415370fd42835a20ccfcfcde4791b24e692e6e239bcb2db3a4f3521",
+      "git_blob": "43ef80e5eaaace03960c33f8eaa7c1684f02f316",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/tests.xml"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/tests.xml",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/tests.xml",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate1/verification.json",
+      "bytes": 2143,
+      "sha256": "fdb9e2c2edcffbeaa52a1900654557c9c67247f44340ae42143c3ce7728f3c9b",
+      "git_blob": "4a3bc0d3395488e909324cbe10ddefb1ee238d6c",
+      "equivalent_tracked_paths": [
+        "results/v2/gate1_validation/20261204T235129Z_verification/verification.json"
+      ],
+      "historical_path": "results/v2/gate1_validation/20261204T235129Z_verification/verification.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate1_validation/20261204T235129Z_verification/verification.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/ALGORITHM.md",
+      "bytes": 5868,
+      "sha256": "8dd85dac7b6de902afbd99bc5d238f5f7def60e2f943a96a26a3413ca05f906d",
+      "git_blob": "c52ae89a297f682f8c9fac3f9e6256605a7a0e64",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE2_ALGORITHM.md"
+      ],
+      "historical_path": "docs/V2_GATE2_ALGORITHM.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE2_ALGORITHM.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/CAPABILITY_MATRIX.md",
+      "bytes": 6187,
+      "sha256": "3f9dd3f211a2229c5658e801a1708f838555421e36e323762595b5e4772855e4",
+      "git_blob": "c052523d023aefdc7b9c865bc404dc3ddbfcb658",
+      "equivalent_tracked_paths": [],
+      "historical_path": "docs/CAPABILITY_MATRIX.md",
+      "classification": "historical_version_in_GitHub",
+      "publication_path": null,
+      "disposition": "older version already reachable in published Git history; not adopted as current protocol",
+      "historical_commit": "df887390d98c9199f380d908b781417267039da8"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/GATE2_PROTOCOL.md",
+      "bytes": 19546,
+      "sha256": "51bd6c3761e587c0541f5d3cb51c2c2302319f3eaf1ebaed9daab3f5dacc887b",
+      "git_blob": "7386e3206351c93804ec1f006ad9f11553972ecb",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE2_PROTOCOL.md"
+      ],
+      "historical_path": "docs/V2_GATE2_PROTOCOL.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE2_PROTOCOL.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/GATE2_REPORT.md",
+      "bytes": 24830,
+      "sha256": "bad482d448c687494b03e1d859dd1b049fd439553248f34ece015f92551af8b3",
+      "git_blob": "67ebfafba1614a705d63cd14e3becc81b518af26",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2/GATE2_REPORT.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/README.md",
+      "bytes": 4003,
+      "sha256": "310d0023e60893a355df58f12d83378822f85c874e15f26b6e170e85d1549da7",
+      "git_blob": "76c87e992126546758527114e469256145c1cdc4",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2/README.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/artifact_validation.json",
+      "bytes": 884748,
+      "sha256": "0ce003a5fc4c2125f0fe81b4cacce58722afc94771c0edc7e99a07604beea05f",
+      "git_blob": "bc3ad53ad5264db7d3418b79aa58cf36c00c955b",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T023823Z_verification/artifact_validation.json",
+        "results/v2/gate2/20261205T023823Z_verification/artifact_validation.log"
+      ],
+      "historical_path": "results/v2/gate2/20261205T023823Z_verification/artifact_validation.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T023823Z_verification/artifact_validation.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/ci.json",
+      "bytes": 1672,
+      "sha256": "4d3a5a86620aa91e63b7fd8c247e87d8f8b44c9498a3ff3353b77ccfd6e13bd0",
+      "git_blob": "ed97215335c4126aeed7b67737d664c60f36e45e",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2/ci.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/ci.log",
+      "bytes": 55138,
+      "sha256": "68e2fe68c21372174b09b8800e3d2c38ff2108858139d331b95d35be25f2acff",
+      "git_blob": "03b5882086225fd0c2d5fd07133234af0857a31c",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2/ci.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/criteria.json",
+      "bytes": 1321,
+      "sha256": "23c32b1f56c9b951819acfeb1996fa3f64fb8e5a65e47c43dea97d15e7ff9037",
+      "git_blob": "ba6596065477b0ed3078c1a5345202d208a96bfa",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/criteria.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/criteria.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/criteria.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/cumulative_error.png",
+      "bytes": 139148,
+      "sha256": "a3289b68bea6d0415b5c7deda0ab323c7cd5af0b20083a7057494e6ac8585977",
+      "git_blob": "59d1afdfaecc2450839b191d866df484e956dd71",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/cumulative_error.png"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/cumulative_error.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/cumulative_error.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/delivery.json",
+      "bytes": 3748,
+      "sha256": "1dd60a7db4aefa9ffeec84ac333a7554feab279631541322aedc1c128c99a02b",
+      "git_blob": "0952f1950e9a96dcb846c663561b4f6d91b59b0e",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2/delivery.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/diagnostics.json",
+      "bytes": 135014,
+      "sha256": "65525750f45b5b4b129afd852f103f82607cd46057043c601ec19f441fa9c243",
+      "git_blob": "fba87e62f48d349158169a64a154b2f384b3588b",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/diagnostics.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/diagnostics.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/diagnostics.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/evidence.json",
+      "bytes": 1979,
+      "sha256": "96f1b888fcf6a13af7e8297ed8269d9f8d6f54e955f6b0b19204d87cc0f5219b",
+      "git_blob": "0b49ad6cd35f7ba086710fd1069f47db4b280278",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T023823Z_verification/evidence.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T023823Z_verification/evidence.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T023823Z_verification/evidence.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/f1.csv",
+      "bytes": 54392,
+      "sha256": "d9d6243faafb05c0641344e7ea42ca058c915445fb802052872c963795315cf5",
+      "git_blob": "619b5513f12b083e55bd1705d3d045c5166bc07c",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/f1.csv"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/f1.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/f1.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/f1_summary.json",
+      "bytes": 590,
+      "sha256": "2055024fefd5da3d8c9aef9a0978b09ab0c1aec2e0342f626f3cc109139e8021",
+      "git_blob": "56a62677454ac48a59ad284f6f732c7686698759",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/f1_summary.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/f1_summary.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/f1_summary.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/f3_summary.json",
+      "bytes": 946,
+      "sha256": "e08b83f98d55c6cdd26997c53d063fa96714d02b62dd5ebb17ce706f6f4fb57a",
+      "git_blob": "62bfbc7a9aa4b3fe1bfcd91fc206437bd0998a9b",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/f3_summary.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/f3_summary.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/f3_summary.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/feedback_grid.csv",
+      "bytes": 1299448,
+      "sha256": "e7bacabbbc1a36ca4346a4d47b4f2d0a0f022ceec55395e1ed0e839622912d51",
+      "git_blob": "9ed1c0b056038402fb067dbc78e4f0c45d629947",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/feedback_grid.csv"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_grid.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_grid.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/feedback_minimum.json",
+      "bytes": 4079,
+      "sha256": "e8fd2bea21f87a9bc433c6848efb32a395bf1c7a2863481b8008f13cf92e6a20",
+      "git_blob": "36de4ce4461cc6236a8aef825bc387652cfe833a",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/feedback_minimum.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_minimum.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_minimum.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/feedback_summary.csv",
+      "bytes": 83183,
+      "sha256": "9757cdc16fc1b9e0234ad626f66bde15000a46568548b017902794bad93b0e85",
+      "git_blob": "361576e53c9cd00032d16e4fc28f17b78e398a6a",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/feedback_summary.csv"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_summary.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/feedback_summary.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/headroom_and_policies.csv",
+      "bytes": 174095,
+      "sha256": "53867d84739e1eef05040f84018d3df16b68d36b4c68e5094ebad904d0c0cfc4",
+      "git_blob": "dccbb7e8a64e4499ee72354d068c0159596602c2",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/headroom_and_policies.csv"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/headroom_and_policies.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/headroom_and_policies.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/headroom_intervals.png",
+      "bytes": 71723,
+      "sha256": "d43600427e8bdeed4073a8f948c84b2421ef494bce9adc9eb5073db18bc45ca5",
+      "git_blob": "703e409b0e1fb5502dedd8e104602311d6ca9380",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/headroom_intervals.png"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/headroom_intervals.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/headroom_intervals.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/partition_averages.csv",
+      "bytes": 10614,
+      "sha256": "d0feaca84b758a29b8f4f240c478e35caf3ec89af5eb2ad88e6b9d85ff1a0fe1",
+      "git_blob": "30c40e396cd3641b7bec4486e9759b7a309b5142",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/partition_averages.csv"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/partition_averages.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/partition_averages.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/pytest.log",
+      "bytes": 271,
+      "sha256": "b1666d42c1154b1500e3d91e51c52b6cdd26f565117005f0189ba597409049ae",
+      "git_blob": "34105ac95775c2639215ec5096bba1bd2dcc3152",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T023823Z_verification/pytest.log"
+      ],
+      "historical_path": "results/v2/gate2/20261205T023823Z_verification/pytest.log",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T023823Z_verification/pytest.log",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/tests.xml",
+      "bytes": 18701,
+      "sha256": "46ea60366c43088ef9315547c0d3e6a28d3489934efc926f095d1ea09beec767",
+      "git_blob": "f09c8eb5f569fdaea62337508b339ff3b862a02a",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T023823Z_verification/tests.xml"
+      ],
+      "historical_path": "results/v2/gate2/20261205T023823Z_verification/tests.xml",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T023823Z_verification/tests.xml",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/tradeoffs.png",
+      "bytes": 232034,
+      "sha256": "dd7a749f800c07c3d44c1a3d3008f53218053aba5b43ad41ea5e41c1d2b973be",
+      "git_blob": "b05370ecc1eef0dc2ea9e39256c4c237d031c6eb",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/tradeoffs.png"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/tradeoffs.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/tradeoffs.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/uncertainty.json",
+      "bytes": 364790,
+      "sha256": "28599c0180c165db9f936736e4af61b241cfa86989ba9ca10d3eed11a25a5332",
+      "git_blob": "abe4812953e762bb1f092bf2e440d553246e702c",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T022540Z_analysis/uncertainty.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T022540Z_analysis/uncertainty.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T022540Z_analysis/uncertainty.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2/verification.json",
+      "bytes": 2342,
+      "sha256": "92196409364e85be0bcbbbf6e424a8f9697563488f644ac64df625223714d091",
+      "git_blob": "0fa8b1fbe8f7d70539327b2d54fae281ff9cb15f",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2/20261205T023823Z_verification/resources.json",
+        "results/v2/gate2/20261205T023823Z_verification/verification.json"
+      ],
+      "historical_path": "results/v2/gate2/20261205T023823Z_verification/resources.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2/20261205T023823Z_verification/resources.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/README.md",
+      "bytes": 1703,
+      "sha256": "3b583667fe07c8e3522a829468901cfc156d25289c4a4bd68c523ef44adf0a09",
+      "git_blob": "978b5e6056121f6e3a50a12f671445ddff9abc6b",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2b/README.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/V2_GATE2B_DATASET_REVIEW.md",
+      "bytes": 13180,
+      "sha256": "60b75cd88b37d2d167a9feef324c36485f00d92daf4ef78ee1037c5ae44b20d4",
+      "git_blob": "d3455f4698affd1818353d9740ea5527b87c0066",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE2B_DATASET_REVIEW.md"
+      ],
+      "historical_path": "docs/V2_GATE2B_DATASET_REVIEW.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE2B_DATASET_REVIEW.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/V2_GATE2B_PROTOCOL.md",
+      "bytes": 45377,
+      "sha256": "06472feef6700bcfe349ee55b5e5a5880ab4bb079b12855b4236c4d1e6c57afb",
+      "git_blob": "7f6c79097999f754ad7aa23edf3d40169af50e97",
+      "equivalent_tracked_paths": [
+        "docs/V2_GATE2B_PROTOCOL.md"
+      ],
+      "historical_path": "docs/V2_GATE2B_PROTOCOL.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V2_GATE2B_PROTOCOL.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/ci.json",
+      "bytes": 1672,
+      "sha256": "7a314fc375ab396997cd015b645c67fcc077769ca9c02e2f12caaadc49ba6bcb",
+      "git_blob": "9e73f049644dd04600ad58387557ae202fdf8645",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2b/ci.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/delivery_verification.json",
+      "bytes": 3553,
+      "sha256": "b9a32bccb5abbde040cfc61f0843b832deaa4b67bf5b75bab287f4dee2883bbd",
+      "git_blob": "44ab75d681d659812b2f4ca866a8ca9b19c64594",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate2b/delivery_verification.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/engineering_checks.json",
+      "bytes": 1570,
+      "sha256": "c53668eff64617eaefd0116e0a06ed750051c8386cb8f69451f2a25ef0880596",
+      "git_blob": "91ffc66594e81aaed7938941fb6af27a76ca6420",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2b_protocol_review/20261205T035349Z_review/engineering_checks.json"
+      ],
+      "historical_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/engineering_checks.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/engineering_checks.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/pytest.log",
+      "bytes": 271,
+      "sha256": "7e07592eacae9cd7b3018c7a24ccc80f309b07c9039e14333ac58f75008f2ac2",
+      "git_blob": "f73524cf7908de6ef9854eed19c8066aa33acc36",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2b_protocol_review/20261205T035349Z_review/pytest.log"
+      ],
+      "historical_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/pytest.log",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/pytest.log",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate2b/verification.json",
+      "bytes": 3491,
+      "sha256": "9f98450081394845056956b0db9d6d2f191a4e1067f3bbd5c7badb03910cfd57",
+      "git_blob": "335159a2f4b9c7593a9cd1d11dd2493243b7fd43",
+      "equivalent_tracked_paths": [
+        "results/v2/gate2b_protocol_review/20261205T035349Z_review/verification.json"
+      ],
+      "historical_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/verification.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v2/gate2b_protocol_review/20261205T035349Z_review/verification.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/README.md",
+      "bytes": 1647,
+      "sha256": "bc2a716bd2cf5cb8a9ef8d2352441d8fd2a2ba6cdfe29a66df66553136e04823",
+      "git_blob": "7323801b08c8284e85a8087db7ffa094e762bdec",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/README.md",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/V3_GATE3C_MATHEMATICS.md",
+      "bytes": 5036,
+      "sha256": "c6137249ddbaf755d660b22bc28fe5a9a0de0fc2e39aa2104d1661bed4597548",
+      "git_blob": "a290a25338c0b9019bc30c17d752ddd70aa94597",
+      "equivalent_tracked_paths": [
+        "docs/V3_GATE3C_MATHEMATICS.md"
+      ],
+      "historical_path": "docs/V3_GATE3C_MATHEMATICS.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V3_GATE3C_MATHEMATICS.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/V3_GATE3C_REPORT.md",
+      "bytes": 22660,
+      "sha256": "5e6e5d24728e0fbd01378c9de9e1d69039c85ad5dfeffb4dbb1b4eb4227035e8",
+      "git_blob": "6cb1cf9845a3879818087117a90ec9e45da65373",
+      "equivalent_tracked_paths": [
+        "docs/V3_GATE3C_REPORT.md"
+      ],
+      "historical_path": "docs/V3_GATE3C_REPORT.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V3_GATE3C_REPORT.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/V3_MIGRATION_VERIFICATION.md",
+      "bytes": 7836,
+      "sha256": "059cdbc7e595d1317709d89af5dcb4474ba98d1583a4a160a35aa10e47b1215a",
+      "git_blob": "20151e940a465a891f239ec1cf19c5c2584112f3",
+      "equivalent_tracked_paths": [
+        "docs/V3_MIGRATION_VERIFICATION.md"
+      ],
+      "historical_path": "docs/V3_MIGRATION_VERIFICATION.md",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/V3_MIGRATION_VERIFICATION.md",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/all_session_calibration_diagnostic.png",
+      "bytes": 159125,
+      "sha256": "b9c8e86e27c6edb7bd4705d2413dd3236848627fd75d665c1dd99585d017cd3e",
+      "git_blob": "51fa7699751e00d574e9795ecabb36d0d1879501",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/calibration.png"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/calibration.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/calibration.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/ci.json",
+      "bytes": 1762,
+      "sha256": "ac0140a1495299bff90c89d575046e76a9e87df4282d8a8957e92e0aeae17ff5",
+      "git_blob": "54ed53bf7b83f3b4d0d644f89f0ce826dd0a622a",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/ci.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/ci.log",
+      "bytes": 59057,
+      "sha256": "bb9d27f13db29330d3c7438a1d587a692d5c6912b41a519ef0dc46d567657d2c",
+      "git_blob": "a828912653cb5340563b6e8819a0aa67c64ac358",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/ci.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/comparison_cells.csv",
+      "bytes": 1269025,
+      "sha256": "114b09b5c71958db924b0cd0f8346e344a018cc79091d93a471549c0bcb600ad",
+      "git_blob": "60845b45bcb9997be5ed62fa5056feb901366478",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T021853Z_control_audit/comparison_cells.csv"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T021853Z_control_audit/comparison_cells.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T021853Z_control_audit/comparison_cells.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/control_audit.json",
+      "bytes": 32085,
+      "sha256": "5dbe19a7f29fa9f2e11728c3904af8a814b931ff0f7830f8762d7e0fd467f994",
+      "git_blob": "43bfbe18a5ec7fffa00209139a7ec2cb45b66af2",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T021853Z_control_audit/controls.json"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T021853Z_control_audit/controls.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T021853Z_control_audit/controls.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/data_manifest.json",
+      "bytes": 15634,
+      "sha256": "7214e769b956704a8d4079219617e1ea7a7969adf7138c913bf9fe8efa3c1b87",
+      "git_blob": "0044ac88e6ff7f594476272fb0e27ded1b799110",
+      "equivalent_tracked_paths": [
+        "configs/v3/dev_data_manifest.json"
+      ],
+      "historical_path": "configs/v3/dev_data_manifest.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "configs/v3/dev_data_manifest.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/delivery_manifest.json",
+      "bytes": 3163,
+      "sha256": "fcdb78bb3ceff6411f1fb4c50483ada93ece26882ab6c663a92050c2aa83faff",
+      "git_blob": "1bc1e21b8ec2dfec27fc480687a7b79301361425",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/delivery_manifest.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/engineering_checks.json",
+      "bytes": 1645,
+      "sha256": "bf9869472f22ffe40ab3490d8cc2fece764db11a5973cb6a40f29a950d5ea467",
+      "git_blob": "d5a3633dad46a4e0b21711b9e962a2adc783382b",
+      "equivalent_tracked_paths": [
+        "results/v3/takeover/20261207T022000Z_final_engineering/checks.json"
+      ],
+      "historical_path": "results/v3/takeover/20261207T022000Z_final_engineering/checks.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/takeover/20261207T022000Z_final_engineering/checks.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/feedback_curves.png",
+      "bytes": 101251,
+      "sha256": "0f30eb2c7a480352ffa374466408fe266beaa45d7e3f50d31049b7d1293f6924",
+      "git_blob": "7ebb89a8be4bd90e9b9e110f4812f31d8b158e15",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/feedback_curves.png"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/feedback_curves.png",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/feedback_curves.png",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/gate3c_config.json",
+      "bytes": 5230,
+      "sha256": "c467fdd41054245d4f3f70224594937331c94cf8bd7dd898d3a3631cdadeee1d",
+      "git_blob": "a5ca9fbf4397faac07013942cc8d4e6184b4cfd3",
+      "equivalent_tracked_paths": [
+        "configs/v3/gate3c.json"
+      ],
+      "historical_path": "configs/v3/gate3c.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "configs/v3/gate3c.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/independent_audit.json",
+      "bytes": 12963,
+      "sha256": "248697eb6694937e285120d288616f3b7751832f13c4df15708c3c885b9f1f5f",
+      "git_blob": "6b675f325cdc253cc18e4a05e9e8a014b36ec740",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/independent_audit.json"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/independent_audit.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/independent_audit.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/integrity.json",
+      "bytes": 7200,
+      "sha256": "55d595fd4e80ccc6848729d89c355ca1f2de08fdef0cc54327d9b9ff6c628131",
+      "git_blob": "15d4300b48c76b84ed6a80c7228e127b1ae6cc8a",
+      "equivalent_tracked_paths": [
+        "results/v3/takeover/20261207T022036Z_final_integrity/verification.json"
+      ],
+      "historical_path": "results/v3/takeover/20261207T022036Z_final_integrity/verification.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/takeover/20261207T022036Z_final_integrity/verification.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/pytest.log",
+      "bytes": 283,
+      "sha256": "ed5d0491944a0bb2273f29f1801e90a1e0dc91ab61c152ab1d35b9507197eb73",
+      "git_blob": "02a66e8f5c98d643d0a84f9d6f9c74ec266f9fce",
+      "equivalent_tracked_paths": [
+        "results/v3/takeover/20261207T022000Z_final_engineering/pytest.log"
+      ],
+      "historical_path": "results/v3/takeover/20261207T022000Z_final_engineering/pytest.log",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/takeover/20261207T022000Z_final_engineering/pytest.log",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/registered_summary.json",
+      "bytes": 9145,
+      "sha256": "ad5d2ccf2cb5e0ec778c163e623d360609c00405ca9421683fd6c13f17463ad9",
+      "git_blob": "b48099b5418a9c7b9dbaad40f7be35e256154a1b",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T020310Z_artifact_analysis/summary.json",
+        "results/v3/gate3c_analysis/20261207T020547Z_artifact_analysis/summary.json"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T020310Z_artifact_analysis/summary.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T020310Z_artifact_analysis/summary.json",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/remote_refs.txt",
+      "bytes": 288,
+      "sha256": "94a7fd8b76d4c5cc099bdfa0f5c2902a12e1b3a97a7bd9cf8b23199f4d9152b0",
+      "git_blob": "9f6a24a6cd6381373df3e05d6e4a8d449a38f169",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/remote_refs.txt",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/session_comparisons.csv",
+      "bytes": 60035,
+      "sha256": "2ddd78ebce36dedd2824ec9337403cc12de16b5007dc7c9187f4af49727356ca",
+      "git_blob": "b96e59c9dfa0d69bfd346f4ab743eba3a5ec2c8c",
+      "equivalent_tracked_paths": [
+        "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/session_comparisons.csv"
+      ],
+      "historical_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/session_comparisons.csv",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "results/v3/gate3c_analysis/20261207T020004Z_complete_audit/session_comparisons.csv",
+      "disposition": "deduplicated to published canonical artifact"
+    },
+    {
+      "source_alias": "CodexThread/outputs/gate3c/verification.json",
+      "bytes": 2472,
+      "sha256": "65a4f7f31554ed22980e587f39f6760ba5337b14e5be3aed17a5f9c0a1bc2d96",
+      "git_blob": "3f69d1cb21b21abb33181ec4e92f70d071606900",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/gate3c/verification.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/github-ci-main-summary.log",
+      "bytes": 442,
+      "sha256": "eb512e75f69603433cbc7f16bfe2e5f865478b5c1ba16594993ead4e47545a9f",
+      "git_blob": "01d76338fa7de25d95ac79d7355e94a6b47e8e8c",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/github-ci-main-summary.log",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/github-ci-main.json",
+      "bytes": 1672,
+      "sha256": "1eb7520479e6de37fd3b04bf2810eee2e48e683b97f4360d959b10d729031153",
+      "git_blob": "ac8ec03fe99c0d7b94536c8ee01df744bdb144d4",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/github-ci-main.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/github-ci-v2-final.json",
+      "bytes": 1672,
+      "sha256": "887bc966527b4067619d969265b96bd77a723c9976aec0221da3dbd38c720242",
+      "git_blob": "ee18d77a33f4606b99aa0a4c6a3a448586c0f5de",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/github-ci-v2-final.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/github-ci-v2.json",
+      "bytes": 1672,
+      "sha256": "0469dbd80cb6a1584d95d2ea57dbbe1a9b9cb3fdbad7f78c728cdd2c7568575d",
+      "git_blob": "65536b3f968c308cd33b563ab93a948ddf551ea1",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/github-ci-v2.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/v1-audit-evidence.json",
+      "bytes": 42968,
+      "sha256": "52f7cc62c530c8f6e38e018a6f5c844b632cce9e9edcfd90e59179353bb48212",
+      "git_blob": "a9517497d02adab5c25cbcad9e890bf27a15bdff",
+      "equivalent_tracked_paths": [],
+      "historical_path": null,
+      "classification": "publication_candidate_missing_from_GitHub",
+      "publication_path": "archive/external_deliveries/v1-audit-evidence.json",
+      "disposition": "recovered byte-for-byte historical delivery"
+    },
+    {
+      "source_alias": "CodexThread/outputs/v1-audit-final-evidence.json",
+      "bytes": 44627,
+      "sha256": "3cced0120c00010d3ac1fa26ec00113c904edff372da4dc03928a1280c3c3097",
+      "git_blob": "18a14043c8bf984562ad947e146ce38d5112a6b3",
+      "equivalent_tracked_paths": [
+        "docs/audits/2026-12-04/evidence.json"
+      ],
+      "historical_path": "docs/audits/2026-12-04/evidence.json",
+      "classification": "already_published_v2_duplicate",
+      "publication_path": "docs/audits/2026-12-04/evidence.json",
+      "disposition": "deduplicated to published canonical artifact"
+    }
+  ],
+  "execution_helpers": [
+    {
+      "source_alias": "CodexThread/work/v3_takeover/baseline/command.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/baseline/command.json",
+      "sha256": "8e73616b981232d8a21cf84f49e430df4cac3eb0bf4a2ce0ef10f4f612aa7863",
+      "bytes": 232,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/baseline/command.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/baseline/command.log",
+      "sha256": "b74f75c0f726cf0ac0875781cad342e9f70a5a4689b310e13ae89ec45261c915",
+      "bytes": 283,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/complete_audit_path.txt",
+      "publication_path": "archive/execution_helpers/v3_takeover/complete_audit_path.txt",
+      "sha256": "0177133d0a17372da029d8b92119d1b5692acc4b563ad17739b7144dcb3a37d8",
+      "bytes": 94,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/dev.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/dev.log",
+      "sha256": "131d135c01af1c3a0b222c9f6f57fca1faabcee60d23040749d46dd75b938490",
+      "bytes": 1257,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/dev_restart.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/dev_restart.log",
+      "sha256": "4c1d085a7dc3ed2e78ca48d6c70b850525868a91b36f9c8d4ef49cc3a6903800",
+      "bytes": 1777,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/dev_retry.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/dev_retry.log",
+      "sha256": "d705eddaaadb2151eaa57bb465be42dddf0c6f835dc9561039a7b92117f71d5f",
+      "bytes": 2425,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/extended_analysis.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/extended_analysis.py.txt",
+      "sha256": "ae2e4d887143d93947f35b0a599e76fe614c16462047a9f2161fb4455ea25624",
+      "bytes": 7859,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_checks.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_checks.py.txt",
+      "sha256": "0cdc71d4f8b6f28c09d38183f63d4522ef4cd452ab60e1db916e998f6603d8ca",
+      "bytes": 1606,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_checks_path.txt",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_checks_path.txt",
+      "sha256": "0c73d8f01b006d7aba6edc865a2f52011e91367784c23c01521b658e854356b9",
+      "bytes": 90,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_integrity.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_integrity.py.txt",
+      "sha256": "a94762f9c8d8049971d354525769d0f3fa4caf148c6a4259fc9d50146a2fe909",
+      "bytes": 3445,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_integrity_path.txt",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_integrity_path.txt",
+      "sha256": "e45b8efbcf80de5f78967eec2c70386f124481e3f59ebf0a0fa8cfcf459c0742",
+      "bytes": 88,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_tests/command.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_tests/command.json",
+      "sha256": "adf96c0905d7bfc4c226c0e7381d91c570990bac333a4f4049366fdbd0d4b77d",
+      "bytes": 232,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/final_tests/command.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/final_tests/command.log",
+      "sha256": "8013eebaa1af33617bd75d3b64d48d64f71c1a11545991ed9a2e67e15ff1b882",
+      "bytes": 1596,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/format_preflight.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/format_preflight.json",
+      "sha256": "c5ab89822704cc290b4842e260dd131d7e62781adc2257388ea6f93a2a5f7900",
+      "bytes": 7784,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/format_preflight2.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/format_preflight2.json",
+      "sha256": "7a0e12165bacf50cf218f8116f73cebc7a5e504973d057d059b924b46c9ef7fb",
+      "bytes": 35752,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/paired_score_audit.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/paired_score_audit.json",
+      "sha256": "e9dd7e589279be530401cec9839fc7451f591f14c072133f2f843ef4e6cd1ade",
+      "bytes": 1264,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/preflight/command.json",
+      "publication_path": "archive/execution_helpers/v3_takeover/preflight/command.json",
+      "sha256": "e56099488d00562c3c1da3821f2894baea0289eb9a450fd3482e8945d19e7aa2",
+      "bytes": 232,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/preflight/command.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/preflight/command.log",
+      "sha256": "43ff9a3eb2e8b030636e722c1abadef7e13580001ad8f025444513af616563ae",
+      "bytes": 283,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/preflight_path.txt",
+      "publication_path": "archive/execution_helpers/v3_takeover/preflight_path.txt",
+      "sha256": "16fa0201a3a9d896547854036d8a8ebd7136ad7d55d5b2a769199129da0424db",
+      "bytes": 92,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/primary_report.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/primary_report.log",
+      "sha256": "8d50c883b1c7ce4513bc2868eceddfcf4894914b1542d039b9cb5770794e0520",
+      "bytes": 835,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/primary_report_final.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/primary_report_final.log",
+      "sha256": "562648093b3d3844442124cc12dbd9b7365c498e2609c29ce6fd2298042e57b2",
+      "bytes": 260,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/primary_report_repaired.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/primary_report_repaired.log",
+      "sha256": "e630bbf219498d157e4690294a0fe826827625dc3e29591525d233f878edd93e",
+      "bytes": 993,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/restore.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/restore.log",
+      "sha256": "9ba4a70d183e18ddc54daa0aca9516db046b579551c47a7bb6107f1e8b70f417",
+      "bytes": 3325,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/restore_prit.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/restore_prit.py.txt",
+      "sha256": "5ae3969427c22233ec68472881ef94b22c8d38ada2c3e70911899cf11f8224ec",
+      "bytes": 2918,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/source.log",
+      "publication_path": "archive/execution_helpers/v3_takeover/source.log",
+      "sha256": "f78a298ec39054da78d168bbb0d4fcd0222fe10e0eba4c20128fec21f45856b3",
+      "bytes": 78,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/verify_baseline_outlier.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/verify_baseline_outlier.py.txt",
+      "sha256": "de8dde4755604f1827820b8a1612c36d4fdc8a28907c2d7bde6a035c5f7c1f7f",
+      "bytes": 2497,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/verify_integrity.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/verify_integrity.py.txt",
+      "sha256": "dc5f9435a9f2b478cb4405d34e79ff1a13617c3efa9f2bf704da9b4df3f35707",
+      "bytes": 3223,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/write_gate3c_report.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/write_gate3c_report.py.txt",
+      "sha256": "de88cc7a9972b6766e6e349b86d0a4f07de33fd77df1051a42f99871c3b708d6",
+      "bytes": 18110,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/v3_takeover/write_migration.py",
+      "publication_path": "archive/execution_helpers/v3_takeover/write_migration.py.txt",
+      "sha256": "8441cb6a97d4600efafb3cc9ba4992324458b16b34e3fa02199345f6cd322e30",
+      "bytes": 6936,
+      "role": "historical execution/verification helper or stdout; not a new run or active driver"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b_execution/meter.py",
+      "publication_path": "archive/execution_helpers/meter.py.txt",
+      "sha256": "de54afd1f371a6fbc94e4469583edede4f884073d2b007850c2a385e8461888c",
+      "bytes": 840,
+      "role": "historical CPU/wall meter source"
+    }
+  ],
+  "unexecuted_drafts": [
+    {
+      "source_alias": "Gate1Checkout/benchmarks/neurobench/v2/gate2b_data.py",
+      "publication_path": "archive/unexecuted_codex_gate2b/benchmarks/neurobench/v2/gate2b_data.py.txt",
+      "sha256": "ffd0dca0ab4f072c7062e7dab47e44267063a9c42f0318c9d539c7f51c43c505",
+      "bytes": 13385,
+      "base_commit": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+      "status": "abandoned untracked draft; not the Claude implementation, never promoted as an executed research result"
+    },
+    {
+      "source_alias": "Gate1Checkout/benchmarks/neurobench/v2/gate2b_models.py",
+      "publication_path": "archive/unexecuted_codex_gate2b/benchmarks/neurobench/v2/gate2b_models.py.txt",
+      "sha256": "55640d075ceba86383437e51d0df5ae1e0f614890748ed301b43300429d0f7bd",
+      "bytes": 8861,
+      "base_commit": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+      "status": "abandoned untracked draft; not the Claude implementation, never promoted as an executed research result"
+    },
+    {
+      "source_alias": "Gate1Checkout/src/neuroshift/v2/predictability.py",
+      "publication_path": "archive/unexecuted_codex_gate2b/src/neuroshift/v2/predictability.py.txt",
+      "sha256": "8d2718c2fd69e68dabd16780c27f9264b1ddcabdea56ad24147e93c1cc395b8d",
+      "bytes": 8589,
+      "base_commit": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+      "status": "abandoned untracked draft; not the Claude implementation, never promoted as an executed research result"
+    }
+  ],
+  "new_scientific_experiments": 0,
+  "raw_dataset_files_added": 0,
+  "secret_rule_hits": 0,
+  "additional_supporting_files": [
+    {
+      "source_alias": "CodexThread/work/audit_diagnostics.py",
+      "publication_path": "archive/execution_helpers/audit_diagnostics.py.txt",
+      "bytes": 1573,
+      "sha256": "04273be3f0e7840e5878edd595351b7a5ce3a0312c3ef2706f7d9f2c7bfb9531",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/gate2_artifact_validation.json",
+      "publication_path": "archive/execution_helpers/gate2b/gate2_artifact_validation.json",
+      "bytes": 884755,
+      "sha256": "b307d9adc087dbaf68313d4bc20d91e7e67cdda611e4fbcc3e561520ff5459b0",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/hahn_api.json",
+      "publication_path": "archive/execution_helpers/gate2b/hahn_api.json",
+      "bytes": 909,
+      "sha256": "108b8d72e929dd44e80b12ace0f098f8d44d25b56a977b6e150651063b249726",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/human_error_repo.json",
+      "publication_path": "archive/execution_helpers/gate2b/human_error_repo.json",
+      "bytes": 155,
+      "sha256": "e2567de2e295b2084ecbcab933037f8589fb6de4db5bd304590992f26d88b5ad",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/human_error_tree.json",
+      "publication_path": "archive/execution_helpers/gate2b/human_error_tree.json",
+      "bytes": 2405,
+      "sha256": "43bc0827f95a6a3b3b7b49f7768493292fda9e6d7604856675e51257a124c552",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/link_api.json",
+      "publication_path": "archive/execution_helpers/gate2b/link_api.json",
+      "bytes": 14657,
+      "sha256": "0d548cfaaf885e98b038589ae94bec7357ce1f2fd6becfe5e6058295584a3b5d",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/mindful_api.json",
+      "publication_path": "archive/execution_helpers/gate2b/mindful_api.json",
+      "bytes": 15181,
+      "sha256": "1bc3604a86807b62f603b0147220cdfb44328c5d3893d96afe8319687e0c9162",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/mindful_html.json",
+      "publication_path": "archive/execution_helpers/gate2b/mindful_html.json",
+      "bytes": 468,
+      "sha256": "17b3b4fc116e7fea2e5fc01a68417beae8ee8f39087c8d63cc182080bd8030f5",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/wallace_doi.json",
+      "publication_path": "archive/execution_helpers/gate2b/wallace_doi.json",
+      "bytes": 1112,
+      "sha256": "5c72d2af5f6b7ceff731710c6f1cc1c4daa340eb34b7251cca421c6a4ee1f7ed",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/gate2b/write_protocol.py",
+      "publication_path": "archive/execution_helpers/gate2b/write_protocol.py.txt",
+      "bytes": 44072,
+      "sha256": "006a652dd3b8431f3a8ff58dffaad10d96248501c908db1769e22596a7636fa8",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    },
+    {
+      "source_alias": "CodexThread/work/verify_engineering.py",
+      "publication_path": "archive/execution_helpers/verify_engineering.py.txt",
+      "bytes": 2871,
+      "sha256": "23574507c6aa8058632e22026f3b32e2f0795f06e247ab2128089b472ee82b10",
+      "role": "historical engineering helper or existing dataset-review source metadata; not a new protocol or experiment"
+    }
+  ],
+  "temporary_log_inventory": [
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-checks.log",
+      "bytes": 63,
+      "sha256": "57cf3a2b373a7e00817990e1eca1d2e3dc9eed793cf5ab1931fc1e8a24926b6c",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-extra-tests.log",
+      "bytes": 99,
+      "sha256": "ed3d64c58698fc444dab01f1f3ec24c82b616b42a5cd1f7f2a1c1aea197a2286",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-f0-preflight.log",
+      "bytes": 99,
+      "sha256": "b836a07dc02a83fda31825fb8abccbf2a31913341a60b9d4990ea7e187e3c047",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-install.log",
+      "bytes": 10562,
+      "sha256": "12e0d850307d7dca6d5628b3514e1209d6777dbae7f11db5c5bea1ecf9171096",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-lint-report.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-preflight-tests.log",
+      "bytes": 191,
+      "sha256": "0fa8c1a31771a3f9ad2b49087b9fbfb2d84c162519713937b277a3d6f23cf351",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-report.log",
+      "bytes": 249,
+      "sha256": "a2ce5ef66c817d6d07cbc0b2ce14a64b94e900cdc04207f0e77e308d2153d44c",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-report2.log",
+      "bytes": 249,
+      "sha256": "4179d301e4525205ece716c37796bd4283f95f38968313b061c1c808e6c65066",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-ruff-initial.log",
+      "bytes": 97922,
+      "sha256": "dc18063335f1554dfd49dfd3ebab7e09b087c5a5234dbfc2b8912d48fad0f7ef",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate1-ruff-initial.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-run.log",
+      "bytes": 1444,
+      "sha256": "453da9fe05a156638cc3e336866eeef164429be5ba7bcf63219029324455bbc5",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate1-run.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-run2.log",
+      "bytes": 391,
+      "sha256": "10f7ca4afbbbc2bc07fd68b3d7c8d2ee028b4468f21c21be7a63a62c5a43e89a",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-types-current.log",
+      "bytes": 399,
+      "sha256": "f001e25aaeb74355edaa490142d9f677391a0b1183f5087c71b856cec1d05d3e",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate1-types-initial.log",
+      "bytes": 1561,
+      "sha256": "59a982fd9d10cc1a8cd06d641ed88bb3f3e57b879ec36a2a26f9c691293b618c",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-added-preflight.log",
+      "bytes": 99,
+      "sha256": "082d5a6a0495a749a6b81086f14f592b17a2e690259718b1ef2dd69d8534c0d7",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-analysis-precondition-failure.log",
+      "bytes": 458,
+      "sha256": "9cca73218bfe5e7ede78910519b3b7f4069389a47ca03c48a90b48cb3f4b22bc",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate2-analysis-precondition-failure.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-analysis.log",
+      "bytes": 1586,
+      "sha256": "5acf37d2d9b24f1dafca1c079c57978dbd10ed9f8c9a4c683d1443ba7fc0253c",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-assessment.log",
+      "bytes": 575,
+      "sha256": "2045673aab1707cc484e12526a9355b7668855ee9f0ed814ffd3cd4d9cc92161",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-design.log",
+      "bytes": 870,
+      "sha256": "7757cce2e1ad606ff252560dba44477f31d6949b68eb8082e90f0e4c4a05eb65",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-design2.log",
+      "bytes": 426,
+      "sha256": "e6ce352e57a68926bfc437a984cbd3b8a1e2256f0bb7e6fe26a789474e2d11d4",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-preflight-empty-target-failure.log",
+      "bytes": 3365,
+      "sha256": "cded4ed4fb1d796695ccfc6c2ce944e8534e061f17f58e4a75e82f17a12d1363",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate2-preflight-empty-target-failure.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-preflight-full.log",
+      "bytes": 261,
+      "sha256": "5aa540e988fec5d48de95d8054d89e65d5d87d3ab59d9eda5588ec63d37081f6",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-preflight.log",
+      "bytes": 3365,
+      "sha256": "cded4ed4fb1d796695ccfc6c2ce944e8534e061f17f58e4a75e82f17a12d1363",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate2-preflight.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-repaired-preflight.log",
+      "bytes": 99,
+      "sha256": "568c4aecb7e7f7059b4983489b390c2d421d4010a86335d3690475ed40055f82",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2-validation.log",
+      "bytes": 884754,
+      "sha256": "39d8e550654211eec9816f12dff7bb0564f2cf87f3aa6ba02c8efbad4be71d83",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2b-baseline-tests.log",
+      "bytes": 271,
+      "sha256": "7e07592eacae9cd7b3018c7a24ccc80f309b07c9039e14333ac58f75008f2ac2",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2b-exec-baseline-fixed.log",
+      "bytes": 367,
+      "sha256": "c5e254e5de2e77759789bc2aea852ae1c87ea3914fbdf9261652645eb43e7c97",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate2b-exec-baseline-tests.log",
+      "bytes": 9888,
+      "sha256": "7cef0ed31fe973547b0334dc8982ccbf94cb1add33cf6cb737b8d4099df5e60f",
+      "disposition": "recovered historical failure stdout; not a new experiment",
+      "publication_path": "archive/execution_logs/neuroshift-gate2b-exec-baseline-tests.log"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate3c-diag-lint.log",
+      "bytes": 5304,
+      "sha256": "f9b14e38dee68648bd50441dbf6d8a52054dcaafdb2164ec5db42dca83a554f6",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    },
+    {
+      "source_alias": "TemporaryWorkspace/neuroshift-gate3c-verifier-lint.log",
+      "bytes": 1995,
+      "sha256": "fbdf0448fbe0b9b43b7e893dea6bb8a254c48d29993844cdbcddf8590f483c38",
+      "disposition": "redundant temporary success/lint log retained locally; canonical engineering records are published"
+    }
+  ]
+}

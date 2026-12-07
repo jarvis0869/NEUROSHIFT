@@ -1,0 +1,194 @@
+{
+  "scope": "NeuroShift-only accessible local checkouts, thread outputs/work, named project PDFs/archives and Claude transfer bundles; unrelated personal projects excluded",
+  "checkouts": [
+    {
+      "checkout_alias": "original",
+      "head": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+      "local_branches": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+          "already_reachable_from_published_v2": true
+        },
+        {
+          "ref": "refs/heads/main",
+          "commit": "6a7bd30b9b93da775da0be5a68d51afa53c342c1",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "untracked_count": 5,
+      "ignored_counts": {
+        "cache_or_compiled": 75,
+        "dependency_environment": 11847,
+        "raw_dataset_or_archive": 104,
+        "other_ignored_generated_file": 5
+      },
+      "total_ignored": 12031
+    },
+    {
+      "checkout_alias": "gate1",
+      "head": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+      "local_branches": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "73ead37a70fc3b47a1a7d2bed242a277c3daaa89",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "untracked_count": 3,
+      "ignored_counts": {
+        "cache_or_compiled": 122,
+        "raw_dataset_or_archive": 13,
+        "other_ignored_generated_file": 5
+      },
+      "total_ignored": 140
+    },
+    {
+      "checkout_alias": "v3",
+      "head": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+      "local_branches": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "untracked_count": 0,
+      "ignored_counts": {
+        "cache_or_compiled": 150,
+        "raw_dataset_or_archive": 2
+      },
+      "total_ignored": 152
+    },
+    {
+      "checkout_alias": "initial_work_copy",
+      "head": "4056313b28766cd9d07fbe42ab4cac84ce0f6c06",
+      "local_branches": [
+        {
+          "ref": "refs/heads/codex/audit-engineering",
+          "commit": "6a7bd30b9b93da775da0be5a68d51afa53c342c1",
+          "already_reachable_from_published_v2": true
+        },
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "4056313b28766cd9d07fbe42ab4cac84ce0f6c06",
+          "already_reachable_from_published_v2": true
+        },
+        {
+          "ref": "refs/heads/main",
+          "commit": "a5d2b411bd833808d5f9dad77d8063fabb832777",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "untracked_count": 0,
+      "ignored_counts": {
+        "cache_or_compiled": 101,
+        "dependency_environment": 16403,
+        "other_ignored_generated_file": 64,
+        "raw_dataset_or_archive": 13
+      },
+      "total_ignored": 16581
+    }
+  ],
+  "claude_transfer_bundles": [
+    {
+      "source_alias": "OriginalCheckout/.sync/v3a.bundle",
+      "bytes": 22010,
+      "heads": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "1813e3dc500c2fe717f83d3ffefa39b81c2b0d4c",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "disposition": "preserved locally; redundant transport archive not committed"
+    },
+    {
+      "source_alias": "OriginalCheckout/.sync/v3review.bundle",
+      "bytes": 7716,
+      "heads": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "9e9c956252bad1aed4a9af8623178acbb0bd05e0",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "disposition": "preserved locally; redundant transport archive not committed"
+    },
+    {
+      "source_alias": "OriginalCheckout/.sync/v3sync.bundle",
+      "bytes": 20306,
+      "heads": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "f5e8a2eecd025e775a07488612b90172f896dcee",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "disposition": "preserved locally; redundant transport archive not committed"
+    },
+    {
+      "source_alias": "OriginalCheckout/.sync/v3b.bundle",
+      "bytes": 98466,
+      "heads": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "bd1b5afe6ea99b1d42f33e117329ad0d3cec2a92",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "disposition": "preserved locally; redundant transport archive not committed"
+    },
+    {
+      "source_alias": "OriginalCheckout/.sync/v3prep.bundle",
+      "bytes": 7236,
+      "heads": [
+        {
+          "ref": "refs/heads/experimental/v2",
+          "commit": "5ade897abf9ee4537161e16bed661d9d6d14e1c6",
+          "already_reachable_from_published_v2": true
+        }
+      ],
+      "disposition": "preserved locally; redundant transport archive not committed"
+    }
+  ],
+  "external_exclusions": [
+    {
+      "source_alias": "Downloads/NeuroShift_Research_Brief_Revised.pdf",
+      "bytes": 455563,
+      "sha256": "ff01528f6f33b107f3991ce8a9b5a00fa0aa60a57dd1a1db676a71849e20c693",
+      "disposition": "preserved outside repo: personal narrative and historical V1 presentation; scientific claims already covered by canonical reports; public PDF publication not assumed"
+    },
+    {
+      "source_alias": "Downloads/NeuroShift_Pingash_Vohra.pdf",
+      "bytes": 113130,
+      "sha256": "7764aa3467d41f77239ae111fce9da9553088fb4c718708bdb6d4cb8257e9345",
+      "disposition": "preserved outside repo: personal narrative and historical V1 presentation; scientific claims already covered by canonical reports; public PDF publication not assumed"
+    },
+    {
+      "source_alias": "Downloads/PRIT_paper_data.tar.gz",
+      "bytes": 1685533203,
+      "disposition": "raw archive excluded; metadata only, no payload read"
+    },
+    {
+      "source_alias": "Downloads/PRIT_paper_data_1.tar.gz",
+      "bytes": 1685533203,
+      "disposition": "raw archive excluded; metadata only, no payload read"
+    },
+    {
+      "source_alias": "Downloads/doi_10_5061_dryad_1jwstqk6g__v20250529.zip",
+      "bytes": 1685544409,
+      "disposition": "raw archive excluded; metadata only, no payload read"
+    }
+  ],
+  "cloud_limit": "Claude cloud workspace has no authorised mount or connection; untransferred cloud files cannot be verified",
+  "amendment_draft": "unfinished current amendment proposal preserved in CodexThread/work/gate3c_amendment/paused_draft; excluded from publication-only milestone, not adopted or executed",
+  "unrelated_or_temporary_exclusions": [
+    "dependency environments",
+    "caches",
+    "third-party reference source snapshots",
+    "standalone temporary pointers",
+    "rendered PDF review images",
+    "credentials and .env files"
+  ]
+}
