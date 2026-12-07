@@ -1,0 +1,9 @@
+{
+  "checks": 384,
+  "maximum_coefficient_difference": 1.5681900222830336e-15,
+  "maximum_R2_difference": 1.1712852909795402e-14,
+  "future_angles": "all sixteen traces from complete saved predictions or saved v and frozen coefficients",
+  "whole_R2": "independent normal equations and packed score-interval sufficient statistics",
+  "payload": "lossless target changes and observed cursor; exact direction/validity digest reconstructed",
+  "privileged_refs": "archival only, no new fitting or raw replay"
+}

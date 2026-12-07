@@ -1,0 +1,21 @@
+/private/tmp/neuroshift-v3-takeover/results/v3/gate3c_a2/20261207T180315Z_primary
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_a2.py", line 315, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_a2.py", line 282, in main
+    primary(cfg, args.data_root, manifest, frozen, out, budget, reads)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_a2.py", line 216, in primary
+    dict(
+    ~~~~^
+        **{k: v for k, v in original.items() if k != "arm"},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        label_access="archived_" + original["label_access"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: dict() got multiple values for keyword argument 'label_access'

@@ -1,0 +1,15 @@
+{
+  "status": "unevaluable",
+  "reason": "Registered attempt aborted after first DEV date during archival-only metadata assembly. Fixed44 future/52 whole-session panels incomplete; minimum30 dates not met.",
+  "primary_hypothesis": "F20 not evaluated across registered panels; no pass/fail algorithmic conclusion",
+  "executed_source_latency_reads": 1,
+  "executed_assessment_reads": 1,
+  "scored_dates": 1,
+  "remaining_assessment_dates_not_read": 54,
+  "bootstrap_methods": "Neither registered cohort bootstrap applied to a one-date partial result.",
+  "source_fits": 0,
+  "secondary_experiments": 0,
+  "protected_data_access": false,
+  "retry_approved": false,
+  "owner_review_required": true
+}

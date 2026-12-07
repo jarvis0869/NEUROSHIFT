@@ -1,0 +1,14 @@
+{
+  "source_bins": 10000,
+  "warmup_bins": 1000,
+  "p50_ms": 0.014875,
+  "p95_ms": 0.035502049999999966,
+  "p99_ms": 0.06696066000000005,
+  "include": "192-channel causal preprocessing and folded initial full-neural map",
+  "exclude": [
+    "I/O",
+    "feedback updates",
+    "hardware scheduling"
+  ],
+  "source_labels_used": false
+}

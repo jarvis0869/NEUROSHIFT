@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "error": "dict() got multiple values for keyword argument 'label_access'",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_a2.py\", line 282, in main\n    primary(cfg, args.data_root, manifest, frozen, out, budget, reads)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_a2.py\", line 216, in primary\n    dict(\n    ~~~~^\n        **{k: v for k, v in original.items() if k != \"arm\"},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<3 lines>...\n        label_access=\"archived_\" + original[\"label_access\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nTypeError: dict() got multiple values for keyword argument 'label_access'\n",
+  "source_fits": 0,
+  "secondary_executed": false,
+  "owner_review_required": true
+}

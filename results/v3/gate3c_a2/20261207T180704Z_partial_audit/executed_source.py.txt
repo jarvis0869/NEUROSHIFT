@@ -1,0 +1,31 @@
+from pathlib import Path
+import json,datetime,hashlib,shutil,time,csv
+import numpy as np
+from benchmarks.neurobench.v3.gate3c_a2_audit import independent
+from benchmarks.neurobench.v3.gate3c_a2 import reproduce
+r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/gate3c_a2_exec');run=r/'results/v3/gate3c_a2/20261207T180315Z_primary';out=r/'results/v3/gate3c_a2'/(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_partial_audit');out.mkdir();start=time.process_time()
+rows=json.loads((run/'2016-10-12_rows.json').read_text());d=json.loads((run/'2016-10-12_diagnostics.json').read_text())
+with np.load(run/'2016-10-12.npz',allow_pickle=False) as f:a={k:f[k] for k in f.files}
+with np.load(r/'results/v3/gate3c_a1/20261207T153547Z_source/models.npz',allow_pickle=False) as f:frozen={k:f[k] for k in f.files}
+check=independent(run/'2016-10-12.npz',{x['arm']:x for x in rows},frozen,d);rep=reproduce('2016-10-12',rows,a)
+(out/'independent_audit.json').write_text(json.dumps(check,indent=2)+'\n');(out/'A1_reproduction.json').write_text(json.dumps(rep,indent=2)+'\n')
+gate=dict(status='unevaluable',reason='Registered attempt aborted after first DEV date during archival-only metadata assembly. Fixed44 future/52 whole-session panels incomplete; minimum30 dates not met.',primary_hypothesis='F20 not evaluated across registered panels; no pass/fail algorithmic conclusion',executed_source_latency_reads=1,executed_assessment_reads=1,scored_dates=1,remaining_assessment_dates_not_read=54,bootstrap_methods='Neither registered cohort bootstrap applied to a one-date partial result.',source_fits=0,secondary_experiments=0,protected_data_access=False,retry_approved=False,owner_review_required=True)
+(out/'gate.json').write_text(json.dumps(gate,indent=2)+'\n')
+with (out/'PARTIAL_session_comparisons.csv').open('w',newline='') as h:
+ fields=['date','arm','queries','future_r2','future_angle','prequential_r2','target_scalars','target_change_indices','derived_label_vectors','compressed_target_payload_bytes','materialized_label_array_bytes'];wr=csv.DictWriter(h,fieldnames=fields,extrasaction='ignore',lineterminator='\n');wr.writeheader();wr.writerows(rows)
+(out/'REPORT.md').write_text('''# Amendment2 interrupted primary: unevaluable
+
+The one registered attempt at implementation98e26b0 read the approved latency source and2016-10-12, completed all sixteen traces and saved all six full-neural budget snapshots for that first date. It then failed in archival-only row assembly: the label_access field was supplied both by an unpacked dictionary and a keyword. No algorithm, numerical solve or reproduction criterion caused this interruption.
+
+The fixed44 future-date and52 whole-session panels are incomplete. F20 is **unevaluable**, not a successful primary and not a demonstrated algorithmic failure. No cohort confidence interval or advancement decision can be computed from one completed date. The complete one-date curves are retained in PARTIAL_session_comparisons.csv and raw NPZ; they must not be presented as the registered aggregate result.
+
+The independent reader reconstructed all saved learned updates, whole-session R², complete future R²/angles and actual target/direction payloads. The separate A1 reproduction check passed for the first date and all ten-query coefficient prefixes. Their exact counts and discrepancies are in JSON. No raw recording or new scientific model was used for this analysis.
+
+Original status, traceback, attempt marker, source latency, read log, numerical/update timing, paid feedback, predictions and sufficient statistics are preserved in20261207T180315Z_primary. The original frozen protocol, source state, all historical results and milestone tags remain unchanged. No remaining DEV recording, source-calibration date or protected recording was accessed.
+
+A metadata-only repair and a driver-level synthetic regression are required. The frozen protocol's one-attempt rule prohibits a retry or resume without explicit owner approval. Stop scientific execution and request review of the concrete repair. NeuroShift's full learning/self-correction objective is unchanged; no missing capability is claimed.
+''')
+shutil.copy2(w/'primary.log',out/'primary_stdout.log');shutil.copy2(Path(__file__),out/'executed_source.py.txt')
+(out/'resources.json').write_text(json.dumps(dict(stage='partial_artifact_audit',cpu_seconds=time.process_time()-start,raw_recordings_opened=0,new_scientific_fits=0),indent=2)+'\n')
+(out/'MANIFEST.json').write_text(json.dumps({str(p.relative_to(run)):hashlib.sha256(p.read_bytes()).hexdigest() for p in run.iterdir() if p.is_file()},indent=2)+'\n')
+(w/'partial_audit_path.txt').write_text(str(out));print(json.dumps(dict(audit=check,reproduction=rep,gate=gate,out=str(out)),indent=2))
