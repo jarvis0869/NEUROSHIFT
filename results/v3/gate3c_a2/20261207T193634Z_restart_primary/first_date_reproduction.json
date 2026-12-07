@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "date": "2016-10-12",
+  "checks": 504,
+  "maximum_array_difference": 0.0,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 0,
+  "scope": "all sixteen live rows, six budgets, all numerical arrays and paid payloads; timing excluded",
+  "verified_before_next_recording": true
+}

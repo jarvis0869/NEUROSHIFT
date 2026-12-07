@@ -1,0 +1,14 @@
+{
+  "stage": "primary_restart",
+  "cpu_seconds": 84.54001,
+  "prior_primary_cpu_seconds": 5.209678,
+  "cumulative_primary_cpu_seconds": 89.74969399999998,
+  "prior_analysis_cpu_seconds": 0.8019700000000001,
+  "prior_engineering_charge_preserved": 1600,
+  "wall_seconds": 93.53232279187068,
+  "new_research_artifact_bytes": 615391966,
+  "first_date_verified_before_next_recording": true,
+  "max_rss_native_units": 2590179328,
+  "source_fits": 0,
+  "secondary_cpu_seconds": 0
+}

@@ -1,0 +1,610 @@
+[
+  {
+    "date": "2018-08-06",
+    "arm": "F00",
+    "queries": 0,
+    "cap": 0,
+    "future_r2": -0.4409004312307889,
+    "future_angle": 99.2898161814894,
+    "future_count": 146986,
+    "prequential_r2": -0.4491997385477986,
+    "prequential_angle": 99.4625278871002,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.22638680659670166,
+    "future_eligible": true,
+    "label_access": "no_current_targets",
+    "target_scalars": 0,
+    "target_change_indices": 0,
+    "derived_label_vectors": 0,
+    "compressed_target_payload_bytes": 0,
+    "materialized_label_array_bytes": 0,
+    "duration_seconds": 0
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "F01",
+    "queries": 1,
+    "cap": 1,
+    "future_r2": -0.31306290647839374,
+    "future_angle": 83.05849428017844,
+    "future_count": 146986,
+    "prequential_r2": -0.3027192074548315,
+    "prequential_angle": 82.5258279227446,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.191904047976012,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 4,
+    "target_change_indices": 2,
+    "derived_label_vectors": 114,
+    "compressed_target_payload_bytes": 48,
+    "materialized_label_array_bytes": 1938,
+    "duration_seconds": 2.2800000000000002
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "F02",
+    "queries": 2,
+    "cap": 2,
+    "future_r2": -0.24719875353332943,
+    "future_angle": 80.77019228825903,
+    "future_count": 146986,
+    "prequential_r2": -0.24962978492526544,
+    "prequential_angle": 79.69432117111879,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.12143928035982009,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 6,
+    "target_change_indices": 3,
+    "derived_label_vectors": 249,
+    "compressed_target_payload_bytes": 72,
+    "materialized_label_array_bytes": 4233,
+    "duration_seconds": 4.98
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "F05",
+    "queries": 5,
+    "cap": 5,
+    "future_r2": -0.14750424616389418,
+    "future_angle": 69.65426706896812,
+    "future_count": 146986,
+    "prequential_r2": -0.1449981676743518,
+    "prequential_angle": 69.17362824474064,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.0944527736131934,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 16,
+    "target_change_indices": 8,
+    "derived_label_vectors": 798,
+    "compressed_target_payload_bytes": 192,
+    "materialized_label_array_bytes": 13566,
+    "duration_seconds": 15.96
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "F10",
+    "queries": 10,
+    "cap": 10,
+    "future_r2": 0.03060765990653108,
+    "future_angle": 59.47964540729484,
+    "future_count": 146986,
+    "prequential_r2": 0.03510605079708701,
+    "prequential_angle": 59.358415381129035,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.037481259370314844,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 30,
+    "target_change_indices": 15,
+    "derived_label_vectors": 2450,
+    "compressed_target_payload_bytes": 360,
+    "materialized_label_array_bytes": 41650,
+    "duration_seconds": 49.0
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "F20",
+    "queries": 20,
+    "cap": 20,
+    "future_r2": 0.17723154067917196,
+    "future_angle": 51.982039525188654,
+    "future_count": 146986,
+    "prequential_r2": 0.16149419246967928,
+    "prequential_angle": 52.8308918313686,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.026986506746626688,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 58,
+    "target_change_indices": 29,
+    "derived_label_vectors": 5671,
+    "compressed_target_payload_bytes": 696,
+    "materialized_label_array_bytes": 96849,
+    "duration_seconds": 113.94
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A00",
+    "queries": 0,
+    "cap": 0,
+    "future_r2": -0.4463745024221484,
+    "future_angle": 100.10933478776151,
+    "future_count": 146986,
+    "prequential_r2": -0.4587413565386841,
+    "prequential_angle": 100.4071628313677,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.4707646176911544,
+    "future_eligible": true,
+    "label_access": "no_current_targets",
+    "target_scalars": 0,
+    "target_change_indices": 0,
+    "derived_label_vectors": 0,
+    "compressed_target_payload_bytes": 0,
+    "materialized_label_array_bytes": 0,
+    "duration_seconds": 0
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A01",
+    "queries": 1,
+    "cap": 1,
+    "future_r2": -0.13996539228842453,
+    "future_angle": 72.86543945542199,
+    "future_count": 146986,
+    "prequential_r2": -0.1465574501083602,
+    "prequential_angle": 73.2391141453672,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.20539730134932535,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 4,
+    "target_change_indices": 2,
+    "derived_label_vectors": 114,
+    "compressed_target_payload_bytes": 48,
+    "materialized_label_array_bytes": 1938,
+    "duration_seconds": 2.2800000000000002
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A02",
+    "queries": 2,
+    "cap": 2,
+    "future_r2": -0.2883435495906662,
+    "future_angle": 79.36179575361429,
+    "future_count": 146986,
+    "prequential_r2": -0.30431675356914323,
+    "prequential_angle": 79.51405908431259,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.42278860569715143,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 6,
+    "target_change_indices": 3,
+    "derived_label_vectors": 249,
+    "compressed_target_payload_bytes": 72,
+    "materialized_label_array_bytes": 4233,
+    "duration_seconds": 4.98
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A05",
+    "queries": 5,
+    "cap": 5,
+    "future_r2": -0.11548836577253352,
+    "future_angle": 80.29290987136737,
+    "future_count": 146986,
+    "prequential_r2": -0.12371542189600171,
+    "prequential_angle": 80.07234594901212,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.08395802098950525,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 16,
+    "target_change_indices": 8,
+    "derived_label_vectors": 798,
+    "compressed_target_payload_bytes": 192,
+    "materialized_label_array_bytes": 13566,
+    "duration_seconds": 15.96
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A10",
+    "queries": 10,
+    "cap": 10,
+    "future_r2": 0.011513498254675625,
+    "future_angle": 68.0468167355258,
+    "future_count": 146986,
+    "prequential_r2": 0.004402671040866002,
+    "prequential_angle": 68.27144780544728,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.07646176911544228,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 30,
+    "target_change_indices": 15,
+    "derived_label_vectors": 2450,
+    "compressed_target_payload_bytes": 360,
+    "materialized_label_array_bytes": 41650,
+    "duration_seconds": 49.0
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "A20",
+    "queries": 20,
+    "cap": 20,
+    "future_r2": 0.0294311613440979,
+    "future_angle": 67.37869976500771,
+    "future_count": 146986,
+    "prequential_r2": 0.019601739087741044,
+    "prequential_angle": 67.70491260407675,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.0734632683658171,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 58,
+    "target_change_indices": 29,
+    "derived_label_vectors": 5671,
+    "compressed_target_payload_bytes": 696,
+    "materialized_label_array_bytes": 96849,
+    "duration_seconds": 113.94
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "L10",
+    "queries": 10,
+    "cap": 10,
+    "future_r2": 0.011488958999627152,
+    "future_angle": 68.03922360969607,
+    "future_count": 146986,
+    "prequential_r2": 0.0044868709309451305,
+    "prequential_angle": 68.25874621200205,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.07196401799100449,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 30,
+    "target_change_indices": 15,
+    "derived_label_vectors": 2450,
+    "compressed_target_payload_bytes": 360,
+    "materialized_label_array_bytes": 41650,
+    "duration_seconds": 49.0
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "L20",
+    "queries": 20,
+    "cap": 20,
+    "future_r2": 0.029412645650112146,
+    "future_angle": 67.37598945029545,
+    "future_count": 146986,
+    "prequential_r2": 0.019688836840514756,
+    "prequential_angle": 67.69646327453049,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.06896551724137931,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 58,
+    "target_change_indices": 29,
+    "derived_label_vectors": 5671,
+    "compressed_target_payload_bytes": 696,
+    "materialized_label_array_bytes": 96849,
+    "duration_seconds": 113.94
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "Q20",
+    "queries": 20,
+    "cap": 20,
+    "future_r2": 0.03145661004334693,
+    "future_angle": 67.18513590408753,
+    "future_count": 146986,
+    "prequential_r2": 0.02132389061177703,
+    "prequential_angle": 67.55204185397594,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.0734632683658171,
+    "future_eligible": true,
+    "label_access": "paid_fixed_prefix",
+    "target_scalars": 58,
+    "target_change_indices": 29,
+    "derived_label_vectors": 5671,
+    "compressed_target_payload_bytes": 696,
+    "materialized_label_array_bytes": 96849,
+    "duration_seconds": 113.94
+  },
+  {
+    "date": "2018-08-06",
+    "arm": "U00",
+    "queries": 0,
+    "cap": 0,
+    "future_r2": -0.4510996283245682,
+    "future_angle": 100.17679809026005,
+    "future_count": 146986,
+    "prequential_r2": -0.4623686848604892,
+    "prequential_angle": 100.52090553635844,
+    "count": 177661,
+    "sum_y": [
+      -349.0652459109687,
+      -63719.98178093754
+    ],
+    "sum_yy": [
+      78833.8147641581,
+      98827.18523584194
+    ],
+    "future_sum_y": [
+      -1038.0081402128526,
+      -51782.32289700406
+    ],
+    "future_sum_yy": [
+      65876.12521320175,
+      81109.87478679829
+    ],
+    "trial_count": 667,
+    "harmful_trial_share": 0.0,
+    "future_eligible": true,
+    "label_access": "no_current_targets",
+    "target_scalars": 0,
+    "target_change_indices": 0,
+    "derived_label_vectors": 0,
+    "compressed_target_payload_bytes": 0,
+    "materialized_label_array_bytes": 0,
+    "duration_seconds": 0
+  }
+]

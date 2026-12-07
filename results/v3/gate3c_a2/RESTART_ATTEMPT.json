@@ -1,0 +1,12 @@
+{
+  "run": "/private/tmp/neuroshift-v3-takeover/results/v3/gate3c_a2/20261207T193634Z_restart_primary",
+  "study_attempt": 2,
+  "approved_restarts": 1,
+  "git": {
+    "commit": "de922300ae780e305e029316281691f681600f14",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "repair_checkpoint": "7b75033c6b3962be74702f96bd9371161dcfe87e",
+  "original_marker": "ATTEMPT.json"
+}

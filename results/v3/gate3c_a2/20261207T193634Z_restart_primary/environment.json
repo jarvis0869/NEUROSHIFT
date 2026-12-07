@@ -1,0 +1,36 @@
+{
+  "git": {
+    "commit": "de922300ae780e305e029316281691f681600f14",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "contract": "db88f66cd629f27dc5511df77385012b6c85c016caaf800649ac9fd65e2548d5",
+  "proposal": "ba7b3111f6a96c01b45404a2c32645b5f84b7d17ab4a1c11d8119fd99e03ac47",
+  "threads": 1,
+  "source_fits": 0,
+  "prior_resources": {
+    "primary_cpu_seconds": 5.209678,
+    "analysis_cpu_seconds": 0.8019700000000001,
+    "engineering_charge": 1600,
+    "original_total_charge": 1606.011648,
+    "restart_engineering_contingency_charge": 1600,
+    "cumulative_engineering_charge": 3200,
+    "semantics": "Original1600 engineering charge retained; the separate original1600 contingency is conservatively charged once for all restart engineering/CI. Both scientific stage allocations subtract old CPU. No historical counter reset."
+  }
+}
