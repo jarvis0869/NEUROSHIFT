@@ -1,0 +1,12 @@
+{
+  "source_bins": 10000,
+  "warmup_bins": 1000,
+  "p50_ms": 0.025042,
+  "p95_ms": 0.06333509999999996,
+  "p99_ms": 0.10687917000000009,
+  "excludes": [
+    "I/O",
+    "feedback updates",
+    "hardware scheduling"
+  ]
+}

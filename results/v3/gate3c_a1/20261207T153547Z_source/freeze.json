@@ -1,0 +1,17 @@
+{
+  "proposal_commit": "8c4093d022838d9c07be3f534a17f5ceb137e140",
+  "config": "3f9204b7c50c35653c24b1a0cd158408938b1e9980f2854edd163e3a9fd2c4cc",
+  "execution": "ea444dd30065bdfb3ba747970c5a28806727afe4b32aac3a61952fa5c60313e9",
+  "manifest": "7214e769b956704a8d4079219617e1ea7a7969adf7138c913bf9fe8efa3c1b87",
+  "models": "fe92587a62ff4dd95d6536b2925271ff3643f316b6f0f4409d7f7de3ad56e177",
+  "source_samples": "3304f5374d51f2f0de402c0b37740f7ded525250047297ddac513492b031cafd",
+  "source_audit": "44e982879561026ffe81a4998ceede9fba930d25407a968c5c3141aafdce4724",
+  "source_dates": [
+    "2016-09-26",
+    "2016-09-28",
+    "2016-10-03"
+  ],
+  "latency_passed": true,
+  "selected_settings": 1,
+  "secondary_executed": false
+}

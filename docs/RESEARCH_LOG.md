@@ -461,3 +461,7 @@ The final proposal review boundary additionally requires owner review after the 
 ## Gate 3C Amendment 1 approved primary implementation freeze
 
 The owner approved primary implementation and execution at frozen proposal `8c4093d`. `configs/v3/gate3c_a1_execution.json` and `docs/V3_GATE3C_A1_EXECUTION.md` bind primary-only approval, exact source/assessment roles, inputs, code, tests, fixed settings and budget. The additive `residual.py` and `gate3c_a1*` modules implement the14 primary controls without a secondary path. Pre-data engineering records under `results/v3/gate3c_a1` preserve217 passes/four existing skips, ten new synthetic invariants/end-to-end tests, and the repaired integer-penalty constructor failure. No recording has been read for this amendment at this freeze. Source artifacts will be committed before assessment; all failures and historical records remain immutable.
+
+## Gate 3C Amendment 1 source freeze
+
+`results/v3/gate3c_a1/20261207T153547Z_source` completed the one approved source attempt at implementation `c83891b`, reading exactly2016-09-26,2016-09-28 and2016-10-03. Serialized whitening, readout-nullspace, source-ridge priors and source samples passed independent verification; maximum whitening error 1.88738e-15. Source p95 inference was 0.063335 ms and measured CPU 3.148005 seconds. No assessment or source-calibration date was read. Models and their bound hashes are committed before the primary attempt; this is source feasibility, not evidence that the decoding hypothesis passed.
