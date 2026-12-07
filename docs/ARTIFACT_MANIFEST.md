@@ -191,3 +191,8 @@ The accepted negative A1 checkpoint `2b85d5e` and all results/tags remain preser
 ## Gate3C Amendment2 implementation and approved attempt boundary
 
 `docs/V3_GATE3C_A2_EXECUTION.md`, `configs/v3/gate3c_a2_execution.json`, `src/neuroshift/v3/budgeted.py` and `benchmarks/neurobench/v3/gate3c_a2*.py` implement the frozen primary without new source fitting. `tests/v3/test_gate3c_a2.py` covers canonical/folded/streaming equality, original ten-query updates, paid-prefix isolation, causality, role guards, empty/short/zero-valid data, hard limits and independent artifact reconstruction. Metadata-only storage and pre-data engineering records: `results/v3/gate3c_a2/20261207T175941Z_engineering`. Execution starts only from a committed complete freeze and produces one preserved primary run; protected data remain closed.
+
+
+## Gate3C Amendment2 failed invocation and partial audit
+
+`results/v3/gate3c_a2/20261207T180315Z_primary` is the sole spent attempt, interrupted on archival-only metadata after one completed DEV date. `20261207T180704Z_partial_audit` independently reconstructs all saved first-date results and ten-query A1 prefixes; cohort verdict is unevaluable. Source/DEV read log, failure, first-date six-budget arrays and all costs/times are preserved. `docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md` discloses the implementation failure and test coverage gap. `configs/v3/gate3c_a2_retry_proposed.json` is explicitly unapproved; the original attempt marker remains. No scientific restart or protocol/model change is authorized by the metadata repair.

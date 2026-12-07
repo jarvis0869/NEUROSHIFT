@@ -213,13 +213,13 @@ def primary(cfg: dict, root: Path, manifest: dict, frozen: dict, out: Path, budg
             for old_arm, new_arm in [("P01", "H01"), ("P07", "H07"), ("P12", "H12"), ("P13", "H13")]:
                 original = next(r for r in archived if r["date"] == date and r["arm"] == old_arm)
                 rows.append(
-                    dict(
-                        **{k: v for k, v in original.items() if k != "arm"},
-                        arm=new_arm,
-                        archival_only=True,
-                        archival_source=str(OLD.relative_to(ROOT)),
-                        label_access="archived_" + original["label_access"],
-                    )
+                    {
+                        **original,
+                        "arm": new_arm,
+                        "archival_only": True,
+                        "archival_source": str(OLD.relative_to(ROOT)),
+                        "label_access": "archived_" + original["label_access"],
+                    }
                 )
             all_rows.extend(rows)
             print(date, "scored", len(rows), "future", expected, flush=True)

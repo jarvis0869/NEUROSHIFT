@@ -1,0 +1,52 @@
+{
+  "status": "repair_prepared_retry_not_approved",
+  "original_proposal_commit": "7dd2460dd9a360da85a647252121d00541e42e13",
+  "failed_implementation_commit": "98e26b0bdcd5371d06fc57be8d5528fc7371392a",
+  "failed_attempt": "results/v3/gate3c_a2/20261207T180315Z_primary",
+  "retry_approved": false,
+  "scientific_changes": false,
+  "allowed_repair": "Replace duplicate-key dict constructor with explicit archival metadata overlay; add real driver-level synthetic roundtrip regression.",
+  "changed_execution_bound_files": {
+    "benchmarks/neurobench/v3/gate3c_a2.py": {
+      "original_sha256": "fde30e35c4477458a909721afab88f3d9c47e419e43506c8786e5c6fcf834199",
+      "current_sha256": "5bb52532c0e58c3328d5b211529d338a949c1fa49bd8dc62cade4691483bb057"
+    },
+    "tests/v3/test_gate3c_a2.py": {
+      "original_sha256": "ef378004dc84b087017f05eb0dbe744db96f516e6e9c4b32da50ef6b6c5cedba",
+      "current_sha256": "5ea4d9d3d51b8fc15478e99dfba38095ee76250d9d559e5bf9b7cabcb1133e96"
+    }
+  },
+  "all_other_bound_files_identical": true,
+  "original_contract_and_attempt_marker_preserved": true,
+  "historical_result_blobs_preserved": 1332,
+  "requested_future_scope": "One unchanged-model restart of the exact original F20 protocol, retaining the failed run. No source fitting, new model, threshold, panel, schedule, budget or protected-data change.",
+  "resource_caps_unchanged": {
+    "cpu_seconds": 7200,
+    "new_scratch_and_artifact_bytes": 1000000000,
+    "numerical_threads": 1,
+    "new_runtime_dependencies": 0,
+    "new_dataset_download_bytes": 0,
+    "allocations_cpu": {
+      "replay_and_latency": 3000,
+      "analysis": 1000,
+      "engineering": 1600,
+      "reserve": 1600
+    },
+    "allocations_bytes": {
+      "retained": 700000000,
+      "scratch": 100000000,
+      "engineering_and_reserve": 200000000
+    },
+    "projection_cache_bytes": 0,
+    "storage": "packed symmetric shared query and score-interval Grams, six full-neural snapshots/predictions; preflight byte bound from existing metadata before raw access; save common future base v to independently reconstruct affine/quadratic angles",
+    "retry_authorized": false
+  },
+  "current_retained_bytes": 17025845,
+  "projected_retained_with_one_full_restart_upper_bound": 661682533,
+  "retained_cap": 700000000,
+  "within_retained_cap": true,
+  "source_fits": 0,
+  "protected_recordings_opened": 0,
+  "primary_hypothesis_status": "unevaluable",
+  "reason_approval_required": "The frozen protocol explicitly limits this to one attempt and prohibits retry/resume without owner approval. No marker is reset and no second attempt has started."
+}

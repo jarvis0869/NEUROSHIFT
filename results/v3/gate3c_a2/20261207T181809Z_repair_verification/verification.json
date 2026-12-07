@@ -1,0 +1,20 @@
+{
+  "status": "metadata_repair_verified_scientific_retry_not_approved",
+  "local_full_suite_passed": 248,
+  "existing_skips": 4,
+  "additional_stored_artifact_regressions_passed": 2,
+  "expected_final_CI_tests": 250,
+  "source_fits": 0,
+  "scientific_attempts": 1,
+  "scored_assessment_dates": 1,
+  "gate": "unevaluable",
+  "real_read_log_unchanged": true,
+  "original_frozen_contract_unchanged": true,
+  "original_attempt_marker_unchanged": true,
+  "changed_bound_files": [
+    "archival metadata construction in driver",
+    "added driver and stored-artifact regression tests"
+  ],
+  "other_bound_files_unchanged": 152,
+  "retry_approved": false
+}

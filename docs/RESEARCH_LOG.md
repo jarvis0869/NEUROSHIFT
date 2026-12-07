@@ -479,3 +479,8 @@ Owner accepted A1 checkpoint `2b85d5e` as a completed negative primary. Artifact
 ## Gate3C Amendment2 approved implementation freeze
 
 The owner approved unchanged primary execution at `7dd2460`. Additive budgeted ridge/evaluator/independent-reader modules implement the sixteen replay traces and four archival references with no source refit, new architecture or secondary path. `configs/v3/gate3c_a2_execution.json` binds source, input, code, tests, seeds, budget and metadata-only storage preflight before raw access. Synthetic failures/type/lint repairs and passing tests are retained under `results/v3/gate3c_a2/20261207T175941Z_engineering`. No A2 recording has yet been opened. The inherited A1 negative primary and all artifacts/tags are immutable.
+
+
+## Gate3C Amendment2 interrupted after first DEV date, F20 unevaluable
+
+The one registered primary at98e26b0 saved all first-date budget traces and then failed while copying archival label_access metadata (duplicate keyword). Raw run `20261207T180315Z_primary` and immutable partial audit `20261207T180704Z_partial_audit` preserve the failure,384 independent checks and84 A1 reproduction checks. Only latency source2016-09-26 and DEV2016-10-12 were read; all54 remaining DEV dates, source-calibration and protected recordings remain closed. The numerical learner did not fail, but F20 is unevaluable across incomplete panels. A metadata-only repair and missing driver-level synthetic regression are prepared; original contract/attempt marker block retry. `docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md` and `configs/v3/gate3c_a2_retry_proposed.json` request explicit approval for any unchanged-method restart. No retuning, additional fit, reset or second attempt occurred.

@@ -233,3 +233,69 @@ def test_artifact_report_path_on_synthetic_only(frozen, tmp_path, monkeypatch):
     monkeypatch.setattr(report, "CONFIG", config)
     assert analyse(run, out)["status"] == "unevaluable"
     assert json.loads((out / "independent_audit.json").read_text())["status"] == "passed"
+
+
+def test_primary_driver_archival_metadata_roundtrip_without_real_data(frozen, tmp_path, monkeypatch):
+    c = case(frozen)
+    cfg = copy.deepcopy(json.loads(runner.CONFIG.read_text()))
+    cfg["data"].update(
+        assessment_dates=[c.neural.date], future_panel_dates=[c.neural.date], whole_panel_dates=[c.neural.date]
+    )
+    calls = []
+
+    def fake_load(root, manifest, config, role, date, reads):
+        calls.append((role, date))
+        reads.append(dict(date=date, role=role, loaded=True, synthetic=True))
+        return copy.deepcopy(c.neural), copy.deepcopy(c.labels)
+
+    def fake_reproduction(date, rows, arrays):
+        assert len(rows) == 16 and arrays["full_snapshots"].shape == (21, 193, 2)
+        return dict(date=date, status="synthetic_reproduction_checked_separately")
+
+    class Budget:
+        def check(self, prospective=0):
+            assert prospective < 700000000
+
+    monkeypatch.setattr(runner, "load_role", fake_load)
+    monkeypatch.setattr(runner, "latency", lambda *args: dict(p95_ms=0.01, synthetic=True))
+    monkeypatch.setattr(runner, "reproduce", fake_reproduction)
+    out = tmp_path / "synthetic_primary"
+    out.mkdir()
+    reads = []
+    runner.primary(cfg, Path("/synthetic-only"), {}, frozen, out, Budget(), reads)
+    rows = json.loads((out / "rows.json").read_text())
+    assert len(rows) == 20
+    assert len([r for r in rows if r.get("archival_only")]) == 4
+    assert all(r["label_access"].startswith("archived_") for r in rows if r.get("archival_only"))
+    assert [r["queries"] for r in rows[:6]] == [0, 1, 2, 5, 10, 20]
+    assert [role for role, _ in calls] == ["latency", "primary"]
+    assert json.loads((out / "unevaluable.json").read_text()) == []
+    assert (out / (c.neural.date + "_rows.json")).exists()
+
+
+def test_failed_attempt_and_unevaluable_gate_are_preserved():
+    run = ROOT / "results/v3/gate3c_a2/20261207T180315Z_primary"
+    gate = ROOT / "results/v3/gate3c_a2/20261207T180704Z_partial_audit/gate.json"
+    status = json.loads((run / "status.json").read_text())
+    assert status["status"] == "failed" and "label_access" in status["error"]
+    assert json.loads(gate.read_text())["status"] == "unevaluable"
+    reads = json.loads((run / "read_log.json").read_text())
+    assert [(r["role"], r["date"]) for r in reads] == [("latency", "2016-09-26"), ("primary", "2016-10-12")]
+    marker = json.loads((runner.BASE / "ATTEMPT.json").read_text())
+    assert marker["attempt"] == 1 and marker["run"].endswith(run.name)
+    proposal = json.loads((ROOT / "configs/v3/gate3c_a2_retry_proposed.json").read_text())
+    assert proposal["retry_approved"] is False
+
+
+def test_saved_failed_date_reconstructs_all_six_budgets_and_a1_prefixes(frozen):
+    run = ROOT / "results/v3/gate3c_a2/20261207T180315Z_primary"
+    rows = json.loads((run / "2016-10-12_rows.json").read_text())
+    diagnostic = json.loads((run / "2016-10-12_diagnostics.json").read_text())
+    result = independent(run / "2016-10-12.npz", {r["arm"]: r for r in rows}, frozen, diagnostic)
+    assert result["checks"] >= 384 and result["maximum_R2_difference"] < 1e-8
+    with np.load(run / "2016-10-12.npz", allow_pickle=False) as f:
+        arrays = {k: f[k] for k in f.files}
+    check = runner.reproduce("2016-10-12", rows, arrays)
+    assert check["checks"] == 84 and check["maximum_difference"] < 1e-8
+    assert arrays["future_prediction"].shape[1:] == (6, 2)
+    assert [r["queries"] for r in rows[:6]] == [0, 1, 2, 5, 10, 20]

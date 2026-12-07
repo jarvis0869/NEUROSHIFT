@@ -8,6 +8,10 @@ NeuroShift is an ongoing research codebase and benchmark, NeuroBench. Its object
 
 The long-term goal includes detecting, identifying, correcting, adapting, learning and verifying errors. The complete autonomous loop has **not** been demonstrated. There is no clinical, hardware or new closed-loop intervention result.
 
+## Latest execution: Amendment2 interrupted, primary unevaluable
+
+The one approved full-neural budgeted-calibration attempt completed its first DEV date, then stopped on an archival-metadata TypeError. All predictions and failures are preserved; the registered44-date future/52-date whole-session study is incomplete. [Interruption report](docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md). A metadata-only repair and driver-level synthetic regression are prepared, with no new source fitting or protocol change. An unchanged-method restart requires explicit owner approval. No protected data or remaining A2 DEV date was accessed.
+
 ## Latest development: Gate 3C Amendment 1 primary
 
 The fixed rank-two neural-residual candidate **failed** its absolute-performance gate: mean future R² -0.043427 and mean trial angular error 79.0°, versus required R² ≥0.20 and angle ≤60°. Its increment over matched affine/output-only controls was small and uncertain.

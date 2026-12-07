@@ -1,0 +1,16 @@
+{
+  "status": "within_registered_limits_scientific_execution_stopped",
+  "primary_cpu_seconds": 5.209678,
+  "partial_audit_cpu_seconds": 0.8019700000000001,
+  "engineering_reserve_charged_once": 1600,
+  "total_conservative_cpu_charge": 1606.011648,
+  "cpu_ceiling": 7200,
+  "current_retained_research_bytes": 17047515,
+  "artifact_ceiling": 1000000000,
+  "retained_cap": 700000000,
+  "new_projection_cache_bytes": 0,
+  "new_dataset_download_bytes": 0,
+  "scientific_attempts": 1,
+  "retry_approved": false,
+  "scope": "Logical scientific/artifact files; normal Git storage and checkout duplication are not a second experimental artifact set. Full engineering/CI logs retained separately; no measured CI CPU is invented."
+}

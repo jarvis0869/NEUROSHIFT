@@ -1,0 +1,95 @@
+{
+  "scope": "partial first DEV date only, no cohort claim",
+  "actual_query_union": 20,
+  "A1_query_id_prefix_exact": true,
+  "conditions": {
+    "full": 185.836749740914,
+    "affine": 13.676402276347929,
+    "legacy": 13.676402276347929,
+    "quadratic": 14.111760667552684
+  },
+  "timing": {
+    "full": {
+      "gram_ms": {
+        "p50_ms": 0.315646,
+        "p95_ms": 0.6980375000000003,
+        "p99_ms": 1.0292074999999996
+      },
+      "solve_condition_ms": {
+        "p50_ms": 3.144,
+        "p95_ms": 3.9583559,
+        "p99_ms": 4.16580398
+      },
+      "update_ms": {
+        "p50_ms": 3.536167,
+        "p95_ms": 5.020244099999999,
+        "p99_ms": 5.07651602
+      },
+      "fold_ms": {
+        "p50_ms": 0.0165625,
+        "p95_ms": 0.07300355000000001,
+        "p99_ms": 0.09903430999999996
+      }
+    },
+    "affine": {
+      "gram_ms": {
+        "p50_ms": 0.0440415,
+        "p95_ms": 0.09022535000000004,
+        "p99_ms": 0.13291226999999992
+      },
+      "solve_condition_ms": {
+        "p50_ms": 0.1721875,
+        "p95_ms": 0.29558785,
+        "p99_ms": 0.30578477
+      },
+      "update_ms": {
+        "p50_ms": 0.2287915,
+        "p95_ms": 0.38147535000000005,
+        "p99_ms": 0.39946227
+      }
+    },
+    "legacy": {
+      "gram_ms": {
+        "p50_ms": 0.027792,
+        "p95_ms": 0.048629500000000096,
+        "p99_ms": 0.15065949999999984
+      },
+      "solve_condition_ms": {
+        "p50_ms": 0.163875,
+        "p95_ms": 0.22338925,
+        "p99_ms": 0.22424424999999998
+      },
+      "update_ms": {
+        "p50_ms": 0.1928335,
+        "p95_ms": 0.2688360500000001,
+        "p99_ms": 0.36006720999999986
+      }
+    },
+    "quadratic": {
+      "gram_ms": {
+        "p50_ms": 0.0277285,
+        "p95_ms": 0.06597675000000001,
+        "p99_ms": 0.07956174999999999
+      },
+      "solve_condition_ms": {
+        "p50_ms": 0.123562,
+        "p95_ms": 0.2916562500000003,
+        "p99_ms": 0.6322312499999994
+      },
+      "update_ms": {
+        "p50_ms": 0.15860449999999998,
+        "p95_ms": 0.35069200000000034,
+        "p99_ms": 0.6664719999999995
+      }
+    }
+  },
+  "union_payload": {
+    "target_scalars": 56,
+    "target_change_indices": 28,
+    "derived_label_vectors": 1675,
+    "materialized_label_array_bytes": 28475,
+    "compressed_target_payload_bytes": 672,
+    "observed_cursor_bytes": 26800,
+    "duration_seconds": 33.5
+  }
+}
