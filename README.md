@@ -1,5 +1,9 @@
 # NeuroShift
 
+Current research asks whether a decoder can **detect, identify, correct, adapt, learn and verify its own mistakes**, using minimal feedback and reusable knowledge. V3 studies a lightweight affine RLS learner on existing PRI-T recordings. It requires no LLM or external reasoning agent at runtime. Independent validation, evaluation and hardware remain closed pending owner review.
+
+The H1 results below are the historical V1 account. Later held-in studies found additional output-correction headroom, but failed to establish reliable causal correction prediction, memory specificity or autonomous semantic verification. They supersede any broader interpretation that normalization solves the full research problem. Current provenance and data-access status: [migration verification](docs/V3_MIGRATION_VERIFICATION.md), [Gate3C execution contract](docs/V3_GATE3C_EXECUTION.md), [mathematical limits](docs/V3_GATE3C_MATHEMATICS.md), [research log](docs/RESEARCH_LOG.md).
+
 **Can an intracortical motor decoder adapt to day-to-day neural drift without labels, and can it tell when adaptation will hurt?**
 
 NeuroShift is a research codebase and benchmark (NeuroBench) that tests this question on the public FALCON H1 dataset: one human participant with Utah arrays in motor cortex, attempted 7-DoF reach and grasp, open loop. The answer it reached, under a pre-registered protocol and a single locked evaluation:

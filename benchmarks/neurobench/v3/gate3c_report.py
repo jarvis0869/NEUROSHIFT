@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 
-from neuroshift.telemetry.record import new_run_dir, write_json
+from neuroshift.telemetry.record import environment, git_state, new_run_dir, write_json
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -81,6 +81,11 @@ def analyse(run: Path, out: Path) -> dict:
     rows = json.loads((run / "rows.json").read_text())
     diag = json.loads((run / "diagnostics.json").read_text())
     events = json.loads((run / "events.json").read_text())
+    eligible10 = {
+        r["date"]
+        for r in rows
+        if r["memory"] == "selective" and r["schedule"] == "fixed" and r.get("score_10") is not None
+    }
     checks = []
     loaded = {}
     max_error = 0.0
@@ -116,8 +121,8 @@ def analyse(run: Path, out: Path) -> dict:
     ):
         baselines[name] = average_by_date(rows, "selective", "fixed", lambda r, name=name: r["baseline"][name])
     test2 = {name: contrast(corrected, base) for name, base in baselines.items()}
-    risk = {d["date"]: d["risk_auroc"] for d in diag if d["memory"] == "selective"}
-    movement = {d["date"]: d["movement_auroc"] for d in diag if d["memory"] == "selective"}
+    risk = {d["date"]: d["risk_auroc"] for d in diag if d["memory"] == "selective" and d["date"] in eligible10}
+    movement = {d["date"]: d["movement_auroc"] for d in diag if d["memory"] == "selective" and d["date"] in eligible10}
     test1 = contrast(risk, movement)
     auc = {
         schedule: average_by_date(rows, "selective", schedule, area) for schedule in ("fixed", "random", "uncertainty")
@@ -135,10 +140,14 @@ def analyse(run: Path, out: Path) -> dict:
                 rows, control, "fixed", lambda r, k=k: r["curves"][k] if len(r["curves"]) > k else None
             )
             test4[f"k{k}_vs_{control}"] = contrast(select, other)
-    coverage = {d["date"]: d["interval_coverage"] for d in diag if d["memory"] == "selective"}
+    coverage = {
+        d["date"]: d["interval_coverage"] for d in diag if d["memory"] == "selective" and d["date"] in eligible10
+    }
     calibration_ok = bool(coverage) and all(0.85 <= v <= 0.95 for v in coverage.values())
     prevented, ungated = {}, {}
     for e in events:
+        if e["date"] not in eligible10:
+            continue
         value = float(sum(v.get("harmful_proposal", False) for v in e["events"])) / max(len(e["events"]) - 1, 1)
         if e["memory"] == "selective":
             prevented[e["date"]] = float(sum(v.get("harmful_prevented", False) for v in e["events"])) / max(
@@ -164,6 +173,13 @@ def analyse(run: Path, out: Path) -> dict:
     }
     summary = dict(
         criteria=criteria,
+        denominators=dict(
+            sessions_with_rows=len({r["date"] for r in rows}),
+            sessions_delivering10=len(eligible10),
+            primary_diagnostic_dates=sorted(eligible10),
+            unevaluable_sessions=json.loads((run / "unevaluable_sessions.json").read_text()),
+            note="Below-budget fallback diagnostics remain stored but are excluded from registered k10 comparisons.",
+        ),
         test1=test1,
         test2=test2,
         test3=test3,
@@ -230,6 +246,10 @@ def main() -> None:
     ap.add_argument("run", type=Path)
     args = ap.parse_args()
     out = new_run_dir(ROOT / "results/v3/gate3c_analysis", "artifact_analysis")
+    write_json(
+        out / "environment.json",
+        dict(git=git_state(ROOT), environment=environment(), raw_run=str(args.run), analysis_only=True),
+    )
     summary = analyse(args.run, out)
     print(json.dumps(summary["criteria"]))
     print(out)

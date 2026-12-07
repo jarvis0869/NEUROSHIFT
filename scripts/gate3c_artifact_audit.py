@@ -99,7 +99,13 @@ def analyse(run: Path, out: Path) -> dict:
     reads = json.loads((run / "read_log.json").read_text())
     checks.append([r["date"] for r in reads] == cfg["development_dates"][: len(reads)])
     completed = sorted({r["date"] for r in rows})
-    checks.append(completed == cfg["development_dates"][: len(completed)])
+    if partial:
+        checks.append(completed == cfg["development_dates"][: len(completed)])
+    else:
+        omitted = json.loads((run / "unevaluable_sessions.json").read_text())
+        skipped = {r["date"] for r in omitted}
+        checks.append(completed == [date for date in cfg["development_dates"] if date not in skipped])
+        checks.append(len(reads) == len(cfg["development_dates"]))
     checks.append(all(r["split"] == "DEV" for r in reads))
     methods = {}
     session = []
@@ -137,6 +143,7 @@ def analyse(run: Path, out: Path) -> dict:
         "means": {"r2": float(np.mean(list(pseudo.values())))},
         "selective_minus_method": contrast(select, pseudo),
     }
+    session.extend({"date": date, "method": "pseudo_inferred", "r2": value} for date, value in pseudo.items())
     with (out / "session_comparisons.csv").open("w") as f:
         writer = csv.DictWriter(f, fieldnames=["date", "method", "r2", "coverage", "harmful_share", "first5_mse"])
         writer.writeheader()

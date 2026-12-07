@@ -59,3 +59,7 @@ Source: Dryad README and `github.com/guyhwilson/nonstationarities` at commit 844
 - Transfer: SHA-256 on the Mac, split into parts of 350 MiB, staged to the cloud one part per call, reassembled, SHA-256 compared, then `gzip -t` and a full `tar -t` listing.
 - Per-file Dryad checksums could not be read (the files endpoint was refused), so integrity rests on the Mac-to-cloud SHA-256 match plus the gzip CRC.
 - Deletion of the Mac copies is requested only after the cloud copy verifies.
+
+## Local recovery status, superseding the earlier acquisition status
+
+An existing Downloads ZIP was located and reused on the owner's instruction. No new dataset download occurred. Its complete tarball extends the old truncated copy by156,778 bytes, with the historical prefix hash matching exactly and full ZIP/gzip CRC verification. Only61 DEV MAT files were extracted and hashed. They now reside at `/Users/pingashvohra/code/NeuroShift/data/raw/prit/restored_dev/PRITpaper2025/T5/raw_data/historical/`. The original ZIP and checksum remain intact. The original split file is unchanged; all11 online dates are protected through an additive holdout overlay. The restored DEV files total262,315,125 bytes. Details, exact filenames, hashes, archive limitations and baseline verification scope are in `docs/V3_MIGRATION_VERIFICATION.md` and `configs/v3/dev_data_manifest.json`. RMS-estimation causality remains unresolved.
