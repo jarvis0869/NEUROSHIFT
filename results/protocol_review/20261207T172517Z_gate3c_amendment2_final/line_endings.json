@@ -1,0 +1,9 @@
+{
+  "status": "documentation_grid_normalized_preserving_artifacts",
+  "prior_commit": "839d89d8632457973da0a643f6f7edcfb5c7d906",
+  "discrepancy": "Initial staged diff check reported CRLF CSV line endings; following newline-separated commit command continued. Forward correction only, no history rewrite.",
+  "grid_line_endings": "LF",
+  "generated_artifact_csv_line_endings": "original CRLF retained byte-for-byte",
+  "diff_check": "core.whitespace=trailing-space,space-before-tab,cr-at-eol accepts conventional CSV CRLF; other trailing-space checks retained",
+  "scientific_changes": 0
+}
