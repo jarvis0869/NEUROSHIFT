@@ -38,6 +38,7 @@ def check() -> dict:
     assert len(set(sum(roles, []))) == 61
     assert cfg["secondary"]["conditional_on_primary_pass"] is True
     assert cfg["secondary"]["not_primary_rescue"] is True
+    assert cfg["secondary"]["requires_separate_owner_approval_after_primary"] is True
     assert cfg["primary"]["memory"] == "none" and cfg["primary"]["verification"] == "none"
     assert cfg["primary"]["queries"] == 10 and cfg["primary"]["minimum_paired_dates"] == 30
     with (ROOT / cfg["grid_file"]).open() as handle:
