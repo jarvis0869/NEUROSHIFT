@@ -1,0 +1,125 @@
+{
+  "scope": "Proposal-only evidence, including superseded arithmetic; no memory experiment",
+  "files": {
+    "results/protocol_review/20261207T211406Z_gate3c_amendment3/ADVERSE_DATES.md": {
+      "bytes": 2471,
+      "sha256": "7213387e5c6419736632868e2c18ead681f6cf13b9ceb6776453f736b9b0601d"
+    },
+    "results/protocol_review/20261207T211406Z_gate3c_amendment3/analysis.json": {
+      "bytes": 16707,
+      "sha256": "b60117cb20c0d022dd8fe43bfd2c447e000754c7d4601f1c455654baec92e20a"
+    },
+    "results/protocol_review/20261207T211734Z_gate3c_amendment3_final/ADVERSE_DATES.md": {
+      "bytes": 2471,
+      "sha256": "7213387e5c6419736632868e2c18ead681f6cf13b9ceb6776453f736b9b0601d"
+    },
+    "results/protocol_review/20261207T211734Z_gate3c_amendment3_final/analysis.json": {
+      "bytes": 16707,
+      "sha256": "5d1177a45c5d6a3fc66a067f2dffbbbb1a7e29fc510190df61931c6ed3738288"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/ADVERSE_DATES.md": {
+      "bytes": 2471,
+      "sha256": "7213387e5c6419736632868e2c18ead681f6cf13b9ceb6776453f736b9b0601d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/analysis.json": {
+      "bytes": 17655,
+      "sha256": "af0b2836a64c4acde50cc2ae119e398e9e8fe8e81c7329402531daae4ee1ae43"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/analysis_before_zero_current_probe.py.txt": {
+      "bytes": 6722,
+      "sha256": "41dd22c514c193d10df89298cfa03dc034c9d67cf624a5d34fab4728c7ebe070"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/checks.json": {
+      "bytes": 1328,
+      "sha256": "b63bfa2446469304c4484095addadb60bb2b15f27cdfda69812bb875b63f0e26"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/dependencies.log": {
+      "bytes": 310,
+      "sha256": "db369a04f74b24fed03d435e943e18323669f1f298e0459f2414fde838f5dc6d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/format.log": {
+      "bytes": 28,
+      "sha256": "8c3c73cce79068c1c7d2facbdcd6e28be5623ab9e03dc82c7181d60440886139"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/pytest.log": {
+      "bytes": 363,
+      "sha256": "85a419c173f5351cda9378b20ef846af392b65a908ad1f2246bf1af3ca8ea0df"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/baseline_checks/types.log": {
+      "bytes": 45,
+      "sha256": "a7c4aae49ff9d21cbf4edf1b955366f4cb545b2dbf41b63329a9f1c16b3b0c5d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/checker_initial_lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/final_clarifications.json": {
+      "bytes": 462,
+      "sha256": "46dcec688a620e0ca3e31f61ecd9613dc9c36849cf864d892124d21eb1c95484"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/final_format.log": {
+      "bytes": 28,
+      "sha256": "cc199a57a5c7fffcf8d4daf5a28ebb8dd97f626dacee6e2fd506ca4d72be1fff"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/final_lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/final_protocol_checks.log": {
+      "bytes": 99,
+      "sha256": "976d557f3c2aa9044525ac1a3cf7538a825e3591115ea73d07dc69945d80805e"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/final_source_lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/checks.json": {
+      "bytes": 1321,
+      "sha256": "dadf9c6574c2dbf350a1c64588251100a9d3daaa031b83daf6c0f004dc876186"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/dependencies.log": {
+      "bytes": 310,
+      "sha256": "db369a04f74b24fed03d435e943e18323669f1f298e0459f2414fde838f5dc6d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/format.log": {
+      "bytes": 28,
+      "sha256": "cc199a57a5c7fffcf8d4daf5a28ebb8dd97f626dacee6e2fd506ca4d72be1fff"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/pytest.log": {
+      "bytes": 363,
+      "sha256": "1d2a04921540cb3b8f038a7909c8abe591940e4a5c00c0664c0684ab8ee529f8"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/full_checks/types.log": {
+      "bytes": 45,
+      "sha256": "a7c4aae49ff9d21cbf4edf1b955366f4cb545b2dbf41b63329a9f1c16b3b0c5d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/initial_lint.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/preparation_notes.md": {
+      "bytes": 683,
+      "sha256": "9b9645b312b4eeb1df21bd5e055ed33d391ebe42d40ed00363a2515895370008"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/preparation_resources.json": {
+      "bytes": 526,
+      "sha256": "db9cfdc44bd1f9c52d9259cd03d4713dbc793319f7bb1a9ab22187c230f08d20"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/provenance.json": {
+      "bytes": 532,
+      "sha256": "40900d508c8c4b7314acc7b39e24f0eb367600a755060137d17f3f9dec64227d"
+    },
+    "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/verification.json": {
+      "bytes": 394,
+      "sha256": "3d5ec65deb10422fa9b526c6aa913205589b06b9419e0820a1937ccf305eab3b"
+    }
+  }
+}

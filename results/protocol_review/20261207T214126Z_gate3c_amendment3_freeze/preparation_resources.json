@@ -1,0 +1,10 @@
+{
+  "scope": "proposal engineering only; included in future A3 engineering allocation, never erased at approval",
+  "measured_baseline_and_full_check_child_CPU_seconds": 329.01522100000005,
+  "measurement_limit": "Incremental report/edit/checker/CI startup is not individually CPU-metered; retained logs and conservative engineering/reserve allocations cover it. No science CPU or raw read.",
+  "proposal_tree_bytes": 67478,
+  "scientific_fits": 0,
+  "recording_opens": 0,
+  "new_dependencies": 0,
+  "new_download_bytes": 0
+}

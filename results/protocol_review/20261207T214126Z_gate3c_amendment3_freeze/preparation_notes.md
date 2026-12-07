@@ -1,0 +1,3 @@
+# Proposal preparation record
+
+No raw recordings or new scientific fits were used. Initial report-source lint found long lines and was repaired. A configuration-builder helper first used the wrong existing A2 metadata key (allowed_inputs rather than allowed_inputs_after_approval); it failed before creating a configuration or accessing any data. The final proposal copies the exact 55 allowed records. The first metadata estimate reserved 15 output maps; the final fixed grid adds one conditional zero-current diagnostic and reserves 16. Both superseded estimates remain immutable in separate protocol-review directories. No memory performance was calculated to select this design.

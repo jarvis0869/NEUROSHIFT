@@ -1,0 +1,12 @@
+{
+  "base_commit": "03daeebdd9f457459bd4242d8524f39457dda219",
+  "dirty": true,
+  "scope": "proposal and artifact-only arithmetic, no experimental memory fit",
+  "script_sha256": "4ed3e43773e27b91ae125d9e016510ea2d6273d7539afcc8aae986613307dea5",
+  "raw_recordings_opened": 0,
+  "new_scientific_fits": 0,
+  "memory_policies_evaluated": 0,
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "recorded_at": "2026-12-07T21:42:52.520387+00:00"
+}

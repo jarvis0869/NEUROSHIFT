@@ -1,0 +1,29 @@
+id,family,current_cap,historical_acquisition_cap,used_history,role,reference_or_alias
+R00,reset,0,0,none,diagnostic/control,S00=R00
+R01,reset,1,1,none,diagnostic/control,
+R02,reset,2,2,none,diagnostic/control,
+R05,reset,5,5,none,diagnostic/control,
+R10,reset,10,10,none,diagnostic/control,
+R20,reset,20,20,none,diagnostic/control,
+P00,pooled,0,0,all eligible unique records,diagnostic/control,S00=R00
+P01,pooled,1,1,all eligible unique records,diagnostic/control,
+P02,pooled,2,2,all eligible unique records,diagnostic/control,
+P05,pooled,5,5,all eligible unique records,diagnostic/control,
+P10,pooled,10,10,all eligible unique records,sole primary,
+P20,pooled,20,20,all eligible unique records,diagnostic/control,
+M00,recent,0,0,latest earlier paid date,diagnostic/control,S00=R00
+M01,recent,1,1,latest earlier paid date,diagnostic/control,
+M02,recent,2,2,latest earlier paid date,diagnostic/control,
+M05,recent,5,5,latest earlier paid date,diagnostic/control,
+M10,recent,10,10,latest earlier paid date,diagnostic/control,
+M20,recent,20,20,latest earlier paid date,diagnostic/control,
+J00,random,0,0,uniform subset equal in record count to M,diagnostic/control,S00=R00
+J01,random,1,1,uniform subset equal in record count to M,diagnostic/control,
+J02,random,2,2,uniform subset equal in record count to M,diagnostic/control,
+J05,random,5,5,uniform subset equal in record count to M,diagnostic/control,
+J10,random,10,10,uniform subset equal in record count to M,diagnostic/control,
+J20,random,20,20,uniform subset equal in record count to M,diagnostic/control,
+Z00,pooled-start probe,0,10,"P10 strictly earlier bank, initial P10 coefficient",conditional diagnostic; cannot self-fund zero forever,initial P10 coefficient
+S00,source/reference alias,0,0,none,"immutable reference, no extra fit",R00
+F20_reference,source/reference alias,20,0,none,"immutable reference, no extra fit",accepted A2 F20 / reproduced R20
+U00_reference,source/reference alias,0,0,none,"immutable reference, no extra fit",accepted A2 U00

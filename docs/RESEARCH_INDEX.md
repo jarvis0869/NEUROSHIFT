@@ -47,3 +47,7 @@ The [primary report](V3_GATE3C_A1_REPORT.md) records the failed absolute gate an
 ## Gate 3C Amendment 2 completed primary, stopped for owner review
 
 The unchanged-method restart authorized after repair `7b75033` completed the original 55 DEV dates. F20 passed all frozen absolute, control and feedback-cost criteria. The historical A1 negative result and initial A2 metadata failure remain unchanged. [Complete report](V3_GATE3C_A2_REPORT.md), [all A2 attempts and evidence](../results/v3/gate3c_a2), [cumulative resources](V3_GATE3C_A2_RESOURCES.json) and [artifact hashes](V3_GATE3C_A2_ARTIFACTS.json). No source refit, protected data, secondary or independent-validation study followed. Earlier proposal and interruption sections describe their historical checkpoints.
+
+## Gate 3C Amendment 3, frozen proposal awaiting approval
+
+Reset F20 at `03daeeb` is accepted as the decoding foundation. [Protocol](V3_GATE3C_AMENDMENT3_PROTOCOL.md), [mathematical walkthrough](V3_GATE3C_A3_MATHEMATICS.md), [adverse-date diagnostics](V3_GATE3C_A3_ADVERSE_DATES.md), [configuration](../configs/v3/gate3c_amendment3.json), [grid](V3_GATE3C_AMENDMENT3_GRID.csv) and [proposal hashes](protocol_reviews/gate3c_amendment3_freeze.json). The pooled-ten-query primary tests historical reuse without changing the decoder; no memory result exists. Recording access and scientific implementation/execution require explicit approval.

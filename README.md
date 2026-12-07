@@ -25,6 +25,12 @@ This establishes a stronger supervised decoding foundation on familiar one-parti
 
 [Complete report](docs/V3_GATE3C_A2_REPORT.md) · [registered verdict](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/gate.json) · [session comparisons](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/session_comparisons.csv) · [learning curve](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/learning_curve.png). The original metadata failure remains [scientifically unevaluable and preserved](docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md). The restart reproduced all 504 first-date checks with zero numerical array difference before loading the next recording. Independent reconstruction passed 19,824 checks. No protected recording, source refit or secondary experiment occurred. **Stopped for owner review.**
 
+## Next review: historical evidence reuse and feedback reduction
+
+The owner accepted reset F20 at `03daeeb` as the decoding foundation. [Amendment 3](docs/V3_GATE3C_AMENDMENT3_PROTOCOL.md) proposes one pooled sufficient-statistics learner with ten self-funded queries per date, keeping the decoder, source coordinates, penalty and mathematical objective fixed. It must preserve F20 performance within explicit margins, meet all absolute floors, improve over reset R10, reduce realized feedback and pass negative-transfer limits. Recent/random retrieval and other budgets are diagnostic controls. No memory benefit is assumed or demonstrated by this proposal.
+
+[Mathematical walkthrough](docs/V3_GATE3C_A3_MATHEMATICS.md) · [adverse-date analysis from existing artifacts](docs/V3_GATE3C_A3_ADVERSE_DATES.md) · [frozen comparison grid](docs/V3_GATE3C_AMENDMENT3_GRID.csv). No new scientific fit or recording access occurred. Awaiting explicit approval before implementation or experiments; protected data, independent validation, evaluation, hardware and submissions remain closed.
+
 ## Previous development: Gate 3C Amendment 1 primary
 
 The fixed rank-two neural-residual candidate **failed** its absolute-performance gate: mean future R² -0.043427 and mean trial angular error 79.0°, versus required R² ≥0.20 and angle ≤60°. Its increment over matched affine/output-only controls was small and uncertain.

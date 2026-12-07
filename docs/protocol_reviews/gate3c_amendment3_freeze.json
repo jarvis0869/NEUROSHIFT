@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "accepted_checkpoint": "03daeebdd9f457459bd4242d8524f39457dda219",
+  "execution_approved": false,
+  "accepted_gate": "results/v3/gate3c_a2/20261207T200634Z_restart_analysis/gate.json",
+  "proposal_analysis": "results/protocol_review/20261207T214126Z_gate3c_amendment3_freeze/analysis.json",
+  "proposal_sha256": {
+    "configs/v3/gate3c_amendment3.json": "791bcd1ea6b008dfcc482c6a8a75beec5ba2633ec50b41e8b6e1b414a36d8a27",
+    "docs/V3_GATE3C_AMENDMENT3_PROTOCOL.md": "14987c6edc41094d6b89c107f2962dccf1be78799f7ed980c0effb5466fbf9e6",
+    "docs/V3_GATE3C_A3_MATHEMATICS.md": "a15719dea77385cc6e73564ceda51436e00d6ddba4d9a8b15751b5dcc1709b68",
+    "docs/V3_GATE3C_A3_ADVERSE_DATES.md": "5a8c58d558784d398a3c61a5cc46b303ebede4be358b97f488ad324a4074a450",
+    "docs/V3_GATE3C_AMENDMENT3_GRID.csv": "cb40e56ba0ed37ef6b05dfd482a39750a97d476be637ad710ffd3ba8cc2bed41",
+    "scripts/check_gate3c_amendment3.py": "29317f3021517f2cb9e3d36f2f795f7a26cd04a4df5b7db970c05dc5eb3c133d",
+    "scripts/gate3c_a3_proposal_analysis.py": "4ed3e43773e27b91ae125d9e016510ea2d6273d7539afcc8aae986613307dea5",
+    "tests/regression/test_gate3c_amendment3_protocol.py": "7ca0a191cf36e14d8bc01d09ab62b464925e2c4c84d4f01e2815ff053c59610c"
+  },
+  "milestone_tags": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  }
+}
