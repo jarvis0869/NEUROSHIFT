@@ -1,0 +1,377 @@
+{
+  "status": "passed",
+  "dates": {
+    "2016-10-12": {
+      "checks": 78,
+      "maximum_R2_difference": 6.8833827526759706e-15,
+      "maximum_coefficient_difference": 8.604228440844963e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-13": {
+      "checks": 78,
+      "maximum_R2_difference": 1.5432100042289676e-14,
+      "maximum_coefficient_difference": 7.355227538141662e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-17": {
+      "checks": 76,
+      "maximum_R2_difference": 1.7763568394002505e-15,
+      "maximum_coefficient_difference": 7.216449660063518e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-19": {
+      "checks": 76,
+      "maximum_R2_difference": 1.0935696792557792e-14,
+      "maximum_coefficient_difference": 8.326672684688674e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-24": {
+      "checks": 78,
+      "maximum_R2_difference": 8.548717289613705e-15,
+      "maximum_coefficient_difference": 1.1796119636642288e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-26": {
+      "checks": 78,
+      "maximum_R2_difference": 6.8833827526759706e-15,
+      "maximum_coefficient_difference": 1.3600232051658168e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-10-31": {
+      "checks": 78,
+      "maximum_R2_difference": 7.271960811294775e-15,
+      "maximum_coefficient_difference": 1.0547118733938987e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-06": {
+      "checks": 76,
+      "maximum_R2_difference": 2.275957200481571e-15,
+      "maximum_coefficient_difference": 4.666406150377611e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-08": {
+      "checks": 76,
+      "maximum_R2_difference": 9.492406860545088e-15,
+      "maximum_coefficient_difference": 6.036837696399289e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-15": {
+      "checks": 78,
+      "maximum_R2_difference": 1.4988010832439613e-14,
+      "maximum_coefficient_difference": 4.406793940175957e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-16": {
+      "checks": 76,
+      "maximum_R2_difference": 7.882583474838611e-15,
+      "maximum_coefficient_difference": 3.779962454153463e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-19": {
+      "checks": 76,
+      "maximum_R2_difference": 5.551115123125783e-16,
+      "maximum_coefficient_difference": 1.6123821028335428e-14,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2016-12-21": {
+      "checks": 78,
+      "maximum_R2_difference": 2.7478019859472624e-14,
+      "maximum_coefficient_difference": 2.067790383364354e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-01-04": {
+      "checks": 76,
+      "maximum_R2_difference": 1.176836406102666e-14,
+      "maximum_coefficient_difference": 5.457440055423035e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-01-30": {
+      "checks": 78,
+      "maximum_R2_difference": 7.494005416219807e-15,
+      "maximum_coefficient_difference": 8.583411759133242e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-02-15": {
+      "checks": 78,
+      "maximum_R2_difference": 7.438494264988549e-15,
+      "maximum_coefficient_difference": 1.0824674490095276e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-02-22": {
+      "checks": 78,
+      "maximum_R2_difference": 8.881784197001252e-15,
+      "maximum_coefficient_difference": 1.1518563880486e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-03-30": {
+      "checks": 78,
+      "maximum_R2_difference": 8.215650382226158e-15,
+      "maximum_coefficient_difference": 6.522560269672795e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-04-26": {
+      "checks": 78,
+      "maximum_R2_difference": 5.995204332975845e-15,
+      "maximum_coefficient_difference": 2.895253481405291e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-05-24": {
+      "checks": 78,
+      "maximum_R2_difference": 2.986499936241671e-14,
+      "maximum_coefficient_difference": 6.661338147750939e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-05-31": {
+      "checks": 78,
+      "maximum_R2_difference": 9.936496070395151e-15,
+      "maximum_coefficient_difference": 1.8283985436795547e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-07-07": {
+      "checks": 78,
+      "maximum_R2_difference": 3.774758283725532e-15,
+      "maximum_coefficient_difference": 2.2707530300536405e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-07-31": {
+      "checks": 78,
+      "maximum_R2_difference": 5.10702591327572e-15,
+      "maximum_coefficient_difference": 2.3050138187041824e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-08-04": {
+      "checks": 71,
+      "maximum_R2_difference": 4.829470157119431e-15,
+      "maximum_coefficient_difference": 5.134781488891349e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-08-07": {
+      "checks": 78,
+      "maximum_R2_difference": 5.551115123125783e-15,
+      "maximum_coefficient_difference": 6.938893903907228e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-09-20": {
+      "checks": 78,
+      "maximum_R2_difference": 6.938893903907228e-15,
+      "maximum_coefficient_difference": 6.661338147750939e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2017-12-27": {
+      "checks": 78,
+      "maximum_R2_difference": 1.3489209749195652e-14,
+      "maximum_coefficient_difference": 7.771561172376096e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-01-08": {
+      "checks": 78,
+      "maximum_R2_difference": 8.548717289613705e-15,
+      "maximum_coefficient_difference": 9.970323178176699e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-01-17": {
+      "checks": 78,
+      "maximum_R2_difference": 9.992007221626409e-15,
+      "maximum_coefficient_difference": 6.661338147750939e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-01-19": {
+      "checks": 78,
+      "maximum_R2_difference": 2.609024107869118e-15,
+      "maximum_coefficient_difference": 2.031361190368841e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-01-22": {
+      "checks": 78,
+      "maximum_R2_difference": 7.549516567451064e-15,
+      "maximum_coefficient_difference": 7.840950111415168e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-01-24": {
+      "checks": 78,
+      "maximum_R2_difference": 3.164135620181696e-15,
+      "maximum_coefficient_difference": 1.8925833122906965e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-04-09": {
+      "checks": 78,
+      "maximum_R2_difference": 3.164135620181696e-15,
+      "maximum_coefficient_difference": 5.950101522600448e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-04-16": {
+      "checks": 76,
+      "maximum_R2_difference": 4.551914400963142e-15,
+      "maximum_coefficient_difference": 2.3800406090401793e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-04-18": {
+      "checks": 78,
+      "maximum_R2_difference": 5.88418203051333e-15,
+      "maximum_coefficient_difference": 3.1068897454744615e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-05-14": {
+      "checks": 78,
+      "maximum_R2_difference": 2.1094237467877974e-15,
+      "maximum_coefficient_difference": 4.163336342344337e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-06-11": {
+      "checks": 78,
+      "maximum_R2_difference": 1.6653345369377348e-15,
+      "maximum_coefficient_difference": 1.0562297564353784e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-06-27": {
+      "checks": 78,
+      "maximum_R2_difference": 4.3298697960381105e-15,
+      "maximum_coefficient_difference": 5.967448757360216e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-07-02": {
+      "checks": 78,
+      "maximum_R2_difference": 9.43689570931383e-15,
+      "maximum_coefficient_difference": 1.6653345369377348e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-07-06": {
+      "checks": 78,
+      "maximum_R2_difference": 6.661338147750939e-15,
+      "maximum_coefficient_difference": 2.518818487118324e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-07-11": {
+      "checks": 78,
+      "maximum_R2_difference": 1.554312234475219e-14,
+      "maximum_coefficient_difference": 7.563394355258879e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-07-25": {
+      "checks": 78,
+      "maximum_R2_difference": 3.6914915568786455e-14,
+      "maximum_coefficient_difference": 5.551115123125783e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-07-27": {
+      "checks": 78,
+      "maximum_R2_difference": 2.90878432451791e-14,
+      "maximum_coefficient_difference": 2.2098361145530057e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-08-06": {
+      "checks": 78,
+      "maximum_R2_difference": 2.1149748619109232e-14,
+      "maximum_coefficient_difference": 7.494005416219807e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-08-08": {
+      "checks": 78,
+      "maximum_R2_difference": 9.547918011776346e-15,
+      "maximum_coefficient_difference": 4.2327252813834093e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-08-22": {
+      "checks": 78,
+      "maximum_R2_difference": 6.2727600891321345e-15,
+      "maximum_coefficient_difference": 6.38378239159465e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-09-17": {
+      "checks": 78,
+      "maximum_R2_difference": 1.559863349598345e-14,
+      "maximum_coefficient_difference": 7.494005416219807e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-10-24": {
+      "checks": 78,
+      "maximum_R2_difference": 2.3869795029440866e-15,
+      "maximum_coefficient_difference": 1.1102230246251565e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-11-21": {
+      "checks": 78,
+      "maximum_R2_difference": 2.9976021664879227e-15,
+      "maximum_coefficient_difference": 1.0269562977782698e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-11-28": {
+      "checks": 78,
+      "maximum_R2_difference": 1.0585976539800868e-13,
+      "maximum_coefficient_difference": 5.672545766444159e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-12-12": {
+      "checks": 78,
+      "maximum_R2_difference": 4.6629367034256575e-15,
+      "maximum_coefficient_difference": 9.679756995950584e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-12-17": {
+      "checks": 78,
+      "maximum_R2_difference": 1.8263168755083825e-14,
+      "maximum_coefficient_difference": 3.3306690738754696e-16,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    },
+    "2018-12-19": {
+      "checks": 78,
+      "maximum_R2_difference": 1.2934098236883074e-14,
+      "maximum_coefficient_difference": 1.2524703496552547e-15,
+      "primary_future_angles": "complete prediction/target reconstruction",
+      "reference_scope": "saved SSE and target aggregates; fixed baseline coefficients and code retained"
+    }
+  },
+  "total_checks": 4111
+}
