@@ -1,0 +1,9 @@
+from pathlib import Path
+import json
+r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/gate3c_a2')
+rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+out=dict(status='revised_artifact_metadata_storage_estimate_not_new_run',future_valid_bins=future,structural_trials=trials,paid_gram_slots=q,score_interval_slots=intervals,packed_stat_bytes=stat,estimated_uncompressed_retained_bytes=bound,retained_allocation_bytes=700000000,within_retained_allocation=bound<700000000,scope='Shared packed query/score/future full Grams plus small-control stats in20 MB margin; six full-neural future predictions, target and base-v arrays;16 per-trial metric traces;21 full-neural snapshots/date. No raw or projection cache. Actual implementation must verify array/header/ledger bounds before raw access.')
+(w/'storage_estimate_revised.json').write_text(json.dumps(out,indent=2)+'\n');print(out)

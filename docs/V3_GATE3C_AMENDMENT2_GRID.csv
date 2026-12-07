@@ -1,0 +1,21 @@
+id,stage,model,query_cap,source_prior,fit,score,memory,verifier
+F00,diagnostic_or_control,full_neural_residual,0,A1 full_source,none; frozen source,common future after100; whole prequential,none,none
+F01,diagnostic_or_control,full_neural_residual,1,A1 full_source,cumulative paid trials,common future after100; whole prequential,none,none
+F02,diagnostic_or_control,full_neural_residual,2,A1 full_source,cumulative paid trials,common future after100; whole prequential,none,none
+F05,diagnostic_or_control,full_neural_residual,5,A1 full_source,cumulative paid trials,common future after100; whole prequential,none,none
+F10,diagnostic_or_control,full_neural_residual,10,A1 full_source,cumulative paid trials,common future after100; whole prequential,none,none
+F20,primary,full_neural_residual,20,A1 full_source,cumulative paid trials,common future after100; whole prequential,none,none
+A00,diagnostic_or_control,source_affine,0,A1 theta_source,none; frozen source,common future after100; whole prequential,none,none
+A01,diagnostic_or_control,source_affine,1,A1 theta_source,cumulative paid trials,common future after100; whole prequential,none,none
+A02,diagnostic_or_control,source_affine,2,A1 theta_source,cumulative paid trials,common future after100; whole prequential,none,none
+A05,diagnostic_or_control,source_affine,5,A1 theta_source,cumulative paid trials,common future after100; whole prequential,none,none
+A10,diagnostic_or_control,source_affine,10,A1 theta_source,cumulative paid trials,common future after100; whole prequential,none,none
+A20,diagnostic_or_control,source_affine,20,A1 theta_source,cumulative paid trials,common future after100; whole prequential,none,none
+L10,control,legacy_affine,10,identity,cumulative paid trials,common future after100; whole prequential,none,none
+L20,control,legacy_affine,20,identity,cumulative paid trials,common future after100; whole prequential,none,none
+Q20,control,source_output_quadratic,20,A1 bq,cumulative paid trials,common future after100; whole prequential,none,none
+U00,control,previous_block_base,0,accepted W0,none,common future after100; whole prequential,none,none
+H01,archival_only,A1 P01,10,archived,none; existing results only,A1 unchanged bins,none,none
+H07,archival_only,A1 P07,10,archived,none; existing results only,A1 unchanged bins,none,none
+H12,archival_only,A1 P12,privileged,archived,none; existing results only,A1 unchanged bins,none,none
+H13,archival_only,A1 P13,privileged,archived,none; existing results only,A1 unchanged bins,none,none

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "proposal_not_execution_approval",
+  "accepted_negative_checkpoint": "2b85d5e62529ab4d227cf7936f498531314d0ec0",
+  "proposal_sha256": {
+    "docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md": "0245ee5e840356d9f20b8b9e884cd4a764130a41ab33d93b198b651a83c23a45",
+    "docs/V3_GATE3C_A2_MATHEMATICS.md": "8e5638c2b7b37bbc62dc85ff4ba2eced3592472f4d0568dbe8c5386ee8d87b34",
+    "docs/V3_GATE3C_A2_ANALYSIS.md": "8243b0440fdb297002e26b24420a0d66b225e46d7d5f8c6f1769b7d4e219bf8d",
+    "docs/V3_GATE3C_AMENDMENT2_GRID.csv": "6f1be6208cf1e7cefb08d85f61d916292ddaeed5aeb5ab8ce9995f2dc55fce42",
+    "configs/v3/gate3c_amendment2.json": "ba7b3111f6a96c01b45404a2c32645b5f84b7d17ab4a1c11d8119fd99e03ac47",
+    "scripts/check_gate3c_amendment2.py": "45782596db38c29ed2c9e8144cee99b1f4dc0b8475cc8d2adcc94fef80f2e82c",
+    "scripts/gate3c_a2_artifact_analysis.py": "492bd331cee5e421460cc274483395877b1933db8647e3b97ef91c88bf1ceda9",
+    "tests/regression/test_gate3c_amendment2_protocol.py": "547c3c69408baddc01a55c2617516883811a2f169389fa111f980317ac700569",
+    "scripts/gate3c_a2_storage_estimate.py": "e08f031101ec9b3fb1ada1a22283bca7426c663810ae1ed21b186eb4db78f9ee",
+    "results/protocol_review/20261207T171525Z_gate3c_amendment2/artifact_analysis/analysis.json": "c66f9b366559c663b1acc70665395d8cb0a759a7d8bf5aba7dd6c5dbe65ff50d",
+    "results/protocol_review/20261207T171525Z_gate3c_amendment2/artifact_analysis/session_diagnostics.csv": "bc46a043256e91b018212b757975c5547c8805d33e007ab1f8fd4f8551059750",
+    "results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate_portable.json": "5dae9e2ca9ff762295aa0c01dff21f7fd72c931d8059eb3d1ceb3e70f124e1c0"
+  },
+  "milestone_tags": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  },
+  "artifact_analysis": "results/protocol_review/20261207T171525Z_gate3c_amendment2/artifact_analysis/analysis.json",
+  "engineering_review_directory": "results/protocol_review/20261207T171525Z_gate3c_amendment2",
+  "execution_approved": false,
+  "raw_recordings_opened": 0,
+  "new_scientific_fits": 0,
+  "secondary_experiments": 0,
+  "storage_estimate": "results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate_portable.json"
+}

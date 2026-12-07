@@ -1,0 +1,115 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:1:1
+  |
+1 | / from pathlib import Path
+2 | | import json
+  | |___________^
+3 |   r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/…
+4 |   rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+  |
+help: Organize imports
+  |
+1 + import json
+2 | from pathlib import Path
+  - import json
+3 +
+4 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/gate3c_a2')
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:3:46
+  |
+1 | from pathlib import Path
+2 | import json
+3 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/wo…
+  |                                              ^
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:5:40
+  |
+3 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/wo…
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+  |                                        ^
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:5:82
+  |
+3 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/wo…
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+  |                                                                                  ^
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+  |
+
+E501 Line too long (128 > 120)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:5:121
+  |
+3 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/wo…
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+  |                                                                                                                         ^^^^^^^^
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:5:123
+  |
+3 | r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/wo…
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+  |                                                                                                                           ^
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:6:47
+  |
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+  |                                               ^
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+8 | out=dict(status='revised_artifact_metadata_storage_estimate_not_new_run',future_valid_bins=future,structural_trials=trials,paid_gram_sl…
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:6:67
+  |
+4 | rows=json.loads((r/'results/v3/gate3c_a1/20261207T153623Z_primary/rows.json').read_text())
+5 | rs=[x for x in rows if x['arm']=='P07'];future=sum(x['future_count'] for x in rs);trials=sum(x['trial_count'] for x in rs);p=193
+6 | q=sum(min(20,x['trial_count']//5) for x in rs);intervals=q+len(rs);stat=p*(p+1)//2*8+p*2*8+64
+  |                                                                   ^
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+8 | out=dict(status='revised_artifact_metadata_storage_estimate_not_new_run',future_valid_bins=future,structural_trials=trials,paid_gram_sl…
+  |
+
+E501 Line too long (638 > 120)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:8:121
+  |
+6 | …
+7 | …
+8 | …=trials,paid_gram_slots=q,score_interval_slots=int…ray/header/ledger bounds before raw access.')
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 | …
+  |
+
+E702 Multiple statements on one line (semicolon)
+ --> results/protocol_review/20261207T171525Z_gate3c_amendment2/storage_estimate.py:9:78
+  |
+7 | bound=(q+intervals+len(rs))*stat+future*2*8*8+trials*16*48+len(rs)*21*p*2*8+20_000_000
+8 | out=dict(status='revised_artifact_metadata_storage_estimate_not_new_run',future_valid_bins=future,structural_trials=trials,paid_gram_sl…
+9 | (w/'storage_estimate_revised.json').write_text(json.dumps(out,indent=2)+'\n');print(out)
+  |                                                                              ^
+
+Found 10 errors.
+[*] 1 fixable with `--fix`.

@@ -1,0 +1,51 @@
+{
+  "status": "artifact_only_motivation_not_new_experiment",
+  "checkpoint": "2b85d5e62529ab4d227cf7936f498531314d0ec0",
+  "primary_status_unchanged": "failed",
+  "source_noise_variance": 0.21623432713247906,
+  "linear_rank_two_neural_span_rank": 4,
+  "mean_offspan_coefficient_energy": 0.8453277036465683,
+  "median_offspan_coefficient_energy": 0.8536384518576173,
+  "mean_effective_design_df": 123.77689242425298,
+  "effective_design_df_range": [
+    101.71313616661404,
+    134.50480014831845
+  ],
+  "caveat": "Offspan energy is Euclidean weight energy in source-standardized coordinates, not explained predictive information, loss attribution, or a fitted ablation. Clipped P01 is not globally a linear-span model.",
+  "absolute_gaps": {
+    "mean_R2": 0.03557030075009118,
+    "median_R2": 0.0518298016357735,
+    "block5_lower_mean_R2": 0.006083050163627313
+  },
+  "source_union_target_scalars": 3294,
+  "source_union_label_vectors": 165736,
+  "current_cost_means_common_future_44": {
+    "target_scalars": 31.318181818181817,
+    "target_change_indices": 15.659090909090908,
+    "derived_label_vectors": 1170.0454545454545,
+    "privileged_derived_label_vectors": 13289.545454545454
+  },
+  "current_cost_means_all_scored_53": {
+    "target_scalars": 31.39622641509434,
+    "target_change_indices": 15.69811320754717,
+    "derived_label_vectors": 1105.1509433962265
+  },
+  "raw_recordings_opened": 0,
+  "new_model_fits": 0,
+  "secondary_experiments": 0,
+  "arithmetic_costs": {
+    "feature_rows": 193,
+    "output_parameters": 386,
+    "gram_bytes": 297992,
+    "information_bytes": 3088,
+    "gram_plus_info_bytes": 301080,
+    "factor_extra_bytes": 297992,
+    "cholesky_leading_flops": 2396352.3333333335,
+    "twenty_factorizations_leading_flops": 47927046.666666664,
+    "crossproduct_flops_per_trial_bin": 74498,
+    "folded_readout_MAC_per_bin": 384,
+    "legacy_affine_readout_MAC_per_bin": 4,
+    "update_frequency_hz": "one per fifth completed trial, at most20 per date"
+  },
+  "artifact_only_cpu_seconds": 0.992724
+}

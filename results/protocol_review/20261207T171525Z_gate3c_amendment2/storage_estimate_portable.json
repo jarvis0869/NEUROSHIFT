@@ -1,0 +1,14 @@
+{
+  "status": "artifact_metadata_storage_estimate_not_new_run",
+  "future_valid_bins": 2184355,
+  "structural_trials": 23518,
+  "paid_gram_slots": 1012,
+  "score_interval_slots": 1065,
+  "packed_stat_bytes": 152920,
+  "estimated_uncompressed_retained_bytes": 646815808,
+  "retained_allocation_bytes": 700000000,
+  "within_retained_allocation": true,
+  "raw_recordings_opened": 0,
+  "new_scientific_fits": 0,
+  "caveat": "Array-plan estimate; implementation must verify its exact header, ledger and workspace bounds before raw access."
+}

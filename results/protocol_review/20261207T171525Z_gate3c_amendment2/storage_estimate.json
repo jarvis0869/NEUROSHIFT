@@ -1,0 +1,12 @@
+{
+  "status": "artifact_metadata_storage_estimate_not_new_run",
+  "future_valid_bins": 2184355,
+  "structural_trials": 23518,
+  "paid_gram_slots": 1012,
+  "score_interval_slots": 1065,
+  "packed_stat_bytes": 152920,
+  "estimated_uncompressed_retained_bytes": 611866128,
+  "retained_allocation_bytes": 600000000,
+  "within_retained_allocation": false,
+  "scope": "Shared packed query/score/future Grams, seven full-neural future vector arrays,16 per-trial metric traces,21 full-neural snapshots/date,20 MB ledger/reference margin; no raw or projection cache. Implementation must verify its actual retention plan before raw access."
+}

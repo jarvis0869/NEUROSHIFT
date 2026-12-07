@@ -1,0 +1,38 @@
+{
+  "status": "frozen_proposal_not_approved",
+  "accepted_negative_checkpoint": "2b85d5e62529ab4d227cf7936f498531314d0ec0",
+  "accepted_primary_status": "failed",
+  "historical_result_blobs_preserved": 1292,
+  "source_and_experiment_modules_changed": false,
+  "protocol_files_hashed": 12,
+  "new_scientific_fits": 0,
+  "new_recording_opens": 0,
+  "protected_recording_opens": 0,
+  "secondary_experiments": 0,
+  "new_runtime_dependencies": 0,
+  "new_download_bytes": 0,
+  "local_full_suite": {
+    "passed": 231,
+    "existing_skips": 4
+  },
+  "scope_tests_passed": 9,
+  "final_lint_format_types_dependencies": "passed",
+  "frozen_model_settings": 1,
+  "primary": "F20",
+  "curve": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "all_prior_failures_preserved": true,
+  "artifact_only_reproduction": "identical non-timing JSON and exact CSV",
+  "retention_estimate_bytes": 646815808,
+  "proposed_execution_cpu_ceiling": 7200,
+  "proposed_execution_byte_ceiling": 1000000000,
+  "review_cpu_recorded_seconds": 296.276519,
+  "cpu_scope": "Measured local baseline/full-suite/final checks; artifact-analysis CPU logged in its own JSON; final CI runner timing delivered separately. Future execution budget is proposed, not consumed by a scientific attempt.",
+  "approval_required_before_implementation_or_recording_access": true
+}

@@ -38,3 +38,8 @@ Publication recovery is not another experiment. No accepted result, threshold, s
 ## Gate 3C Amendment 1 completed primary, owner review
 
 The [primary report](V3_GATE3C_A1_REPORT.md) records the failed absolute gate and all14 controls, with [registered verdicts](../results/v3/gate3c_a1/20261207T154133Z_analysis/gate.json), [session table](../results/v3/gate3c_a1/20261207T154133Z_analysis/session_comparisons.csv), [independent reconstruction](../results/v3/gate3c_a1/20261207T154133Z_analysis/independent_audit.json), [primary-only diagnostics](../results/v3/gate3c_a1/20261207T155102Z_primary_diagnostics/diagnostics.json) and [artifact hashes](V3_GATE3C_A1_ARTIFACTS.json). Source/primary access was approved separately from the preserved proposal snapshot. No secondary stage was run or authorized.
+
+
+## Gate 3C Amendment 2, frozen proposal awaiting approval
+
+[Protocol](V3_GATE3C_AMENDMENT2_PROTOCOL.md), [artifact-only motivation](V3_GATE3C_A2_ANALYSIS.md), [educational mathematical walkthrough](V3_GATE3C_A2_MATHEMATICS.md), [configuration](../configs/v3/gate3c_amendment2.json), [comparison grid](V3_GATE3C_AMENDMENT2_GRID.csv) and [proposal hashes](protocol_reviews/gate3c_amendment2_freeze.json). The accepted A1 negative checkpoint `2b85d5e` remains unchanged. One fixed full-neural family, a diagnostic calibration curve and a twenty-query primary are proposed. No new fit, recording access, memory, verification or error-detection experiment has run.
