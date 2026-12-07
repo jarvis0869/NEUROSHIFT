@@ -40,13 +40,12 @@ sys.path.append(os.path.join(WILSON, "utils", "recalibration", ".ipynb_checkpoin
 
 import scipy.stats  # noqa: E402
 import sklearn.metrics  # noqa: E402
-from sklearn.linear_model import LinearRegression  # noqa: E402
-
 from preprocess import DataStruct  # noqa: E402
-from session_utils import getBlockConstraints, getTrainTest  # noqa: E402
 
 # Only defined in the authors' Jupyter checkpoint copy of recalibration_utils (see log).
 from recalibration_utils_checkpoint_shim import get_BlockwiseMeanSubtracted  # noqa: E402
+from session_utils import getBlockConstraints, getTrainTest  # noqa: E402
+from sklearn.linear_model import LinearRegression  # noqa: E402
 
 SIGMA = 2
 TRAIN_SIZE = 0.5
@@ -180,7 +179,7 @@ def main():
     ap.add_argument("--n_hmm", type=int, default=40)
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    np.random.seed(42)
+    np.random.seed(42)  # noqa: NPY002  (mirrors the authors' scripts)
     stored = dev_pairs_and_stored("HMM")
     pairs = sorted(stored)
     dates = sorted({d for p in pairs for d in p})
