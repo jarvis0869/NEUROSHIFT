@@ -209,6 +209,17 @@ def detailed_metrics(p: Prepared, run: dict, queries: int, noise: float, factor:
 def profile_score(p: Prepared, run: dict, queries: int) -> dict:
     theta = profile(run, queries)
     s = p.stats
+    if not len(s.ids) or not s.count.sum():
+        return dict(
+            r2=None,
+            mse=None,
+            harmful_share=None,
+            coverage=None,
+            beneficial_retained=0,
+            first5_mse=None,
+            scored_bins=0,
+            trial_count=len(s.ids),
+        )
     sse = np.einsum("tio,tij,tjo->to", theta, s.xx, theta) - 2 * np.sum(theta * s.xy, axis=1) + s.yy
     n = int(s.count.sum())
     denominator = s.yy.sum(0) - s.sum_y.sum(0) ** 2 / max(n, 1)

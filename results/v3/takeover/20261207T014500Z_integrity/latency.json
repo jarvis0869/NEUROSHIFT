@@ -1,0 +1,17 @@
+{
+  "source_date": "2016-09-26",
+  "model": "192-channel causal half-Gaussian + prior-block mean + frozen linear readout + affine map",
+  "includes_feedback_update": false,
+  "threads": 1,
+  "warmup_bins": 1000,
+  "measured_bins": 10000,
+  "milliseconds": {
+    "p50": 0.019417,
+    "p95": 0.058419049999999965,
+    "p99": 0.10238041000000012,
+    "max": 0.177292
+  },
+  "criterion_ms": 1,
+  "p99_passes": true,
+  "cpu_seconds": 6.640706
+}

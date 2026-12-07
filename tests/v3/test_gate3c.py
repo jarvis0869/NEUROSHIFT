@@ -327,3 +327,101 @@ def test_retry_cannot_override_completed_or_data_read_attempt(monkeypatch, tmp_p
         (prior / "read_log.json").write_text(json.dumps(reads))
         with pytest.raises(RuntimeError, match="zero recording reads"):
             gate3c.main()
+
+
+def test_zero_scoring_trials_are_unevaluable_without_fabricated_metrics():
+    stat = trial_statistics(
+        np.empty((0, 2)), np.empty((0, 2)), np.empty(0, bool), np.empty((0, 2)), np.empty((0, 2), int), np.empty(0, int)
+    )
+    assert stat.xx.shape == (0, 3, 3)
+    assert stat.xy.shape == (0, 3, 2)
+    run = replay_trials(stat, [], 1.0, 1.0, "fixed", 0)
+    assert run["curve"] == [None]
+    assert run["queries"] == []
+    p = Prepared(
+        "synthetic",
+        np.empty((0, 2)),
+        np.empty((0, 2)),
+        np.empty((0, 2)),
+        np.empty(0, bool),
+        np.empty((0, 2), int),
+        np.empty(0, int),
+        stat,
+        {},
+        np.zeros(10),
+        0,
+    )
+    score = profile_score(p, run, 0)
+    assert score["r2"] is None and score["coverage"] is None
+    assert score["trial_count"] == 0 and score["scored_bins"] == 0
+
+
+def test_driver_records_empty_session_without_learning_or_diagnostics(monkeypatch, tmp_path):
+    import json
+    import pickle
+
+    from benchmarks.neurobench.v3 import gate3c
+
+    freeze, out = tmp_path / "source", tmp_path / "output"
+    freeze.mkdir()
+    out.mkdir()
+    (freeze / "freeze.json").write_text(
+        json.dumps(dict.fromkeys(["config", "manifest", "frozen", "reference"], "fixture"))
+    )
+    (freeze / "frozen.pkl").write_bytes(pickle.dumps({"bank": [], "offset": 0, "ref": {}}))
+    monkeypatch.setattr(gate3c, "ROOT", tmp_path)
+    monkeypatch.setattr(gate3c, "sha256", lambda _: "fixture")
+    monkeypatch.setattr(gate3c, "git_state", lambda _: {"dirty": False})
+    monkeypatch.setattr(gate3c.subprocess, "check_output", lambda *a, **kw: "tracked")
+    s = trial_statistics(
+        np.empty((0, 2)), np.empty((0, 2)), np.empty(0, bool), np.empty((0, 2)), np.empty((0, 2), int), np.empty(0, int)
+    )
+    p = Prepared(
+        "synthetic",
+        np.empty((0, 2)),
+        np.empty((0, 2)),
+        np.empty((0, 2)),
+        np.empty(0, bool),
+        np.empty((0, 2), int),
+        np.empty(0, int),
+        s,
+        {},
+        np.zeros(10),
+        100,
+    )
+    monkeypatch.setattr(gate3c, "prepared", lambda *a: p)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("empty session must not learn or calculate diagnostic quantiles")
+
+    monkeypatch.setattr(gate3c, "replay_trials", forbidden)
+    monkeypatch.setattr(gate3c, "detailed_metrics", forbidden)
+
+    class SyntheticBudget:
+        def check(self):
+            pass
+
+    gate3c.develop({"development_dates": ["synthetic"]}, tmp_path, {}, freeze, out, SyntheticBudget(), [])
+    assert json.loads((out / "rows.json").read_text()) == []
+    assert json.loads((out / "unevaluable_sessions.json").read_text())[0]["date"] == "synthetic"
+
+
+def test_owner_approved_empty_restart_rejects_nonempty_or_additional_attempt(tmp_path):
+    import json
+
+    from benchmarks.neurobench.v3.gate3c import validate_empty_session_restart
+
+    early, prior = tmp_path / "early_dev", tmp_path / "prior_dev"
+    for p in [early, prior]:
+        p.mkdir()
+        (p / "status.json").write_text(json.dumps({"status": "failed"}))
+    (early / "read_log.json").write_text("[]")
+    (prior / "read_log.json").write_text(json.dumps([{"date": "a"}, {"date": "b"}]))
+    (prior / "rows_partial.json").write_text(json.dumps([{"date": "a"}]))
+    np.savez(prior / "b_trial_stats.npz", ids=np.empty(0, int))
+    validate_empty_session_restart(prior, [early, prior], {"development_dates": ["a", "b", "c"]})
+    np.savez(prior / "b_trial_stats.npz", ids=np.array([1]))
+    with pytest.raises(RuntimeError, match="empty scoring session"):
+        validate_empty_session_restart(prior, [early, prior], {"development_dates": ["a", "b", "c"]})
+    with pytest.raises(RuntimeError, match="two preserved"):
+        validate_empty_session_restart(prior, [early, prior, tmp_path / "extra_dev"], {})

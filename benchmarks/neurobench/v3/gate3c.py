@@ -196,10 +196,17 @@ def develop(cfg: dict, root: Path, manifest: dict, freeze: Path, out: Path, budg
     frozen = pickle.loads((freeze / "frozen.pkl").read_bytes())
     bank, offset, rows, diagnostics = frozen["bank"], frozen["offset"], [], []
     selected_events = []
+    unevaluable: list[dict] = []
     continued_prior: list[tuple[Evidence, float]] = [(bank[-1], 1.0)] if bank else []
     for date in cfg["development_dates"]:
         budget.check()
         p = prepared(date, cfg["development_dates"], root, manifest, frozen["ref"], reads, 2)
+        if not len(p.stats.ids) or not p.stats.count.sum():
+            unevaluable.append(dict(date=date, reason="no scored trials after the mandatory calibration block"))
+            write_json(out / "unevaluable_sessions.json", unevaluable)
+            offset += p.n_bins
+            print(date, "unevaluable: no scoring trials", flush=True)
+            continue
         base = baseline_rows(p)
         np.savez_compressed(out / (date + "_trial_stats.npz"), **dict[str, Any](vars(p.stats)))
         teacher = replay_trials(
@@ -402,6 +409,26 @@ def develop(cfg: dict, root: Path, manifest: dict, freeze: Path, out: Path, budg
     write_json(out / "rows.json", rows)
     write_json(out / "diagnostics.json", diagnostics)
     write_json(out / "events.json", selected_events)
+    write_json(out / "unevaluable_sessions.json", unevaluable)
+
+
+def validate_empty_session_restart(prior: Path, attempted: list[Path], cfg: dict) -> None:
+    """Narrow owner-approved engineering restart; never a scientific retuning escape."""
+    if len(attempted) != 2 or prior.resolve() not in [p.resolve() for p in attempted]:
+        raise RuntimeError("empty-session restart requires the two preserved failed invocations")
+    for run in attempted:
+        if json.loads((run / "status.json").read_text())["status"] != "failed":
+            raise RuntimeError("cannot restart a completed attempt")
+        if run.resolve() != prior.resolve() and json.loads((run / "read_log.json").read_text()) != []:
+            raise RuntimeError("the earlier invocation must have zero recording reads")
+    dates = [r["date"] for r in json.loads((prior / "read_log.json").read_text())]
+    rows = json.loads((prior / "rows_partial.json").read_text())
+    completed = sorted({r["date"] for r in rows})
+    if not dates or dates != cfg["development_dates"][: len(dates)] or completed != dates[:-1]:
+        raise RuntimeError("restart predecessor is not a chronological completed prefix plus one failed session")
+    with np.load(prior / (dates[-1] + "_trial_stats.npz")) as stats:
+        if len(stats["ids"]) != 0:
+            raise RuntimeError("restart predecessor must have failed on an empty scoring session")
 
 
 def main() -> None:
@@ -411,6 +438,9 @@ def main() -> None:
     ap.add_argument("--freeze", type=Path)
     ap.add_argument(
         "--approved-predata-retry", type=Path, help="owner-approved retry of a failed, zero-read DEV invocation"
+    )
+    ap.add_argument(
+        "--approved-empty-session-restart", type=Path, help="owner-approved restart after empty-session repair"
     )
     args = ap.parse_args()
     if args.freeze is not None:
@@ -423,7 +453,11 @@ def main() -> None:
     if state["dirty"] or not state["commit"]:
         raise RuntimeError("commit code/config/data hashes before execution")
     attempted = [p for p in RESULTS.glob("*") if p.name.endswith("_" + args.stage)]
-    if attempted:
+    if args.approved_empty_session_restart is not None:
+        if args.stage != "dev" or args.approved_predata_retry is not None:
+            raise ValueError("empty-session restart is a separate DEV-only owner approval")
+        validate_empty_session_restart(args.approved_empty_session_restart, attempted, cfg)
+    elif attempted:
         prior = args.approved_predata_retry
         if args.stage != "dev" or prior is None or len(attempted) != 1 or prior.resolve() != attempted[0].resolve():
             raise RuntimeError("one-attempt guard: stage already attempted")
@@ -453,6 +487,9 @@ def main() -> None:
             thread_limit=1,
             approved_predata_retry=str(args.approved_predata_retry)
             if args.approved_predata_retry is not None
+            else None,
+            approved_empty_session_restart=str(args.approved_empty_session_restart)
+            if args.approved_empty_session_restart is not None
             else None,
         ),
     )
