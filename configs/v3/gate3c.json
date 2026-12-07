@@ -1,0 +1,212 @@
+{
+  "protocol_commit": "bd1b5af",
+  "approved_gate": "3C DEV only; owner takeover instruction",
+  "source_dates": [
+    "2016-09-26",
+    "2016-09-28",
+    "2016-10-03",
+    "2016-10-05",
+    "2016-10-07",
+    "2016-10-10"
+  ],
+  "tuning_dates": [
+    "2016-09-26",
+    "2016-09-28",
+    "2016-10-03"
+  ],
+  "calibration_dates": [
+    "2016-10-05",
+    "2016-10-07",
+    "2016-10-10"
+  ],
+  "development_dates": [
+    "2016-10-12",
+    "2016-10-13",
+    "2016-10-17",
+    "2016-10-19",
+    "2016-10-24",
+    "2016-10-26",
+    "2016-10-31",
+    "2016-12-06",
+    "2016-12-08",
+    "2016-12-15",
+    "2016-12-16",
+    "2016-12-19",
+    "2016-12-21",
+    "2017-01-04",
+    "2017-01-30",
+    "2017-02-15",
+    "2017-02-22",
+    "2017-03-30",
+    "2017-04-26",
+    "2017-05-24",
+    "2017-05-31",
+    "2017-07-07",
+    "2017-07-31",
+    "2017-08-04",
+    "2017-08-07",
+    "2017-09-20",
+    "2017-12-27",
+    "2018-01-08",
+    "2018-01-17",
+    "2018-01-19",
+    "2018-01-22",
+    "2018-01-24",
+    "2018-04-09",
+    "2018-04-16",
+    "2018-04-18",
+    "2018-04-23",
+    "2018-05-14",
+    "2018-06-11",
+    "2018-06-25",
+    "2018-06-27",
+    "2018-07-02",
+    "2018-07-06",
+    "2018-07-11",
+    "2018-07-25",
+    "2018-07-27",
+    "2018-08-06",
+    "2018-08-08",
+    "2018-08-22",
+    "2018-09-17",
+    "2018-10-24",
+    "2018-11-21",
+    "2018-11-28",
+    "2018-12-12",
+    "2018-12-17",
+    "2018-12-19"
+  ],
+  "first_block": "neural calibration only; no scores or unbudgeted target labels",
+  "target": "unit_cursor_to_target; zero-distance excluded by evaluator only",
+  "base": {
+    "reference": "2016-09-26",
+    "fit_blocks": "earliest half of reference blocks",
+    "half_gaussian_sigma_bins": 2,
+    "half_gaussian_support_sigma": 4,
+    "mean": "previous completed block"
+  },
+  "rls": {
+    "strength": 1.0,
+    "forgetting_grid": [
+      0.99,
+      0.999,
+      1.0
+    ],
+    "query_information": "one mean-normalized trial sufficient statistic per event",
+    "noise_floor": 0.0001
+  },
+  "uncertainty": {
+    "coverage": 0.9,
+    "factor_grid": [
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "coverage_unit": "joint bin: both output coordinates inside intervals; marginal-coordinate coverage also reported"
+  },
+  "feedback": {
+    "budgets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "memory_probe_budgets": [
+      0,
+      5
+    ],
+    "historical_library_queries": 10,
+    "opportunity_completed_trials": 5,
+    "pool": "only trials completed since the preceding opportunity",
+    "delivery": "at opportunity end; affects later bins only",
+    "schedules": [
+      "fixed",
+      "random",
+      "uncertainty"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "curve_common_future": "after 100 post-calibration trials (20 fixed opportunities); every k scored on identical later bins"
+  },
+  "memory": {
+    "arms": [
+      "none",
+      "continual",
+      "random",
+      "carry_all",
+      "most_recent",
+      "selective"
+    ],
+    "radius": "median source calibration-key pair distance",
+    "key_components": 10,
+    "random_control": "same count and weight as selective, permuted stored parameters"
+  },
+  "baselines": [
+    "no_recalibration",
+    "previous_block_mean",
+    "first_block_supervised_privileged",
+    "recorded_velocity_direction",
+    "pri_t_causal_geometry",
+    "bias_only_feedback (nested affine model A=I)"
+  ],
+  "metrics": {
+    "r2": "uniform-average on unit-direction targets; distinct from published displacement R2",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 0,
+    "calibration": [
+      0.85,
+      0.95
+    ],
+    "minimum_coverage": 0.8,
+    "latency_ms": 1
+  },
+  "budget": {
+    "cpu_seconds": 7200,
+    "new_artifact_bytes": 1000000000,
+    "numerical_threads": 1
+  },
+  "scientific_limits": [
+    "one participant",
+    "offline replay, not counterfactual closed loop",
+    "unknown RMS-threshold estimation time",
+    "published HMM settings include our protected periods",
+    "published displacement scores are not matched unit-direction replay scores"
+  ],
+  "verification": "shadow candidate must beat deployed and immutable reference on next queried trial; never update its earlier outputs",
+  "primary_comparisons": {
+    "correct": "selective/fixed/seed0 at10 queries vs no recalibration and previous-block mean",
+    "efficient": "selective uncertainty vs fixed and random; identical opportunity times and budget",
+    "remember": "fixed schedule k0/k5; common prior library learned with10 queries per past session",
+    "detect": "selective fixed10, trial variance vs source-fitted movement-only risk",
+    "verify": "selective fixed10 vs same prior and schedule without verification",
+    "calibrate": "selective and no-retention fixed10"
+  },
+  "rng_rule": "SeedSequence([registered_seed, int(YYYYMMDD)]) for each date",
+  "trial_policy": "README MATLAB1-based inclusive endpoints; incomplete/out-of-range or recording-block-crossing trials excluded and logged before feedback/metrics; no endpoint shifting"
+}

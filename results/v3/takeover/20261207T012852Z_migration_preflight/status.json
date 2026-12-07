@@ -1,0 +1,28 @@
+{
+  "status": "engineering_preflight_completed",
+  "scientific_fits": 0,
+  "protected_recordings_opened": 0,
+  "baseline_commit": "bd1b5af",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "notes": [
+    "189 passing tests; four existing skips (three absent H1 data and one optional slow synthetic smoke)",
+    "Data-format preflight initially rejected boundary trials; inclusive-end convention retained,190 incomplete/block-crossing trials excluded before fitting",
+    "Existing ZIP reused, complete prefix checksum and both compression checks verified; no dataset download",
+    "Unfinished Codex Gate2B checkout left untouched; completed Claude checkpoints are authoritative"
+  ]
+}

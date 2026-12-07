@@ -1,0 +1,40 @@
+import hashlib,json,subprocess,time,resource,pickle
+from pathlib import Path
+import numpy as np
+from neuroshift.v3.data import load_dev,StreamingBase
+from neuroshift.v3.learning import IDENTITY
+root=Path('/private/tmp/neuroshift-v3-takeover')
+out=root/'results/v3/takeover/20261207T014500Z_integrity'
+out.mkdir(exist_ok=False)
+def git(*args):
+ return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+manifest=json.loads((root/'configs/v3/dev_data_manifest.json').read_text())
+data=Path('/Users/pingashvohra/code/NeuroShift/data/raw/prit/restored_dev')
+checks=[]
+for rec in manifest['files']:
+ p=data/rec['relative_path']
+ checks.append({'date':rec['date'],'bytes':p.stat().st_size,'size_match':p.stat().st_size==rec['bytes'],'sha_match':hashlib.sha256(p.read_bytes()).hexdigest()==rec['sha256']})
+prior=git('ls-tree','-r','bd1b5af','results').splitlines()
+changed=git('diff','--name-status','bd1b5af','--','results')
+# Every historical result path must retain its old blob, even when new runs are added.
+bad=[]
+for line in prior:
+ meta,path=line.split('\t',1); expected=meta.split()[2]
+ if not (root/path).is_file() or git('hash-object',path)!=expected: bad.append(path)
+protected={name:git('rev-parse',name) for name in ['v1-research-baseline','phase1-dev-baseline','v0.2-adaptation-milestone']}
+split_match=git('rev-parse','bd1b5af:configs/v3/splits.json')==git('hash-object','configs/v3/splits.json')
+record={'historical_reference':'bd1b5af','historical_result_files':len(prior),'modified_or_missing_historical_results':bad,'original_splits_unchanged':split_match,'protected_tags':protected,'dev_files':checks,'restored_bytes':sum(v['bytes'] for v in checks),'raw_data_tracked':git('ls-files','data/raw'),'all_data_hashes_match':all(v['sha_match'] and v['size_match'] for v in checks),'verified_at_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+(out/'integrity.json').write_text(json.dumps(record,indent=2))
+# Source recording only, no fit; benchmark the full per-bin neural-to-output path.
+frozen=pickle.loads((root/'results/v3/gate3c/20261207T013055Z_source/frozen.pkl').read_bytes())
+n,_=load_dev(data,manifest,'2016-09-26')
+model=StreamingBase(frozen['ref']['w'],frozen['ref']['mean'])
+lat=[]; warmup=1000; count=min(11000,len(n.counts))
+for i in range(count):
+ start=time.perf_counter_ns(); model.step(n.counts[i],int(n.blocks[i]),IDENTITY); elapsed=time.perf_counter_ns()-start
+ if i>=warmup: lat.append(elapsed/1e6)
+values=np.array(lat)
+rec={'source_date':'2016-09-26','model':'192-channel causal half-Gaussian + prior-block mean + frozen linear readout + affine map','includes_feedback_update':False,'threads':1,'warmup_bins':warmup,'measured_bins':len(values),'milliseconds':{'p50':float(np.quantile(values,.5)),'p95':float(np.quantile(values,.95)),'p99':float(np.quantile(values,.99)),'max':float(values.max())},'criterion_ms':1,'p99_passes':bool(np.quantile(values,.99)<1),'cpu_seconds':resource.getrusage(resource.RUSAGE_SELF).ru_utime+resource.getrusage(resource.RUSAGE_SELF).ru_stime}
+(out/'latency.json').write_text(json.dumps(rec,indent=2))
+print(out); print(json.dumps(rec))
+assert not bad and split_match and record['all_data_hashes_match'] and not record['raw_data_tracked']

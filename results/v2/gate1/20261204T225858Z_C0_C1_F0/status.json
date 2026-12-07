@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py\", line 599, in main\n    r, ff = evaluate_session(source[3], initial, cfg, out, budget)\n            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py\", line 452, in evaluate_session\n    lam, inner = inner_select(family, privileged, y, cal, b, cfg, budget)\n                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-gate1/benchmarks/neurobench/v2/gate1.py\", line 334, in inner_select\n    score = r2(y, m.predict(f, b[\"dec\"], b[\"ym\"], b[\"ys\"]), va)\n                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-gate1/src/neuroshift/v2/headroom.py\", line 100, in predict\n    return kalman_predict(f.latent, p) * ys + ym\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-gate1/src/neuroshift/v2/headroom.py\", line 246, in kalman_predict\n    out[i] = state\n    ~~~^^^\nKeyboardInterrupt\n"
+}

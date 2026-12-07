@@ -1,0 +1,66 @@
+{
+  "all_pass": true,
+  "verification_revision": "899a5059c8820c6aae233f7b68094e872291b41e",
+  "research_revision": "bf39aa8a61d161685163bb81b6fd14677ea70c0a",
+  "test_count": 136,
+  "test_class_counts": {
+    "tests.integration.test_falcon_submission": 1,
+    "tests.integration.test_final_eval": 9,
+    "tests.integration.test_phase2_policies": 21,
+    "tests.integration.test_replay": 15,
+    "tests.integration.test_self_correction": 20,
+    "tests.regression.test_h1_real": 3,
+    "tests.regression.test_v1_artifacts": 1,
+    "tests.unit.test_decoder_metrics": 8,
+    "tests.unit.test_falcon_h1": 7,
+    "tests.unit.test_gate": 7,
+    "tests.unit.test_preprocessing": 11,
+    "tests.unit.test_telemetry": 3,
+    "tests.v2.test_data_firewall": 2,
+    "tests.v2.test_gate1": 24,
+    "tests.v2.test_metrics": 3,
+    "tests.v2.test_recorded_gate1": 1
+  },
+  "protected_result_files": 164,
+  "tags": {
+    "phase1-dev-baseline": {
+      "local": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+      "original": "0ff15be4e916edd1c749f4d32ac8891f49984c9a"
+    },
+    "v0.2-adaptation-milestone": {
+      "local": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+      "original": "5a24fb2a818af29a5f6c699dbd562857a9da530f"
+    },
+    "v1-research-baseline": {
+      "local": "aa4379bf5568fa72a46b5918585c3c97c4899b5a",
+      "original": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+    }
+  },
+  "model_and_configuration_unchanged_since_research_run": true,
+  "raw_runs": [
+    {
+      "path": "results/v2/gate1/20261204T225858Z_C0_C1_F0/resources.json",
+      "cpu_seconds": 96.81224
+    },
+    {
+      "path": "results/v2/gate1/20261204T230238Z_C0_C1_F0/resources.json",
+      "cpu_seconds": 279.74061699999993
+    }
+  ],
+  "derived_analyses": [
+    {
+      "path": "results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report/analysis_resources.json",
+      "cpu_seconds": 45.269954
+    },
+    {
+      "path": "results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report/analysis_resources.json",
+      "cpu_seconds": 54.927549
+    }
+  ],
+  "final_verification_cpu_seconds": 52.07264299999999,
+  "recorded_cpu_seconds": 528.823003,
+  "research_cpu_limit_seconds": 7200,
+  "artifact_bytes_before_ledger": 219030329,
+  "artifact_limit_bytes": 1000000000,
+  "resource_note": "CPU includes both raw attempts, both derived reports, and the final automated verification. Earlier environment installation and incremental engineering checks were not individually metered; retained logs identify those checks. No model fitting was repeated after the successful raw run."
+}

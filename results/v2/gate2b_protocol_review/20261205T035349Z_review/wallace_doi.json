@@ -1,0 +1,22 @@
+{
+  "url": "http://deepblue.lib.umich.edu/data/concern/data_sets/gf06g3385",
+  "titles": [
+    {
+      "title": "Dataset for \"Error detection and correction in intracortical brain\u2013machine interfaces controlling two finger groups\""
+    }
+  ],
+  "rightsList": [],
+  "sizes": [],
+  "dates": [
+    {
+      "date": "2023",
+      "dateType": "Issued"
+    }
+  ],
+  "descriptions": [
+    {
+      "description": "This is data from Wallace, Benyamini et al., 2023, Journal of Neural Engineering. There are two sets of data included: 1. Neural features and error labels used to train error classifiers for each day used in the study 2. Trial data from an example experiment day (Monkey N, Day 6), with runs for offline calibration, online brain control, error monitoring, and error correction. The purpose of this study was to investigate the use of error signals in motor cortex to improve brain-machine interface (BMI) performance for control of two finger groups. All data is contained in .mat files, which can be opened using MATLAB or the Python SciPy library.",
+      "descriptionType": "Abstract"
+    }
+  ]
+}

@@ -1,0 +1,4621 @@
+[
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "CV",
+    "outer_fold": 0,
+    "bounds": [
+      0,
+      4794
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.3535540036591482,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.31421903884889474,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.257768295449161,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.45745654892986054,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.39354782529477683,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.31635772487577674,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.3660461945774678,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.33780471458339495,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2752773115030057,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "offset_rank": 7
+    },
+    "fold_r2": 0.21916964151490256
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "CV",
+    "outer_fold": 1,
+    "bounds": [
+      4794,
+      9589
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.3462666365799576,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.30929455012412643,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.2587006253515051,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.44652968894394557,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.3732308260777161,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.29791382967396574,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.37175124639250295,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.34688126674757264,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.285626166585709,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "offset_rank": 7
+    },
+    "fold_r2": 0.24711109773028125
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "CV",
+    "outer_fold": 2,
+    "bounds": [
+      9589,
+      14383
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.2724295039776836,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.24798080357987135,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.2390446224111242,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.4127708826003639,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.38374091836636204,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.30885690519131215,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.35341015099957385,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.3332634140602247,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.28090338631114303,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "offset_rank": 7
+    },
+    "fold_r2": 0.2916851619591874
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "CV",
+    "outer_fold": 3,
+    "bounds": [
+      14383,
+      19178
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.33252520041828043,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.2889841958361165,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.24289363623788215,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.4134398519620971,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.3422153096051185,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.26952415511195216,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.3676086317300021,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.32943983989292674,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2679411303786915,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "offset_rank": 7
+    },
+    "fold_r2": 0.3288519134827952
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "CV",
+    "outer_fold": 4,
+    "bounds": [
+      19178,
+      23973
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.34532482029445244,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.3021123018718001,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.24470192415901432,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.36257084138489176,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.31114851545595945,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.251039588878382,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.44740917228105803,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.4008171731123071,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.3196578637574411,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "offset_rank": 7
+    },
+    "fold_r2": 0.2319359857386588
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "prefix",
+    "label_budget_s": 10,
+    "lambda": null,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 87
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 47
+      },
+      {
+        "inner_fold": 2,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 88
+      }
+    ],
+    "status": "unavailable"
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "prefix",
+    "label_budget_s": 30,
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.38436185036137965,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.4835820939110809,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.2376176163218998,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 230
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.36129410101891724,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.1350421729862039,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -0.05527139502888068,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.1,
+      "offset_rank": 7
+    }
+  },
+  {
+    "session": "S4",
+    "family": "affine",
+    "mode": "prefix",
+    "label_budget_s": 60,
+    "lambda": 0.01,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.09216266586623512,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.15797076084436823,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.1290247009209621,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.1288635463242447,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.15859006366621478,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.15632103696386562,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.3593589352783454,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.2972850515685149,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "offset_rank": 7
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2615326826820929,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "offset_rank": 7
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.01,
+      "offset_rank": 7
+    }
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "CV",
+    "outer_fold": 0,
+    "bounds": [
+      0,
+      4794
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.11004554561909949,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8956552268056515,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.11505067492773365,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 65,
+              "objective": -0.8231292789280162,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.11820117730070206,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 18,
+              "objective": -0.681517802215117,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.11800654776058776,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8102072664348908,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 5.958507546280117e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.11854312765444815,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 61,
+              "objective": -0.7407583656573281,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.11011470560033952,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 17,
+              "objective": -0.6167015517415613,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.06939720226244318,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.9473867937700314,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.8402458000076183e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.07654403140627995,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 79,
+              "objective": -0.8708632569430611,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.08414258171888299,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 17,
+              "objective": -0.7385832775001469,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.1,
+      "fits": [
+        {
+          "seed": 0,
+          "success": true,
+          "iterations": 17,
+          "objective": -0.6697062841650925,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 1,
+          "success": true,
+          "iterations": 18,
+          "objective": -0.6697062841628096,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "iterations": 18,
+          "objective": -0.6697062841597916,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ],
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    "fold_r2": -0.005393689476318448
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "CV",
+    "outer_fold": 1,
+    "bounds": [
+      4794,
+      9589
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.07008731643499959,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8805790441031613,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.06133623209708787,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 86,
+              "objective": -0.8054702991716007,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.06913387580457023,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 17,
+              "objective": -0.6629594160136812,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.10350548205920046,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7876929211187536,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.10414234023765001,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.6942608926702214,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.09990533484562918,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 19,
+              "objective": -0.5032731728961187,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 6.661338147750939e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.0865038027169708,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8092526156785859,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.2441828985251276e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.09043069442367101,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7169676576615789,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.08409391018835256,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 20,
+              "objective": -0.5073975011592827,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 5.551115123125783e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001,
+      "fits": [
+        {
+          "seed": 0,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7790408384894685,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7790725475014018,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7790784682820244,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ],
+      "orthogonality_error": 4.793396511367265e-16
+    },
+    "fold_r2": 0.0716070195725452
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "CV",
+    "outer_fold": 2,
+    "bounds": [
+      9589,
+      14383
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.05485610771569201,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.9357619057189461,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.04771301941526174,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 71,
+              "objective": -0.8567520362773834,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.060355300680315,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 16,
+              "objective": -0.7174818046476994,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.06951516899254313,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8186745368117259,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.07325463618855653,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 96,
+              "objective": -0.7349702142111366,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.08599147556549523,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 17,
+              "objective": -0.5870986048306216,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.08895436957751783,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7947626615175268,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 5.551115123125783e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.08952552775999965,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7017546920682226,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.07590144958062454,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 21,
+              "objective": -0.5277871926521861,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.1,
+      "fits": [
+        {
+          "seed": 0,
+          "success": true,
+          "iterations": 17,
+          "objective": -0.5576014759341186,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 1,
+          "success": true,
+          "iterations": 18,
+          "objective": -0.5576014759303516,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "iterations": 19,
+          "objective": -0.5576014759361486,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ],
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    "fold_r2": 0.02625942964376283
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "CV",
+    "outer_fold": 3,
+    "bounds": [
+      14383,
+      19178
+    ],
+    "lambda": 0.01,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.09677837043793058,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8466206625974477,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.09553526840373824,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 67,
+              "objective": -0.7753640277208308,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.09442497610019274,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 18,
+              "objective": -0.6415858119021103,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.09470124024146616,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8207049076239669,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.0991127704013873,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7357595847601879,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.5670105461082673e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.09947887394383413,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 18,
+              "objective": -0.5624757852797967,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.081697784072556,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8116952924101204,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.0825953058991176,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 98,
+              "objective": -0.7262551705204805,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.07725086574888734,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 19,
+              "objective": -0.5544176394118705,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.01,
+      "fits": [
+        {
+          "seed": 0,
+          "success": true,
+          "iterations": 88,
+          "objective": -0.6850151794119336,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 1,
+          "success": true,
+          "iterations": 85,
+          "objective": -0.6850151797158318,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "iterations": 87,
+          "objective": -0.6850151795259564,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ],
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    "fold_r2": 0.06376223792895845
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "CV",
+    "outer_fold": 4,
+    "bounds": [
+      19178,
+      23973
+    ],
+    "lambda": 0.01,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.09380702502579587,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8834631314245105,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.08811909166690302,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 68,
+              "objective": -0.8042408221401635,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.09685219648696557,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 17,
+              "objective": -0.6613932788972771,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.09410254235085655,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.8906915886706128,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 6.661338147750939e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.0996068870097696,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7937993734880398,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.09498113897039363,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 20,
+              "objective": -0.5982483022208963,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.12768909878788143,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7960917369583624,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.12860324440093762,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -0.7073689437783481,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.11967669071403537,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 19,
+              "objective": -0.5184926520301064,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.01,
+      "fits": [
+        {
+          "seed": 0,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7308182301081964,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7308182288241432,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "iterations": 100,
+          "objective": -0.7308182309966302,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ],
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    "fold_r2": 0.02650363100826451
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "prefix",
+    "label_budget_s": 10,
+    "lambda": null,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 87
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 47
+      },
+      {
+        "inner_fold": 2,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 88
+      }
+    ],
+    "status": "unavailable"
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "prefix",
+    "label_budget_s": 30,
+    "lambda": 0.01,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.34854708549717034,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -2.288136398848239,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 5.551115123125783e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.3177922326006393,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -2.149845966858032,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.997596739432171e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.32466268219293265,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 43,
+              "objective": -1.418268118817644,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 230
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.03775154958144702,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -4.299646358157587,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.05522097107190163,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -4.143279985030022,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 5.209542087131603e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -0.06066085775566524,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 60,
+              "objective": -3.2203140281176816,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.01,
+      "fits": [
+        {
+          "seed": 0,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.426490492532464,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.4263938060436678,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.4266634191603234,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ],
+      "orthogonality_error": 4.440892098500626e-16
+    }
+  },
+  {
+    "session": "S4",
+    "family": "rotation",
+    "mode": "prefix",
+    "label_budget_s": 60,
+    "lambda": 0.01,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.05433878510371034,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -1.2850816988740432,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.220446049250313e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.041852642869915704,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -1.1739044793840163,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.1006931219563793,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 26,
+              "objective": -0.7710639597025084,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.08304467447694758,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -2.908819689558994,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.08770583386211207,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -2.794047214033503,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 6.661338147750939e-16
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.11296895483959112,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 50,
+              "objective": -2.0877240005586044,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 2.298688058057057e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.07581825573831501,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -1.5594160901001677,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 2.6988434627876386e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.07682522575015796,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01,
+          "fits": [
+            {
+              "seed": 0,
+              "success": false,
+              "iterations": 100,
+              "objective": -1.426490492532464,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+            }
+          ],
+          "orthogonality_error": 4.440892098500626e-16
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.06341515659216398,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1,
+          "fits": [
+            {
+              "seed": 0,
+              "success": true,
+              "iterations": 40,
+              "objective": -0.854843503432495,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+            }
+          ],
+          "orthogonality_error": 3.3306690738754696e-16
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.01,
+      "fits": [
+        {
+          "seed": 0,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.0172215080225717,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.0170102149454614,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "iterations": 100,
+          "objective": -1.0169620632896774,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT"
+        }
+      ],
+      "orthogonality_error": 6.661338147750939e-16
+    }
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "CV",
+    "outer_fold": 0,
+    "bounds": [
+      0,
+      4794
+    ],
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.21321699855067314,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.10025783368541513,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.041555546995969805,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.17113410729792217,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.2751077177640282,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -0.0013293430350348053,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.05466016293311717,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.25679585163393276,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.23018764144192408,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.08220531606456001,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.11730529323312809,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.25222719047118053,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    },
+    "fold_r2": 0.15115405915428376
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "CV",
+    "outer_fold": 1,
+    "bounds": [
+      4794,
+      9589
+    ],
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.20738657582462816,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.13557032161063728,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.07817571986174096,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.13006394726090514,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.2557474681267468,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.05806714710424115,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.10729016761066984,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.29223374954479947,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.2389277663061069,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.06262664460993753,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.003315081075071914,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.20267770057329382,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    },
+    "fold_r2": 0.17261531182272388
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "CV",
+    "outer_fold": 2,
+    "bounds": [
+      9589,
+      14383
+    ],
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.20342464340359181,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.19780593724325293,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.11542254117571023,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.11797776440984734,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.25105980632876757,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.14475265596245254,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.18208463393758134,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.32243487878013016,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.2389277663061069,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.046189921011275614,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.009112115623599079,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.20014903358335964,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    },
+    "fold_r2": 0.19085466484103245
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "CV",
+    "outer_fold": 3,
+    "bounds": [
+      14383,
+      19178
+    ],
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.20342464340359181,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.28158881725182655,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.1986984873096451,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.055824356761529755,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.230371370799373,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.059084243669487044,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.11034252278541881,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.29334030913519127,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.22789614955924145,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.07154507314095558,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.10770099692367469,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2570518974149586,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    },
+    "fold_r2": 0.24924382107868573
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "CV",
+    "outer_fold": 4,
+    "bounds": [
+      19178,
+      23973
+    ],
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.20485197818163578,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.01705307468688922,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.036862123022932784,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.208039127549245,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.2155592280476327,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -0.021301603473459132,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.026575616998108696,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.20933292608273033,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.2770142563032328,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.0075767890785422235,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.05963229270138512,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2532352618499888,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    },
+    "fold_r2": 0.16849110451707358
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "prefix",
+    "label_budget_s": 10,
+    "lambda": null,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 87
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 47
+      },
+      {
+        "inner_fold": 2,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 88
+      }
+    ],
+    "status": "unavailable"
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "prefix",
+    "label_budget_s": 30,
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": -0.09821980683837729,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.5677391186323798,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.5580393306978781,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.6012134909859492,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 230
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.017694331240658077,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.5362358220923524,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.546966827309934,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -0.5856117379434364,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    }
+  },
+  {
+    "session": "S4",
+    "family": "readout",
+    "mode": "prefix",
+    "label_budget_s": 60,
+    "lambda": -1.0,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": -1.0,
+        "score": 0.022229779185970213,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -1.071711813793035,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.45949122744398974,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.26405156056830764,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": -1.0,
+        "score": 0.1267893346108337,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -0.34350459716847165,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -0.16419449872955472,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.003360172417527014,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": -1.0,
+        "score": 0.2537281380932749,
+        "status": "ok",
+        "fit": {
+          "selection_candidate": "unchanged_source_decoder",
+          "lambda": null
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.00693185927556102,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.13600902746904603,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2124723206197042,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "selection_candidate": "unchanged_source_decoder",
+      "lambda": null
+    }
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "CV",
+    "outer_fold": 0,
+    "bounds": [
+      0,
+      4794
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.027850084826525085,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.021676036000163868,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.19614556915121933,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.04558281706107636,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.09211275609167727,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.25783623424032037,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.11098600525621251,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.1386285715595752,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.24722356173678675,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    },
+    "fold_r2": -0.03879140836526558
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "CV",
+    "outer_fold": 1,
+    "bounds": [
+      4794,
+      9589
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.05895993093705879,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.00962114060224942,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.16519199326505177,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.10155925090523554,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.14250312496288048,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.2957915951273253,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.019365515570248057,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.030170091944107483,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.19902735686781875,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    },
+    "fold_r2": 0.11100907013316728
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "CV",
+    "outer_fold": 2,
+    "bounds": [
+      9589,
+      14383
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.11352253484243266,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.047089030728585335,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.13648079605378055,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.25385816619434115,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.2834368181421954,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.3865083054578975,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.03997913517723139,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.08297073006234644,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.22453669199469325,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    },
+    "fold_r2": 0.03187927968340679
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "CV",
+    "outer_fold": 3,
+    "bounds": [
+      14383,
+      19178
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.21905510430145395,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.14512905489188416,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.07576572871471766,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.10163739014305782,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.1438338193748628,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.2956415325707802,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.0944659330156402,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.1230606424146398,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.24099684782093217,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    },
+    "fold_r2": 0.05150590594749782
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "CV",
+    "outer_fold": 4,
+    "bounds": [
+      19178,
+      23973
+    ],
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": 0.08227347199344066,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": 0.12415306284818743,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": 0.2513588206105098,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": 0.054382379827134085,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": 0.08970786021947912,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": 0.22438122056846943,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.09926015733060291,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.13949723340482867,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.2874128337826026,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    },
+    "fold_r2": 0.014757940774840777
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "prefix",
+    "label_budget_s": 10,
+    "lambda": null,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 87
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 47
+      },
+      {
+        "inner_fold": 2,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 88
+      }
+    ],
+    "status": "unavailable"
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "prefix",
+    "label_budget_s": 30,
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -0.6526283739776119,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.6426630741657909,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.667306339056816,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 230
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.7001980024751621,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.7147269939834853,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -0.764025387240995,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.001
+    }
+  },
+  {
+    "session": "S4",
+    "family": "representation",
+    "mode": "prefix",
+    "label_budget_s": 60,
+    "lambda": 0.1,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -1.0742557771024333,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -0.5099827867368715,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -0.3657942801865168,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -0.44390724624449945,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -0.2970148915425938,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -0.1726047987491602,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": 0.01159754617653392,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": 0.08831032280793161,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": 0.11993377650745901,
+        "status": "ok",
+        "fit": {
+          "rank": 5,
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "rank": 5,
+      "lambda": 0.1
+    }
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "CV",
+    "outer_fold": 0,
+    "bounds": [
+      0,
+      4794
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -3.552593163529598,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -3.5884344680776237,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -3.952434601207459,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -3.420771152661396,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -3.457793234820991,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -3.8157260592240196,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -2.6064323100671087,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -2.64674462240632,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -3.0268908107759396,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    },
+    "fold_r2": -29.241471833419112
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "CV",
+    "outer_fold": 1,
+    "bounds": [
+      4794,
+      9589
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -28.445546044678185,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -28.71284368776123,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -31.257954956116166,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -2.123083265185316,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -2.146243897178636,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -2.384237035110828,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -2.2503556414749597,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -2.2838450465095255,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -2.636595173805478,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    },
+    "fold_r2": -9.147178157266444
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "CV",
+    "outer_fold": 2,
+    "bounds": [
+      9589,
+      14383
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -8.463586888948983,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -8.613376823509354,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -10.151234768335117,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -1.8305649018024914,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -1.8557882202346063,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -2.101429299997985,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -7.20477674060812,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -7.358668051985451,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -9.024278465614316,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    },
+    "fold_r2": -7.444779651612442
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "CV",
+    "outer_fold": 3,
+    "bounds": [
+      14383,
+      19178
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -4.0158773651791195,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -4.079772612966561,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -4.7124854234932405,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -2.4867720384968273,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -2.520295037055726,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -2.8536657967392403,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -8.137790204052802,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -8.411163753407164,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -11.285239583978147,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    },
+    "fold_r2": -7.765544640558805
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "CV",
+    "outer_fold": 4,
+    "bounds": [
+      19178,
+      23973
+    ],
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -9.061391136701598,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -9.168246827846092,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -10.194107262289817,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -2.3649829662509734,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -2.4000367139413057,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -2.750594282377502,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -8.779848394220311,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -8.981829579547972,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -10.965074603803263,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    },
+    "fold_r2": -12.6770169433299
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "prefix",
+    "label_budget_s": 10,
+    "lambda": null,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 87
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 47
+      },
+      {
+        "inner_fold": 2,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 88
+      }
+    ],
+    "status": "unavailable"
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "prefix",
+    "label_budget_s": 30,
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -1.4213737383175364,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -2.0172063271660563,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -4.846220159952383,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "status": "unavailable",
+        "train_bins": 0,
+        "valid_bins": 230
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -2.9259272260533806,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -3.1477300148393152,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -3.8564969499459982,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    }
+  },
+  {
+    "session": "S4",
+    "family": "kalman",
+    "mode": "prefix",
+    "label_budget_s": 60,
+    "lambda": 0.001,
+    "inner": [
+      {
+        "inner_fold": 0,
+        "lambda": 0.001,
+        "score": -24.16594426475436,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.01,
+        "score": -24.237923485543384,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 0,
+        "lambda": 0.1,
+        "score": -25.631175402706248,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.001,
+        "score": -2.6155469019393465,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.01,
+        "score": -2.681428332227627,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 1,
+        "lambda": 0.1,
+        "score": -3.1862630613194987,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.001,
+        "score": -0.6486667065139043,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.001
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.01,
+        "score": -0.620384970208585,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.01
+        }
+      },
+      {
+        "inner_fold": 2,
+        "lambda": 0.1,
+        "score": -0.7609565346575826,
+        "status": "ok",
+        "fit": {
+          "lambda": 0.1
+        }
+      }
+    ],
+    "status": "ok",
+    "fit": {
+      "lambda": 0.001
+    }
+  }
+]

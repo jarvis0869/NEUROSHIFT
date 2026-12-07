@@ -1,0 +1,395 @@
+{
+  "passed": true,
+  "checks": 43419,
+  "profiles_reconstructed": 4160,
+  "maximum_whole_profile_r2_error": 2.220446049250313e-16,
+  "recordings_read": 36,
+  "completed_sessions": 35,
+  "partial_run": true,
+  "registered_gate_verdict": "unevaluable: interrupted execution",
+  "rows": 1505,
+  "methods": {
+    "none": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.14313118090336086,
+        "coverage": 0.5836092292767711,
+        "harmful_share": 0.19665436015730411,
+        "first5_mse": 0.6022553197844418
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.041697845953132126,
+        "ci": [
+          0.003430393098745595,
+          0.08535223486103725
+        ],
+        "passes": true,
+        "worst": -0.18168656924452742,
+        "negative_pairs": 9
+      }
+    },
+    "selective": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.10143333495022873,
+        "coverage": 0.6509596631387153,
+        "harmful_share": 0.20579869660124772,
+        "first5_mse": 0.5702770385560342
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "passes": false,
+        "worst": 0.0,
+        "negative_pairs": 0
+      }
+    },
+    "random": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.1021255872245224,
+        "coverage": 0.6746925960703816,
+        "harmful_share": 0.21199280624594707,
+        "first5_mse": 0.5959061870559469
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.000692252274293681,
+        "ci": [
+          -0.046094684407801276,
+          0.04728717581380796
+        ],
+        "passes": false,
+        "worst": -0.42627267095968935,
+        "negative_pairs": 17
+      }
+    },
+    "carry_all": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.054292908937242895,
+        "coverage": 0.7542851175891889,
+        "harmful_share": 0.15744896735554217,
+        "first5_mse": 0.5068692255507612
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": -0.04714042601298583,
+        "ci": [
+          -0.10059500739418291,
+          0.005709996391648767
+        ],
+        "passes": false,
+        "worst": -0.39308180118287317,
+        "negative_pairs": 18
+      }
+    },
+    "most_recent": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.10498796029687502,
+        "coverage": 0.6234171178389141,
+        "harmful_share": 0.19182710910991202,
+        "first5_mse": 0.5621454982185279
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.0035546253466462894,
+        "ci": [
+          -0.025854314143392402,
+          0.037750883097357975
+        ],
+        "passes": false,
+        "worst": -0.2441708662122143,
+        "negative_pairs": 19
+      }
+    },
+    "continual": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.09304311034392901,
+        "coverage": 0.6318140267041751,
+        "harmful_share": 0.1624493459670817,
+        "first5_mse": 0.5351059255981904
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": -0.008390224606299694,
+        "ci": [
+          -0.060846980694624665,
+          0.046156014331317524
+        ],
+        "passes": false,
+        "worst": -0.4310036461328167,
+        "negative_pairs": 18
+      }
+    },
+    "bias_only": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.29551534845665545,
+        "coverage": 0.4462198967737606,
+        "harmful_share": 0.2386660703079113,
+        "first5_mse": 0.6022553197844418
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.19408201350642673,
+        "ci": [
+          0.13484179456979092,
+          0.25920360646071344
+        ],
+        "passes": true,
+        "worst": -0.005081563401749589,
+        "negative_pairs": 3
+      }
+    },
+    "selective_no_verification": {
+      "sessions_at10": 34,
+      "means": {
+        "r2": -0.05162588274850599,
+        "coverage": 0.9907794808448475,
+        "harmful_share": 0.33026343138473413,
+        "first5_mse": 0.5702770385560342
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": -0.049807452201722724,
+        "ci": [
+          -0.08571338762688259,
+          -0.019779895670688614
+        ],
+        "passes": false,
+        "worst": -0.4491711165956274,
+        "negative_pairs": 26
+      }
+    },
+    "recorded_velocity_direction": {
+      "means": {
+        "r2": 0.14534024353857258
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": -0.2423870909643571,
+        "ci": [
+          -0.3554467228691898,
+          -0.11507773895877547
+        ],
+        "passes": false,
+        "worst": -0.829138809461293,
+        "negative_pairs": 28
+      }
+    },
+    "no_recalibration": {
+      "means": {
+        "r2": -0.33495680759482166
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.2204905253901519,
+        "ci": [
+          0.14617389297145475,
+          0.30495916816767865
+        ],
+        "passes": true,
+        "worst": -0.06970093853415382,
+        "negative_pairs": 4
+      }
+    },
+    "previous_block_mean": {
+      "means": {
+        "r2": -0.24781336693589365
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.14666841772111172,
+        "ci": [
+          0.09193113248692773,
+          0.20805159034964502
+        ],
+        "passes": true,
+        "worst": -0.0150817330043031,
+        "negative_pairs": 5
+      }
+    },
+    "first_block_supervised_privileged": {
+      "means": {
+        "r2": 0.3252601631462123
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": -0.42302429738677727,
+        "ci": [
+          -0.5352592290728249,
+          -0.29747266068106293
+        ],
+        "passes": false,
+        "worst": -0.9275197588593509,
+        "negative_pairs": 29
+      }
+    },
+    "pri_t_causal_geometry": {
+      "means": {
+        "r2": -0.9473977380589271
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.8619454461749312,
+        "ci": [
+          0.6944263979926781,
+          1.0468535024993162
+        ],
+        "passes": true,
+        "worst": 0.14861259222341494,
+        "negative_pairs": 0
+      }
+    },
+    "pseudo_inferred": {
+      "means": {
+        "r2": -0.5628580269951732
+      },
+      "selective_minus_method": {
+        "status": "evaluated",
+        "pairs": 34,
+        "mean": 0.4514832514821465,
+        "ci": [
+          0.35401281320430567,
+          0.5553891580724857
+        ],
+        "passes": true,
+        "worst": -0.010530230357896353,
+        "negative_pairs": 1
+      }
+    }
+  },
+  "feedback_information": [
+    {
+      "schedule": "fixed",
+      "mean_actual_delivered_queries": 18.62857142857143,
+      "sessions_delivering20": 26,
+      "mean_coordinate_scalars_at_delivered_cap20": 56.22857142857143,
+      "mean_derived_label_vectors_at_delivered_cap20": 1690.6,
+      "historical_library_queries_min": 60,
+      "historical_library_queries_max": 399,
+      "retrieval_applied_sessions": 34
+    },
+    {
+      "schedule": "random",
+      "mean_actual_delivered_queries": 18.62857142857143,
+      "sessions_delivering20": 26,
+      "mean_coordinate_scalars_at_delivered_cap20": 57.40952380952381,
+      "mean_derived_label_vectors_at_delivered_cap20": 1728.7809523809524,
+      "historical_library_queries_min": 60,
+      "historical_library_queries_max": 399,
+      "retrieval_applied_sessions": 34
+    },
+    {
+      "schedule": "uncertainty",
+      "mean_actual_delivered_queries": 18.62857142857143,
+      "sessions_delivering20": 26,
+      "mean_coordinate_scalars_at_delivered_cap20": 57.885714285714286,
+      "mean_derived_label_vectors_at_delivered_cap20": 1739.9714285714285,
+      "historical_library_queries_min": 60,
+      "historical_library_queries_max": 399,
+      "retrieval_applied_sessions": 34
+    }
+  ],
+  "coverage_by_date": {
+    "none": {
+      "2016-10-12": 0.9923925997705528,
+      "2016-10-13": 0.8303690089071115,
+      "2016-10-17": 0.8974658219406468,
+      "2016-10-19": 0.6656621463251298,
+      "2016-10-24": 0.9204005671747607,
+      "2016-10-26": 0.9246212761164612,
+      "2016-10-31": 0.9913659257015185,
+      "2016-12-06": 0.7510931718802556,
+      "2016-12-08": 0.9003528818685935,
+      "2016-12-15": 0.8680297792012217,
+      "2016-12-16": 0.7960359139420634,
+      "2016-12-19": 0.885748959778086,
+      "2016-12-21": 0.9841980219901652,
+      "2017-01-04": 0.7048927038626609,
+      "2017-01-30": 0.9087890492647557,
+      "2017-02-15": 0.8111280040543064,
+      "2017-02-22": 0.9890776699029126,
+      "2017-03-30": 0.9233176129149283,
+      "2017-04-26": 0.7131974008514452,
+      "2017-05-24": 0.9207833769043541,
+      "2017-05-31": 0.746015246015246,
+      "2017-07-07": 0.6059119830328739,
+      "2017-07-31": 0.9774366028442748,
+      "2017-08-04": 0.8830814441645676,
+      "2017-08-07": 0.9696798618490967,
+      "2017-09-20": 0.8441545459089319,
+      "2017-12-27": 0.99574033723966,
+      "2018-01-08": 0.9988254117995247,
+      "2018-01-17": 0.8498115628257558,
+      "2018-01-19": 0.9883193335970403,
+      "2018-01-22": 0.9868004881328917,
+      "2018-01-24": 0.9283777527941274,
+      "2018-04-09": 0.9828267729613022,
+      "2018-04-16": 0.9614132961413296,
+      "2018-04-18": 0.9022896698615549
+    },
+    "selective": {
+      "2016-10-12": 0.9920918679898865,
+      "2016-10-13": 0.8303690089071115,
+      "2016-10-17": 0.881460486828943,
+      "2016-10-19": 0.8995479658463084,
+      "2016-10-24": 0.9126728110599078,
+      "2016-10-26": 0.9253533817649378,
+      "2016-10-31": 0.8649789828454576,
+      "2016-12-06": 0.7510931718802556,
+      "2016-12-08": 0.8838850613342295,
+      "2016-12-15": 0.8680297792012217,
+      "2016-12-16": 0.7960359139420634,
+      "2016-12-19": 0.920249653259362,
+      "2016-12-21": 0.8398438219422805,
+      "2017-01-04": 0.7048927038626609,
+      "2017-01-30": 0.9318967269770279,
+      "2017-02-15": 0.8111280040543064,
+      "2017-02-22": 0.9835206949412366,
+      "2017-03-30": 0.9823145292943951,
+      "2017-04-26": 0.856150571364553,
+      "2017-05-24": 0.9014017849094024,
+      "2017-05-31": 0.7948717948717948,
+      "2017-07-07": 0.7863865323435844,
+      "2017-07-31": 0.9081268164976816,
+      "2017-08-04": 0.8830814441645676,
+      "2017-08-07": 0.9647316684378321,
+      "2017-09-20": 0.99463521100948,
+      "2017-12-27": 0.986259152386,
+      "2018-01-08": 0.9988254117995247,
+      "2018-01-17": 0.8498115628257558,
+      "2018-01-19": 0.9883193335970403,
+      "2018-01-22": 0.8729111149851817,
+      "2018-01-24": 0.8632365584286753,
+      "2018-04-09": 0.966052150805514,
+      "2018-04-16": 0.9614132961413296,
+      "2018-04-18": 0.9163338658146964
+    }
+  },
+  "cpu_seconds": 32.752973,
+  "wall_seconds": 34.86327683366835,
+  "supersedes": "20261207T015000Z_partial_audit field labels: means use actual delivered budgets up to20, not necessarily20",
+  "data_access": "stored DEV artifacts only; no raw recordings or model fits"
+}

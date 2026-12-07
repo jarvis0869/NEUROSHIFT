@@ -1,0 +1,440 @@
+test	Set up job	﻿2026-12-05T03:01:57.8635877Z Current runner version: '2.338.2'
+test	Set up job	2026-12-05T03:01:57.8652760Z ##[group]Runner Image Provisioner
+test	Set up job	2026-12-05T03:01:57.8653302Z Hosted Compute Agent
+test	Set up job	2026-12-05T03:01:57.8653673Z Version: 20261111.635
+test	Set up job	2026-12-05T03:01:57.8654141Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	Set up job	2026-12-05T03:01:57.8654577Z Build Date: 2026-11-11T01:49:01Z
+test	Set up job	2026-12-05T03:01:57.8655007Z Worker ID: {55e9e22b-dc9d-4c9d-bf4b-6adeeedb29d2}
+test	Set up job	2026-12-05T03:01:57.8655445Z Region: centralus
+test	Set up job	2026-12-05T03:01:57.8655782Z Cloud: Azure
+test	Set up job	2026-12-05T03:01:57.8656141Z ##[endgroup]
+test	Set up job	2026-12-05T03:01:57.8656893Z ##[group]Operating System
+test	Set up job	2026-12-05T03:01:57.8657313Z Ubuntu
+test	Set up job	2026-12-05T03:01:57.8657647Z 26.04.1
+test	Set up job	2026-12-05T03:01:57.8657976Z LTS
+test	Set up job	2026-12-05T03:01:57.8658359Z ##[endgroup]
+test	Set up job	2026-12-05T03:01:57.8658691Z ##[group]Runner Image
+test	Set up job	2026-12-05T03:01:57.8659046Z Image: ubuntu-26.04
+test	Set up job	2026-12-05T03:01:57.8659433Z Version: 20261129.15.1
+test	Set up job	2026-12-05T03:01:57.8660040Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+test	Set up job	2026-12-05T03:01:57.8661378Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+test	Set up job	2026-12-05T03:01:57.8662308Z ##[endgroup]
+test	Set up job	2026-12-05T03:01:57.8663075Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-12-05T03:01:57.8664397Z Contents: read
+test	Set up job	2026-12-05T03:01:57.8664752Z Metadata: read
+test	Set up job	2026-12-05T03:01:57.8665113Z Packages: read
+test	Set up job	2026-12-05T03:01:57.8665480Z ##[endgroup]
+test	Set up job	2026-12-05T03:01:57.8666739Z Secret source: Actions
+test	Set up job	2026-12-05T03:01:57.8667369Z Cache mode: write
+test	Set up job	2026-12-05T03:01:57.8667775Z Prepare workflow directory
+test	Set up job	2026-12-05T03:01:57.8867401Z Prepare all required actions
+test	Set up job	2026-12-05T03:01:57.8925656Z Getting action download info
+test	Set up job	2026-12-05T03:01:58.1368447Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+test	Set up job	2026-12-05T03:01:58.2064065Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+test	Set up job	2026-12-05T03:01:58.3324962Z Complete job name: test
+test	Run actions/checkout@v4	﻿2026-12-05T03:01:58.3896174Z ##[group]Run actions/checkout@v4
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3896597Z with:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3896839Z   fetch-depth: 0
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3897104Z   repository: jarvis0869/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3899209Z   token: ***
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3899446Z   ssh-strict: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3899687Z   ssh-user: git
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3899935Z   persist-credentials: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3900201Z   clean: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3900447Z   sparse-checkout-cone-mode: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3900732Z   fetch-tags: false
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3900975Z   show-progress: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3901224Z   lfs: false
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3901532Z   submodules: false
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3901866Z   set-safe-directory: true
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3902143Z   allow-unsafe-pr-checkout: false
+test	Run actions/checkout@v4	2026-12-05T03:01:58.3902503Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6109544Z Syncing repository: jarvis0869/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6110950Z ##[group]Getting Git version info
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6111364Z Working directory is '/home/runner/work/NEUROSHIFT/NEUROSHIFT'
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6112233Z [command]/usr/bin/git version
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6113059Z git version 2.56.1
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6126367Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6135772Z Temporarily overriding HOME='/home/runner/work/_temp/03ecbc79-59f4-4b13-b779-7be2344e8220' before making global git config changes
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6137148Z Adding repository directory to the temporary git global config as a safe directory
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6138776Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NEUROSHIFT/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6195670Z Deleting the contents of '/home/runner/work/NEUROSHIFT/NEUROSHIFT'
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6202402Z ##[group]Initializing the repository
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6203136Z [command]/usr/bin/git init /home/runner/work/NEUROSHIFT/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6312380Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6313634Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6314962Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6315786Z hint: call:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6316469Z hint:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6316997Z hint: 	git config --global init.defaultBranch <name>
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6317365Z hint:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6317786Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6318379Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6318797Z hint:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6319077Z hint: 	git branch -m <name>
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6319451Z hint:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6319832Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6323871Z Initialized empty Git repository in /home/runner/work/NEUROSHIFT/NEUROSHIFT/.git/
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6333627Z [command]/usr/bin/git remote add origin https://github.com/jarvis0869/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6384192Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6384925Z ##[group]Disabling automatic garbage collection
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6387399Z [command]/usr/bin/git config --local gc.auto 0
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6417367Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6418034Z ##[group]Setting up auth
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6422415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6462769Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6843084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Run actions/checkout@v4	2026-12-05T03:01:58.6870206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7080290Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7108062Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7316578Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7348950Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7349653Z ##[group]Fetching the repository
+test	Run actions/checkout@v4	2026-12-05T03:01:58.7356473Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2272685Z From https://github.com/jarvis0869/NEUROSHIFT
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2274303Z  * [new branch]      experimental/v2           -> origin/experimental/v2
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2275519Z  * [new branch]      main                      -> origin/main
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2276749Z  * [new tag]         phase1-dev-baseline       -> phase1-dev-baseline
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2278211Z  * [new tag]         v0.2-adaptation-milestone -> v0.2-adaptation-milestone
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2279593Z  * [new tag]         v1-research-baseline      -> v1-research-baseline
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2282965Z [command]/usr/bin/git branch --list --remote origin/experimental/v2
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2307029Z   origin/experimental/v2
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2314718Z [command]/usr/bin/git rev-parse refs/remotes/origin/experimental/v2
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2335416Z df887390d98c9199f380d908b781417267039da8
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2340007Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2341369Z ##[group]Determining the checkout info
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2343023Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2344115Z [command]/usr/bin/git sparse-checkout disable
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2547966Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2643253Z ##[group]Checking out the ref
+test	Run actions/checkout@v4	2026-12-05T03:02:05.2645502Z [command]/usr/bin/git checkout --progress --force -B experimental/v2 refs/remotes/origin/experimental/v2
+test	Run actions/checkout@v4	2026-12-05T03:02:06.2312925Z Switched to a new branch 'experimental/v2'
+test	Run actions/checkout@v4	2026-12-05T03:02:06.2315990Z branch 'experimental/v2' set up to track 'origin/experimental/v2'.
+test	Run actions/checkout@v4	2026-12-05T03:02:06.2422756Z ##[endgroup]
+test	Run actions/checkout@v4	2026-12-05T03:02:06.2464066Z [command]/usr/bin/git log -1 --format=%H
+test	Run actions/checkout@v4	2026-12-05T03:02:06.2485122Z df887390d98c9199f380d908b781417267039da8
+test	Run actions/setup-python@v5	﻿2026-12-05T03:02:06.2674029Z ##[group]Run actions/setup-python@v5
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2674231Z with:
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2674381Z   python-version: 3.12
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2674542Z   check-latest: false
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2675956Z   token: ***
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2676104Z   update-environment: true
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2676271Z   allow-prereleases: false
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2676457Z   freethreaded: false
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.2676634Z ##[endgroup]
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.3516779Z ##[group]Installed versions
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.3598171Z (node:2178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.3598898Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.3607810Z Successfully set up CPython (3.12.16)
+test	Run actions/setup-python@v5	2026-12-05T03:02:06.3682404Z ##[endgroup]
+test	Run pip install -e ".[dev]"	﻿2026-12-05T03:02:06.3745495Z ##[group]Run pip install -e ".[dev]"
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3745768Z [36;1mpip install -e ".[dev]"[0m
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3799921Z shell: /usr/bin/bash -e {0}
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3800227Z env:
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3800511Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3800981Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3801408Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3801938Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3802331Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3802727Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:06.3803063Z ##[endgroup]
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:07.5769455Z Obtaining file:///home/runner/work/NEUROSHIFT/NEUROSHIFT
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:07.5779811Z   Installing build dependencies: started
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.1913832Z   Installing build dependencies: finished with status 'done'
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.1918076Z   Checking if build backend supports build_editable: started
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.4079192Z   Checking if build backend supports build_editable: finished with status 'done'
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.4084643Z   Getting requirements to build editable: started
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6239047Z   Getting requirements to build editable: finished with status 'done'
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6244643Z   /tmp/pip-build-env-ocbdhbyh/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6245300Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6245431Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6245587Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6246030Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6246414Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6246606Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6246867Z           or your builds will no longer be supported.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247022Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247253Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247541Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247709Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247806Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6247925Z     corresp(dist, value, root_dir)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.6250116Z   Preparing editable metadata (pyproject.toml): started
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7445441Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7447974Z   /tmp/pip-build-env-ocbdhbyh/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7448642Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7448791Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7448964Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7449397Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7449777Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7450020Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7450313Z           or your builds will no longer be supported.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7450478Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7450729Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7451039Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7451216Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7451332Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.7451450Z     corresp(dist, value, root_dir)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:08.9542554Z Collecting numpy>=1.26 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.0056259Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.0778284Z Collecting scipy>=1.11 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.0904648Z   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.1646745Z Collecting scikit-learn>=1.4 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.1771620Z   Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.2469406Z Collecting pandas>=2.0 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.2595327Z   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.2866159Z Collecting pynwb>=2.6 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.3039009Z   Downloading pynwb-4.2.0-py3-none-any.whl.metadata (9.7 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.3415046Z Collecting pyyaml>=6.0 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.3540507Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.4374530Z Collecting matplotlib>=3.8 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.4502809Z   Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.4941349Z Collecting pytest>=8 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.5066928Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.7025322Z Collecting ruff>=0.5 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.7157003Z   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.8002791Z Collecting mypy>=1.10 (from neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.8129108Z   Downloading mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.8576065Z Collecting contourpy>=1.0.1 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.8704014Z   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.8905747Z Collecting cycler>=0.10 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.9035689Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:09.9904683Z Collecting fonttools>=4.28.2 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.0030698Z   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.0575586Z Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.0731826Z   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.1058130Z Collecting packaging>=20.0 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.1186026Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.2327191Z Collecting pillow>=9 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.2455728Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.2740930Z Collecting pyparsing>=3 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.2875731Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.3233863Z Collecting python-dateutil>=2.7 (from matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.3364331Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.3613788Z Collecting typing_extensions>=4.6.0 (from mypy>=1.10->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.3740981Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.4093320Z Collecting mypy_extensions>=1.0.0 (from mypy>=1.10->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.4219437Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.4428423Z Collecting pathspec>=1.0.0 (from mypy>=1.10->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.4555002Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.5413507Z Collecting librt>=0.16.0 (from mypy>=1.10->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.5543226Z   Downloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.5962523Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy>=1.10->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.6088419Z   Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.6472380Z Collecting h5py>=3.6.0 (from pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.6597421Z   Downloading h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.6856143Z Collecting hdmf<7,>=6.2.0 (from pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.6997535Z   Downloading hdmf-6.2.0-py3-none-any.whl.metadata (9.6 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.7277882Z Collecting platformdirs>=4.2.2 (from pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.7403265Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.7658948Z Collecting jsonschema>=3.2.0 (from hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.7791137Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.8492543Z Collecting ruamel-yaml>=0.16 (from hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.8618418Z   Downloading ruamel_yaml-0.19.1-py3-none-any.whl.metadata (16 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.8870147Z Collecting attrs>=22.2.0 (from jsonschema>=3.2.0->hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.8995799Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.9209786Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=3.2.0->hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.9335613Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.9571996Z Collecting referencing>=0.28.4 (from jsonschema>=3.2.0->hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:10.9697166Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.1507295Z Collecting rpds-py>=0.25.0 (from jsonschema>=3.2.0->hdmf<7,>=6.2.0->pynwb>=2.6->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.1636563Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.1884177Z Collecting iniconfig>=2 (from pytest>=8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.2009371Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.2218418Z Collecting pluggy<2,>=1.6 (from pytest>=8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.2347981Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.2583105Z Collecting pygments>=2.15 (from pytest>=8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.2707796Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.3042139Z Collecting tzdata (from python-dateutil>=2.7->matplotlib>=3.8->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.3175397Z   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.3445908Z Collecting joblib>=1.4.0 (from scikit-learn>=1.4->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.3572399Z   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.3884977Z Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4010308Z   Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4219183Z Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4344396Z   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4630434Z Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->neuroshift==0.1.0)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4755327Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.4934730Z Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.6285009Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 74.4 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.6413600Z Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.6562309Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.6716817Z Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.7191598Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 140.8 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.7328948Z Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.7374969Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 368.9 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.7514449Z Downloading mypy-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.6 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.8644093Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.6/15.6 MB 138.2 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.8772885Z Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.8816152Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 338.3 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.8943976Z Downloading librt-0.17.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (623 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.8978388Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 623.6/623.6 kB 161.5 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.9104215Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:11.9247058Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.0248042Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 156.9 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.0381218Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.0587377Z Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.1642257Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 115.1 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.1769838Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.1913644Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.2400769Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 148.9 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.2592253Z Downloading pynwb-4.2.0-py3-none-any.whl (1.4 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.2802031Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 58.8 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.2959780Z Downloading hdmf-6.2.0-py3-none-any.whl (366 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3116612Z Downloading h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl (5.4 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3433236Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 180.1 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3561263Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3706553Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3845895Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.3987111Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4129313Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4294871Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4513118Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4651592Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4797673Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4841099Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 333.8 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.4968869Z Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5117252Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5156631Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 242.1 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5281064Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5423496Z Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5567398Z Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.5715061Z Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.6548023Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 126.8 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.6683233Z Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.7435264Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 120.4 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.7563494Z Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.7712111Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.7851228Z Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:12.7999488Z Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.0601205Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 135.6 MB/s  0:00:00
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.0757044Z Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.0896090Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.1035427Z Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.2640538Z Building wheels for collected packages: neuroshift
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.2646043Z   Building editable for neuroshift (pyproject.toml): started
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4004976Z   Building editable for neuroshift (pyproject.toml): finished with status 'done'
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4008624Z   /tmp/pip-build-env-ocbdhbyh/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4009298Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4009465Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4009679Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4010352Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4010964Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4011241Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4011616Z           or your builds will no longer be supported.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4011982Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4012332Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4013063Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4013326Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4013475Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4013645Z     corresp(dist, value, root_dir)
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4014235Z   /tmp/pip-build-env-ocbdhbyh/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4014809Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4014963Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4015169Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4015551Z           Please be careful with folders in your working directory with the same
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4015981Z           name as your package as they may take precedence during imports.
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4016329Z           ********************************************************************************
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4016600Z   
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4016758Z   !!
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4016969Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4017604Z   Created wheel for neuroshift: filename=neuroshift-0.1.0-0.editable-py3-none-any.whl size=9062 sha256=36ea978e9880e67e583d0ec9b2c3081f70102d124108d63d3ebe99ad9247a04a
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4018470Z   Stored in directory: /tmp/pip-ephem-wheel-cache-122zdxaf/wheels/f8/ab/af/e549ca77ef18e2ccf36cd7aa17706164214b67f0e27877d2f2
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4029371Z Successfully built neuroshift
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:13.4769014Z Installing collected packages: tzdata, typing_extensions, threadpoolctl, ruff, ruamel-yaml, rpds-py, pyyaml, pyparsing, pygments, pluggy, platformdirs, pillow, pathspec, packaging, numpy, narwhals, mypy_extensions, kiwisolver, iniconfig, fonttools, cycler, cloudpickle, attrs, ast-serialize, scipy, referencing, python-dateutil, pytest, librt, joblib, h5py, contourpy, scikit-learn, pandas, mypy, matplotlib, jsonschema-specifications, jsonschema, hdmf, pynwb, neuroshift
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:26.3582073Z 
+test	Run pip install -e ".[dev]"	2026-12-05T03:02:26.3603174Z Successfully installed ast-serialize-0.13.1 attrs-26.1.0 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 h5py-3.16.0 hdmf-6.2.0 iniconfig-2.3.1 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kiwisolver-1.5.1 librt-0.17.0 matplotlib-3.11.2 mypy-2.4.1 mypy_extensions-1.2.0 narwhals-2.30.0 neuroshift-0.1.0 numpy-2.5.5 packaging-26.4 pandas-3.1.2 pathspec-1.1.1 pillow-13.0.0 platformdirs-4.14.9 pluggy-1.7.0 pygments-2.21.0 pynwb-4.2.0 pyparsing-3.3.3 pytest-9.2.0 python-dateutil-4.0.0 pyyaml-6.0.4 referencing-0.37.0 rpds-py-2026.9.1 ruamel-yaml-0.19.1 ruff-0.17.6 scikit-learn-1.9.1 scipy-1.18.1 threadpoolctl-3.8.0 typing_extensions-4.16.0 tzdata-2026.6
+test	Run pip check	﻿2026-12-05T03:02:26.4902517Z ##[group]Run pip check
+test	Run pip check	2026-12-05T03:02:26.4902846Z [36;1mpip check[0m
+test	Run pip check	2026-12-05T03:02:26.4930514Z shell: /usr/bin/bash -e {0}
+test	Run pip check	2026-12-05T03:02:26.4930657Z env:
+test	Run pip check	2026-12-05T03:02:26.4930808Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip check	2026-12-05T03:02:26.4931043Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run pip check	2026-12-05T03:02:26.4931269Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip check	2026-12-05T03:02:26.4931477Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip check	2026-12-05T03:02:26.4931802Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pip check	2026-12-05T03:02:26.4932013Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run pip check	2026-12-05T03:02:26.4932193Z ##[endgroup]
+test	Run pip check	2026-12-05T03:02:26.6403488Z No broken requirements found.
+test	Run ruff check .	﻿2026-12-05T03:02:26.7195049Z ##[group]Run ruff check .
+test	Run ruff check .	2026-12-05T03:02:26.7195224Z [36;1mruff check .[0m
+test	Run ruff check .	2026-12-05T03:02:26.7222152Z shell: /usr/bin/bash -e {0}
+test	Run ruff check .	2026-12-05T03:02:26.7222291Z env:
+test	Run ruff check .	2026-12-05T03:02:26.7222442Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff check .	2026-12-05T03:02:26.7222699Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run ruff check .	2026-12-05T03:02:26.7222931Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff check .	2026-12-05T03:02:26.7223139Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff check .	2026-12-05T03:02:26.7223348Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff check .	2026-12-05T03:02:26.7223561Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run ruff check .	2026-12-05T03:02:26.7223737Z ##[endgroup]
+test	Run ruff check .	2026-12-05T03:02:26.7455185Z All checks passed!
+test	Run ruff format --check .	﻿2026-12-05T03:02:26.7586763Z ##[group]Run ruff format --check .
+test	Run ruff format --check .	2026-12-05T03:02:26.7586953Z [36;1mruff format --check .[0m
+test	Run ruff format --check .	2026-12-05T03:02:26.7610018Z shell: /usr/bin/bash -e {0}
+test	Run ruff format --check .	2026-12-05T03:02:26.7610154Z env:
+test	Run ruff format --check .	2026-12-05T03:02:26.7610306Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff format --check .	2026-12-05T03:02:26.7610538Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run ruff format --check .	2026-12-05T03:02:26.7610777Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff format --check .	2026-12-05T03:02:26.7610983Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff format --check .	2026-12-05T03:02:26.7611193Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run ruff format --check .	2026-12-05T03:02:26.7611399Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run ruff format --check .	2026-12-05T03:02:26.7611574Z ##[endgroup]
+test	Run ruff format --check .	2026-12-05T03:02:26.8092847Z 137 files already formatted
+test	Run mypy src benchmarks	﻿2026-12-05T03:02:26.8126972Z ##[group]Run mypy src benchmarks
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8127153Z [36;1mmypy src benchmarks[0m
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8152539Z shell: /usr/bin/bash -e {0}
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8152677Z env:
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8152828Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8153059Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8153287Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8153496Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8153717Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8153929Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run mypy src benchmarks	2026-12-05T03:02:26.8154104Z ##[endgroup]
+test	Run mypy src benchmarks	2026-12-05T03:02:31.8760649Z Success: no issues found in 72 source files
+test	Run pytest -q -W error::RuntimeWarning	﻿2026-12-05T03:02:31.8990995Z ##[group]Run pytest -q -W error::RuntimeWarning
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.8991243Z [36;1mpytest -q -W error::RuntimeWarning[0m
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9018685Z shell: /usr/bin/bash -e {0}
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9018834Z env:
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9018991Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9019236Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9019476Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9019692Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9019905Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9020253Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:31.9020442Z ##[endgroup]
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:37.6796903Z ..................................................................ss.... [ 46%]
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:37.9012158Z ........................................................................ [ 92%]
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:43.7374935Z ...........                                                              [100%]
+test	Run pytest -q -W error::RuntimeWarning	2026-12-05T03:02:43.7375266Z 153 passed, 2 skipped in 11.39s
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	﻿2026-12-05T03:02:43.9238958Z ##[group]Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9239369Z [36;1mpython -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml[0m
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9268280Z shell: /usr/bin/bash -e {0}
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9268430Z env:
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9268589Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9268839Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9269102Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9269327Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9269545Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9269764Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:43.9269953Z ##[endgroup]
+test	Run python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml	2026-12-05T03:02:46.7592778Z /home/runner/work/NEUROSHIFT/NEUROSHIFT/results/20261205T030244Z_smoke_synthetic
+test	Post Run actions/setup-python@v5	﻿2026-12-05T03:02:46.8877138Z Post job cleanup.
+test	Post Run actions/setup-python@v5	2026-12-05T03:02:46.9653061Z (node:3130) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+test	Post Run actions/setup-python@v5	2026-12-05T03:02:46.9653640Z (Use `node --trace-deprecation ...` to show where the warning was created)
+test	Post Run actions/checkout@v4	﻿2026-12-05T03:02:46.9775906Z Post job cleanup.
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0352742Z [command]/usr/bin/git version
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0386169Z git version 2.56.1
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0408677Z Temporarily overriding HOME='/home/runner/work/_temp/6643994c-d6c7-46b2-b34a-5d5568246409' before making global git config changes
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0409447Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0411854Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NEUROSHIFT/NEUROSHIFT
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0445013Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0497562Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0750879Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0774968Z http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0791378Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.0824639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.1108457Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Run actions/checkout@v4	2026-12-05T03:02:47.1138871Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Complete job	﻿2026-12-05T03:02:47.1504590Z Cleaning up orphan processes
+test	Complete job	2026-12-05T03:02:47.1778788Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

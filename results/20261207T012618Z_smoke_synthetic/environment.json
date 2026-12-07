@@ -1,0 +1,40 @@
+{
+  "env": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "git": {
+    "commit": "bd1b5afe6ea99b1d42f33e117329ad0d3cec2a92",
+    "dirty": true,
+    "dirty_paths": [
+      "?? benchmarks/neurobench/v3/gate3c.py",
+      "?? benchmarks/neurobench/v3/gate3c_models.py",
+      "?? benchmarks/neurobench/v3/gate3c_report.py",
+      "?? configs/v3/additional_online_holdouts.json",
+      "?? configs/v3/dev_data_manifest.json",
+      "?? configs/v3/gate3c.json",
+      "?? docs/V3_GATE3C_EXECUTION.md",
+      "?? src/neuroshift/v3/__init__.py",
+      "?? src/neuroshift/v3/data.py",
+      "?? src/neuroshift/v3/learning.py",
+      "?? src/neuroshift/v3/replay.py",
+      "?? tests/v3/test_gate3c.py"
+    ]
+  },
+  "data": {
+    "source": "synthetic",
+    "seed": 7
+  }
+}

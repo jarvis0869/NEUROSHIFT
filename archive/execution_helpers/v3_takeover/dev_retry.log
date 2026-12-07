@@ -1,0 +1,54 @@
+2016-10-12 complete 43 cells
+2016-10-13 complete 86 cells
+2016-10-17 complete 129 cells
+2016-10-19 complete 172 cells
+2016-10-24 complete 215 cells
+2016-10-26 complete 258 cells
+2016-10-31 complete 301 cells
+2016-12-06 complete 344 cells
+2016-12-08 complete 387 cells
+2016-12-15 complete 430 cells
+2016-12-16 complete 473 cells
+2016-12-19 complete 516 cells
+2016-12-21 complete 559 cells
+2017-01-04 complete 602 cells
+2017-01-30 complete 645 cells
+2017-02-15 complete 688 cells
+2017-02-22 complete 731 cells
+2017-03-30 complete 774 cells
+2017-04-26 complete 817 cells
+2017-05-24 complete 860 cells
+2017-05-31 complete 903 cells
+2017-07-07 complete 946 cells
+2017-07-31 complete 989 cells
+2017-08-04 complete 1032 cells
+2017-08-07 complete 1075 cells
+2017-09-20 complete 1118 cells
+2017-12-27 complete 1161 cells
+2018-01-08 complete 1204 cells
+2018-01-17 complete 1247 cells
+2018-01-19 complete 1290 cells
+2018-01-22 complete 1333 cells
+2018-01-24 complete 1376 cells
+2018-04-09 complete 1419 cells
+2018-04-16 complete 1462 cells
+2018-04-18 complete 1505 cells
+/private/tmp/neuroshift-v3-takeover/results/v3/gate3c/20261207T013844Z_dev
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c.py", line 478, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c.py", line 466, in main
+    develop(cfg, args.data_root, manifest, args.freeze, out, budget, reads)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c.py", line 260, in develop
+    row["score_" + str(k)] = profile_score(p, run, k) if len(run["coefficients"]) > k else None
+                             ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_models.py", line 212, in profile_score
+    sse = np.einsum("tio,tij,tjo->to", theta, s.xx, theta) - 2 * np.sum(theta * s.xy, axis=1) + s.yy
+          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/neuroshift-gate1-env/lib/python3.14/site-packages/numpy/_core/einsumfunc.py", line 1608, in einsum
+    return c_einsum(*operands, **kwargs)
+ValueError: einstein sum subscripts string contains too many subscripts for operand 1

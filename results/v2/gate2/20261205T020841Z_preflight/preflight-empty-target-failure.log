@@ -1,0 +1,66 @@
+.............F                                                           [100%]
+=================================== FAILURES ===================================
+________________ test_synthetic_design_to_assessment_artifacts _________________
+
+tmp_path = PosixPath('/private/var/folders/vj/dd5j22cn2wz34pd7j37wds3m0000gn/T/pytest-of-pingashvohra/pytest-53/test_synthetic_design_to_asses0')
+
+    def test_synthetic_design_to_assessment_artifacts(tmp_path):
+        """Exercise fit/freeze/inference/event plumbing with synthetic data only."""
+        import json
+        from pathlib import Path
+    
+        from benchmarks.neurobench.v2.gate2 import Budget, assessment_allocation, design_allocation
+        from neuroshift.data.types import NeuralStream, Session, SessionLabels
+    
+        cfg = json.loads((Path(__file__).resolve().parents[2] / "configs/v2/gate2.json").read_text())
+        cfg.update(
+            caps=[0.25], rates=[0.1], feedback_intervals=[5], feedback_delays=[1], feedback_noise=[0, 0.25], seeds=[0, 1]
+        )
+        rng = np.random.default_rng(2)
+        sessions = []
+        for k in range(5):
+            x = rng.poisson(1, size=(8200, 16)).astype(float)
+            y = rng.normal(size=(8200, 7))
+            y[np.arange(len(y)) % 200 < 100] = 0
+            sid = f"S{k}"
+            sessions.append(Session(NeuralStream(sid, x), SessionLabels(sid, y, np.ones(len(y), dtype=bool)), "synthetic"))
+        design = tmp_path / "design"
+        design.mkdir()
+    
+        class UnrestrictedSyntheticBudget:
+            def check(self):
+                pass
+    
+        budget = UnrestrictedSyntheticBudget()
+>       settings = design_allocation(design, "p0", sessions[:4], np.arange(12), np.arange(12, 16), cfg, budget)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v2/test_gate2.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+benchmarks/neurobench/v2/gate2.py:225: in design_allocation
+    model = probability_fit(features[:-1][usable][:, cols], utility[1:, 6][usable] > 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+benchmarks/neurobench/v2/gate2_models.py:27: in probability_fit
+    mean, scale = x.mean(0), np.maximum(x.std(0), 1e-8)
+                  ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array([], shape=(0, 2), dtype=float64), axis = 0, dtype = None, out = None
+keepdims = False, where = True
+
+    def _mean(a, axis=None, dtype=None, out=None, keepdims=False, *, where=True):
+        arr = asanyarray(a)
+    
+        is_float16_result = False
+    
+        rcount = _count_reduce_items(arr, axis, keepdims=keepdims, where=where)
+        if rcount == 0 if where is True else umr_any(rcount == 0, axis=None):
+>           warnings.warn("Mean of empty slice", RuntimeWarning, stacklevel=2)
+E           RuntimeWarning: Mean of empty slice
+
+../neuroshift-gate1-env/lib/python3.14/site-packages/numpy/_core/_methods.py:122: RuntimeWarning
+----------------------------- Captured stdout call -----------------------------
+design p0
+=========================== short test summary info ============================
+FAILED tests/v2/test_gate2.py::test_synthetic_design_to_assessment_artifacts
+1 failed, 13 passed in 8.43s

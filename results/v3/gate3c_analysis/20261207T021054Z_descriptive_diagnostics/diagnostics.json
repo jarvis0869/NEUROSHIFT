@@ -1,0 +1,233 @@
+{
+  "analysis_only": true,
+  "posthoc_descriptive": true,
+  "model_fits": 0,
+  "raw_reads": 0,
+  "primary_k10_dates": 52,
+  "memory_actual_parameter_loads": {
+    "none": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 0,
+      "seed0_nonidentity_initial_map_sessions": 0,
+      "seed0_initial_coefficient_distance_mean": 0.0
+    },
+    "selective": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 52,
+      "seed0_nonidentity_initial_map_sessions": 31,
+      "seed0_initial_coefficient_distance_mean": 0.77034860788032
+    },
+    "random": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 52,
+      "seed0_nonidentity_initial_map_sessions": 33,
+      "seed0_initial_coefficient_distance_mean": 0.6574245133760258
+    },
+    "carry_all": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 53,
+      "seed0_nonidentity_initial_map_sessions": 53,
+      "seed0_initial_coefficient_distance_mean": 1.3059675046505232
+    },
+    "most_recent": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 53,
+      "seed0_nonidentity_initial_map_sessions": 35,
+      "seed0_initial_coefficient_distance_mean": 0.9095453878103605
+    },
+    "continual": {
+      "seed0_recorded_sessions": 53,
+      "seed0_retrieved_sessions": 53,
+      "seed0_nonidentity_initial_map_sessions": 42,
+      "seed0_initial_coefficient_distance_mean": 1.1651515891835666
+    }
+  },
+  "fixed_future_accuracy": {
+    "none": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.09422565949453364
+    },
+    "selective": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.07203740197052942
+    },
+    "random": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.07313354282052392
+    },
+    "carry_all": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.055963939645131244
+    },
+    "most_recent": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.07149107426639903
+    },
+    "continual": {
+      "dates": 44,
+      "mean_future_r2_at10": -0.060141665840171575
+    }
+  },
+  "harm_and_benefit": {
+    "none": {
+      "mean_harmful_trial_share": 0.18352367399564148,
+      "mean_beneficial_trial_share": 0.43990368409929836,
+      "mean_harmful_share_conditional_on_correction": 0.3529219071569483
+    },
+    "selective": {
+      "mean_harmful_trial_share": 0.19609903829894337,
+      "mean_beneficial_trial_share": 0.4742511585446074,
+      "mean_harmful_share_conditional_on_correction": 0.3369989941046901
+    },
+    "random": {
+      "mean_harmful_trial_share": 0.19487565115049776,
+      "mean_beneficial_trial_share": 0.5020459645677587,
+      "mean_harmful_share_conditional_on_correction": 0.3264947324648452
+    },
+    "carry_all": {
+      "mean_harmful_trial_share": 0.14515093465607637,
+      "mean_beneficial_trial_share": 0.6672801017464649,
+      "mean_harmful_share_conditional_on_correction": 0.22471892145038075
+    },
+    "most_recent": {
+      "mean_harmful_trial_share": 0.17869988832161457,
+      "mean_beneficial_trial_share": 0.4876899816618837,
+      "mean_harmful_share_conditional_on_correction": 0.33527857228094776
+    },
+    "continual": {
+      "mean_harmful_trial_share": 0.159229750514916,
+      "mean_beneficial_trial_share": 0.551641465118139,
+      "mean_harmful_share_conditional_on_correction": 0.27893986307944446
+    }
+  },
+  "angular_error_degrees": {
+    "selective": 84.57501446284346,
+    "none": 85.10174484961938
+  },
+  "selective_minus_reset_angle": {
+    "status": "evaluated",
+    "pairs": 52,
+    "mean": -0.5267303867759419,
+    "ci": [
+      -2.117939490630051,
+      0.9657863821272802
+    ],
+    "passes": false,
+    "worst": -23.10109851342169,
+    "negative_pairs": 16
+  },
+  "risk_auroc_means": {
+    "risk": 0.47327895598256386,
+    "movement": 0.532414903493027
+  },
+  "verification_transitions": {
+    "selective": {
+      "queried_trial_records": 520,
+      "accepted": 243,
+      "rejected": 224,
+      "rollbacks": 99,
+      "harmful_prevented": 152
+    },
+    "none": {
+      "queried_trial_records": 520,
+      "accepted": 241,
+      "rejected": 226,
+      "rollbacks": 81,
+      "harmful_prevented": 168
+    },
+    "selective_no_verification": {
+      "queried_trial_records": 520,
+      "accepted": 0,
+      "rejected": 0,
+      "rollbacks": 0,
+      "harmful_prevented": 0
+    }
+  },
+  "baseline_distribution": {
+    "recorded_velocity_direction": {
+      "median": 0.0829032779566003,
+      "worst_dates": [
+        [
+          "2017-05-24",
+          -1.2072268244749682
+        ],
+        [
+          "2018-08-06",
+          -0.8055919928234798
+        ],
+        [
+          "2018-07-11",
+          -0.7385550333434298
+        ]
+      ]
+    },
+    "no_recalibration": {
+      "median": -0.2812026462714054,
+      "worst_dates": [
+        [
+          "2017-05-24",
+          -1.0252278020544532
+        ],
+        [
+          "2017-01-04",
+          -0.7879112397942153
+        ],
+        [
+          "2016-12-15",
+          -0.7178388800117619
+        ]
+      ]
+    },
+    "previous_block_mean": {
+      "median": -0.24045563783748347,
+      "worst_dates": [
+        [
+          "2017-05-24",
+          -0.6249421473793917
+        ],
+        [
+          "2016-12-19",
+          -0.5603119019437445
+        ],
+        [
+          "2016-10-26",
+          -0.4992841809109275
+        ]
+      ]
+    },
+    "first_block_supervised_privileged": {
+      "median": 0.3722504440577289,
+      "worst_dates": [
+        [
+          "2018-11-28",
+          -82.26700588164059
+        ],
+        [
+          "2017-01-30",
+          -0.6365157661504364
+        ],
+        [
+          "2018-01-19",
+          -0.4571216309010998
+        ]
+      ]
+    },
+    "pri_t_causal_geometry": {
+      "median": -0.7153753022578504,
+      "worst_dates": [
+        [
+          "2018-11-28",
+          -167.40566424560785
+        ],
+        [
+          "2016-12-19",
+          -2.835600128071954
+        ],
+        [
+          "2018-10-24",
+          -2.407191684901453
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "stage": "B",
+ "status": "not executed",
+ "reason": "Experiment A failed its pre-registered gate on both S2 and S3 in both tiers (results/v2/gate2b/20261206T214824Z_A/gate.json); protocol section 5 stops B and C. No metrics exist for this stage; none are reported as zero.",
+ "cpu_seconds": 0
+}

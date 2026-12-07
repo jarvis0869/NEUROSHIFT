@@ -1,0 +1,92 @@
+{
+  "revision": "899a5059c8820c6aae233f7b68094e872291b41e",
+  "commands": [
+    {
+      "name": "pip_check",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.625193
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error::RuntimeWarning",
+        "--junitxml",
+        "/private/tmp/neuroshift-gate1/results/v2/gate1_validation/20261204T235129Z_verification/tests.xml"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 31.552797
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.14202700000000057
+    },
+    {
+      "name": "format",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.10803299999999894
+    },
+    {
+      "name": "types",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "mypy",
+        "src",
+        "benchmarks"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.47263999999999484
+    },
+    {
+      "name": "artifact_validation",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "benchmarks.neurobench.v2.validate"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 10.608096999999999
+    },
+    {
+      "name": "synthetic_smoke",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "benchmarks.neurobench.runner",
+        "--config",
+        "/private/tmp/neuroshift-gate1/results/v2/gate1_validation/20261204T235129Z_verification/smoke_config.yaml"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 8.563855999999998
+    }
+  ],
+  "all_pass": true,
+  "cpu_seconds": 52.07264299999999
+}

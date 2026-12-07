@@ -1,0 +1,28 @@
+{
+  "name": "smoke_synthetic",
+  "seed": 0,
+  "data": {
+    "source": "synthetic",
+    "n_train": 3,
+    "n_test": 3,
+    "seed": 7,
+    "drift": 0.25,
+    "spec": {
+      "n_bins": 4000
+    }
+  },
+  "features": {
+    "n_lags": 3
+  },
+  "alpha": 10.0,
+  "window_bins": 50,
+  "horizon_bins": 500,
+  "label_budgets_s": [
+    5,
+    15
+  ],
+  "ablations": true,
+  "gate": {
+    "min_observation_bins": 500
+  }
+}

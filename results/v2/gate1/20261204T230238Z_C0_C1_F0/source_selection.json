@@ -1,0 +1,74 @@
+[
+  {
+    "family": "representation",
+    "lambda": 0.001,
+    "rank": 5,
+    "S3_r2": -0.16536801463455614
+  },
+  {
+    "family": "representation",
+    "lambda": 0.001,
+    "rank": 7,
+    "S3_r2": -0.25923484010465264
+  },
+  {
+    "family": "representation",
+    "lambda": 0.01,
+    "rank": 5,
+    "S3_r2": -0.15260039769147404
+  },
+  {
+    "family": "representation",
+    "lambda": 0.01,
+    "rank": 7,
+    "S3_r2": -0.24243498720809292
+  },
+  {
+    "family": "representation",
+    "lambda": 0.1,
+    "rank": 5,
+    "S3_r2": -0.05792442575538662
+  },
+  {
+    "family": "representation",
+    "lambda": 0.1,
+    "rank": 7,
+    "S3_r2": -0.11927290901915295
+  },
+  {
+    "family": "kalman",
+    "lambda": 0.001,
+    "rank": 7,
+    "S3_r2": -30.223491224614477
+  },
+  {
+    "family": "kalman",
+    "lambda": 0.01,
+    "rank": 7,
+    "S3_r2": -30.996629068713823
+  },
+  {
+    "family": "kalman",
+    "lambda": 0.1,
+    "rank": 7,
+    "S3_r2": -38.55821394011724
+  },
+  {
+    "family": "latent",
+    "lambda": 0.001,
+    "rank": 7,
+    "S3_r2": -0.06958437319859506
+  },
+  {
+    "family": "latent",
+    "lambda": 0.01,
+    "rank": 7,
+    "S3_r2": -0.0687098165493968
+  },
+  {
+    "family": "latent",
+    "lambda": 0.1,
+    "rank": 7,
+    "S3_r2": -0.061097440079262585
+  }
+]

@@ -1,0 +1,28 @@
+import datetime, json, os, pathlib, resource, subprocess, sys
+import yaml
+root=pathlib.Path('/private/tmp/neuroshift-gate1')
+out=root/'results/v2/gate1_validation'/(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_verification')
+out.mkdir(parents=True)
+env=os.environ.copy()
+env.update(XDG_CACHE_HOME='/private/tmp/neuroshift-gate1-cache',MPLCONFIGDIR='/private/tmp/neuroshift-gate1-mpl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',VECLIB_MAXIMUM_THREADS='1')
+py=sys.executable
+cfg=yaml.safe_load((root/'configs/smoke_synthetic.yaml').read_text())
+cfg['results_dir']=str(out.relative_to(root)/'smoke')
+(out/'smoke_config.yaml').write_text(yaml.safe_dump(cfg,sort_keys=False))
+commands=[('pip_check',[py,'-m','pip','check']),('pytest',[py,'-m','pytest','-q','-W','error::RuntimeWarning','--junitxml',str(out/'tests.xml')]),('ruff',[py,'-m','ruff','check','.']),('format',[py,'-m','ruff','format','--check','.']),('types',[py,'-m','mypy','src','benchmarks']),('artifact_validation',[py,'-m','benchmarks.neurobench.v2.validate']),('synthetic_smoke',[py,'-m','benchmarks.neurobench.runner','--config',str(out/'smoke_config.yaml')])]
+records=[]
+for name,cmd in commands:
+    before=resource.getrusage(resource.RUSAGE_CHILDREN)
+    with (out/(name+'.log')).open('w') as f:
+        result=subprocess.run(cmd,cwd=root,env=env,stdout=f,stderr=subprocess.STDOUT)
+    after=resource.getrusage(resource.RUSAGE_CHILDREN)
+    row=dict(name=name,command=cmd,exit_code=result.returncode,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime)
+    records.append(row)
+    print(json.dumps(row),flush=True)
+    if result.returncode:
+        print((out/(name+'.log')).read_text()[-12000:],flush=True)
+        break
+record=dict(revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),commands=records,all_pass=len(records)==len(commands) and all(r['exit_code']==0 for r in records),cpu_seconds=sum(r['cpu_seconds'] for r in records))
+(out/'verification.json').write_text(json.dumps(record,indent=2)+'\n')
+print('VERIFICATION_DIRECTORY='+str(out),flush=True)
+sys.exit(0 if record['all_pass'] else 1)

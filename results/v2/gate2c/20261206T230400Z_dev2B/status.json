@@ -1,0 +1,138 @@
+{
+ "stage": "dev2B",
+ "started_utc": "2026-12-06T23:04:00.044922+00:00",
+ "status": "completed",
+ "summary": {
+  "D1": {
+   "values": {
+    "sel": 0.01030176122210648,
+    "nomem": 0.007761779306872514,
+    "orders_sel_better": 24,
+    "orders": 24,
+    "sign_test_p": 1.1920928955078125e-07
+   },
+   "passed": true
+  },
+  "D2": {
+   "values": {
+    "harm_sel": 0.47471825384898364,
+    "harm_nomem": 0.4240948461293726,
+    "cov_sel": 0.9986702218724819,
+    "cov_nomem": 0.8940686071095679,
+    "beneficial_retained": 0.9869334148726051,
+    "harmful_prevented": 0.022303039151352923,
+    "decision_precision_sel": 0.45417345003263315,
+    "decision_precision_nomem": 0.44233238636353445
+   },
+   "passed": false
+  },
+  "D3": {
+   "values": {
+    "s4_delta_r2": {
+     "Selective-A2": 0.06362026637819518,
+     "NoMem": 0.06534273945068225,
+     "Selective-G2C": 0.043871650979998345
+    },
+    "reinstated_cells_total": 113
+   },
+   "passed": true
+  },
+  "D4": {
+   "values": {
+    "nomem_error_after10": {
+     "L1": 0.3430808539383852,
+     "L5": 0.33743569046506083,
+     "L25": 0.3324914328791777,
+     "L50": 0.2925756689264765
+    },
+    "decreasing_steps": [
+     true,
+     true,
+     true
+    ],
+    "note": "protocol text says 3 of 4 steps; with four block lengths there are three steps, so all three are required"
+   },
+   "passed": true
+  },
+  "D5": {
+   "values": {
+    "Selective-A2": [
+     0.8099173553719008,
+     0.8445945945945946,
+     0.7403846153846154,
+     0.6962962962962963
+    ],
+    "NoMem": [
+     0.8099173553719008,
+     0.8378378378378378,
+     0.7307692307692307,
+     0.7185185185185186
+    ]
+   },
+   "passed": false
+  },
+  "D6": {
+   "values": {
+    "harm_random": 0.4570738653662635,
+    "harm_nomem": 0.42295382333554943,
+    "dr2_random": 0.010333468175200337,
+    "dr2_nomem": 0.007761779306872514
+   },
+   "passed": false
+  },
+  "D7": {
+   "values": {
+    "sel_err10": 0.2934942573874715,
+    "nomem_err10": 0.3260457329585356,
+    "nomem_err40": 0.21976710696007262,
+    "sel_err0": 0.4608647005901952,
+    "nomem_err0": 0.4608647005901952
+   },
+   "passed": false
+  },
+  "D8": {
+   "values": {
+    "classB_deployed_per_bin_us": 0.006313476345050062
+   },
+   "passed": true
+  },
+  "decay_ablation": {
+   "Selective-A2": {
+    "dr2": 0.01030176122210648,
+    "harm": 0.47262760738865794,
+    "cov": 0.9977360996088129
+   },
+   "Selective-decay1": {
+    "dr2": 0.009898199062442126,
+    "harm": 0.46827028696005,
+    "cov": 0.9958142480812902
+   },
+   "Selective-decayInf": {
+    "dr2": 0.010743943985000979,
+    "harm": 0.4756045118858893,
+    "cov": 0.9990034357704707
+   },
+   "CarryAll": {
+    "dr2": 0.010851307866177886,
+    "harm": 0.4762456106410121,
+    "cov": 0.9988940744406369
+   },
+   "Selective-G2C": {
+    "dr2": 0.0008035166286003626,
+    "harm": 0.168472245255462,
+    "cov": 0.35786251744197095
+   },
+   "NoVerify": {
+    "dr2": 0.011064751861149894,
+    "harm": 0.474850462205381,
+    "cov": 0.9994273821904736
+   },
+   "Fixed-A2": {
+    "dr2": -0.008461678895161834,
+    "harm": 0.5494745266932228,
+    "cov": 0.9987562189054727
+   }
+  }
+ },
+ "finished_utc": "2026-12-06T23:05:20.827154+00:00"
+}

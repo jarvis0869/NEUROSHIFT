@@ -1,0 +1,22 @@
+[
+  {
+    "lam": 0.001,
+    "design_neural_mse": 1.309360344960604
+  },
+  {
+    "lam": 0.01,
+    "design_neural_mse": 1.3097019208876155
+  },
+  {
+    "lam": 0.1,
+    "design_neural_mse": 1.3137260764674286
+  },
+  {
+    "lam": 1,
+    "design_neural_mse": 1.3627616545304082
+  },
+  {
+    "lam": 10,
+    "design_neural_mse": 1.546411337599007
+  }
+]

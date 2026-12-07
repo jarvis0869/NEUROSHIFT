@@ -1,0 +1,28 @@
+{
+ "git": {
+  "commit": "7f26a9fb4c408fd7271f889535dcd45d4fb43f81",
+  "dirty": false,
+  "dirty_paths": []
+ },
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "cpu_count": 2,
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.0.5",
+   "pynwb": "4.2.0",
+   "pyyaml": "6.0.3",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "config_sha256": "d2dfe423f0a383f4ebb73c9e730fded9478bba0340eabf407443d437eec32688",
+ "argv": [
+  "/home/claude/NeuroShift/benchmarks/neurobench/v2/gate2c_a2.py",
+  "source2"
+ ]
+}

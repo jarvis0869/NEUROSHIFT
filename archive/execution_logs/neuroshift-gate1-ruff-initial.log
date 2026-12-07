@@ -1,0 +1,1929 @@
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v2/gate1.py:47:47
+   |
+46 | def cpu() -> float:
+47 |     a=resource.getrusage(resource.RUSAGE_SELF);b=resource.getrusage(resource.RUSAGE_CHILDREN)
+   |                                               ^
+48 |     return a.ru_utime+a.ru_stime+b.ru_utime+b.ru_stime
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v2/gate1.py:53:25
+   |
+51 | class Budget:
+52 |     def __init__(self,out: Path,cfg: dict[str,Any]):
+53 |         self.start=cpu();self.out=out;self.limit=cfg['budget'];self.wall=time.monotonic()
+   |                         ^
+54 |         # Process CPU time includes all numerical threads. Child processes are not used for fits.
+55 |         used=resource.getrusage(resource.RUSAGE_SELF)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v2/gate1.py:53:38
+   |
+51 | class Budget:
+52 |     def __init__(self,out: Path,cfg: dict[str,Any]):
+53 |         self.start=cpu();self.out=out;self.limit=cfg['budget'];self.wall=time.monotonic()
+   |                                      ^
+54 |         # Process CPU time includes all numerical threads. Child processes are not used for fits.
+55 |         used=resource.getrusage(resource.RUSAGE_SELF)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v2/gate1.py:53:63
+   |
+51 | class Budget:
+52 |     def __init__(self,out: Path,cfg: dict[str,Any]):
+53 |         self.start=cpu();self.out=out;self.limit=cfg['budget'];self.wall=time.monotonic()
+   |                                                               ^
+54 |         # Process CPU time includes all numerical threads. Child processes are not used for fits.
+55 |         used=resource.getrusage(resource.RUSAGE_SELF)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v2/gate1.py:68:81
+   |
+67 | def load_allowed(ids: list[str],meta: dict[str,Any],read_log: list[dict[str,Any]]) -> list[Session]:
+68 |     if not set(ids)<=set(meta['session_bins']) or any(int(s[1:])>5 for s in ids):raise PermissionError('forbidden session')
+   |                                                                                 ^
+69 |     out=[]
+70 |     for sid in ids:
+   |
+
+E501 Line too long (123 > 120)
+  --> benchmarks/neurobench/v2/gate1.py:68:121
+   |
+67 | def load_allowed(ids: list[str],meta: dict[str,Any],read_log: list[dict[str,Any]]) -> list[Session]:
+68 |     if not set(ids)<=set(meta['session_bins']) or any(int(s[1:])>5 for s in ids):raise PermissionError('forbidden session')
+   |                                                                                                                         ^^^
+69 |     out=[]
+70 |     for sid in ids:
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v2/gate1.py:75:52
+   |
+73 | …     path=REPO/'data/raw/000954'/record['file']
+74 | …     split,found,_=parse_h1_filename(path)
+75 | …     if split!='held_in_calib' or found!=sid:raise PermissionError('input allowlist mismatch')
+   |                                              ^
+76 | …     if sha(path)!=record['sha256']:raise ValueError('data hash mismatch')
+77 | …     parts.append(load_h1_file(path));read_log.append({'session':sid,'file':record['file'],'sha256':record['sha256'],'split':split})
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v2/gate1.py:76:43
+   |
+74 | …         split,found,_=parse_h1_filename(path)
+75 | …         if split!='held_in_calib' or found!=sid:raise PermissionError('input allowlist mismatch')
+76 | …         if sha(path)!=record['sha256']:raise ValueError('data hash mismatch')
+   |                                         ^
+77 | …         parts.append(load_h1_file(path));read_log.append({'session':sid,'file':record['file'],'sha256':record['sha256'],'split':spli…
+78 | …     sess=concat_sessions(parts,sid)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> benchmarks/neurobench/v2/gate1.py:77:45
+   |
+75 | …         if split!='held_in_calib' or found!=sid:raise PermissionError('input allowlist mismatch')
+76 | …         if sha(path)!=record['sha256']:raise ValueError('data hash mismatch')
+77 | …         parts.append(load_h1_file(path));read_log.append({'session':sid,'file':record['file'],'sha256':record['sha256'],'split':spli…
+   |                                           ^
+78 | …     sess=concat_sessions(parts,sid)
+79 | …     if sess.stream.n_bins!=meta['session_bins'][sid]:raise ValueError('bin manifest mismatch')
+   |
+
+E701 Multiple statements on one line (colon)
+  --> benchmarks/neurobench/v2/gate1.py:79:57
+   |
+77 |             parts.append(load_h1_file(path));read_log.append({'session':sid,'file':record['file'],'sha256':record['sha256'],'split':sp…
+78 |         sess=concat_sessions(parts,sid)
+79 |         if sess.stream.n_bins!=meta['session_bins'][sid]:raise ValueError('bin manifest mismatch')
+   |                                                         ^
+80 |         out.append(sess)
+81 |     return out
+   |
+
+E501 Line too long (131 > 120)
+  --> benchmarks/neurobench/v2/gate1.py:85:121
+   |
+84 | def cat_features(fs: list[Features]) -> Features:
+85 |     return Features(*(np.concatenate([getattr(f,k) for f in fs]) for k in ('static','adaptive','smoothed','latent','latent_lags')))
+   |                                                                                                                         ^^^^^^^^^^^
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:101:30
+    |
+ 99 |     sm=[smooth(s.stream.spikes,fc) for s in train]
+100 |     z=np.concatenate([(x-dec.norm.mean)/dec.norm.std for x in sm])
+101 |     _,v=np.linalg.eigh(z.T@z);pcs=v[:,-cfg['latent_dimension']:][:,::-1]
+    |                              ^
+102 |     fs=[prepare(s.stream.spikes,dec,pcs) for s in train];f=cat_features(fs)
+103 |     y=np.concatenate([s.labels.kinematics for s in train]);mask=np.concatenate([mask_for(s,fc.history_bins) for s in train])
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:102:57
+    |
+100 |     z=np.concatenate([(x-dec.norm.mean)/dec.norm.std for x in sm])
+101 |     _,v=np.linalg.eigh(z.T@z);pcs=v[:,-cfg['latent_dimension']:][:,::-1]
+102 |     fs=[prepare(s.stream.spikes,dec,pcs) for s in train];f=cat_features(fs)
+    |                                                         ^
+103 |     y=np.concatenate([s.labels.kinematics for s in train]);mask=np.concatenate([mask_for(s,fc.history_bins) for s in train])
+104 |     ym,ys=y[mask].mean(0),np.maximum(y[mask].std(0),1e-8)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:103:59
+    |
+101 |     _,v=np.linalg.eigh(z.T@z);pcs=v[:,-cfg['latent_dimension']:][:,::-1]
+102 |     fs=[prepare(s.stream.spikes,dec,pcs) for s in train];f=cat_features(fs)
+103 |     y=np.concatenate([s.labels.kinematics for s in train]);mask=np.concatenate([mask_for(s,fc.history_bins) for s in train])
+    |                                                           ^
+104 |     ym,ys=y[mask].mean(0),np.maximum(y[mask].std(0),1e-8)
+105 |     # Source-only capacity controls use frozen source coordinates, not target statistics.
+    |
+
+E501 Line too long (124 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:103:121
+    |
+101 |     _,v=np.linalg.eigh(z.T@z);pcs=v[:,-cfg['latent_dimension']:][:,::-1]
+102 |     fs=[prepare(s.stream.spikes,dec,pcs) for s in train];f=cat_features(fs)
+103 |     y=np.concatenate([s.labels.kinematics for s in train]);mask=np.concatenate([mask_for(s,fc.history_bins) for s in train])
+    |                                                                                                                         ^^^^
+104 |     ym,ys=y[mask].mean(0),np.maximum(y[mask].std(0),1e-8)
+105 |     # Source-only capacity controls use frozen source coordinates, not target statistics.
+    |
+
+E501 Line too long (130 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:107:121
+    |
+105 |     # Source-only capacity controls use frozen source coordinates, not target statistics.
+106 |     source_f=Features(f.static,f.static,f.smoothed,f.static[:,:len(dec.norm.mean)]@pcs,
+107 |                       np.concatenate([f.static[:,i*len(dec.norm.mean):(i+1)*len(dec.norm.mean)]@pcs for i in range(fc.n_lags)],1))
+    |                                                                                                                         ^^^^^^^^^^
+108 |     idx=np.flatnonzero(mask);candidates=[]
+109 |     if choice is None:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:108:29
+    |
+106 |     source_f=Features(f.static,f.static,f.smoothed,f.static[:,:len(dec.norm.mean)]@pcs,
+107 |                       np.concatenate([f.static[:,i*len(dec.norm.mean):(i+1)*len(dec.norm.mean)]@pcs for i in range(fc.n_lags)],1))
+108 |     idx=np.flatnonzero(mask);candidates=[]
+    |                             ^
+109 |     if choice is None:
+110 |         assert design is not None
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:111:49
+    |
+109 |     if choice is None:
+110 |         assert design is not None
+111 |         fd=prepare(design.stream.spikes,dec,pcs);valid=design.labels.eval_mask&(np.arange(design.stream.n_bins)>=fc.history_bins)
+    |                                                 ^
+112 |         choices={}
+113 |         for family in ('representation','kalman','latent'):
+    |
+
+E501 Line too long (149 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:119:121
+    |
+117 | …
+118 | …m)/ys,lam)
+119 | …orm.mean):(i+1)*len(dec.norm.mean)]@pcs for i in range(fc.n_lags)],1)@w+b)*ys+ym
+    |                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+120 | …
+121 | …,ym,ys,(np.zeros((fc.n_lags*pcs.shape[1],7)),np.zeros(7)),rank)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:122:44
+    |
+120 |                     else:
+121 |                         model=fit_model(family,source_f,y,idx,lam,dec,ym,ys,(np.zeros((fc.n_lags*pcs.shape[1],7)),np.zeros(7)),rank)
+122 |                         if family=='kalman':pred=kalman_predict(fd.static[:,:len(dec.norm.mean)]@pcs,model.params)*ys+ym
+    |                                            ^
+123 |                         else:pred=(fd.static@model.params['w']+model.params['b'])*ys+ym
+124 |                     score=r2(design.labels.kinematics,pred,valid)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:123:29
+    |
+121 |                         model=fit_model(family,source_f,y,idx,lam,dec,ym,ys,(np.zeros((fc.n_lags*pcs.shape[1],7)),np.zeros(7)),rank)
+122 |                         if family=='kalman':pred=kalman_predict(fd.static[:,:len(dec.norm.mean)]@pcs,model.params)*ys+ym
+123 |                         else:pred=(fd.static@model.params['w']+model.params['b'])*ys+ym
+    |                             ^
+124 |                     score=r2(design.labels.kinematics,pred,valid)
+125 |                     row={'family':family,'lambda':lam,'rank':rank,'S3_r2':score};candidates.append(row)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:125:81
+    |
+123 |                         else:pred=(fd.static@model.params['w']+model.params['b'])*ys+ym
+124 |                     score=r2(design.labels.kinematics,pred,valid)
+125 |                     row={'family':family,'lambda':lam,'rank':rank,'S3_r2':score};candidates.append(row)
+    |                                                                                 ^
+126 |                     if best is None or score>best['S3_r2']:best=row
+127 |             choices[family]=best
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:126:59
+    |
+124 |                     score=r2(design.labels.kinematics,pred,valid)
+125 |                     row={'family':family,'lambda':lam,'rank':rank,'S3_r2':score};candidates.append(row)
+126 |                     if best is None or score>best['S3_r2']:best=row
+    |                                                           ^
+127 |             choices[family]=best
+128 |         choice=choices
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:138:62
+    |
+136 |     # Five fixed movement-probability bins, fitted on source data only. OOF U avoids readout resubstitution.
+137 |     move=np.concatenate([~np.all(np.abs(s.labels.kinematics)<1e-3,axis=1) for s in train])
+138 |     valid=np.concatenate([s.labels.eval_mask for s in train]);rng=np.random.default_rng(0)
+    |                                                              ^
+139 |     ii=rng.choice(np.flatnonzero(valid),min(40000,int(valid.sum())),replace=False)
+140 |     clf=LogisticRegression(C=.01,max_iter=500).fit(f.static[ii],move[ii])
+    |
+
+E501 Line too long (127 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:149:121
+    |
+147 |     gain=GainTable.fit(np.concatenate(oof),y,probs,valid)
+148 |     return {'dec':dec,'pcs':pcs,'ym':ym,'ys':ys,'models':models,'latent_readout':latent_readout,
+149 |             'choice':choice,'selection_rows':candidates,'gain':gain,'move':clf,'source_sessions':[s.session_id for s in train]}
+    |                                                                                                                         ^^^^^^^
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:153:17
+    |
+152 | def baselines(f: Features,b: dict[str,Any]) -> dict[str,np.ndarray]:
+153 |     dec=b['dec'];lw,lb=b['latent_readout'];pm=b['move'].predict_proba(f.static)[:,1]
+    |                 ^
+154 |     u=f.adaptive@dec.w+dec.b;c=len(dec.norm.mean)
+155 |     latent_static=np.concatenate([f.static[:,i*c:(i+1)*c]@b['pcs'] for i in range(dec.cfg.n_lags)],1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:153:43
+    |
+152 | def baselines(f: Features,b: dict[str,Any]) -> dict[str,np.ndarray]:
+153 |     dec=b['dec'];lw,lb=b['latent_readout'];pm=b['move'].predict_proba(f.static)[:,1]
+    |                                           ^
+154 |     u=f.adaptive@dec.w+dec.b;c=len(dec.norm.mean)
+155 |     latent_static=np.concatenate([f.static[:,i*c:(i+1)*c]@b['pcs'] for i in range(dec.cfg.n_lags)],1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:154:29
+    |
+152 | def baselines(f: Features,b: dict[str,Any]) -> dict[str,np.ndarray]:
+153 |     dec=b['dec'];lw,lb=b['latent_readout'];pm=b['move'].predict_proba(f.static)[:,1]
+154 |     u=f.adaptive@dec.w+dec.b;c=len(dec.norm.mean)
+    |                             ^
+155 |     latent_static=np.concatenate([f.static[:,i*c:(i+1)*c]@b['pcs'] for i in range(dec.cfg.n_lags)],1)
+156 |     rep=b['models']['representation'].params;kal=b['models']['kalman'].params
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:156:45
+    |
+154 |     u=f.adaptive@dec.w+dec.b;c=len(dec.norm.mean)
+155 |     latent_static=np.concatenate([f.static[:,i*c:(i+1)*c]@b['pcs'] for i in range(dec.cfg.n_lags)],1)
+156 |     rep=b['models']['representation'].params;kal=b['models']['kalman'].params
+    |                                             ^
+157 |     return {'zero':np.zeros_like(u),'source_mean':np.broadcast_to(b['ym'],u.shape).copy(),'ridge_static':f.static@dec.w+dec.b,'U':u,
+158 |             'output_gain_U':u*b['gain'](pm)[:,None],'latent_PCA10_static':latent_static@lw+lb,'latent_PCA10_U':f.latent_lags@lw+lb,
+    |
+
+E501 Line too long (132 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:157:121
+    |
+155 |     latent_static=np.concatenate([f.static[:,i*c:(i+1)*c]@b['pcs'] for i in range(dec.cfg.n_lags)],1)
+156 |     rep=b['models']['representation'].params;kal=b['models']['kalman'].params
+157 |     return {'zero':np.zeros_like(u),'source_mean':np.broadcast_to(b['ym'],u.shape).copy(),'ridge_static':f.static@dec.w+dec.b,'U':u,
+    |                                                                                                                         ^^^^^^^^^^^^
+158 |             'output_gain_U':u*b['gain'](pm)[:,None],'latent_PCA10_static':latent_static@lw+lb,'latent_PCA10_U':f.latent_lags@lw+lb,
+159 |             'reduced_rank_static':(f.static@rep['w']+rep['b'])*b['ys']+b['ym'],
+    |
+
+E501 Line too long (166 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:164:121
+    |
+164 | …t[str,Any],cfg: dict[str,Any],budget: Budget) -> tuple[float | None,list[dict[str,Any]]]:
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+165 | …fg['lambdas']};details=[]
+166 | …m for prefixes.
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:165:13
+    |
+164 | def inner_select(family: str,f: Features,y: np.ndarray,cal: np.ndarray,b: dict[str,Any],cfg: dict[str,Any],budget: Budget) -> tuple[f…
+165 |     n=len(y);edges=np.linspace(0,n,4).astype(int);scores={lam:[] for lam in cfg['lambdas']};details=[]
+    |             ^
+166 |     # Split the available calibration interval, not the full assessment stream for prefixes.
+167 |     indices=np.flatnonzero(cal)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:165:50
+    |
+164 | def inner_select(family: str,f: Features,y: np.ndarray,cal: np.ndarray,b: dict[str,Any],cfg: dict[str,Any],budget: Budget) -> tuple[f…
+165 |     n=len(y);edges=np.linspace(0,n,4).astype(int);scores={lam:[] for lam in cfg['lambdas']};details=[]
+    |                                                  ^
+166 |     # Split the available calibration interval, not the full assessment stream for prefixes.
+167 |     indices=np.flatnonzero(cal)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:165:92
+    |
+164 | def inner_select(family: str,f: Features,y: np.ndarray,cal: np.ndarray,b: dict[str,Any],cfg: dict[str,Any],budget: Budget) -> tuple[f…
+165 |     n=len(y);edges=np.linspace(0,n,4).astype(int);scores={lam:[] for lam in cfg['lambdas']};details=[]
+    |                                                                                            ^
+166 |     # Split the available calibration interval, not the full assessment stream for prefixes.
+167 |     indices=np.flatnonzero(cal)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:168:24
+    |
+166 |     # Split the available calibration interval, not the full assessment stream for prefixes.
+167 |     indices=np.flatnonzero(cal)
+168 |     if not len(indices):return None,[{'reason':'no calibration labels'}]
+    |                        ^
+169 |     edges=np.linspace(indices.min(),indices.max()+1,4).astype(int)
+170 |     for fold,(a,z) in enumerate(zip(edges[:-1],edges[1:],strict=True)):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:171:22
+    |
+169 |     edges=np.linspace(indices.min(),indices.max()+1,4).astype(int)
+170 |     for fold,(a,z) in enumerate(zip(edges[:-1],edges[1:],strict=True)):
+171 |         tr=cal.copy();tr[max(0,a-500):min(n,z+500)]=False
+    |                      ^
+172 |         va=cal&(np.arange(n)>=a)&(np.arange(n)<z)
+173 |         if tr.sum()<cfg['min_fit_bins'] or va.sum()<20:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:174:125
+    |
+172 |         va=cal&(np.arange(n)>=a)&(np.arange(n)<z)
+173 |         if tr.sum()<cfg['min_fit_bins'] or va.sum()<20:
+174 |             details.append({'inner_fold':fold,'status':'unavailable','train_bins':int(tr.sum()),'valid_bins':int(va.sum())});continue
+    |                                                                                                                             ^
+175 |         for lam in cfg['lambdas']:
+176 |             budget.check()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:180:42
+    |
+178 | …         m=fit_model(family,f,y,np.flatnonzero(tr),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice']['representation']['r…
+179 | …         score=r2(y,m.predict(f,b['dec'],b['ym'],b['ys']),va)
+180 | …         scores[lam].append(score);details.append({'inner_fold':fold,'lambda':lam,'score':score,'status':'ok','fit':m.details})
+    |                                    ^
+181 | …     except (ValueError,np.linalg.LinAlgError) as exc:
+182 | …         details.append({'inner_fold':fold,'lambda':lam,'status':'failed','error':str(exc)})
+    |
+
+E501 Line too long (144 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:187:121
+    |
+187 | …],out: Path,budget: Budget) -> tuple[list[dict[str,Any]],list[dict[str,Any]]]:
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+188 | …b);y=s.labels.kinematics;n=len(y)
+189 | …y_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:188:49
+    |
+187 | def evaluate_session(s: Session,b: dict[str,Any],cfg: dict[str,Any],out: Path,budget: Budget) -> tuple[list[dict[str,Any]],list[dict[…
+188 |     f=prepare(s.stream.spikes,b['dec'],b['pcs']);base=baselines(f,b);y=s.labels.kinematics;n=len(y)
+    |                                                 ^
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:188:69
+    |
+187 | def evaluate_session(s: Session,b: dict[str,Any],cfg: dict[str,Any],out: Path,budget: Budget) -> tuple[list[dict[str,Any]],list[dict[…
+188 |     f=prepare(s.stream.spikes,b['dec'],b['pcs']);base=baselines(f,b);y=s.labels.kinematics;n=len(y)
+    |                                                                     ^
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:188:91
+    |
+187 | def evaluate_session(s: Session,b: dict[str,Any],cfg: dict[str,Any],out: Path,budget: Budget) -> tuple[list[dict[str,Any]],list[dict[…
+188 |     f=prepare(s.stream.spikes,b['dec'],b['pcs']);base=baselines(f,b);y=s.labels.kinematics;n=len(y)
+    |                                                                                           ^
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:189:74
+    |
+187 | def evaluate_session(s: Session,b: dict[str,Any],cfg: dict[str,Any],out: Path,budget: Budget) -> tuple[list[dict[str,Any]],list[dict[…
+188 |     f=prepare(s.stream.spikes,b['dec'],b['pcs']);base=baselines(f,b);y=s.labels.kinematics;n=len(y)
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+    |                                                                          ^
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+191 |     rows=[];fits=[]
+    |
+
+E501 Line too long (122 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:190:121
+    |
+188 |     f=prepare(s.stream.spikes,b['dec'],b['pcs']);base=baselines(f,b);y=s.labels.kinematics;n=len(y)
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+    |                                                                                                                         ^^
+191 |     rows=[];fits=[]
+192 |     def add(method: str,mode: str,seconds: int,pred: np.ndarray | None,reason: str | None=None) -> None:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:191:12
+    |
+189 |     eligible=s.labels.eval_mask&(np.arange(n)>=b['dec'].cfg.history_bins);calbase=mask_for(s,b['dec'].cfg.history_bins)
+190 |     predictions: dict[str,np.ndarray]={'labels':y,'eval_mask':s.labels.eval_mask,'eligible':eligible,'out_var':b['ys']**2}
+191 |     rows=[];fits=[]
+    |            ^
+192 |     def add(method: str,mode: str,seconds: int,pred: np.ndarray | None,reason: str | None=None) -> None:
+193 |         m=eligible.copy()
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:194:26
+    |
+192 |     def add(method: str,mode: str,seconds: int,pred: np.ndarray | None,reason: str | None=None) -> None:
+193 |         m=eligible.copy()
+194 |         if mode=='prefix':m&=np.arange(n)>=3000
+    |                          ^
+195 |         row={'session':s.session_id,'role':'design' if s.session_id=='S3' else 'retrospective_assessment','method':method,'mode':mode…
+196 |         if pred is not None:
+    |
+
+E501 Line too long (250 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:195:121
+    |
+193 | …
+194 | …
+195 | …method,'mode':mode,'label_budget_s':seconds,'status':'ok' if pred is not None else 'unavailable','reason':reason,'n_eval':int(m.sum())}
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+196 | …
+197 | …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:197:35
+    |
+195 | …     row={'session':s.session_id,'role':'design' if s.session_id=='S3' else 'retrospective_assessment','method':method,'mode':mode,'…
+196 | …     if pred is not None:
+197 | …         row['r2']=r2(y,pred,m);row['delta_r2_U']=row['r2']-r2(y,base['U'],m)
+    |                                 ^
+198 | …         key=f'{mode}/{seconds}/{method}';predictions[key]=pred.astype(np.float32)
+199 | …     rows.append(row)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:198:45
+    |
+196 |         if pred is not None:
+197 |             row['r2']=r2(y,pred,m);row['delta_r2_U']=row['r2']-r2(y,base['U'],m)
+198 |             key=f'{mode}/{seconds}/{method}';predictions[key]=pred.astype(np.float32)
+    |                                             ^
+199 |         rows.append(row)
+200 |     for mode in ('CV','prefix'):
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:202:39
+    |
+200 |     for mode in ('CV','prefix'):
+201 |         for seconds in ([0] if mode=='CV' else cfg['prefix_seconds']):
+202 |             for name,p in base.items():add(name,mode,seconds,p)
+    |                                       ^
+203 |     for family in cfg['privileged_families']:
+204 |         # Five-block noncausal privileged cross-validation with exact evaluation coverage.
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:205:36
+    |
+203 |     for family in cfg['privileged_families']:
+204 |         # Five-block noncausal privileged cross-validation with exact evaluation coverage.
+205 |         pred=np.full_like(y,np.nan);complete=True
+    |                                    ^
+206 |         for fold,(a,z) in enumerate(zip(np.linspace(0,n,6).astype(int)[:-1],np.linspace(0,n,6).astype(int)[1:],strict=True)):
+207 |             cal=calbase.copy();cal[max(0,a-500):min(n,z+500)]=False
+    |
+
+E501 Line too long (125 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:206:121
+    |
+204 |         # Five-block noncausal privileged cross-validation with exact evaluation coverage.
+205 |         pred=np.full_like(y,np.nan);complete=True
+206 |         for fold,(a,z) in enumerate(zip(np.linspace(0,n,6).astype(int)[:-1],np.linspace(0,n,6).astype(int)[1:],strict=True)):
+    |                                                                                                                         ^^^^^
+207 |             cal=calbase.copy();cal[max(0,a-500):min(n,z+500)]=False
+208 |             lam,inner=inner_select(family,f,y,cal,b,cfg,budget)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:207:31
+    |
+205 | …     pred=np.full_like(y,np.nan);complete=True
+206 | …     for fold,(a,z) in enumerate(zip(np.linspace(0,n,6).astype(int)[:-1],np.linspace(0,n,6).astype(int)[1:],strict=True)):
+207 | …         cal=calbase.copy();cal[max(0,a-500):min(n,z+500)]=False
+    |                             ^
+208 | …         lam,inner=inner_select(family,f,y,cal,b,cfg,budget)
+209 | …         record={'session':s.session_id,'family':family,'mode':'CV','outer_fold':fold,'bounds':[int(a),int(z)],'lambda':lam,'inner':…
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:210:27
+    |
+208 | …     lam,inner=inner_select(family,f,y,cal,b,cfg,budget)
+209 | …     record={'session':s.session_id,'family':family,'mode':'CV','outer_fold':fold,'bounds':[int(a),int(z)],'lambda':lam,'inner':inne…
+210 | …     if lam is None:complete=False;record['status']='unavailable'
+    |                     ^
+211 | …     else:
+212 | …         budget.check();model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice'][…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:210:42
+    |
+208 | …     lam,inner=inner_select(family,f,y,cal,b,cfg,budget)
+209 | …     record={'session':s.session_id,'family':family,'mode':'CV','outer_fold':fold,'bounds':[int(a),int(z)],'lambda':lam,'inner':inne…
+210 | …     if lam is None:complete=False;record['status']='unavailable'
+    |                                    ^
+211 | …     else:
+212 | …         budget.check();model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice'][…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:212:31
+    |
+210 | …     if lam is None:complete=False;record['status']='unavailable'
+211 | …     else:
+212 | …         budget.check();model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice'][…
+    |                         ^
+213 | …         pred[a:z]=model.predict(f,b['dec'],b['ym'],b['ys'])[a:z];record['status']='ok';record['fit']=model.details
+214 | …         record['fold_r2']=r2(y[a:z],pred[a:z],eligible[a:z])
+    |
+
+E501 Line too long (246 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:212:121
+    |
+210 | …
+211 | …
+212 | …t_readout'],b['choice']['representation']['rank'],tuple(cfg['rotation_optimiser']['final_starts']) if family=='rotation' else (0,))
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+213 | …details
+214 | …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:213:73
+    |
+211 | …     else:
+212 | …         budget.check();model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice'][…
+213 | …         pred[a:z]=model.predict(f,b['dec'],b['ym'],b['ys'])[a:z];record['status']='ok';record['fit']=model.details
+    |                                                                   ^
+214 | …         record['fold_r2']=r2(y[a:z],pred[a:z],eligible[a:z])
+215 | …     fits.append(record);write_json(out/'fits_partial.json',fits)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:213:95
+    |
+211 | …     else:
+212 | …         budget.check();model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice'][…
+213 | …         pred[a:z]=model.predict(f,b['dec'],b['ym'],b['ys'])[a:z];record['status']='ok';record['fit']=model.details
+    |                                                                                         ^
+214 | …         record['fold_r2']=r2(y[a:z],pred[a:z],eligible[a:z])
+215 | …     fits.append(record);write_json(out/'fits_partial.json',fits)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:215:32
+    |
+213 |                 pred[a:z]=model.predict(f,b['dec'],b['ym'],b['ys'])[a:z];record['status']='ok';record['fit']=model.details
+214 |                 record['fold_r2']=r2(y[a:z],pred[a:z],eligible[a:z])
+215 |             fits.append(record);write_json(out/'fits_partial.json',fits)
+    |                                ^
+216 |         add('privileged_'+family,'CV',0,pred if complete else None,None if complete else 'one or more outer folds unavailable')
+217 |         for seconds in cfg['prefix_seconds']:
+    |
+
+E501 Line too long (127 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:216:121
+    |
+214 |                 record['fold_r2']=r2(y[a:z],pred[a:z],eligible[a:z])
+215 |             fits.append(record);write_json(out/'fits_partial.json',fits)
+216 |         add('privileged_'+family,'CV',0,pred if complete else None,None if complete else 'one or more outer folds unavailable')
+    |                                                                                                                         ^^^^^^^
+217 |         for seconds in cfg['prefix_seconds']:
+218 |             cal=calbase&(np.arange(n)<round(seconds/.02))
+    |
+
+E501 Line too long (159 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:222:121
+    |
+220 | …,'label_budget_s':seconds,'lambda':lam,'inner':inner}
+221 | …
+222 | …nt inner folds after the committed 10-second embargo');record['status']='unavailable'
+    |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+223 | …
+224 | …],b['ym'],b['ys'],b['latent_readout'],b['choice']['representation']['rank'],tuple(cfg['rotation_optimiser']['final_starts']) if fami…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:222:129
+    |
+220 | …     record={'session':s.session_id,'family':family,'mode':'prefix','label_budget_s':seconds,'lambda':lam,'inner':inner}
+221 | …     if lam is None:
+222 | …         add('privileged_'+family,'prefix',seconds,None,'insufficient inner folds after the committed 10-second embargo');record['st…
+    |                                                                                                                           ^
+223 | …     else:
+224 | …         model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice']['representation…
+    |
+
+E501 Line too long (231 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:224:121
+    |
+222 | …0-second embargo');record['status']='unavailable'
+223 | …
+224 | …],b['choice']['representation']['rank'],tuple(cfg['rotation_optimiser']['final_starts']) if family=='rotation' else (0,))
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+225 | …tatus']='ok';record['fit']=model.details
+226 | …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:225:101
+    |
+223 | …         else:
+224 | …             model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice']['representa…
+225 | …             add('privileged_'+family,'prefix',seconds,model.predict(f,b['dec'],b['ym'],b['ys']));record['status']='ok';record['fit'…
+    |                                                                                                   ^
+226 | …         fits.append(record)
+227 | …     print(s.session_id,family,'finished',flush=True);budget.check()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:225:123
+    |
+223 | …         else:
+224 | …             model=fit_model(family,f,y,np.flatnonzero(cal),lam,b['dec'],b['ym'],b['ys'],b['latent_readout'],b['choice']['representa…
+225 | …             add('privileged_'+family,'prefix',seconds,model.predict(f,b['dec'],b['ym'],b['ys']));record['status']='ok';record['fit'…
+    |                                                                                                                         ^
+226 | …         fits.append(record)
+227 | …     print(s.session_id,family,'finished',flush=True);budget.check()
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:227:57
+    |
+225 |                 add('privileged_'+family,'prefix',seconds,model.predict(f,b['dec'],b['ym'],b['ys']));record['status']='ok';record['fi…
+226 |             fits.append(record)
+227 |         print(s.session_id,family,'finished',flush=True);budget.check()
+    |                                                         ^
+228 |     for seconds in cfg['prefix_seconds']:
+229 |         ix=np.flatnonzero(calbase&(np.arange(n)<round(seconds/.02)))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:237:53
+    |
+235 |             add(name,'prefix',seconds,x@w+bb)
+236 |     np.savez_compressed(out/f'{s.session_id}_predictions.npz',**predictions)
+237 |     write_json(out/f'{s.session_id}_rows.json',rows);write_json(out/f'{s.session_id}_fits.json',fits)
+    |                                                     ^
+238 |     return rows,fits
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:243:14
+    |
+241 | def f0(source: list[Session],targets: list[Session],meta: dict[str,Any],out: Path) -> dict[str,Any]:
+242 |     # These fits diagnose invariance only. No candidate ranking or behavioral-utility test is run.
+243 |     checks=[];cfg=FeatureConfig(n_lags=1)
+    |              ^
+244 |     for part,bch in enumerate(meta['channel_partitions']):
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:245:55
+    |
+243 |     checks=[];cfg=FeatureConfig(n_lags=1)
+244 |     for part,bch in enumerate(meta['channel_partitions']):
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+    |                                                       ^
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:246:64
+    |
+244 |     for part,bch in enumerate(meta['channel_partitions']):
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+    |                                                                ^
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+248 |         # Preserve individual session starts in a causal predictor.
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:247:48
+    |
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+    |                                                ^
+248 |         # Preserve individual session starts in a causal predictor.
+249 |         xp=np.concatenate([np.vstack([np.zeros((1,len(ach))),((a-norm.mean)/norm.std)[:-1]]) for a in aa])
+    |
+
+F841 Local variable `x` is assigned to but never used
+   --> benchmarks/neurobench/v2/gate1.py:247:49
+    |
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+    |                                                 ^
+248 |         # Preserve individual session starts in a causal predictor.
+249 |         xp=np.concatenate([np.vstack([np.zeros((1,len(ach))),((a-norm.mean)/norm.std)[:-1]]) for a in aa])
+    |
+help: Remove assignment to unused variable `x`
+    |
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+    -         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+247 +         norm=NormParams.fit(np.concatenate(aa));np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+248 |         # Preserve individual session starts in a causal predictor.
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:247:103
+    |
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+    |                                                                                                       ^
+248 |         # Preserve individual session starts in a causal predictor.
+249 |         xp=np.concatenate([np.vstack([np.zeros((1,len(ach))),((a-norm.mean)/norm.std)[:-1]]) for a in aa])
+    |
+
+E501 Line too long (123 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:247:121
+    |
+245 |         ach=np.array(sorted(set(range(176))-set(bch)));bch=np.array(bch)
+246 |         aa=[smooth(s.stream.spikes[:,ach],cfg) for s in source];bb=[smooth(s.stream.spikes[:,bch],cfg) for s in source]
+247 |         norm=NormParams.fit(np.concatenate(aa));x=np.concatenate([(a-norm.mean)/norm.std for a in aa]);z=np.concatenate(bb)
+    |                                                                                                                         ^^^
+248 |         # Preserve individual session starts in a causal predictor.
+249 |         xp=np.concatenate([np.vstack([np.zeros((1,len(ach))),((a-norm.mean)/norm.std)[:-1]]) for a in aa])
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:250:28
+    |
+248 |         # Preserve individual session starts in a causal predictor.
+249 |         xp=np.concatenate([np.vstack([np.zeros((1,len(ach))),((a-norm.mean)/norm.std)[:-1]]) for a in aa])
+250 |         w,b=ridge(xp,z,.01);var=np.maximum(np.mean((z-xp@w-b)**2,0),1e-6)
+    |                            ^
+251 |         for s in targets:
+252 |             a=(smooth(s.stream.spikes[:,ach],cfg)-norm.mean)/norm.std;observed=smooth(s.stream.spikes[:,bch],cfg)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:252:70
+    |
+250 |         w,b=ridge(xp,z,.01);var=np.maximum(np.mean((z-xp@w-b)**2,0),1e-6)
+251 |         for s in targets:
+252 |             a=(smooth(s.stream.spikes[:,ach],cfg)-norm.mean)/norm.std;observed=smooth(s.stream.spikes[:,bch],cfg)
+    |                                                                      ^
+253 |             expected=neural_prediction(a,w,b);score=gaussian_score(observed,expected,var)
+254 |             # Different intentions/readouts on exactly the same observed neural trajectory.
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:253:46
+    |
+251 |         for s in targets:
+252 |             a=(smooth(s.stream.spikes[:,ach],cfg)-norm.mean)/norm.std;observed=smooth(s.stream.spikes[:,bch],cfg)
+253 |             expected=neural_prediction(a,w,b);score=gaussian_score(observed,expected,var)
+    |                                              ^
+254 |             # Different intentions/readouts on exactly the same observed neural trajectory.
+255 |             candidate=a[:,:7];rotated=-candidate;scaled=2*candidate
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:255:30
+    |
+253 |             expected=neural_prediction(a,w,b);score=gaussian_score(observed,expected,var)
+254 |             # Different intentions/readouts on exactly the same observed neural trajectory.
+255 |             candidate=a[:,:7];rotated=-candidate;scaled=2*candidate
+    |                              ^
+256 |             scores=[gaussian_score(observed,expected,var) for _ in (candidate,rotated,scaled)]
+257 |             error=float(max(np.max(np.abs(v-score)) for v in scores))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:255:49
+    |
+253 |             expected=neural_prediction(a,w,b);score=gaussian_score(observed,expected,var)
+254 |             # Different intentions/readouts on exactly the same observed neural trajectory.
+255 |             candidate=a[:,:7];rotated=-candidate;scaled=2*candidate
+    |                                                 ^
+256 |             scores=[gaussian_score(observed,expected,var) for _ in (candidate,rotated,scaled)]
+257 |             error=float(max(np.max(np.abs(v-score)) for v in scores))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:258:26
+    |
+256 | …     scores=[gaussian_score(observed,expected,var) for _ in (candidate,rotated,scaled)]
+257 | …     error=float(max(np.max(np.abs(v-score)) for v in scores))
+258 | …     cut=len(a)//2;changed=a.copy();changed[cut:]+=100
+    |                    ^
+259 | …     causal=bool(np.array_equal(expected[:cut],neural_prediction(changed,w,b)[:cut]))
+260 | …     checks.append({'session':s.session_id,'partition':part,'candidate_score_max_difference':error,'future_neural_invariance':causal…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:258:43
+    |
+256 | …     scores=[gaussian_score(observed,expected,var) for _ in (candidate,rotated,scaled)]
+257 | …     error=float(max(np.max(np.abs(v-score)) for v in scores))
+258 | …     cut=len(a)//2;changed=a.copy();changed[cut:]+=100
+    |                                     ^
+259 | …     causal=bool(np.array_equal(expected[:cut],neural_prediction(changed,w,b)[:cut]))
+260 | …     checks.append({'session':s.session_id,'partition':part,'candidate_score_max_difference':error,'future_neural_invariance':causal…
+    |
+
+E501 Line too long (228 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:260:121
+    |
+258 | …
+259 | …
+260 | …uture_neural_invariance':causal,'pass':error==0 and causal,'n_neural_channels':len(ach),'n_verifier_channels':len(bch)})
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+261 | …cks,'all_checks_pass':all(c['pass'] for c in checks)}
+262 | …
+    |
+
+E501 Line too long (161 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:261:121
+    |
+259 | …nged,w,b)[:cut]))
+260 | …te_score_max_difference':error,'future_neural_invariance':causal,'pass':error==0 and causal,'n_neural_channels':len(ach),'n_verifier…
+261 | … intention accuracy','checks':checks,'all_checks_pass':all(c['pass'] for c in checks)}
+    |                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+262 | …
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:262:37
+    |
+260 |             checks.append({'session':s.session_id,'partition':part,'candidate_score_max_difference':error,'future_neural_invariance':…
+261 |     result={'scope':'F0 invariance only; neural score is not interpreted as intention accuracy','checks':checks,'all_checks_pass':all…
+262 |     write_json(out/'f0.json',result);return result
+    |                                     ^
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:266:33
+    |
+265 | def main() -> None:
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+    |                                 ^
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:266:86
+    |
+265 | def main() -> None:
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+    |                                                                                      ^
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:267:44
+    |
+265 | def main() -> None:
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+    |                                            ^
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:267:82
+    |
+265 | def main() -> None:
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+    |                                                                                  ^
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:268:49
+    |
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+    |                                                 ^
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+    |
+
+E501 Line too long (128 > 120)
+   --> benchmarks/neurobench/v2/gate1.py:268:121
+    |
+266 |     ap=argparse.ArgumentParser();ap.add_argument('--config',type=Path,default=CONFIG);args=ap.parse_args()
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+    |                                                                                                                         ^^^^^^^^
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:269:50
+    |
+267 |     cfg=json.loads(args.config.read_text());meta=json.loads(MANIFEST.read_text());state=git_state(REPO)
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+    |                                                  ^
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+271 |     write_json(out/'config.json',cfg);write_json(out/'input_manifest.json',meta)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:270:56
+    |
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+    |                                                        ^
+271 |     write_json(out/'config.json',cfg);write_json(out/'input_manifest.json',meta)
+272 |     write_json(out/'environment.json',{'env':environment(),'git':state,'config_sha256':sha(args.config),'manifest_sha256':sha(MANIFES…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:270:79
+    |
+268 |     if state['dirty'] or state['commit'] is None:raise RuntimeError('commit code, configuration and manifests before execution')
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+    |                                                                               ^
+271 |     write_json(out/'config.json',cfg);write_json(out/'input_manifest.json',meta)
+272 |     write_json(out/'environment.json',{'env':environment(),'git':state,'config_sha256':sha(args.config),'manifest_sha256':sha(MANIFES…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:271:38
+    |
+269 |     if os.environ.get('NEUROSHIFT_ALLOW_HELDOUT'):raise PermissionError('held-out opt-in must be unset')
+270 |     out=new_run_dir(REPO/'results/v2/gate1','C0_C1_F0');budget=Budget(out,cfg);read_log=[]
+271 |     write_json(out/'config.json',cfg);write_json(out/'input_manifest.json',meta)
+    |                                      ^
+272 |     write_json(out/'environment.json',{'env':environment(),'git':state,'config_sha256':sha(args.config),'manifest_sha256':sha(MANIFES…
+273 |                                      'package_freeze':subprocess.run([os.sys.executable,'-m','pip','freeze','--all'],capture_output=T…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:274:12
+    |
+272 |     write_json(out/'environment.json',{'env':environment(),'git':state,'config_sha256':sha(args.config),'manifest_sha256':sha(MANIFES…
+273 |                                      'package_freeze':subprocess.run([os.sys.executable,'-m','pip','freeze','--all'],capture_output=T…
+274 |     rows=[];fits=[]
+    |            ^
+275 |     try:
+276 |         with threadpool_limits(limits=1):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:277:48
+    |
+275 |     try:
+276 |         with threadpool_limits(limits=1):
+277 |             fc=FeatureConfig(**cfg['features']);source=load_allowed(['S0','S1','S2','S3'],meta,read_log)
+    |                                                ^
+278 |             initial=source_bundle(source[:3],fc,cfg,design=source[3]);write_json(out/'source_selection.json',initial['selection_rows'…
+279 |             r,ff=evaluate_session(source[3],initial,cfg,out,budget);rows+=r;fits+=ff
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:278:70
+    |
+276 | …     with threadpool_limits(limits=1):
+277 | …         fc=FeatureConfig(**cfg['features']);source=load_allowed(['S0','S1','S2','S3'],meta,read_log)
+278 | …         initial=source_bundle(source[:3],fc,cfg,design=source[3]);write_json(out/'source_selection.json',initial['selection_rows'])…
+    |                                                                    ^
+279 | …         r,ff=evaluate_session(source[3],initial,cfg,out,budget);rows+=r;fits+=ff
+280 | …         final=source_bundle(source,fc,cfg,choice=initial['choice']);targets=[]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:278:136
+    |
+276 | …
+277 | …S0','S1','S2','S3'],meta,read_log)
+278 | …write_json(out/'source_selection.json',initial['selection_rows']);write_json(out/'source_frozen_choices.json',initial['choice'])
+    |                                                                   ^
+279 | …ws+=r;fits+=ff
+280 | …);targets=[]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:279:68
+    |
+277 | …     fc=FeatureConfig(**cfg['features']);source=load_allowed(['S0','S1','S2','S3'],meta,read_log)
+278 | …     initial=source_bundle(source[:3],fc,cfg,design=source[3]);write_json(out/'source_selection.json',initial['selection_rows']);wri…
+279 | …     r,ff=evaluate_session(source[3],initial,cfg,out,budget);rows+=r;fits+=ff
+    |                                                              ^
+280 | …     final=source_bundle(source,fc,cfg,choice=initial['choice']);targets=[]
+281 | …     for sid in ('S4','S5'):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:279:76
+    |
+277 | …     fc=FeatureConfig(**cfg['features']);source=load_allowed(['S0','S1','S2','S3'],meta,read_log)
+278 | …     initial=source_bundle(source[:3],fc,cfg,design=source[3]);write_json(out/'source_selection.json',initial['selection_rows']);wri…
+279 | …     r,ff=evaluate_session(source[3],initial,cfg,out,budget);rows+=r;fits+=ff
+    |                                                                      ^
+280 | …     final=source_bundle(source,fc,cfg,choice=initial['choice']);targets=[]
+281 | …     for sid in ('S4','S5'):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:280:72
+    |
+278 | …     initial=source_bundle(source[:3],fc,cfg,design=source[3]);write_json(out/'source_selection.json',initial['selection_rows']);wri…
+279 | …     r,ff=evaluate_session(source[3],initial,cfg,out,budget);rows+=r;fits+=ff
+280 | …     final=source_bundle(source,fc,cfg,choice=initial['choice']);targets=[]
+    |                                                                  ^
+281 | …     for sid in ('S4','S5'):
+282 | …         s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:282:55
+    |
+280 |             final=source_bundle(source,fc,cfg,choice=initial['choice']);targets=[]
+281 |             for sid in ('S4','S5'):
+282 |                 s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+    |                                                       ^
+283 |                 r,ff=evaluate_session(s,final,cfg,out,budget);rows+=r;fits+=ff
+284 |                 write_json(out/'rows.json',rows);write_json(out/'fits.json',fits);write_json(out/'resources.json',budget.record())
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:283:62
+    |
+281 |             for sid in ('S4','S5'):
+282 |                 s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+283 |                 r,ff=evaluate_session(s,final,cfg,out,budget);rows+=r;fits+=ff
+    |                                                              ^
+284 |                 write_json(out/'rows.json',rows);write_json(out/'fits.json',fits);write_json(out/'resources.json',budget.record())
+285 |             f0(source,targets,meta,out)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:283:70
+    |
+281 |             for sid in ('S4','S5'):
+282 |                 s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+283 |                 r,ff=evaluate_session(s,final,cfg,out,budget);rows+=r;fits+=ff
+    |                                                                      ^
+284 |                 write_json(out/'rows.json',rows);write_json(out/'fits.json',fits);write_json(out/'resources.json',budget.record())
+285 |             f0(source,targets,meta,out)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:284:49
+    |
+282 |                 s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+283 |                 r,ff=evaluate_session(s,final,cfg,out,budget);rows+=r;fits+=ff
+284 |                 write_json(out/'rows.json',rows);write_json(out/'fits.json',fits);write_json(out/'resources.json',budget.record())
+    |                                                 ^
+285 |             f0(source,targets,meta,out)
+286 |             write_json(out/'status.json',{'status':'completed','C2_F1_F2_F3_executed':False})
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:284:82
+    |
+282 |                 s=load_allowed([sid],meta,read_log)[0];targets.append(s)
+283 |                 r,ff=evaluate_session(s,final,cfg,out,budget);rows+=r;fits+=ff
+284 |                 write_json(out/'rows.json',rows);write_json(out/'fits.json',fits);write_json(out/'resources.json',budget.record())
+    |                                                                                  ^
+285 |             f0(source,targets,meta,out)
+286 |             write_json(out/'status.json',{'status':'completed','C2_F1_F2_F3_executed':False})
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:288:110
+    |
+286 |             write_json(out/'status.json',{'status':'completed','C2_F1_F2_F3_executed':False})
+287 |     except BaseException as exc:
+288 |         write_json(out/'status.json',{'status':'failed','error':str(exc),'traceback':traceback.format_exc()});raise
+    |                                                                                                              ^
+289 |     finally:
+290 |         write_json(out/'read_log.json',read_log);write_json(out/'resources.json',budget.record())
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> benchmarks/neurobench/v2/gate1.py:290:49
+    |
+288 |         write_json(out/'status.json',{'status':'failed','error':str(exc),'traceback':traceback.format_exc()});raise
+289 |     finally:
+290 |         write_json(out/'read_log.json',read_log);write_json(out/'resources.json',budget.record())
+    |                                                 ^
+291 |         print(out,flush=True)
+    |
+
+E701 Multiple statements on one line (colon)
+   --> benchmarks/neurobench/v2/gate1.py:294:24
+    |
+294 | if __name__=='__main__':main()
+    |                        ^
+
+E501 Line too long (123 > 120)
+  --> src/neuroshift/v2/headroom.py:51:121
+   |
+49 |     latent = adaptive[:, :len(dec.norm.mean)] @ pcs
+50 |     # Apply the current normalisation to all lag blocks, as in V1 U.
+51 |     ll = np.concatenate([adaptive[:,i*len(dec.norm.mean):(i+1)*len(dec.norm.mean)] @ pcs for i in range(dec.cfg.n_lags)],1)
+   |                                                                                                                         ^^^
+52 |     return Features(static,adaptive,sm,latent,ll)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> src/neuroshift/v2/headroom.py:60:25
+   |
+58 |     alpha=len(x)*lam
+59 |     rhs=xc.T@yc
+60 |     if prior is not None: rhs+=alpha*prior
+   |                         ^
+61 |     w=cho_solve(cho_factor(xc.T@xc+alpha*np.eye(x.shape[1]),check_finite=False),rhs,check_finite=False)
+62 |     return w,ym-xm@w
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> src/neuroshift/v2/headroom.py:83:33
+   |
+81 |             return (f.adaptive@p["w"]+p["b"])*ys+ym
+82 |         if self.family=="affine":
+83 |             c=len(dec.norm.mean); z=f.adaptive.reshape(len(f.adaptive),dec.cfg.n_lags,c)
+   |                                 ^
+84 |             out=np.einsum("nlc,lcd->nd",z*p["gain"],dec.w.reshape(dec.cfg.n_lags,c,-1))+dec.b
+85 |             for lag in range(dec.cfg.n_lags):
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:108:37
+    |
+106 |             xc=x-x.mean(0)
+107 |             gram=w.T@(xc.T@xc+len(x)*lam*np.eye(x.shape[1]))@w
+108 |             _,v=np.linalg.eigh(gram);v=v[:,-rank:];w=w@v@v.T;b=target.mean(0)-x.mean(0)@w
+    |                                     ^
+109 |         return Model(family,{"w":w,"b":b},{"rank":rank,"lambda":lam})
+110 |     if family=="affine":
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:108:51
+    |
+106 |             xc=x-x.mean(0)
+107 |             gram=w.T@(xc.T@xc+len(x)*lam*np.eye(x.shape[1]))@w
+108 |             _,v=np.linalg.eigh(gram);v=v[:,-rank:];w=w@v@v.T;b=target.mean(0)-x.mean(0)@w
+    |                                                   ^
+109 |         return Model(family,{"w":w,"b":b},{"rank":rank,"lambda":lam})
+110 |     if family=="affine":
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:108:61
+    |
+106 |             xc=x-x.mean(0)
+107 |             gram=w.T@(xc.T@xc+len(x)*lam*np.eye(x.shape[1]))@w
+108 |             _,v=np.linalg.eigh(gram);v=v[:,-rank:];w=w@v@v.T;b=target.mean(0)-x.mean(0)@w
+    |                                                             ^
+109 |         return Model(family,{"w":w,"b":b},{"rank":rank,"lambda":lam})
+110 |     if family=="affine":
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:111:29
+    |
+109 |         return Model(family,{"w":w,"b":b},{"rank":rank,"lambda":lam})
+110 |     if family=="affine":
+111 |         c=len(dec.norm.mean); w=(dec.w/ys).reshape(dec.cfg.n_lags,c,-1)
+    |                             ^
+112 |         g=np.einsum("nlc,lcd->ndc",x.reshape(len(x),dec.cfg.n_lags,c),w)
+113 |         flat=g.reshape(-1,c);summed=g.sum(0).T
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:113:29
+    |
+111 |         c=len(dec.norm.mean); w=(dec.w/ys).reshape(dec.cfg.n_lags,c,-1)
+112 |         g=np.einsum("nlc,lcd->ndc",x.reshape(len(x),dec.cfg.n_lags,c),w)
+113 |         flat=g.reshape(-1,c);summed=g.sum(0).T
+    |                             ^
+114 |         offsets=w.sum(0)  # (channels, outputs); training indices have full lag history
+115 |         residual=target-(x@dec.w+dec.b-ym)/ys
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:116:30
+    |
+114 |         offsets=w.sum(0)  # (channels, outputs); training indices have full lag history
+115 |         residual=target-(x@dec.w+dec.b-ym)/ys
+116 |         gg=flat.T@flat/len(x);ga=summed@offsets.T/len(x);aa=offsets@offsets.T
+    |                              ^
+117 |         gram=np.block([[gg,ga],[ga.T,aa]])
+118 |         rhs=np.r_[np.einsum("ndc,nd->c",g,residual)/len(x),offsets@residual.mean(0)]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:116:57
+    |
+114 |         offsets=w.sum(0)  # (channels, outputs); training indices have full lag history
+115 |         residual=target-(x@dec.w+dec.b-ym)/ys
+116 |         gg=flat.T@flat/len(x);ga=summed@offsets.T/len(x);aa=offsets@offsets.T
+    |                                                         ^
+117 |         gram=np.block([[gg,ga],[ga.T,aa]])
+118 |         rhs=np.r_[np.einsum("ndc,nd->c",g,residual)/len(x),offsets@residual.mean(0)]
+    |
+
+E501 Line too long (133 > 120)
+   --> src/neuroshift/v2/headroom.py:120:121
+    |
+118 |         rhs=np.r_[np.einsum("ndc,nd->c",g,residual)/len(x),offsets@residual.mean(0)]
+119 |         theta=cho_solve(cho_factor(gram+lam*np.eye(2*c),check_finite=False),rhs,check_finite=False)
+120 |         return Model(family,{"gain":1+theta[:c],"offset":theta[c:]},{"lambda":lam,"offset_rank":int(np.linalg.matrix_rank(offsets))})
+    |                                                                                                                         ^^^^^^^^^^^^^
+121 |     if family=="rotation":
+122 |         lw,lb=latent_readout; k=f.latent.shape[1]
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:122:29
+    |
+120 |         return Model(family,{"gain":1+theta[:c],"offset":theta[c:]},{"lambda":lam,"offset_rank":int(np.linalg.matrix_rank(offsets))})
+121 |     if family=="rotation":
+122 |         lw,lb=latent_readout; k=f.latent.shape[1]
+    |                             ^
+123 |         z=f.latent_lags[idx].reshape(len(idx),dec.cfg.n_lags,k)
+124 |         weights=(lw/ys).reshape(dec.cfg.n_lags,k,-1)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:127:38
+    |
+125 |         design=np.einsum("nlc,lkd->ndck",z,weights).reshape(-1,k*k)
+126 |         rhs=design.T@((y[idx]-lb)/ys).ravel()/len(idx)
+127 |         gram=design.T@design/len(idx);eye=np.eye(k);q0=eye.ravel()
+    |                                      ^
+128 |         ii,jj=np.triu_indices(k,1)
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:127:52
+    |
+125 |         design=np.einsum("nlc,lkd->ndck",z,weights).reshape(-1,k*k)
+126 |         rhs=design.T@((y[idx]-lb)/ys).ravel()/len(idx)
+127 |         gram=design.T@design/len(idx);eye=np.eye(k);q0=eye.ravel()
+    |                                                    ^
+128 |         ii,jj=np.triu_indices(k,1)
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:130:33
+    |
+128 |         ii,jj=np.triu_indices(k,1)
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+130 |             skew=np.zeros((k,k));skew[ii,jj]=a;skew[jj,ii]=-a
+    |                                 ^
+131 |             inv=np.linalg.solve(eye-skew,eye);q=inv@(eye+skew);v=q.ravel()
+132 |             loss=float(v@gram@v-2*v@rhs+lam*np.sum((v-q0)**2))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:130:47
+    |
+128 |         ii,jj=np.triu_indices(k,1)
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+130 |             skew=np.zeros((k,k));skew[ii,jj]=a;skew[jj,ii]=-a
+    |                                               ^
+131 |             inv=np.linalg.solve(eye-skew,eye);q=inv@(eye+skew);v=q.ravel()
+132 |             loss=float(v@gram@v-2*v@rhs+lam*np.sum((v-q0)**2))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:131:46
+    |
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+130 |             skew=np.zeros((k,k));skew[ii,jj]=a;skew[jj,ii]=-a
+131 |             inv=np.linalg.solve(eye-skew,eye);q=inv@(eye+skew);v=q.ravel()
+    |                                              ^
+132 |             loss=float(v@gram@v-2*v@rhs+lam*np.sum((v-q0)**2))
+133 |             gq=(2*(gram@v-rhs)+2*lam*(v-q0)).reshape(k,k)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:131:63
+    |
+129 |         def objective(a: np.ndarray) -> tuple[float,np.ndarray]:
+130 |             skew=np.zeros((k,k));skew[ii,jj]=a;skew[jj,ii]=-a
+131 |             inv=np.linalg.solve(eye-skew,eye);q=inv@(eye+skew);v=q.ravel()
+    |                                                               ^
+132 |             loss=float(v@gram@v-2*v@rhs+lam*np.sum((v-q0)**2))
+133 |             gq=(2*(gram@v-rhs)+2*lam*(v-q0)).reshape(k,k)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:136:16
+    |
+134 |             gs=inv.T@gq@(q+eye).T
+135 |             return loss,gs[ii,jj]-gs[jj,ii]
+136 |         fits=[];best=None
+    |                ^
+137 |         for seed in starts:
+138 |             a=np.zeros(len(ii)) if seed==0 else np.random.default_rng(seed).normal(0,.05,len(ii))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> src/neuroshift/v2/headroom.py:141:48
+    |
+139 | …         res=minimize(objective,a,jac=True,method="L-BFGS-B",options={"maxiter":100,"ftol":1e-10,"gtol":1e-7})
+140 | …         fits.append({"seed":seed,"success":bool(res.success),"iterations":int(res.nit),"objective":float(res.fun),"message":str(res…
+141 | …         if best is None or res.fun<best.fun:best=res
+    |                                              ^
+142 | …     assert best is not None
+143 | …     skew=np.zeros((k,k));skew[ii,jj]=best.x;skew[jj,ii]=-best.x
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:143:29
+    |
+141 |             if best is None or res.fun<best.fun:best=res
+142 |         assert best is not None
+143 |         skew=np.zeros((k,k));skew[ii,jj]=best.x;skew[jj,ii]=-best.x
+    |                             ^
+144 |         q=np.linalg.solve(eye-skew,eye+skew)
+145 |         return Model(family,{"q":q,"w":lw.reshape(dec.cfg.n_lags,k,-1),"b":lb},
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:143:48
+    |
+141 |             if best is None or res.fun<best.fun:best=res
+142 |         assert best is not None
+143 |         skew=np.zeros((k,k));skew[ii,jj]=best.x;skew[jj,ii]=-best.x
+    |                                                ^
+144 |         q=np.linalg.solve(eye-skew,eye+skew)
+145 |         return Model(family,{"q":q,"w":lw.reshape(dec.cfg.n_lags,k,-1),"b":lb},
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:153:17
+    |
+152 | def fit_kalman(obs: np.ndarray,y: np.ndarray,idx: np.ndarray,lam: float,ym: np.ndarray,ys: np.ndarray) -> dict[str,Any]:
+153 |     yy=(y-ym)/ys; ix=np.flatnonzero(idx) if idx.dtype==bool else idx
+    |                 ^
+154 |     pair=ix[np.isin(ix-1,ix)]
+155 |     if len(pair)<20:raise ValueError("too few consecutive calibration pairs for dynamics")
+    |
+
+E701 Multiple statements on one line (colon)
+   --> src/neuroshift/v2/headroom.py:155:20
+    |
+153 |     yy=(y-ym)/ys; ix=np.flatnonzero(idx) if idx.dtype==bool else idx
+154 |     pair=ix[np.isin(ix-1,ix)]
+155 |     if len(pair)<20:raise ValueError("too few consecutive calibration pairs for dynamics")
+    |                    ^
+156 |     a,ab=ridge(yy[pair-1],yy[pair],lam,np.eye(y.shape[1]))
+157 |     radius=float(np.max(np.abs(np.linalg.eigvals(a))))
+    |
+
+E701 Multiple statements on one line (colon)
+   --> src/neuroshift/v2/headroom.py:158:20
+    |
+156 |     a,ab=ridge(yy[pair-1],yy[pair],lam,np.eye(y.shape[1]))
+157 |     radius=float(np.max(np.abs(np.linalg.eigvals(a))))
+158 |     if radius>=.999:a*=.999/radius
+    |                    ^
+159 |     ab=yy[pair].mean(0)-yy[pair-1].mean(0)@a
+160 |     h,hb=ridge(yy[ix],obs[ix],lam)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:162:46
+    |
+160 |     h,hb=ridge(yy[ix],obs[ix],lam)
+161 |     def covariance(residual: np.ndarray) -> np.ndarray:
+162 |         cov=residual.T@residual/len(residual);v,u=np.linalg.eigh(cov)
+    |                                              ^
+163 |         return (u*np.maximum(v,1e-6))@u.T
+164 |     q=covariance(yy[pair]-yy[pair-1]@a-ab);r=covariance(obs[ix]-yy[ix]@h-hb)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:164:43
+    |
+162 |         cov=residual.T@residual/len(residual);v,u=np.linalg.eigh(cov)
+163 |         return (u*np.maximum(v,1e-6))@u.T
+164 |     q=covariance(yy[pair]-yy[pair-1]@a-ab);r=covariance(obs[ix]-yy[ix]@h-hb)
+    |                                           ^
+165 |     p=np.eye(y.shape[1]);identity=np.eye(y.shape[1])
+166 |     for _ in range(200):
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:165:25
+    |
+163 |         return (u*np.maximum(v,1e-6))@u.T
+164 |     q=covariance(yy[pair]-yy[pair-1]@a-ab);r=covariance(obs[ix]-yy[ix]@h-hb)
+165 |     p=np.eye(y.shape[1]);identity=np.eye(y.shape[1])
+    |                         ^
+166 |     for _ in range(200):
+167 |         prior=a.T@p@a+q
+    |
+
+E701 Multiple statements on one line (colon)
+   --> src/neuroshift/v2/headroom.py:170:38
+    |
+168 |         gain=np.linalg.solve(h.T@prior@h+r,h.T@prior).T
+169 |         new=(identity-gain@h.T)@prior
+170 |         if np.max(np.abs(new-p))<1e-9:break
+    |                                      ^
+171 |         p=new
+172 |     return {"a":a,"ab":ab,"h":h,"hb":hb,"gain":gain,"spectral_radius_before_clip":radius}
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> src/neuroshift/v2/headroom.py:176:33
+    |
+175 | def kalman_predict(obs: np.ndarray,p: dict[str,Any]) -> np.ndarray:
+176 |     state=np.zeros(len(p["ab"]));out=np.zeros((len(obs),len(state)))
+    |                                 ^
+177 |     for i,z in enumerate(obs):
+178 |         state=state@p["a"]+p["ab"]
+    |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:23:33
+   |
+21 | @pytest.fixture
+22 | def fixture():
+23 |     rng=np.random.default_rng(3);spikes=rng.poisson(2,(700,8)).astype(float)
+   |                                 ^
+24 |     cfg=FeatureConfig(n_lags=2,lag_stride=3)
+25 |     dec=LinearDecoder(cfg,NormParams(np.full(8,2.),np.ones(8)),rng.normal(0,.1,(16,2)),np.zeros(2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:26:24
+   |
+24 |     cfg=FeatureConfig(n_lags=2,lag_stride=3)
+25 |     dec=LinearDecoder(cfg,NormParams(np.full(8,2.),np.ones(8)),rng.normal(0,.1,(16,2)),np.zeros(2))
+26 |     pcs=np.eye(8)[:,:3];f=prepare(spikes,dec,pcs)
+   |                        ^
+27 |     return rng,spikes,dec,pcs,f
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:31:27
+   |
+30 | def test_u_features_match_and_are_causal_inside_a_window(fixture):
+31 |     _,sp,dec,pcs,f=fixture;cut=543;changed=sp.copy();changed[cut:]+=10
+   |                           ^
+32 |     later=prepare(changed,dec,pcs)
+33 |     np.testing.assert_array_equal(f.adaptive[:cut],later.adaptive[:cut])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:31:35
+   |
+30 | def test_u_features_match_and_are_causal_inside_a_window(fixture):
+31 |     _,sp,dec,pcs,f=fixture;cut=543;changed=sp.copy();changed[cut:]+=10
+   |                                   ^
+32 |     later=prepare(changed,dec,pcs)
+33 |     np.testing.assert_array_equal(f.adaptive[:cut],later.adaptive[:cut])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:31:53
+   |
+30 | def test_u_features_match_and_are_causal_inside_a_window(fixture):
+31 |     _,sp,dec,pcs,f=fixture;cut=543;changed=sp.copy();changed[cut:]+=10
+   |                                                     ^
+32 |     later=prepare(changed,dec,pcs)
+33 |     np.testing.assert_array_equal(f.adaptive[:cut],later.adaptive[:cut])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:41:38
+   |
+39 |     assert 'y' not in inspect.signature(prepare).parameters
+40 |     assert 'labels' not in inspect.signature(Model.predict).parameters
+41 |     true_labels=np.zeros((len(sp),2));sentinel=true_labels+1e12
+   |                                      ^
+42 |     def online(_labels):
+43 |         return prepare(sp,dec,pcs).adaptive@dec.w+dec.b
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:49:33
+   |
+48 | def test_output_readout_transform_cannot_change_neural_score():
+49 |     rng=np.random.default_rng(0);a=rng.normal(size=(200,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                 ^
+50 |     obs=rng.normal(size=(200,3));neural=neural_prediction(a,w,b)
+51 |     readout=a[:,:2];other=-readout
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:49:60
+   |
+48 | def test_output_readout_transform_cannot_change_neural_score():
+49 |     rng=np.random.default_rng(0);a=rng.normal(size=(200,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                                            ^
+50 |     obs=rng.normal(size=(200,3));neural=neural_prediction(a,w,b)
+51 |     readout=a[:,:2];other=-readout
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:49:85
+   |
+48 | def test_output_readout_transform_cannot_change_neural_score():
+49 |     rng=np.random.default_rng(0);a=rng.normal(size=(200,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                                                                     ^
+50 |     obs=rng.normal(size=(200,3));neural=neural_prediction(a,w,b)
+51 |     readout=a[:,:2];other=-readout
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:50:33
+   |
+48 | def test_output_readout_transform_cannot_change_neural_score():
+49 |     rng=np.random.default_rng(0);a=rng.normal(size=(200,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+50 |     obs=rng.normal(size=(200,3));neural=neural_prediction(a,w,b)
+   |                                 ^
+51 |     readout=a[:,:2];other=-readout
+52 |     assert not np.array_equal(readout,other)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:51:20
+   |
+49 |     rng=np.random.default_rng(0);a=rng.normal(size=(200,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+50 |     obs=rng.normal(size=(200,3));neural=neural_prediction(a,w,b)
+51 |     readout=a[:,:2];other=-readout
+   |                    ^
+52 |     assert not np.array_equal(readout,other)
+53 |     # Same neural evidence, opposite candidate correctness in two possible semantic worlds.
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:61:33
+   |
+60 | def test_verifier_neural_prediction_has_no_future_or_future_feedback_access():
+61 |     rng=np.random.default_rng(1);a=rng.normal(size=(250,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                 ^
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:61:60
+   |
+60 | def test_verifier_neural_prediction_has_no_future_or_future_feedback_access():
+61 |     rng=np.random.default_rng(1);a=rng.normal(size=(250,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                                            ^
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:61:85
+   |
+60 | def test_verifier_neural_prediction_has_no_future_or_future_feedback_access():
+61 |     rng=np.random.default_rng(1);a=rng.normal(size=(250,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+   |                                                                                     ^
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:62:34
+   |
+60 | def test_verifier_neural_prediction_has_no_future_or_future_feedback_access():
+61 |     rng=np.random.default_rng(1);a=rng.normal(size=(250,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+   |                                  ^
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+64 |     obs=rng.normal(size=past.shape);later=obs.copy();later[117:]+=100
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:62:51
+   |
+60 | def test_verifier_neural_prediction_has_no_future_or_future_feedback_access():
+61 |     rng=np.random.default_rng(1);a=rng.normal(size=(250,5));w=rng.normal(size=(5,3));b=np.zeros(3)
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+   |                                                   ^
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+64 |     obs=rng.normal(size=past.shape);later=obs.copy();later[117:]+=100
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:64:36
+   |
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+64 |     obs=rng.normal(size=past.shape);later=obs.copy();later[117:]+=100
+   |                                    ^
+65 |     np.testing.assert_array_equal(gaussian_score(obs,past,np.ones(3))[:117],gaussian_score(later,past,np.ones(3))[:117])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:64:53
+   |
+62 |     past=neural_prediction(a,w,b);changed=a.copy();changed[117:]*=100
+63 |     np.testing.assert_array_equal(past[:118],neural_prediction(changed,w,b)[:118])
+64 |     obs=rng.normal(size=past.shape);later=obs.copy();later[117:]+=100
+   |                                                     ^
+65 |     np.testing.assert_array_equal(gaussian_score(obs,past,np.ones(3))[:117],gaussian_score(later,past,np.ones(3))[:117])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:69:23
+   |
+68 | def test_reserved_channel_changes_cannot_enter_candidate_features(fixture):
+69 |     _,sp,_,_,_=fixture;cfg=FeatureConfig(n_lags=2,lag_stride=3)
+   |                       ^
+70 |     a=np.arange(4);b=np.arange(4,8);dec=LinearDecoder(cfg,NormParams(np.zeros(4),np.ones(4)),np.ones((8,2)),np.zeros(2))
+71 |     altered=sp.copy();altered[:,b]+=1000
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:70:19
+   |
+68 | def test_reserved_channel_changes_cannot_enter_candidate_features(fixture):
+69 |     _,sp,_,_,_=fixture;cfg=FeatureConfig(n_lags=2,lag_stride=3)
+70 |     a=np.arange(4);b=np.arange(4,8);dec=LinearDecoder(cfg,NormParams(np.zeros(4),np.ones(4)),np.ones((8,2)),np.zeros(2))
+   |                   ^
+71 |     altered=sp.copy();altered[:,b]+=1000
+72 |     f=prepare(sp[:,a],dec,np.eye(4)[:,:2]);g=prepare(altered[:,a],dec,np.eye(4)[:,:2])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:70:36
+   |
+68 | def test_reserved_channel_changes_cannot_enter_candidate_features(fixture):
+69 |     _,sp,_,_,_=fixture;cfg=FeatureConfig(n_lags=2,lag_stride=3)
+70 |     a=np.arange(4);b=np.arange(4,8);dec=LinearDecoder(cfg,NormParams(np.zeros(4),np.ones(4)),np.ones((8,2)),np.zeros(2))
+   |                                    ^
+71 |     altered=sp.copy();altered[:,b]+=1000
+72 |     f=prepare(sp[:,a],dec,np.eye(4)[:,:2]);g=prepare(altered[:,a],dec,np.eye(4)[:,:2])
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:71:22
+   |
+69 |     _,sp,_,_,_=fixture;cfg=FeatureConfig(n_lags=2,lag_stride=3)
+70 |     a=np.arange(4);b=np.arange(4,8);dec=LinearDecoder(cfg,NormParams(np.zeros(4),np.ones(4)),np.ones((8,2)),np.zeros(2))
+71 |     altered=sp.copy();altered[:,b]+=1000
+   |                      ^
+72 |     f=prepare(sp[:,a],dec,np.eye(4)[:,:2]);g=prepare(altered[:,a],dec,np.eye(4)[:,:2])
+73 |     np.testing.assert_array_equal(f.adaptive,g.adaptive)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:72:43
+   |
+70 |     a=np.arange(4);b=np.arange(4,8);dec=LinearDecoder(cfg,NormParams(np.zeros(4),np.ones(4)),np.ones((8,2)),np.zeros(2))
+71 |     altered=sp.copy();altered[:,b]+=1000
+72 |     f=prepare(sp[:,a],dec,np.eye(4)[:,:2]);g=prepare(altered[:,a],dec,np.eye(4)[:,:2])
+   |                                           ^
+73 |     np.testing.assert_array_equal(f.adaptive,g.adaptive)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:77:24
+   |
+76 | def test_reparameterised_supervised_prior_preserves_function(fixture):
+77 |     _,_,dec,_,f=fixture;new=NormParams(dec.norm.mean+.4,dec.norm.std*1.7)
+   |                        ^
+78 |     w,b=reparameterise(dec,new);x=features_from_smoothed(f.smoothed,new,dec.cfg)
+79 |     full=dec.cfg.history_bins
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:78:32
+   |
+76 | def test_reparameterised_supervised_prior_preserves_function(fixture):
+77 |     _,_,dec,_,f=fixture;new=NormParams(dec.norm.mean+.4,dec.norm.std*1.7)
+78 |     w,b=reparameterise(dec,new);x=features_from_smoothed(f.smoothed,new,dec.cfg)
+   |                                ^
+79 |     full=dec.cfg.history_bins
+80 |     np.testing.assert_allclose((x@w+b)[full:],(f.static@dec.w+dec.b)[full:],atol=1e-12)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:85:24
+   |
+84 | def test_affine_class_recovers_a_known_affine_change(fixture):
+85 |     _,_,dec,_,f=fixture;params={'gain':np.linspace(.8,1.2,8),'offset':np.linspace(-.1,.1,8)}
+   |                        ^
+86 |     truth=Model('affine',params).predict(f,dec,np.zeros(2),np.ones(2));ix=np.arange(24,len(truth))
+87 |     model=fit_model('affine',f,truth,ix,1e-8,dec,np.zeros(2),np.ones(2),(np.zeros((6,2)),np.zeros(2)))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:86:71
+   |
+84 | def test_affine_class_recovers_a_known_affine_change(fixture):
+85 |     _,_,dec,_,f=fixture;params={'gain':np.linspace(.8,1.2,8),'offset':np.linspace(-.1,.1,8)}
+86 |     truth=Model('affine',params).predict(f,dec,np.zeros(2),np.ones(2));ix=np.arange(24,len(truth))
+   |                                                                       ^
+87 |     model=fit_model('affine',f,truth,ix,1e-8,dec,np.zeros(2),np.ones(2),(np.zeros((6,2)),np.zeros(2)))
+88 |     pred=model.predict(f,dec,np.zeros(2),np.ones(2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:93:26
+   |
+92 | def test_rotation_constraint_and_known_rotation_recovery(fixture):
+93 |     rng,_,dec,_,f=fixture;lw=rng.normal(0,.3,(6,2));lb=np.zeros(2)
+   |                          ^
+94 |     angle=.2;q=np.array([[np.cos(angle),-np.sin(angle),0],[np.sin(angle),np.cos(angle),0],[0,0,1]])
+95 |     y=Model('rotation',{'q':q,'w':lw.reshape(2,3,2),'b':lb}).predict(f,dec,np.zeros(2),np.ones(2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:93:52
+   |
+92 | def test_rotation_constraint_and_known_rotation_recovery(fixture):
+93 |     rng,_,dec,_,f=fixture;lw=rng.normal(0,.3,(6,2));lb=np.zeros(2)
+   |                                                    ^
+94 |     angle=.2;q=np.array([[np.cos(angle),-np.sin(angle),0],[np.sin(angle),np.cos(angle),0],[0,0,1]])
+95 |     y=Model('rotation',{'q':q,'w':lw.reshape(2,3,2),'b':lb}).predict(f,dec,np.zeros(2),np.ones(2))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> tests/v2/test_gate1.py:94:13
+   |
+92 | def test_rotation_constraint_and_known_rotation_recovery(fixture):
+93 |     rng,_,dec,_,f=fixture;lw=rng.normal(0,.3,(6,2));lb=np.zeros(2)
+94 |     angle=.2;q=np.array([[np.cos(angle),-np.sin(angle),0],[np.sin(angle),np.cos(angle),0],[0,0,1]])
+   |             ^
+95 |     y=Model('rotation',{'q':q,'w':lw.reshape(2,3,2),'b':lb}).predict(f,dec,np.zeros(2),np.ones(2))
+96 |     model=fit_model('rotation',f,y,np.arange(24,len(y)),1e-8,dec,np.zeros(2),np.ones(2),(lw,lb))
+   |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:102:13
+    |
+101 | def test_isotropic_dynamics_leave_arbitrary_rotation_unidentified():
+102 |     theta=.7;q=np.array([[np.cos(theta),-np.sin(theta)],[np.sin(theta),np.cos(theta)]])
+    |             ^
+103 |     a=.9*np.eye(2)
+104 |     np.testing.assert_allclose(q.T@a@q,a,atol=1e-14)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:109:23
+    |
+108 | def test_distinct_dynamics_still_leave_sign_ambiguity():
+109 |     a=np.diag([.7,.9]);sign=np.diag([-1.,1.])
+    |                       ^
+110 |     np.testing.assert_array_equal(sign@a@sign,a)
+111 |     assert not np.array_equal(sign,np.eye(2))
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:124:39
+    |
+122 | def test_affine_feedback_requires_affinely_spanning_anchors():
+123 |     x=np.array([[0.,0.],[1.,0.],[0.,1.]])
+124 |     augmented=np.c_[x,np.ones(len(x))];truth=np.array([[2.,1.],[-1.,3.],[.2,.5]])
+    |                                       ^
+125 |     fitted=np.linalg.solve(augmented,augmented@truth)
+126 |     np.testing.assert_allclose(fitted,truth,atol=1e-14)
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:127:28
+    |
+125 |     fitted=np.linalg.solve(augmented,augmented@truth)
+126 |     np.testing.assert_allclose(fitted,truth,atol=1e-14)
+127 |     deficient=augmented[:2];_,_,v=np.linalg.svd(deficient,full_matrices=True);null=v[-1]
+    |                            ^
+128 |     np.testing.assert_allclose(deficient@null,0,atol=1e-14)
+129 |     assert np.linalg.norm(null)>0
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:127:78
+    |
+125 |     fitted=np.linalg.solve(augmented,augmented@truth)
+126 |     np.testing.assert_allclose(fitted,truth,atol=1e-14)
+127 |     deficient=augmented[:2];_,_,v=np.linalg.svd(deficient,full_matrices=True);null=v[-1]
+    |                                                                              ^
+128 |     np.testing.assert_allclose(deficient@null,0,atol=1e-14)
+129 |     assert np.linalg.norm(null)>0
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:133:23
+    |
+132 | def test_later_retrieval_key_cannot_affect_earlier_decision():
+133 |     x=np.ones((150,4));future=x.copy();future[50:100]=10
+    |                       ^
+134 |     assert not np.array_equal(x[:100].mean(0),future[:100].mean(0)) # V1 lookahead counterexample
+135 |     assert prefix_key(x[:50]) is None and prefix_key(future[:50]) is None
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:133:39
+    |
+132 | def test_later_retrieval_key_cannot_affect_earlier_decision():
+133 |     x=np.ones((150,4));future=x.copy();future[50:100]=10
+    |                                       ^
+134 |     assert not np.array_equal(x[:100].mean(0),future[:100].mean(0)) # V1 lookahead counterexample
+135 |     assert prefix_key(x[:50]) is None and prefix_key(future[:50]) is None
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:141:25
+    |
+139 | def test_recalled_bias_value_is_overwritten_in_preserved_v1_loop():
+140 |     dec=LinearDecoder(FeatureConfig(),NormParams(np.zeros(2),np.ones(2)),np.zeros((2,2)),np.zeros(2))
+141 |     sp=np.ones((2000,2));labels=['none']*10+['bias']*8+['none']*30;preds=[]
+    |                         ^
+142 |     for stored in (1,9999):
+143 |         log=run_loop(sp,dec,Components(targeted=True,memory=True),np.zeros(len(sp)),labels,injected_bias=np.ones((len(sp),2)),memory_…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:141:67
+    |
+139 | def test_recalled_bias_value_is_overwritten_in_preserved_v1_loop():
+140 |     dec=LinearDecoder(FeatureConfig(),NormParams(np.zeros(2),np.ones(2)),np.zeros((2,2)),np.zeros(2))
+141 |     sp=np.ones((2000,2));labels=['none']*10+['bias']*8+['none']*30;preds=[]
+    |                                                                   ^
+142 |     for stored in (1,9999):
+143 |         log=run_loop(sp,dec,Components(targeted=True,memory=True),np.zeros(len(sp)),labels,injected_bias=np.ones((len(sp),2)),memory_…
+    |
+
+E702 Multiple statements on one line (semicolon)
+   --> tests/v2/test_gate1.py:151:25
+    |
+149 | def test_exact_release_decision_and_next_window_effect():
+150 |     dec=LinearDecoder(FeatureConfig(),NormParams(np.zeros(2),np.ones(2)),np.zeros((2,2)),np.zeros(2))
+151 |     sp=np.ones((2000,2));labels=['none']*10+['bias']*8+['none']*30
+    |                         ^
+152 |     log=run_loop(sp,dec,Components(targeted=True),np.zeros(len(sp)),labels,injected_bias=np.ones((len(sp),2)))
+153 |     release=[i for i,row in enumerate(log.interventions) if 'release:bias' in row]
+    |
+
+Found 186 errors (6 fixed, 180 remaining).
+1 unsafe fix available with `--fix --unsafe-fixes`.

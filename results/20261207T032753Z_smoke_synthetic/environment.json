@@ -1,0 +1,27 @@
+{
+  "env": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "git": {
+    "commit": "91cb09087e2b54c1b71d0ee81478e340cbcade93",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "data": {
+    "source": "synthetic",
+    "seed": 7
+  }
+}

@@ -1,0 +1,172 @@
+{
+ "name": "gate2b",
+ "protocol": "docs/V2_GATE2B_PROTOCOL.md",
+ "protocol_commit": "73ead37",
+ "approval": "Owner approval of the Gate 2B protocol at 73ead37, restated in the owner's 2026-12-06 instruction ('Gate 2B was already explicitly approved').",
+ "stages": {
+  "source": [
+   "S0",
+   "S1"
+  ],
+  "A": [
+   "S2",
+   "S3"
+  ]
+ },
+ "decoder": {
+  "tau_ms": 240,
+  "n_lags": 4,
+  "lag_stride": 8,
+  "alpha": 300000.0,
+  "u_window": 50,
+  "u_lookback": 1500,
+  "u_min_obs": 500,
+  "u_blend": 0.5
+ },
+ "gain": {
+  "cap": 1,
+  "rate": "none (1e12)",
+  "rhos": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "primary_rho": 0.75,
+  "columns": [
+   "rho0.25",
+   "rho0.5",
+   "rho0.75",
+   "rho1",
+   "static",
+   "uncapped_gain"
+  ]
+ },
+ "windows": {
+  "primary": "50_future",
+  "secondary": [
+   "10_future",
+   "250_future",
+   "50_current"
+  ],
+  "scored_from_bin": 3000,
+  "break_purge_bins": 1750,
+  "min_valid_fraction": 0.5
+ },
+ "utility": {
+  "beneficial": 0.02,
+  "harmful": -0.02,
+  "metric": "diag(1/source output variance), mean over valid bins and 7 axes"
+ },
+ "source_fitting": {
+  "outer_folds": 3,
+  "inner_folds": 3,
+  "embargo_bins": 1750,
+  "selection_folds": [
+   0,
+   1
+  ],
+  "calibration_fold": 2,
+  "families": [
+   "linear",
+   "factorised",
+   "additive"
+  ],
+  "penalties": [
+   0.1,
+   1.0,
+   10.0
+  ],
+  "tiebreak": "linear, factorised, additive, then stronger penalty",
+  "logistic_C": 1.0,
+  "interval": "central 90%: max(pooled 90% abs residual quantile, median per-30s-block 90% quantile) on calibration fold",
+  "interpretation": "Selection = outer-fold OOF squared error of rho0.75 on outer folds 0,1 (earliest two thirds); final models fit on the honest OOF bank of folds 0,1 in the final basis; calibration on fold 2 (last third)."
+ },
+ "feedback_A1": {
+  "kind": "uniform valid-bin anchor",
+  "interval_s": 5,
+  "delay_s": 5,
+  "noise": 0,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "primary_seed": 0,
+  "history_features": 24,
+  "reset_at_recording_break": true
+ },
+ "policy": {
+  "rule": "choose positive rho with highest predicted utility if lower90 > 0.02 and harm probability <= 0.10, ties smaller rho; else exact U"
+ },
+ "gate_A": {
+  "adequacy": {
+   "min_beneficial": 20,
+   "min_harmful": 20,
+   "min_blocks_30s": 10
+  },
+  "spearman_min": 0.3,
+  "auroc_min": 0.65,
+  "auroc_increment_vs_movement_min": 0.05,
+  "auroc_score": "predicted rho0.75 utility; beneficial (u>.02) vs harmful (u<-.02), neutral excluded",
+  "controls_exceeded": [
+   "movement",
+   "time",
+   "historical_average"
+  ],
+  "a1_also_exceeds": "history",
+  "interval_lower_bounds": {
+   "spearman": 0.0,
+   "auroc": 0.5,
+   "incremental_auroc": 0.0,
+   "vs_strongest_negative_control": 0.0
+  },
+  "uncertainty": {
+   "ece_max": 0.1,
+   "ece_bins": 10,
+   "heads": [
+    "beneficial",
+    "harm"
+   ],
+   "brier_skill_min_exclusive": 0.0,
+   "nuisance": "movement-only source model heads",
+   "interval_coverage": [
+    0.85,
+    0.95
+   ],
+   "min_windows": 100
+  },
+  "negative_controls": [
+   "block_permutation_30s seeds0-2",
+   "movement_quintile_permutation seed0",
+   "session_mismatch",
+   "time_shift_30s"
+  ],
+  "pass_rule": "Some tier (A0 neural-only, or A1 seed0 anchor history) meets every criterion on both S2 and S3."
+ },
+ "bootstrap": {
+  "kind": "paired moving-block, time-anchored, within recording part",
+  "block_s": 30,
+  "sensitivity_block_s": [
+   10,
+   60
+  ],
+  "draws": 10000,
+  "seed": 0,
+  "sensitivity_draws": 2000
+ },
+ "budget": {
+  "A_cpu_seconds": 3600,
+  "A_bytes": 350000000,
+  "engineering_cpu_seconds": 600,
+  "total_cpu_seconds": 7200,
+  "total_bytes": 1000000000,
+  "threads": 1
+ },
+ "source_freeze": {
+  "path": "results/v2/gate2b/20261206T214544Z_source",
+  "freeze_sha256": "eaddd9de9c0f60de1deacd8f8e434793811dc5b5fd615327ea9ac8e292714b72",
+  "committed_before_target_access": true
+ }
+}

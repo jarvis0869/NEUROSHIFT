@@ -1,0 +1,13 @@
+benchmarks/neurobench/v2/gate1.py:200: error: Value of type "dict[str, Any] | Any | None" is not indexable  [index]
+benchmarks/neurobench/v2/gate1.py:205: error: Value of type "dict[str, Any] | Any | None" is not indexable  [index]
+benchmarks/neurobench/v2/gate1.py:207: error: Value of type "dict[str, Any] | Any | None" is not indexable  [index]
+benchmarks/neurobench/v2/gate1.py:265: error: Need type annotation for "scores"  [var-annotated]
+benchmarks/neurobench/v2/gate1.py:338: error: Incompatible types in assignment (expression has type "float", target has type "int | str | None")  [assignment]
+benchmarks/neurobench/v2/gate1.py:339: error: Unsupported operand types for - ("str" and "float")  [operator]
+benchmarks/neurobench/v2/gate1.py:339: error: Unsupported operand types for - ("None" and "float")  [operator]
+benchmarks/neurobench/v2/gate1.py:339: note: Left operand is of type "int | str | None"
+benchmarks/neurobench/v2/gate1.py:339: error: Incompatible types in assignment (expression has type "float", target has type "int | str | None")  [assignment]
+benchmarks/neurobench/v2/gate1.py:446: error: Argument 2 to "savez_compressed" has incompatible type "**dict[str, ndarray[tuple[Any, ...], dtype[Any]]]"; expected "bool"  [arg-type]
+benchmarks/neurobench/v2/gate1.py:516: error: Need type annotation for "read_log" (hint: "read_log: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v2/gate1.py:527: error: Module "os" does not explicitly export attribute "sys"  [attr-defined]
+Found 11 errors in 1 file (checked 63 source files)

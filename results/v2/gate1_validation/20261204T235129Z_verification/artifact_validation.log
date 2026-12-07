@@ -1,0 +1,1443 @@
+{
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "name": "committed_clean_research_revision",
+      "pass": true
+    },
+    {
+      "name": "gate1.json_hash_matches_committed_revision",
+      "pass": true
+    },
+    {
+      "name": "gate1_data_manifest.json_hash_matches_committed_revision",
+      "pass": true
+    },
+    {
+      "name": "all_and_only_allowlisted_files_read",
+      "pass": true
+    },
+    {
+      "name": "only_S0_to_S5",
+      "pass": true
+    },
+    {
+      "name": "every_read_hash_matches_manifest",
+      "pass": true
+    },
+    {
+      "name": "all_prespecified_calibration_cells_recorded",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/zero",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/U",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/zero",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/zero",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/zero",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S3/CV/0/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/10/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/30/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S3/prefix/60/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/zero",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/U",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/zero",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/zero",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/zero",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S4/CV/0/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/10/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/30/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S4/prefix/60/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/zero",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/U",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/zero",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/zero",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/zero",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/source_mean",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/ridge_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/output_gain_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/latent_PCA10_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/latent_PCA10_U",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/reduced_rank_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/kalman_static",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/kalman_U",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/privileged_affine",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/privileged_rotation",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/privileged_readout",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/privileged_representation",
+      "pass": true
+    },
+    {
+      "name": "S5/CV/0/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/privileged_kalman",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/10/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/30/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/fewshot_fixed_norm",
+      "pass": true
+    },
+    {
+      "name": "S5/prefix/60/fewshot_coordinate_norm",
+      "pass": true
+    },
+    {
+      "name": "all_F0_real_checks_pass",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/windows_syn3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/windows_syn4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175055Z_smoke_synthetic/windows_syn5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/windows_syn3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/windows_syn4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175341Z_smoke_synthetic/windows_syn5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/windows_syn3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/windows_syn4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T175414Z_smoke_synthetic/windows_syn5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/windows_S3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/windows_S4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T182918Z_h1_dev/windows_S5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/windows_S3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/windows_S4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183032Z_h1_dev/windows_S5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/effects.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/predictions.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/sessions.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/windows_S3.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/windows_S4.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/20261204T183235Z_h1_dev/windows_S5.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/PHASES3_7_REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/dev_oracle_grid.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/dev_static_grid.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/FINAL_REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/arrays.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/config.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/decoder.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/events.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig1_static_vs_adaptive.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig2_per_session_gain.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig3_trajectories.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig4_rolling_error_events.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig5_performance_vs_compute.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig6_detection_roc_pr.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig7_supervision_budget.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/figures/fig8_benefit_vs_harm.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/run.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/stdout.log",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/20261204T192257Z_h1_final/verdicts.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/ATTEMPTS.jsonl",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/final/FINAL_REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/PHASE2_REPORT.md",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190208Z_phase2_compare/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190208Z_phase2_compare/h5_utility.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/h5_utility.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/selection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/traces.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190310Z_phase2_compare/utility_data.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/h5_utility.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/selection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/traces.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/compare/20261204T190914Z_phase2_compare/utility_data.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/decoder_grid/20261204T185754Z_decoder_grid/decoder_grid.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/decoder_grid/20261204T185754Z_decoder_grid/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/decoder_grid/20261204T190702Z_decoder_grid/decoder_grid.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/decoder_grid/20261204T190702Z_decoder_grid/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/freeze_values/20261204T191157Z_freeze_values/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/freeze_values/20261204T191157Z_freeze_values/frozen_values.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/root_cause/20261204T185539Z_root_cause/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/root_cause/20261204T185539Z_root_cause/root_cause.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/root_cause/20261204T190547Z_root_cause/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase2/root_cause/20261204T190547Z_root_cause/root_cause.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/detection.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/val_scores_U_E_abs.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/val_scores_U_E_rel.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/val_scores_static_E_abs.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/val_scores_static_E_corr.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/val_scores_static_E_rel.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase3/detection/20261204T193822Z_detection/windows.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194136Z_attribution/attribution.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194136Z_attribution/data.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194136Z_attribution/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194350Z_attribution/attribution.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194350Z_attribution/data.npz",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase4/attribution/20261204T194350Z_attribution/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T194729Z_correction/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T194729Z_correction/meta.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T194729Z_correction/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195107Z_correction/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195107Z_correction/meta.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195107Z_correction/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195736Z_correction/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195736Z_correction/meta.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase5/correction/20261204T195736Z_correction/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase6/learning/20261204T200220Z_learning/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase6/learning/20261204T200421Z_learning/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase6/learning/20261204T200421Z_learning/learning.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase7/integrated/20261204T200754Z_integrated/environment.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase7/integrated/20261204T200754Z_integrated/rows.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/demo/demo_log.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/demo/demo_spans.json",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/demo/demo_timeline.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/fig_p3_detection_families.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/fig_p4_attribution_confusion.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/fig_p5_correction_by_cause.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/fig_p6_recurring_error.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/phase8/fig_p7_ablation_heatmap.png",
+      "pass": true
+    },
+    {
+      "name": "preserved/results/preflight/audit_reference.json",
+      "pass": true
+    },
+    {
+      "name": "v1_tag_object_preserved",
+      "pass": true
+    },
+    {
+      "name": "recorded_research_and_analysis_CPU_within_budget",
+      "pass": true
+    },
+    {
+      "name": "all_V2_artifacts_within_budget",
+      "pass": true
+    }
+  ],
+  "max_r2_difference": 1.9807110618330626e-08,
+  "protected_preexisting_result_files": 164,
+  "raw_CPU_seconds": 376.5528569999999,
+  "analysis_CPU_seconds": 100.197503,
+  "artifact_bytes": 217799561,
+  "research_revision": "bf39aa8a61d161685163bb81b6fd14677ea70c0a"
+}

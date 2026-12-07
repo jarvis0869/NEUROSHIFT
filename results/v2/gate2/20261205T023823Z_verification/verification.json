@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "stage": "engineering_verification",
+  "revision": "d1ea62f016063e1180f5c9343db987e62616d66e",
+  "commands": [
+    {
+      "name": "dependencies",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.663078
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error::RuntimeWarning",
+        "--junitxml",
+        "/private/tmp/neuroshift-gate1/results/v2/gate2/20261205T023823Z_verification/tests.xml"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 59.053049
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.17214999999999492
+    },
+    {
+      "name": "format",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.12465100000000007
+    },
+    {
+      "name": "types",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "mypy",
+        "src",
+        "benchmarks"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.4568140000000085
+    },
+    {
+      "name": "artifact_validation",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-W",
+        "error::RuntimeWarning",
+        "-m",
+        "benchmarks.neurobench.v2.gate2_validate",
+        "/private/tmp/neuroshift-gate1/results/v2/gate2/20261205T021025Z_assessment"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 24.467044000000005
+    },
+    {
+      "name": "synthetic_smoke",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-W",
+        "error::RuntimeWarning",
+        "-m",
+        "benchmarks.neurobench.runner",
+        "--config",
+        "/private/tmp/neuroshift-gate1/results/v2/gate2/20261205T023823Z_verification/smoke_config.yaml"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 7.667062999999985
+    }
+  ],
+  "cpu_seconds": 92.603849
+}

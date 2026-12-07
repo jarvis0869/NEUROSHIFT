@@ -1,0 +1,27 @@
+from pathlib import Path
+import hashlib,json,subprocess
+from neuroshift.telemetry.record import new_run_dir,write_json,environment
+root=Path('/private/tmp/neuroshift-v3-takeover')
+out=new_run_dir(root/'results/v3/takeover','final_integrity')
+def git(*args):return subprocess.check_output(['git',*args],cwd=root,text=True).strip()
+manifest=json.loads((root/'configs/v3/dev_data_manifest.json').read_text())
+base=Path('/Users/pingashvohra/code/NeuroShift/data/raw/prit/restored_dev')
+data=[]
+for r in manifest['files']:
+ p=base/r['relative_path'];data.append({'date':r['date'],'bytes_match':p.stat().st_size==r['bytes'],'sha_match':hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']})
+oldpaths={s.split('\t')[1] for s in git('ls-tree','-r','bd1b5af','results').splitlines()}
+changed=git('diff','--name-only','--diff-filter=MDTR','bd1b5af','--','results')
+raw_tracked=git('ls-files','data/raw','.env','.sync')
+run=root/'results/v3/gate3c/20261207T015102Z_dev'
+cfg=json.loads((root/'configs/v3/gate3c.json').read_text())
+reads=json.loads((run/'read_log.json').read_text())
+source=root/'results/v3/gate3c/20261207T013055Z_source'
+freeze=json.loads((source/'freeze.json').read_text())
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+newfiles=[p for p in (root/'results').rglob('*') if p.is_file() and str(p.relative_to(root)) not in oldpaths]
+scientific=sum(json.loads(p.read_text())['cpu_seconds'] for p in (root/'results/v3/gate3c').glob('*/resources.json'))
+checks={'historical_results_unmodified':not changed,'original_splits_unchanged':git('hash-object','configs/v3/splits.json')==git('rev-parse','bd1b5af:configs/v3/splits.json'),'raw_secrets_sync_untracked':not raw_tracked,'all61_dev_hashes_match':len(data)==61 and all(v['bytes_match'] and v['sha_match'] for v in data),'exact55_dev_access_order':[r['date'] for r in reads]==cfg['development_dates'],'no_protected_recording_reads':all(r['split']=='DEV' and r['date']<'2019' for r in reads),'source_config_unchanged':sha(root/'configs/v3/gate3c.json')==freeze['config'],'source_manifest_unchanged':sha(root/'configs/v3/dev_data_manifest.json')==freeze['manifest'],'source_model_unchanged':sha(source/'frozen.pkl')==freeze['frozen'],'scientific_cpu_under7200':scientific<7200,'new_artifacts_under1GB':sum(p.stat().st_size for p in newfiles)<1000000000,'branch_correct':git('branch','--show-current')=='experimental/v2','identity_correct':git('config','user.name')=='jarvis0869' and git('config','user.email')=='vohrap.works.uwaterloo@gmail.com'}
+record={'checks':checks,'all_passed':all(checks.values()),'historical_result_count':len(oldpaths),'historical_result_modifications':changed,'scientific_cpu_seconds':scientific,'new_result_artifact_bytes':sum(p.stat().st_size for p in newfiles),'restored_mat_bytes':sum(r['bytes'] for r in manifest['files']),'protected_tags':{name:git('rev-parse',name) for name in git('tag').splitlines()},'data_checks':data,'recorded_experiment_commit':json.loads((run/'environment.json').read_text())['git']['commit'],'environment':environment(),'scope':'No model fitting or MATLAB loading. Hash verification only. Scientific CPU exact; short engineering/report calls are not all metered.'}
+write_json(out/'verification.json',record)
+Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/v3_takeover/final_integrity_path.txt').write_text(str(out))
+print(out);print(json.dumps(checks));assert all(checks.values())

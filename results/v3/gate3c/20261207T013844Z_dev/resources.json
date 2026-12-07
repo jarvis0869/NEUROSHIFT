@@ -1,0 +1,11 @@
+{
+  "cpu_seconds": 225.99993899999998,
+  "previous_runs_cpu": 58.302425,
+  "wall_seconds": 258.36157295899466,
+  "bytes": 29108911,
+  "limit": {
+    "cpu_seconds": 7200,
+    "new_artifact_bytes": 1000000000,
+    "numerical_threads": 1
+  }
+}

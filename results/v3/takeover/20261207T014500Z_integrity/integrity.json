@@ -1,0 +1,383 @@
+{
+  "historical_reference": "bd1b5af",
+  "historical_result_files": 862,
+  "modified_or_missing_historical_results": [],
+  "original_splits_unchanged": true,
+  "protected_tags": {
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a",
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f"
+  },
+  "dev_files": [
+    {
+      "date": "2016-09-26",
+      "bytes": 3430700,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-09-28",
+      "bytes": 5555217,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-03",
+      "bytes": 3764658,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-05",
+      "bytes": 4113943,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-07",
+      "bytes": 6070980,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-10",
+      "bytes": 7897740,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-12",
+      "bytes": 6926885,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-13",
+      "bytes": 5532523,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-17",
+      "bytes": 1048417,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-19",
+      "bytes": 1047307,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-24",
+      "bytes": 4605581,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-26",
+      "bytes": 3113943,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-31",
+      "bytes": 4495983,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-06",
+      "bytes": 1051847,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-08",
+      "bytes": 1060008,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-15",
+      "bytes": 3933449,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-16",
+      "bytes": 1018936,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-19",
+      "bytes": 977556,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-21",
+      "bytes": 4424081,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-01-04",
+      "bytes": 1020310,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-01-30",
+      "bytes": 2066949,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-02-15",
+      "bytes": 3208086,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-02-22",
+      "bytes": 2739252,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-03-30",
+      "bytes": 3867599,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-04-26",
+      "bytes": 3988052,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-05-24",
+      "bytes": 3833274,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-05-31",
+      "bytes": 1986514,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-07-07",
+      "bytes": 1808327,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-07-31",
+      "bytes": 3829527,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-08-04",
+      "bytes": 1287278,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-08-07",
+      "bytes": 2569930,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-09-20",
+      "bytes": 9254597,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-12-27",
+      "bytes": 4391254,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-08",
+      "bytes": 7085369,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-17",
+      "bytes": 4565158,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-19",
+      "bytes": 3527719,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-22",
+      "bytes": 3318545,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-24",
+      "bytes": 1895834,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-09",
+      "bytes": 3028395,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-16",
+      "bytes": 1439730,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-18",
+      "bytes": 1482316,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-23",
+      "bytes": 720809,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-05-14",
+      "bytes": 1659769,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-11",
+      "bytes": 1367325,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-25",
+      "bytes": 968668,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-27",
+      "bytes": 1328517,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-02",
+      "bytes": 12472619,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-06",
+      "bytes": 8955493,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-11",
+      "bytes": 12370684,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-25",
+      "bytes": 6265095,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-27",
+      "bytes": 12353474,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-06",
+      "bytes": 12932886,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-08",
+      "bytes": 8742403,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-22",
+      "bytes": 6185451,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-09-17",
+      "bytes": 6110606,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-10-24",
+      "bytes": 5194302,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-11-21",
+      "bytes": 1817377,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-11-28",
+      "bytes": 3919616,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-12",
+      "bytes": 2004867,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-17",
+      "bytes": 9797097,
+      "size_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-19",
+      "bytes": 4884298,
+      "size_match": true,
+      "sha_match": true
+    }
+  ],
+  "restored_bytes": 262315125,
+  "raw_data_tracked": "",
+  "all_data_hashes_match": true,
+  "verified_at_utc": "2026-12-07T01:39:51Z"
+}

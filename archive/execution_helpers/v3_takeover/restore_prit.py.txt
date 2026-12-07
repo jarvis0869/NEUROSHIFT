@@ -1,0 +1,44 @@
+import gzip,hashlib,json,resource,tarfile,time,zipfile,shutil
+from pathlib import Path
+r=Path('/private/tmp/neuroshift-v3-takeover')
+source=Path('/Users/pingashvohra/Downloads/doi_10_5061_dryad_1jwstqk6g__v20250529.zip')
+audit=json.loads((r/'results/v3/gate3a/prit_audit.json').read_text())
+expected={x['file']:x for x in audit['sessions'] if x['split']=='DEV'}
+out=r/'data/raw/prit/restored_dev';out.mkdir(parents=True,exist_ok=False)
+rec={'source_zip':str(source),'source_zip_bytes':source.stat().st_size,'expected_truncated_bytes':1685376425,'expected_truncated_sha256':'08bfbad8b1ac2059d40c8bdc3575c5d3c7911630a70b57b0028c7d85a6b31cd0','members':[],'excluded_session_payloads_opened':0}
+t=time.monotonic(); c=resource.getrusage(resource.RUSAGE_SELF)
+try:
+ with zipfile.ZipFile(source) as z:
+  whole=hashlib.sha256(); prefix=hashlib.sha256(); seen=0
+  with z.open('PRIT_paper_data.tar.gz') as f:
+   while block:=f.read(1<<20):
+    whole.update(block)
+    n=min(len(block), max(0,1685376425-seen));prefix.update(block[:n]);seen+=len(block)
+  rec.update(archive_bytes=seen,archive_sha256=whole.hexdigest(),prefix_sha256=prefix.hexdigest(),zip_tar_crc_pass=True)
+  if prefix.hexdigest()!=rec['expected_truncated_sha256']:raise ValueError('complete archive prefix differs from prior truncated archive; stop before extraction')
+  print('Verified old archive prefix; complete tar SHA',whole.hexdigest(),flush=True)
+  with z.open('PRIT_paper_data.tar.gz') as f,gzip.GzipFile(fileobj=f) as gz,tarfile.open(fileobj=gz,mode='r|') as tar:
+   for member in tar:
+    marker='T5/raw_data/'
+    if marker not in member.name:continue
+    rel=member.name.split(marker,1)[1]
+    if rel not in expected or not member.isfile():continue
+    if member.size!=expected[rel]['bytes']:raise ValueError('stored file-size mismatch: '+rel)
+    dest=out/'PRITpaper2025/T5/raw_data'/rel;dest.parent.mkdir(parents=True,exist_ok=True)
+    h=hashlib.sha256()
+    with tar.extractfile(member) as src,dest.open('xb') as dst:
+     while block:=src.read(1<<20):h.update(block);dst.write(block)
+    rec['members'].append({'archive_member':member.name,'relative_path':str(dest.relative_to(out)),'bytes':member.size,'sha256':h.hexdigest(),'split':'DEV'})
+    print('Restored DEV',rel,flush=True)
+   while gz.read(1<<20):pass
+  rec['gzip_crc_pass']=True
+  (out/'README.md').write_bytes(z.read('README.md'))
+ if len(rec['members'])!=len(expected):raise ValueError('missing required DEV members')
+ rec['status']='verified_and_restored_dev_only'
+except BaseException as e:
+ rec.update(status='failed',error=f'{type(e).__name__}: {e}')
+ raise
+finally:
+ now=resource.getrusage(resource.RUSAGE_SELF);rec.update(cpu_seconds=now.ru_utime+now.ru_stime-c.ru_utime-c.ru_stime,wall_seconds=time.monotonic()-t)
+ (r/'data/raw/prit/restore_record.json').write_text(json.dumps(rec,indent=2)+'\n')
+ print(json.dumps({k:v for k,v in rec.items() if k!='members'}),flush=True)

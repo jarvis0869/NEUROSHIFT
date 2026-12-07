@@ -1,0 +1,5 @@
+test	Run pip check	2026-12-04T21:12:47.6119223Z No broken requirements found.
+test	Run ruff check .	2026-12-04T21:12:47.6804811Z All checks passed!
+test	Run ruff format --check .	2026-12-04T21:12:47.7286561Z 107 files already formatted
+test	Run mypy src benchmarks	2026-12-04T21:12:52.2819148Z Success: no issues found in 59 source files
+test	Run pytest -q -W error::RuntimeWarning	2026-12-04T21:12:59.9227839Z 103 passed, 2 skipped in 7.02s

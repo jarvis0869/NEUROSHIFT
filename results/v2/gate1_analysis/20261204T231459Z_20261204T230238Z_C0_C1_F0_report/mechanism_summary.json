@@ -1,0 +1,21 @@
+{
+  "mean_delta_U": {
+    "zero": -0.24989672571585858,
+    "source_mean": -0.24986587492812967,
+    "ridge_static": -0.060734268232243316,
+    "U": 0.0,
+    "output_gain_U": 0.02997822456022381,
+    "latent_PCA10_static": -0.3444005735110374,
+    "latent_PCA10_U": -0.21337676966047336,
+    "reduced_rank_static": -0.48594421790629466,
+    "kalman_static": -26.14636516806831,
+    "kalman_U": -6.3621909094574685,
+    "privileged_affine": 0.0033492336461268812,
+    "privileged_rotation": -0.2056408294269968,
+    "privileged_readout": -0.12085429036863765,
+    "privileged_representation": -0.1990408553748545,
+    "privileged_kalman": -9.928800022691473
+  },
+  "largest_observed_finite_comparison": "output_gain_U",
+  "confirmation": false
+}

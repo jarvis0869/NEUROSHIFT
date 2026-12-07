@@ -1,0 +1,158 @@
+..................................................................FFF... [ 69%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+________ test_binning_matches_official[-calib_ses-19250101T111740.nwb] _________
+
+path = PosixPath('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/NeuroShift/data/raw/000954/sub-HumanPitt-held-in-calib_ses-19250101T111740.nwb')
+
+    @pytest.mark.parametrize("path", [FILES[0], FILES[-1]] if FILES else [], ids=lambda p: p.name[-30:])
+    def test_binning_matches_official(path):
+>       from pynwb import NWBHDF5IO
+
+tests/regression/test_h1_real.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:98: in <module>
+    __resources = __get_resources()
+                  ^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:77: in __get_resources
+    cache_dir = dirs.user_cache_path
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:223: in user_cache_path
+    return Path(self.user_cache_dir)
+                ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/_xdg.py:69: in user_cache_dir
+    return super().user_cache_dir
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:75: in user_cache_dir
+    return self._append_app_name_and_version(expand_user("~/Library/Caches"), private=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:460: in _append_app_name_and_version
+    self._optionally_create_directory(path, private=private, site=not private, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:139: in _optionally_create_directory
+    super()._optionally_create_directory(path, private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:172: in _optionally_create_directory
+    self._create_directory(Path(path), private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:185: in _create_directory
+    create_checked_directories(path, private=private, policy="runtime" if strict else "user")
+.venv/lib/python3.14/site-packages/platformdirs/_paths.py:38: in create_checked_directories
+    existing.mkdir(mode=mode, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/pingashvohra/Library/Caches/pynwb-hdmf'), mode = 448
+parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           PermissionError: [Errno 1] Operation not permitted: '/Users/pingashvohra/Library/Caches/pynwb-hdmf'
+
+/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:1011: PermissionError
+________ test_binning_matches_official[-calib_ses-19250120T115537.nwb] _________
+
+path = PosixPath('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/NeuroShift/data/raw/000954/sub-HumanPitt-held-in-calib_ses-19250120T115537.nwb')
+
+    @pytest.mark.parametrize("path", [FILES[0], FILES[-1]] if FILES else [], ids=lambda p: p.name[-30:])
+    def test_binning_matches_official(path):
+>       from pynwb import NWBHDF5IO
+
+tests/regression/test_h1_real.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:98: in <module>
+    __resources = __get_resources()
+                  ^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:77: in __get_resources
+    cache_dir = dirs.user_cache_path
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:223: in user_cache_path
+    return Path(self.user_cache_dir)
+                ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/_xdg.py:69: in user_cache_dir
+    return super().user_cache_dir
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:75: in user_cache_dir
+    return self._append_app_name_and_version(expand_user("~/Library/Caches"), private=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:460: in _append_app_name_and_version
+    self._optionally_create_directory(path, private=private, site=not private, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:139: in _optionally_create_directory
+    super()._optionally_create_directory(path, private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:172: in _optionally_create_directory
+    self._create_directory(Path(path), private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:185: in _create_directory
+    create_checked_directories(path, private=private, policy="runtime" if strict else "user")
+.venv/lib/python3.14/site-packages/platformdirs/_paths.py:38: in create_checked_directories
+    existing.mkdir(mode=mode, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/pingashvohra/Library/Caches/pynwb-hdmf'), mode = 448
+parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           PermissionError: [Errno 1] Operation not permitted: '/Users/pingashvohra/Library/Caches/pynwb-hdmf'
+
+/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:1011: PermissionError
+____________ test_every_file_parses_and_has_176_channels_and_7_dims ____________
+
+    def test_every_file_parses_and_has_176_channels_and_7_dims():
+        for f in FILES:
+            parse_h1_filename(f)
+>       s = load_h1_file(FILES[0])
+            ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/regression/test_h1_real.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/neuroshift/data/falcon_h1.py:79: in load_h1_file
+    from pynwb import NWBHDF5IO  # local import: heavy dependency
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:98: in <module>
+    __resources = __get_resources()
+                  ^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pynwb/__init__.py:77: in __get_resources
+    cache_dir = dirs.user_cache_path
+                ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:223: in user_cache_path
+    return Path(self.user_cache_dir)
+                ^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/_xdg.py:69: in user_cache_dir
+    return super().user_cache_dir
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:75: in user_cache_dir
+    return self._append_app_name_and_version(expand_user("~/Library/Caches"), private=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/platformdirs/api.py:460: in _append_app_name_and_version
+    self._optionally_create_directory(path, private=private, site=not private, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/macos.py:139: in _optionally_create_directory
+    super()._optionally_create_directory(path, private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:172: in _optionally_create_directory
+    self._create_directory(Path(path), private=private, site=site, strict=strict)
+.venv/lib/python3.14/site-packages/platformdirs/api.py:185: in _create_directory
+    create_checked_directories(path, private=private, policy="runtime" if strict else "user")
+.venv/lib/python3.14/site-packages/platformdirs/_paths.py:38: in create_checked_directories
+    existing.mkdir(mode=mode, exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/Users/pingashvohra/Library/Caches/pynwb-hdmf'), mode = 448
+parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           PermissionError: [Errno 1] Operation not permitted: '/Users/pingashvohra/Library/Caches/pynwb-hdmf'
+
+/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py:1011: PermissionError
+=========================== short test summary info ============================
+FAILED tests/regression/test_h1_real.py::test_binning_matches_official[-calib_ses-19250101T111740.nwb]
+FAILED tests/regression/test_h1_real.py::test_binning_matches_official[-calib_ses-19250120T115537.nwb]
+FAILED tests/regression/test_h1_real.py::test_every_file_parses_and_has_176_channels_and_7_dims
+3 failed, 101 passed in 49.59s

@@ -1,0 +1,368 @@
+{
+  "_links": {
+    "self": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.n2z34tn5s"
+    },
+    "stash:versions": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.n2z34tn5s/versions"
+    },
+    "stash:version": {
+      "href": "/api/v2/versions/324345"
+    },
+    "stash:download": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.n2z34tn5s/download"
+    },
+    "curies": [
+      {
+        "name": "stash",
+        "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+        "templated": "true"
+      }
+    ]
+  },
+  "identifier": "doi:10.5061/dryad.n2z34tn5s",
+  "id": 138152,
+  "storageSize": 411954936,
+  "relatedPublicationISSN": "2399-3642",
+  "title": "Data from: Measuring instability in chronic human intracortical neural recordings towards stable, long-term brain-computer interfaces",
+  "authors": [
+    {
+      "firstName": "Tsam Kiu",
+      "lastName": "Pun",
+      "email": "tsam_kiu_pun@brown.edu",
+      "affiliation": "Brown University",
+      "affiliationROR": "https://ror.org/05gq02987",
+      "affiliations": [
+        {
+          "organization": "Brown University",
+          "identifier": "https://ror.org/05gq02987"
+        }
+      ],
+      "orcid": "0000-0002-7257-7867"
+    },
+    {
+      "firstName": "Mona",
+      "lastName": "Khoshnevis",
+      "email": "",
+      "affiliation": "Brown University",
+      "affiliationROR": "https://ror.org/05gq02987",
+      "affiliations": [
+        {
+          "organization": "Brown University",
+          "identifier": "https://ror.org/05gq02987"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "firstName": "Thomas",
+      "lastName": "Hosman",
+      "email": "",
+      "affiliation": "Brown University",
+      "affiliationROR": "https://ror.org/05gq02987",
+      "affiliations": [
+        {
+          "organization": "Brown University",
+          "identifier": "https://ror.org/05gq02987"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "firstName": "Guy",
+      "lastName": "Wilson",
+      "email": "",
+      "affiliation": "Stanford University",
+      "affiliationROR": "https://ror.org/00f54p054",
+      "affiliations": [
+        {
+          "organization": "Stanford University",
+          "identifier": "https://ror.org/00f54p054"
+        }
+      ],
+      "order": 3
+    },
+    {
+      "firstName": "Anastasia",
+      "lastName": "Kapitonava",
+      "email": "",
+      "affiliation": "Massachusetts General Hospital",
+      "affiliationROR": "https://ror.org/002pd6e78",
+      "affiliations": [
+        {
+          "organization": "Massachusetts General Hospital",
+          "identifier": "https://ror.org/002pd6e78"
+        }
+      ],
+      "order": 4
+    },
+    {
+      "firstName": "Foram",
+      "lastName": "Kamdar",
+      "email": "",
+      "affiliation": "Stanford University",
+      "affiliationROR": "https://ror.org/00f54p054",
+      "affiliations": [
+        {
+          "organization": "Stanford University",
+          "identifier": "https://ror.org/00f54p054"
+        }
+      ],
+      "order": 5
+    },
+    {
+      "firstName": "Jaimie",
+      "lastName": "Henderson",
+      "email": "",
+      "affiliation": "Stanford University",
+      "affiliationROR": "https://ror.org/00f54p054",
+      "affiliations": [
+        {
+          "organization": "Stanford University",
+          "identifier": "https://ror.org/00f54p054"
+        }
+      ],
+      "order": 6
+    },
+    {
+      "firstName": "John",
+      "lastName": "Simeral",
+      "email": "",
+      "affiliation": "Providence VA Medical Center",
+      "affiliationROR": "https://ror.org/041m0cc93",
+      "affiliations": [
+        {
+          "organization": "Providence VA Medical Center",
+          "identifier": "https://ror.org/041m0cc93"
+        }
+      ],
+      "order": 7
+    },
+    {
+      "firstName": "Carlos",
+      "lastName": "Vargas-Irwin",
+      "email": "",
+      "affiliation": "Brown University",
+      "affiliationROR": "https://ror.org/05gq02987",
+      "affiliations": [
+        {
+          "organization": "Brown University",
+          "identifier": "https://ror.org/05gq02987"
+        }
+      ],
+      "order": 8
+    },
+    {
+      "firstName": "Matthew",
+      "lastName": "Harrison",
+      "email": "",
+      "affiliation": "Brown University",
+      "affiliationROR": "https://ror.org/05gq02987",
+      "affiliations": [
+        {
+          "organization": "Brown University",
+          "identifier": "https://ror.org/05gq02987"
+        }
+      ],
+      "order": 9
+    },
+    {
+      "firstName": "Leigh",
+      "lastName": "Hochberg",
+      "email": "leigh_hochberg@brown.edu",
+      "affiliation": "Providence VA Medical Center",
+      "affiliationROR": "https://ror.org/041m0cc93",
+      "affiliations": [
+        {
+          "organization": "Providence VA Medical Center",
+          "identifier": "https://ror.org/041m0cc93"
+        }
+      ],
+      "orcid": "0000-0003-0261-2273",
+      "order": 10
+    }
+  ],
+  "abstract": "<p>Intracortical brain-computer interfaces (iBCIs) enable people with tetraplegia to gain intuitive cursor control from movement intentions. To translate to practical use, iBCIs should provide reliable performance for extended periods of time. However, performance begins to degrade as the relationship between kinematic intention and recorded neural activity shifts compared to when the decoder was initially trained. In addition to developing decoders to better handle long-term instability, identifying when to recalibrate will also optimize performance. We propose a method, \u201cMINDFUL\u201d, to measure instabilities in neural data for useful long-term iBCI,\u00a0without needing labels of user intentions. Longitudinal data were analyzed from two BrainGate2 participants with tetraplegia as they used fixed decoders to control a computer cursor spanning 142 days and 28 days, respectively. We demonstrate a measure of instability that correlates with changes in closed-loop cursor performance solely based on the recorded neural activity (Pearson\u00a0<em>r</em>\u2009=\u20090.93 and 0.72, respectively). This result suggests a strategy to infer online iBCI performance from neural data alone and to determine when recalibration should take place for practical long-term use.</p>",
+  "funders": [
+    {
+      "organization": "United States Department of Veterans Affairs",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/05rsv9s98",
+      "awardNumber": "N2864C",
+      "awardDescription": "Office of Research and Development, Rehabilitation R&D Service",
+      "order": 0
+    },
+    {
+      "organization": "National Institute of Mental Health",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/04xeg9z08",
+      "awardNumber": "5T32MH115895-07",
+      "awardURI": "https://reporter.nih.gov/project-details/11083745",
+      "awardDescription": "",
+      "awardTitle": "Training Program for Interactionist Cognitive Neuroscience (ICoN)",
+      "order": 4
+    },
+    {
+      "organization": "National Institute of Neurological Disorders and Stroke",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/01s5ya894",
+      "awardNumber": "5UH2NS095548-02",
+      "awardURI": "https://reporter.nih.gov/project-details/9148086",
+      "awardDescription": "",
+      "awardTitle": "High-Bandwidth Wireless Interfaces for Continuous Human Intracortical Recording",
+      "order": 5
+    },
+    {
+      "organization": "National Institute on Deafness and Other Communication Disorders",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/04mhx6838",
+      "awardNumber": "5U01DC017844-06",
+      "awardURI": "https://reporter.nih.gov/project-details/11159436",
+      "awardDescription": "",
+      "awardTitle": "Intuitive, complete neural control of tablet computers for communication",
+      "order": 7
+    },
+    {
+      "organization": "Croucher Foundation",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/04741mc34",
+      "awardNumber": "",
+      "awardDescription": "",
+      "order": 9
+    },
+    {
+      "organization": "Larry and Pamela Garlick*",
+      "identifierType": "crossref_funder_id",
+      "identifier": "",
+      "awardNumber": "",
+      "awardDescription": "",
+      "order": 10
+    },
+    {
+      "organization": "Stanford University",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/00f54p054",
+      "awardNumber": "",
+      "awardDescription": "Wu Tsai Neurosciences Institute",
+      "order": 11
+    },
+    {
+      "organization": "United States Department of Veterans Affairs",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/05rsv9s98",
+      "awardNumber": "A2295R",
+      "awardDescription": "Office of Research and Development, Rehabilitation R&D Service",
+      "order": 1
+    },
+    {
+      "organization": "United States Department of Veterans Affairs",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/05rsv9s98",
+      "awardNumber": "A2827R",
+      "awardDescription": "Office of Research and Development, Rehabilitation R&D Service",
+      "order": 2
+    },
+    {
+      "organization": "United States Department of Veterans Affairs",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/05rsv9s98",
+      "awardNumber": "A3803R",
+      "awardDescription": "Office of Research and Development, Rehabilitation R&D Service",
+      "order": 3
+    },
+    {
+      "organization": "National Institute of Neurological Disorders and Stroke",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/01s5ya894",
+      "awardNumber": "5U01NS098968-03",
+      "awardURI": "https://reporter.nih.gov/project-details/9551101",
+      "awardDescription": "",
+      "awardTitle": "Understanding the Neural Basis of Volitional State through Continuous Recordings in Humans",
+      "order": 6
+    },
+    {
+      "organization": "National Institute on Deafness and Other Communication Disorders",
+      "identifierType": "ror",
+      "identifier": "https://ror.org/04mhx6838",
+      "awardNumber": "2R01DC014034-11",
+      "awardURI": "https://reporter.nih.gov/project-details/11226538",
+      "awardDescription": "",
+      "awardTitle": "Engaging new cognitive and motor signals to improve communication prostheses",
+      "order": 8
+    }
+  ],
+  "keywords": [
+    "Brain-Computer Interface",
+    "intracortical brain-computer interface",
+    "neural decoding"
+  ],
+  "fieldOfScience": "Biological sciences",
+  "methods": "<h4>Longitudinal iBCI Cursor Control using a Fixed Decoder</h4>\n<p>These data are released with the manuscript - by\u00a0<em>Pun, T. K. et al. Measuring instability in chronic human intracortical neural recordings towards stable, long-term brain-computer interfaces. Nature Communications Biology\u00a0<strong>7</strong>, 1363 (2024).</em></p>\n<p>Written by Tsam Kiu Pun, 2024. Brown University.</p>\n<h4>Dataset Description</h4>\n<p>This dataset comprises intracortical neural signals recorded from two participants enrolled in the BrainGate2 pilot clinical trial (NCT00912041):</p>\n<ul>\n<li>\n<strong>T5</strong>: A 65-year-old right-handed male with a C4 AIS-C SCI incurred approximately 9 years prior to enrollment.</li>\n<li>\n<strong>T11</strong>: A 37-year-old right-handed male with a C4 AIS-B spinal cord injury (SCI) incurred approximately 11 years prior to enrollment.</li>\n</ul>\n<p>This research was conducted under an Investigational Device Exemption (IDE) granted by the US Food and Drug Administration (IDE #G090003; CAUTION: Investigational device. Limited by Federal law to investigational use).\u00a0</p>\n<p>All sessions took place at the participants' residences.</p>\n<h2>Intracortical neural recordings and neural features</h2>\n<p>Each participant had two 96-channel microelectrode arrays (Blackrock Neurotech, Salt Lake City, UT) placed in the dominant (left) hand/arm knob area of the precentral gyrus 2. The following neural features are included in this dataset:</p>\n<ul>\n<li>\n<strong>T5:</strong> Multi-unit threshold-crossing spike rates (RMS &lt; -3.5) per electrode.</li>\n<li>\n<strong>T11</strong>: Multi-unit threshold-crossing spike rates (RMS &lt; -3.5) and power in the spike band (250-5000 Hz) per electrode.</li>\n</ul>\n<h2>BCI behavioral tasks</h2>\n<ul>\n<li>\n<strong>T5: </strong>Performed a closed-loop 2D random target selection task across 6 sessions spanning 28 days (trial days 2121-2149), using a fixed linear decoder. Each session included two to four 4-minute closed-loop blocks. Total task time: 84 minutes, 1200 trials.</li>\n<li>\n<strong>T11</strong>: Performed a closed-loop 2D point-and-click center-out-and-back task across 15 sessions spanning 4 months (trial days 658-800), using a fixed RNN-based decoder. Each session included two 5-minute task blocks, except for trial day 751 with one block. Total task time: 145 minutes, 1840 trials.</li>\n<li>In addition for T11, approximately 16 minutes of personal use (i.e. active web browsing) on trial day 658 and 10 minutes of random target tasks on trial day 665 were included to assess the robustness of MINDFUL using different task as the reference dataset. This data is stored in separate subfolder within the folder named \"T11(additional)/\". The same RNN decoder was used online.</li>\n</ul>",
+  "relatedWorks": [
+    {
+      "relationship": "dataset",
+      "identifierType": "URL",
+      "identifier": "https://github.com/ewinapun/MINDFUL"
+    },
+    {
+      "relationship": "primary_article",
+      "identifierType": "DOI",
+      "identifier": "https://doi.org/10.1038/s42003-024-06784-4"
+    }
+  ],
+  "versionNumber": 6,
+  "versionStatus": "submitted",
+  "curationStatus": "Published",
+  "versionChanges": "metadata_changed",
+  "publicationDate": "2024-10-25",
+  "lastModificationDate": "2024-10-25",
+  "visibility": "public",
+  "sharingLink": "http://datadryad.org/dataset/doi:10.5061/dryad.n2z34tn5s",
+  "changedFields": [
+    "abstract",
+    "methods",
+    "funders",
+    [
+      {
+        "index": 1,
+        "award": "5T32MH115895-07",
+        "title": "Training Program for Interactionist Cognitive Neuroscience (ICoN)"
+      },
+      {
+        "index": 2,
+        "award": "5UH2NS095548-02",
+        "title": "High-Bandwidth Wireless Interfaces for Continuous Human Intracortical Recording"
+      },
+      {
+        "index": 3,
+        "award": "5U01DC017844-06",
+        "title": "Intuitive, complete neural control of tablet computers for communication"
+      },
+      {
+        "index": 10,
+        "award": "5U01NS098968-03",
+        "title": "Understanding the Neural Basis of Volitional State through Continuous Recordings in Humans"
+      },
+      {
+        "index": 11,
+        "award": "2R01DC014034-11",
+        "title": "Engaging new cognitive and motor signals to improve communication prostheses"
+      }
+    ],
+    "related_identifiers",
+    [
+      {
+        "index": 1,
+        "id": "https://doi.org/10.1038/s42003-024-06784-4",
+        "type": "primary_article"
+      }
+    ],
+    "data_files"
+  ],
+  "license": "https://spdx.org/licenses/CC0-1.0.html",
+  "metrics": {
+    "views": 130,
+    "downloads": 27,
+    "citations": 1
+  }
+}

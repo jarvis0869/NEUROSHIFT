@@ -1,0 +1,105 @@
+{
+  "final_commit": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 1647,
+      "sha256": "bc2a716bd2cf5cb8a9ef8d2352441d8fd2a2ba6cdfe29a66df66553136e04823"
+    },
+    {
+      "file": "V3_GATE3C_MATHEMATICS.md",
+      "bytes": 5036,
+      "sha256": "c6137249ddbaf755d660b22bc28fe5a9a0de0fc2e39aa2104d1661bed4597548"
+    },
+    {
+      "file": "V3_GATE3C_REPORT.md",
+      "bytes": 22660,
+      "sha256": "5e6e5d24728e0fbd01378c9de9e1d69039c85ad5dfeffb4dbb1b4eb4227035e8"
+    },
+    {
+      "file": "V3_MIGRATION_VERIFICATION.md",
+      "bytes": 7836,
+      "sha256": "059cdbc7e595d1317709d89af5dcb4474ba98d1583a4a160a35aa10e47b1215a"
+    },
+    {
+      "file": "all_session_calibration_diagnostic.png",
+      "bytes": 159125,
+      "sha256": "b9c8e86e27c6edb7bd4705d2413dd3236848627fd75d665c1dd99585d017cd3e"
+    },
+    {
+      "file": "ci.json",
+      "bytes": 1762,
+      "sha256": "ac0140a1495299bff90c89d575046e76a9e87df4282d8a8957e92e0aeae17ff5"
+    },
+    {
+      "file": "ci.log",
+      "bytes": 59057,
+      "sha256": "bb9d27f13db29330d3c7438a1d587a692d5c6912b41a519ef0dc46d567657d2c"
+    },
+    {
+      "file": "comparison_cells.csv",
+      "bytes": 1269025,
+      "sha256": "114b09b5c71958db924b0cd0f8346e344a018cc79091d93a471549c0bcb600ad"
+    },
+    {
+      "file": "control_audit.json",
+      "bytes": 32085,
+      "sha256": "5dbe19a7f29fa9f2e11728c3904af8a814b931ff0f7830f8762d7e0fd467f994"
+    },
+    {
+      "file": "data_manifest.json",
+      "bytes": 15634,
+      "sha256": "7214e769b956704a8d4079219617e1ea7a7969adf7138c913bf9fe8efa3c1b87"
+    },
+    {
+      "file": "engineering_checks.json",
+      "bytes": 1645,
+      "sha256": "bf9869472f22ffe40ab3490d8cc2fece764db11a5973cb6a40f29a950d5ea467"
+    },
+    {
+      "file": "feedback_curves.png",
+      "bytes": 101251,
+      "sha256": "0f30eb2c7a480352ffa374466408fe266beaa45d7e3f50d31049b7d1293f6924"
+    },
+    {
+      "file": "gate3c_config.json",
+      "bytes": 5230,
+      "sha256": "c467fdd41054245d4f3f70224594937331c94cf8bd7dd898d3a3631cdadeee1d"
+    },
+    {
+      "file": "independent_audit.json",
+      "bytes": 12963,
+      "sha256": "248697eb6694937e285120d288616f3b7751832f13c4df15708c3c885b9f1f5f"
+    },
+    {
+      "file": "integrity.json",
+      "bytes": 7200,
+      "sha256": "55d595fd4e80ccc6848729d89c355ca1f2de08fdef0cc54327d9b9ff6c628131"
+    },
+    {
+      "file": "pytest.log",
+      "bytes": 283,
+      "sha256": "ed5d0491944a0bb2273f29f1801e90a1e0dc91ab61c152ab1d35b9507197eb73"
+    },
+    {
+      "file": "registered_summary.json",
+      "bytes": 9145,
+      "sha256": "ad5d2ccf2cb5e0ec778c163e623d360609c00405ca9421683fd6c13f17463ad9"
+    },
+    {
+      "file": "remote_refs.txt",
+      "bytes": 288,
+      "sha256": "94a7fd8b76d4c5cc099bdfa0f5c2902a12e1b3a97a7bd9cf8b23199f4d9152b0"
+    },
+    {
+      "file": "session_comparisons.csv",
+      "bytes": 60035,
+      "sha256": "2ddd78ebce36dedd2824ec9337403cc12de16b5007dc7c9187f4af49727356ca"
+    },
+    {
+      "file": "verification.json",
+      "bytes": 2472,
+      "sha256": "65a4f7f31554ed22980e587f39f6760ba5337b14e5be3aed17a5f9c0a1bc2d96"
+    }
+  ]
+}

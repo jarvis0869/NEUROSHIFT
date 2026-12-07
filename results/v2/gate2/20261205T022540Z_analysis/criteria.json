@@ -1,0 +1,46 @@
+{
+  "S4": {
+    "F1": false,
+    "F2": false,
+    "C2": false,
+    "verified": {
+      "session": "S4",
+      "method": "verified",
+      "allocations": 5,
+      "r2": 0.2563374038416663,
+      "delta_U": 0.03170315512491452,
+      "normalized_mse": 0.4019700242190571,
+      "cumulative_window_error": 165.2018237056262,
+      "harmful_share": 0.18595641646489106,
+      "coverage": 0.6295399515738499,
+      "harmful_acceptance": 0.4243944127688285,
+      "worst_partition_delta": 0.025680367517204275,
+      "accepted_support_all": true
+    },
+    "fixed_correction_at_least_verified": true,
+    "F3_static_error": false,
+    "F3_active_U_error": false
+  },
+  "S5": {
+    "F1": false,
+    "F2": false,
+    "C2": false,
+    "verified": {
+      "session": "S5",
+      "method": "verified",
+      "allocations": 5,
+      "r2": 0.242938262946418,
+      "delta_U": 0.026120347308305904,
+      "normalized_mse": 0.435857195177913,
+      "cumulative_window_error": 175.60376134448416,
+      "harmful_share": 0.12388059701492538,
+      "coverage": 0.5970149253731343,
+      "harmful_acceptance": 0.31989358797972145,
+      "worst_partition_delta": 0.010149056842592652,
+      "accepted_support_all": true
+    },
+    "fixed_correction_at_least_verified": true,
+    "F3_static_error": false,
+    "F3_active_U_error": false
+  }
+}

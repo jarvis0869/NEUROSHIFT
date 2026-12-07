@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "scope": "synthetic Gate 2 tests plus unchanged regression suite; not a scientific result",
+  "commands": [
+    {
+      "name": "pytest",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error::RuntimeWarning",
+        "--junitxml",
+        "/private/tmp/neuroshift-gate1/results/v2/gate2/20261205T003227Z_preflight/tests.xml"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 31.241601000000003
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.12481600000000093
+    },
+    {
+      "name": "format",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.10394399999999848
+    },
+    {
+      "name": "types",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "mypy",
+        "src",
+        "benchmarks"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.3877750000000013
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "cpu_seconds": 0.6014849999999967
+    }
+  ],
+  "cpu_seconds": 32.459621
+}

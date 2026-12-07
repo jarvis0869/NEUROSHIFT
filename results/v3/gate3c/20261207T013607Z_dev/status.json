@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "'results/v3/gate3c/20261207T013055Z_source/frozen.pkl' is not in the subpath of '/private/tmp/neuroshift-v3-takeover'",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c.py\", line 442, in main\n    develop(cfg, args.data_root, manifest, args.freeze, out, budget, reads)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c.py\", line 192, in develop\n    [\"git\", \"ls-files\", \"--error-unmatch\", str((freeze / \"frozen.pkl\").relative_to(ROOT))], cwd=ROOT, text=True\n                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py\", line 490, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: 'results/v3/gate3c/20261207T013055Z_source/frozen.pkl' is not in the subpath of '/private/tmp/neuroshift-v3-takeover'\n"
+}

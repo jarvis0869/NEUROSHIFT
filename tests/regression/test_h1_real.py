@@ -1,4 +1,4 @@
-"""Regression checks on real FALCON H1 files. Skipped when data/raw is absent.
+"""Regression checks on permitted held-in FALCON H1 files. Skipped when data/raw is absent.
 
 ``official_bin_units`` is copied from falcon_challenge/dataloaders.py::bin_units
 (github.com/snel-repo/falcon-challenge, MIT licence), evenly-spaced branch only, so that our
@@ -13,7 +13,7 @@ import pytest
 from neuroshift.data.falcon_h1 import load_h1_file, parse_h1_filename
 
 ROOT = Path(__file__).resolve().parents[2] / "data/raw/000954"
-FILES = sorted(ROOT.rglob("*.nwb")) if ROOT.exists() else []
+FILES = sorted(p for p in ROOT.rglob("*.nwb") if "held-in-calib" in p.name) if ROOT.exists() else []
 pytestmark = [pytest.mark.realdata, pytest.mark.skipif(not FILES, reason="FALCON H1 not downloaded")]
 
 

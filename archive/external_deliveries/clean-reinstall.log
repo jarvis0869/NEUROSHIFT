@@ -1,0 +1,22 @@
+Processing ./work/NeuroShift
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: neuroshift
+  Building wheel for neuroshift (pyproject.toml): started
+  Building wheel for neuroshift (pyproject.toml): finished with status 'done'
+  Created wheel for neuroshift: filename=neuroshift-0.1.0-py3-none-any.whl size=118725 sha256=b3cef528182cdd5c271c111a81989cc389734c3f5970c0ef4d7239e71f798331
+  Stored in directory: /private/var/folders/vj/dd5j22cn2wz34pd7j37wds3m0000gn/T/pip-ephem-wheel-cache-kujlp5p6/wheels/83/c8/c3/66a08f4340509e9aed729b74bfaf877bee188c0bed5c357836
+Successfully built neuroshift
+Installing collected packages: neuroshift
+  Attempting uninstall: neuroshift
+    Found existing installation: neuroshift 0.1.0
+    Uninstalling neuroshift-0.1.0:
+      Successfully uninstalled neuroshift-0.1.0
+Successfully installed neuroshift-0.1.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3
+[notice] To update, run: /Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/work/clean-venv/bin/python -m pip install --upgrade pip

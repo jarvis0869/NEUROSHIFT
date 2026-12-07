@@ -1,0 +1,38 @@
+[
+  {
+    "session": "S4",
+    "target": "static_error",
+    "macro_auroc": 0.5504293197516047,
+    "movement_macro_auroc": 0.5568624920539491,
+    "adequate_support": true,
+    "evaluation_status": "evaluated",
+    "passes": false
+  },
+  {
+    "session": "S4",
+    "target": "active_U_error",
+    "macro_auroc": 0.5192112612398604,
+    "movement_macro_auroc": 0.5250943360478806,
+    "adequate_support": true,
+    "evaluation_status": "evaluated",
+    "passes": false
+  },
+  {
+    "session": "S5",
+    "target": "static_error",
+    "macro_auroc": 0.5981248338921796,
+    "movement_macro_auroc": 0.5858143532075192,
+    "adequate_support": true,
+    "evaluation_status": "evaluated",
+    "passes": false
+  },
+  {
+    "session": "S5",
+    "target": "active_U_error",
+    "macro_auroc": 0.5539904978367489,
+    "movement_macro_auroc": 0.5358956635539427,
+    "adequate_support": true,
+    "evaluation_status": "evaluated",
+    "passes": false
+  }
+]

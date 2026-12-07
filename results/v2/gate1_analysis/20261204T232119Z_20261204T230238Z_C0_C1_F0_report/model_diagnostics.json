@@ -1,0 +1,121 @@
+{
+  "kalman_stability": [
+    {
+      "file": "S3_kalman_CV_0_model.npz",
+      "state_radius": 0.9989999999999997,
+      "filter_radius": 0.9955803732173987
+    },
+    {
+      "file": "S3_kalman_CV_1_model.npz",
+      "state_radius": 0.9989999999999991,
+      "filter_radius": 0.9948416955227491
+    },
+    {
+      "file": "S3_kalman_CV_2_model.npz",
+      "state_radius": 0.9989726118105178,
+      "filter_radius": 0.9951174348520386
+    },
+    {
+      "file": "S3_kalman_CV_3_model.npz",
+      "state_radius": 0.9989999999999984,
+      "filter_radius": 0.994545581021701
+    },
+    {
+      "file": "S3_kalman_CV_4_model.npz",
+      "state_radius": 0.9989999999999994,
+      "filter_radius": 0.9959608619426478
+    },
+    {
+      "file": "S3_kalman_prefix_30_model.npz",
+      "state_radius": 0.9985915639753141,
+      "filter_radius": 0.9847810969481329
+    },
+    {
+      "file": "S3_kalman_prefix_60_model.npz",
+      "state_radius": 0.9990000000000001,
+      "filter_radius": 0.9887752065467579
+    },
+    {
+      "file": "S4_kalman_CV_0_model.npz",
+      "state_radius": 0.9989999999999992,
+      "filter_radius": 0.996067554782836
+    },
+    {
+      "file": "S4_kalman_CV_1_model.npz",
+      "state_radius": 0.9990000000000018,
+      "filter_radius": 0.995508537423048
+    },
+    {
+      "file": "S4_kalman_CV_2_model.npz",
+      "state_radius": 0.9989226699111238,
+      "filter_radius": 0.9955316726773166
+    },
+    {
+      "file": "S4_kalman_CV_3_model.npz",
+      "state_radius": 0.999,
+      "filter_radius": 0.9960125977566769
+    },
+    {
+      "file": "S4_kalman_CV_4_model.npz",
+      "state_radius": 0.9989999999999992,
+      "filter_radius": 0.9956197502866277
+    },
+    {
+      "file": "S4_kalman_prefix_30_model.npz",
+      "state_radius": 0.9987128268155873,
+      "filter_radius": 0.9805042596733774
+    },
+    {
+      "file": "S4_kalman_prefix_60_model.npz",
+      "state_radius": 0.9989855258567596,
+      "filter_radius": 0.9930084428902193
+    },
+    {
+      "file": "S5_kalman_CV_0_model.npz",
+      "state_radius": 0.9988575408711112,
+      "filter_radius": 0.9947149542218167
+    },
+    {
+      "file": "S5_kalman_CV_1_model.npz",
+      "state_radius": 0.9988408668482447,
+      "filter_radius": 0.9964430094001698
+    },
+    {
+      "file": "S5_kalman_CV_2_model.npz",
+      "state_radius": 0.9989999999999997,
+      "filter_radius": 0.9960423504601426
+    },
+    {
+      "file": "S5_kalman_CV_3_model.npz",
+      "state_radius": 0.9989999999999999,
+      "filter_radius": 0.9954028693955191
+    },
+    {
+      "file": "S5_kalman_CV_4_model.npz",
+      "state_radius": 0.9990000000000022,
+      "filter_radius": 0.9952614836182808
+    },
+    {
+      "file": "S5_kalman_prefix_30_model.npz",
+      "state_radius": 0.9990000000000001,
+      "filter_radius": 0.9904618383258362
+    },
+    {
+      "file": "S5_kalman_prefix_60_model.npz",
+      "state_radius": 0.998771330785821,
+      "filter_radius": 0.9946338558380352
+    },
+    {
+      "file": "source_final.npz",
+      "state_radius": 0.9989999999999977,
+      "filter_radius": 0.997100989450236
+    },
+    {
+      "file": "source_initial.npz",
+      "state_radius": 0.999,
+      "filter_radius": 0.9974355169562156
+    }
+  ],
+  "all_saved_filters_spectral_radius_below_one": true,
+  "note": "A stable filter can still predict intention poorly under an incorrect observation model or shift; stability is not behavioral validity."
+}

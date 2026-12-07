@@ -1,0 +1,72 @@
+{
+  "verification_only": true,
+  "same_registered_baseline_fit": true,
+  "alternative_fits": 0,
+  "records": [
+    {
+      "date": "2018-11-21",
+      "calibration_bins": 15151,
+      "valid_calibration_bins": 15124,
+      "effective_rank": 192,
+      "condition_number_retained_spectrum": 19.08273323146994,
+      "largest_singular": 10855.638402323451,
+      "smallest_retained_singular": 568.8723030734965,
+      "readout_frobenius_norm": 0.019889449838135665,
+      "independent_raw_r2": 0.4407378982224407,
+      "stored_r2": 0.44073789822244036,
+      "absolute_error": 3.3306690738754696e-16,
+      "scored_bins": 11255
+    },
+    {
+      "date": "2018-11-28",
+      "calibration_bins": 14974,
+      "valid_calibration_bins": 14973,
+      "effective_rank": 192,
+      "condition_number_retained_spectrum": 286.7821535134556,
+      "largest_singular": 9994.924066668744,
+      "smallest_retained_singular": 34.85197368182741,
+      "readout_frobenius_norm": 0.03683775425622872,
+      "independent_raw_r2": -82.26700588164155,
+      "stored_r2": -82.26700588164059,
+      "absolute_error": 9.663381206337363e-13,
+      "scored_bins": 44033
+    },
+    {
+      "date": "2018-12-12",
+      "calibration_bins": 14648,
+      "valid_calibration_bins": 14647,
+      "effective_rank": 192,
+      "condition_number_retained_spectrum": 9.51411154778274,
+      "largest_singular": 9131.755167288293,
+      "smallest_retained_singular": 959.811656761208,
+      "readout_frobenius_norm": 0.02225790050399613,
+      "independent_raw_r2": 0.3345264279415892,
+      "stored_r2": 0.3345264279415869,
+      "absolute_error": 2.3314683517128287e-15,
+      "scored_bins": 15045
+    }
+  ],
+  "all_r2_match": true,
+  "cpu_seconds": 3.9643040000000003,
+  "git": {
+    "commit": "2ac0c3fdddca38e5a6fac92d7b80e61bf778d674",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

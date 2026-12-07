@@ -1,0 +1,8 @@
+{
+  "status": "failed_artifact_analysis",
+  "raw_experiment_completed": true,
+  "error": "Empty JSON sample loses its matrix dimensions",
+  "traceback": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 259, in <module>\n    main()\n    ~~~~^^\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 253, in main\n    summary = analyse(args.run, out)\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 113, in analyse\n    checks.append(bool(np.allclose(np.sum((phi @ t - y) ** 2, axis=0), sample[\"squared_error\"], atol=1e-10)))\n                                           ~~~~^~~\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 0)\n",
+  "model_fits": 0,
+  "experimental_rerun": false
+}

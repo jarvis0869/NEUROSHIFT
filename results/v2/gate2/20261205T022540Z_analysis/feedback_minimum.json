@@ -1,0 +1,191 @@
+[
+  {
+    "kind": "preference",
+    "delay_s": 1,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 1,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 1,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 5,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 5,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 5,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 15,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 15,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "preference",
+    "delay_s": 15,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 1,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 1,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 1,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 5,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 5,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 5,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 15,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 15,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "anchor",
+    "delay_s": 15,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 1,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 1,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 1,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 5,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 5,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 5,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 15,
+    "noise": 0,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 15,
+    "noise": 0.1,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  },
+  {
+    "kind": "error",
+    "delay_s": 15,
+    "noise": 0.25,
+    "largest_successful_interval_s": null,
+    "all_C2_including_zero_harm": false
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "verified_utc": "2026-12-07T03:28:34.503463+00:00",
+  "baseline_commit": "bbda594124f657ebbb8ef7bbad7d67c38c1d3b6b",
+  "candidate_content_commit": "91cb09087e2b54c1b71d0ee81478e340cbcade93",
+  "main_before": "6a7bd30b9b93da775da0be5a68d51afa53c342c1",
+  "main_unchanged": true,
+  "main_is_candidate_ancestor": true,
+  "merge_tree": "6bfb1c9129f1e0406331f09892750e7297377920",
+  "candidate_tree": "6bfb1c9129f1e0406331f09892750e7297377920",
+  "merge_tree_matches_candidate": true,
+  "accepted_result_blobs_unchanged": 1088,
+  "archived_files_sha256_verified": 101,
+  "archived_bytes": 2708631,
+  "protocol_and_configuration_blobs_unchanged": 29,
+  "scientific_code_configuration_changes": [],
+  "tags_unchanged": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  },
+  "new_scientific_experiments": 0,
+  "raw_recording_payloads_opened": 0,
+  "raw_datasets_added": 0,
+  "secret_signature_hits": [],
+  "main_merged": false,
+  "git_identity": {
+    "name": "jarvis0869",
+    "email": "vohrap.works.uwaterloo@gmail.com"
+  },
+  "engineering_directory": "results/publication/20261207T032459Z_engineering",
+  "checks": [
+    {
+      "check": "tests",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-W",
+        "error::RuntimeWarning"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 170.09383066743612,
+      "cpu_seconds": 149.930739
+    },
+    {
+      "check": "lint",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1715142922475934,
+      "cpu_seconds": 0.1383370000000106
+    },
+    {
+      "check": "format",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.08162408415228128,
+      "cpu_seconds": 0.08685599999999383
+    },
+    {
+      "check": "types",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "mypy",
+        "src",
+        "benchmarks"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.49084229208528996,
+      "cpu_seconds": 0.340482999999999
+    },
+    {
+      "check": "dependencies",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5801790002733469,
+      "cpu_seconds": 0.45172299999999055
+    },
+    {
+      "check": "synthetic_engineering_smoke",
+      "command": [
+        "/private/tmp/neuroshift-gate1-env/bin/python",
+        "-m",
+        "benchmarks.neurobench.runner",
+        "--config",
+        "configs/smoke_synthetic.yaml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.5988512500189245,
+      "cpu_seconds": 6.56688800000002
+    },
+    {
+      "check": "merge_tree",
+      "command": [
+        "git",
+        "merge-tree",
+        "--write-tree",
+        "origin/main",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0376827921718359,
+      "cpu_seconds": 0.02395899999996942
+    }
+  ],
+  "ci_policy": "Exact final publication commit must pass GitHub push CI before merge; delivery records final SHA and run URL.",
+  "revision_note": "This evidence is committed after its tested content commit; final exact-revision CI also tests the evidence commit."
+}

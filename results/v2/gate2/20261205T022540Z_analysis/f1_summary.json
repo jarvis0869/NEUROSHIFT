@@ -1,0 +1,26 @@
+[
+  {
+    "session": "S4",
+    "spearman": 0.20063932951847202,
+    "auroc": 0.6310608029189233,
+    "baseline_auroc": {
+      "movement": 0.5201341151725342,
+      "timeshift": 0.510297112922013
+    },
+    "adequate_support": true,
+    "passes": false,
+    "evaluation_status": "evaluated"
+  },
+  {
+    "session": "S5",
+    "spearman": 0.0834102485568799,
+    "auroc": 0.5387025850607365,
+    "baseline_auroc": {
+      "movement": 0.5236401535485801,
+      "timeshift": 0.5216293674697297
+    },
+    "adequate_support": true,
+    "passes": false,
+    "evaluation_status": "evaluated"
+  }
+]

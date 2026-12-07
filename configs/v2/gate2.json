@@ -1,0 +1,2394 @@
+{
+  "protocol": "docs/V2_GATE2_PROTOCOL.md",
+  "baseline_commit": "1a1c15435b65876ab170f6b9eedba9bf975b51dd",
+  "manifest": "configs/v2/gate1_data_manifest.json",
+  "budget": {
+    "cpu_seconds": 7200,
+    "scratch_bytes": 1000000000,
+    "engineering_reserve": 180
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "feature": {
+    "tau_ms": 240,
+    "n_lags": 4,
+    "lag_stride": 8,
+    "bin_ms": 20
+  },
+  "alpha": 300000,
+  "window": 50,
+  "common_cut": 3000,
+  "prefix_seconds": [
+    10,
+    30,
+    60
+  ],
+  "residual_lambdas": [
+    null,
+    10000,
+    1000,
+    100,
+    10,
+    1,
+    0.1,
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "verifier_lambdas": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "rho": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "caps": [
+    0.25,
+    0.5,
+    1
+  ],
+  "rates": [
+    0.1,
+    1000000000000.0
+  ],
+  "margin_quantiles": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "feedback_intervals": [
+    5,
+    15,
+    60
+  ],
+  "feedback_delays": [
+    1,
+    5,
+    15
+  ],
+  "feedback_noise": [
+    0,
+    0.1,
+    0.25
+  ],
+  "feedback_types": [
+    "preference",
+    "anchor",
+    "error"
+  ],
+  "allocations": [
+    "all",
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+  ],
+  "feedback_allocations": [
+    "p0",
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+  ],
+  "initial_sources": [
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "final_sources": [
+    "S0",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "design": "S3",
+  "assessment": [
+    "S4",
+    "S5"
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "blocks_s": [
+      10,
+      30,
+      60
+    ],
+    "seed": 0
+  },
+  "allowed_fits": [
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "all",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "all",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p0",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.001
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.01
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 1
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 10
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "selected_verifier_and_fixed_logistic_models"
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p1",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.001
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.01
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 1
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 10
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "selected_verifier_and_fixed_logistic_models"
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p2",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.001
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.01
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 1
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 10
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "selected_verifier_and_fixed_logistic_models"
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p3",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.001
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.01
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 1
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 10
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "selected_verifier_and_fixed_logistic_models"
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "source_decoder_gain_movement",
+      "sources": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": null
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 100
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 10,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": null
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 100
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 30,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 30
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": null
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1000
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 100
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.01
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.001
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "residual",
+      "prefix_s": 60,
+      "lam": 0.0001
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S4",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p4",
+      "stage": "assessment",
+      "session": "S5",
+      "family": "residual_selected",
+      "prefix_s": 60
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.001
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.01
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 0.1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 1
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "common_verifier_history_and_behavior",
+      "lam": 10
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "selected_verifier_and_fixed_logistic_models"
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "historical_H5_source_chronological_S2_S3"
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "all",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "all",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "all",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "all",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "all",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p0",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p0",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p1",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p1",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p2",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p2",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p3",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p3",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p4",
+      "stage": "design",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S0"
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S2",
+        "S3"
+      ],
+      "prediction_session": "S1"
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S3"
+      ],
+      "prediction_session": "S2"
+    },
+    {
+      "allocation": "p4",
+      "stage": "final",
+      "family": "source_session_out_decoder_for_gain",
+      "sources": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "prediction_session": "S3"
+    }
+  ]
+}

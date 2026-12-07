@@ -77,3 +77,89 @@ The protocol (`docs/PHASE3_8_PROTOCOL.md`) is commit `061e55e`. All phases are s
 | Held-in and minival caches | `data/cache/h1_held_in_calib.npz`, `h1_minival.npz` (Mac and cloud) | created automatically by `load_h1_cached` |
 | Held-out cache | deleted after the reserved run | do not recreate for V2 development |
 | falcon-challenge reference clone | cloud `/tmp/ext/falcon-challenge` (gone with the session) | `git clone https://github.com/snel-repo/falcon-challenge` |
+
+
+## V2 Gate 1, approved 2026-12-04
+
+| Evidence | Code and preregistration | Recorded artifacts | Interpretation |
+|---|---|---|---|
+| Expanded C0/C1 headroom comparison | `benchmarks/neurobench/v2/gate1.py`, `src/neuroshift/v2/headroom.py`; `configs/v2/gate1.json`, `gate1_data_manifest.json`; freeze `6f6e6cf`, control correction `bf39aa8` | `results/v2/gate1/20261204T230238Z_C0_C1_F0`: rows, fits, source models, calibration models, predictions, read log, environment and resource record | Familiar S4/S5 retrospective assessment; privileged CV and labelled-prefix comparisons kept separate |
+| Interrupted run | Same first freeze `6f6e6cf` | `results/v2/gate1/20261204T225858Z_C0_C1_F0` | Stopped to include required unchanged-source candidate; partial design outputs and CPU retained |
+| Independent metrics and uncertainty | `benchmarks/neurobench/v2/report.py`, `validate.py`; `tests/v2/test_metrics.py`, `test_recorded_gate1.py` | `results/v2/gate1_analysis/20261204T232119Z_20261204T230238Z_C0_C1_F0_report`: metrics, CSV tables, paired block intervals, criteria and model diagnostics | C0 fails operationally; C1 denominator absent; total headroom remains unresolved |
+| Earlier derived analysis | Recorded analysis revision `8499a43` | `results/v2/gate1_analysis/20261204T231459Z_20261204T230238Z_C0_C1_F0_report` | Preserved, superseded presentation; same predictions and primary metrics |
+| F0 invariance and leakage | `tests/v2/test_gate1.py`, `headroom.py: gaussian_score, neural_prediction`; mathematical analysis `docs/V2_GATE1_IDENTIFIABILITY.md` | Full raw run `f0.json`, `f0_tests.xml`, `f0_tests.log`; expanded tests in final validation | Same neural evidence cannot identify arbitrary semantic readout changes; no F1 utility claim |
+| Audit findings | Normalisation-coordinate invariant, retrieval-prefix availability, preserved-loop bias overwrite and exact hysteresis tests | `tests/v2/test_gate1.py`; source-trained gain coefficients in `source_final.npz` | Distinguishes implementation flaws from model and identifiability limits; no historical rerun is relabelled |
+
+Research log: `docs/RESEARCH_LOG.md`. Complete report: `docs/V2_GATE1_REPORT.md`. Gate 2 recommendation awaits explicit approval. All earlier V1 result files and milestone tags remain unchanged.
+
+
+## Final Gate 1 verification
+
+Evidence is stored in `results/v2/gate1_validation/20261204T235129Z_verification`. All 136 tests passed with RuntimeWarning treated as an error; pip check, lint, formatting, types, independent artifact validation and the synthetic smoke benchmark passed. The expanded F0/component suite has 24 tests, supplementing the preserved raw-run record of 17. All 164 prior result files and every existing milestone tag match their originals.
+
+Recorded raw research, both derived analyses and final verification consumed 528.823 CPU seconds. V2 artifact files occupied 219030329 bytes before this small evidence ledger. Earlier incremental engineering checks were not separately metered; their retained logs and this accounting limitation are explicit. No new runtime dependency or new scientific fit was introduced after the successful raw run. CI status is verified on the final pushed revision and delivered separately.
+
+
+## Gate 2, explicitly approved amendment
+
+| Evidence | Specification/code | Artifact |
+|---|---|---|
+| Assessment-informed preregistration | `docs/V2_GATE2_PROTOCOL.md`, `docs/V2_GATE2_ALGORITHM.md`, `configs/v2/gate2.json`; initial freeze `ed1c6b2` | Source/design/assessment roles, finite fits, labels, seeds, grids, metrics and cap committed before execution |
+| First design, invalid intercept null | Research code `ed1c6b2`; control repair `08657fb` | `results/v2/gate2/20261205T003338Z_design`, original warnings/status/models preserved |
+| Repaired design and numerical freeze | Research code `08657fb`; assessment freeze `4f1a95e`; `configs/v2/gate2_assessment.json` | `results/v2/gate2/20261205T015936Z_design`; every artifact hash and selected parameter frozen before assessment |
+| Only Gate 2 assessment | `benchmarks/neurobench/v2/gate2.py`, `gate2_models.py`, `gate2_h5.py`; core `src/neuroshift/v2/correction.py`; research revision `4f1a95e` | `results/v2/gate2/20261205T021025Z_assessment`: 346 comparison rows, 2430 feedback policies, banks, supervised deltas, actions, events, feedback payloads/state updates, environment and read logs |
+| Independent rederivation and uncertainty | `benchmarks/neurobench/v2/gate2_report.py`, `gate2_metrics.py`; analysis revision `4844cda` | `results/v2/gate2/20261205T022540Z_analysis`: full tables, criteria, F1/F3, feedback grid/minimum, stratified diagnostics, block intervals, harm/cumulative/uncertainty figures |
+| Reproducibility and causal safeguards | `gate2_validate.py`, `tests/v2/test_gate2.py`, `test_recorded_gate2.py` | Artifact-only CI contract, source/decoder channel isolation, label budgets, future isolation, feedback timing, one-assessment guard and historical hashes |
+
+Complete report: `docs/V2_GATE2_REPORT.md`. All Gate1 and V1 results/tags remain immutable. Gate3 is stopped for review.
+
+
+## Final Gate 2 verification
+
+`results/v2/gate2/20261205T023823Z_verification` records 156 passing tests with RuntimeWarnings raised as errors, dependency validation, lint, formatting, types, independent artifact validation and synthetic smoke. All 8312 artifact checks passed, including 404 pre-Gate-2 result files, every milestone tag, label budgets, complete feedback coverage and delayed timing.
+
+Recorded CPU across both design attempts, preflights, the single assessment, derived analysis and final checks is 1181.114 seconds. New Gate2 and engineering artifact files occupy 301234303 bytes before this small ledger. Incremental engineering/startup CPU was not individually metered; the accounting limitation is explicit. The two-hour/one-GB limits were not approached by recorded work. No new runtime dependency was introduced, and no H1 fitting followed assessment. CI is checked on the exact final pushed revision and delivered separately. Gate3 remains stopped.
+
+
+## Gate 2B proposed protocol, not an executed experiment
+
+`docs/V2_GATE2B_PROTOCOL.md` and `docs/V2_GATE2B_DATASET_REVIEW.md` are the proposed specification and primary-source dataset review. `results/v2/gate2b_protocol_review/20261205T035349Z_review` stores existing Gate2 artifact revalidation, engineering logs, source metadata and a preservation check. This directory records protocol review only: no new scientific fit, new dataset or Gate2B A/B/C result exists. A/B/C and Gate3 remain stopped pending the applicable approval gate. All earlier result directories and milestone tags are immutable.
+
+## V2 Gate 2B (Experiment A)
+
+| Claim | Code | Config | Raw results | Report | Tests | Commit |
+|---|---|---|---|---|---|---|
+| Source freeze: A0 linear/10, A1 factorised/1; source calibration A0 AUROC 0.670 < movement 0.692; utility lag-1 autocorrelation −0.09 | `benchmarks/neurobench/v2/gate2b.py` (source), `gate2b_data.py`, `gate2b_models.py`, `src/neuroshift/v2/predictability.py` | `configs/v2/gate2b.json`, `configs/v2/gate2b_data_manifest.json` | `results/v2/gate2b/20261206T214544Z_source` (`source_summary.json`, `frozen.pkl`, `freeze.json`) | `docs/RESEARCH_LOG.md` | `tests/v2/test_gate2b.py`, `tests/v2/test_gate2b_smoke.py` | `66131af`, `c6ebef1` |
+| Experiment A failed on S2 and S3 in both tiers; movement-only 0.70 beats both; previous-window oracle worse than U | `gate2b.py` (A), `gate2b_eval.py` | same | `results/v2/gate2b/20261206T214824Z_A` (`rows.json`, `gate.json`, `feedback_events.json`) | `docs/V2_GATE2B_RESULTS.md` (generated by `gate2b_report.py`), `docs/V2_GATE2B_REPORT.md`, `docs/figures/v2_gate2b_A.png` | same | this commit |
+| B and C not executed | n/a | n/a | `results/v2/gate2b/*_B_skipped`, `*_C_skipped` | same | n/a | this commit |
+
+
+## V3 takeover and Gate3C implementation freeze
+
+Owner explicitly accepted Gate3A/3B and approved development Gate3C. The local checkpoint `bd1b5af` and its15 unpublished commits are preserved. An existing Dryad ZIP restored61 DEV recordings without a download; its compressed prefix matches the historical truncated archive and full ZIP/gzip verification passes. Additional online holdouts are recorded in an additive config; original splits and every previous result remain unchanged.
+
+`docs/V3_GATE3C_EXECUTION.md`, `configs/v3/gate3c.json` and `configs/v3/dev_data_manifest.json` freeze the causal implementation, source roles, information budgets and comparison rules before fitting. `results/v3/takeover/20261207T012852Z_migration_preflight` records migration, score-arithmetic verification, restoration and engineering preflight. Source selection will be committed before the55-session development replay; validation/evaluation remain closed.
+
+## Gate3C interrupted replay and approved engineering restart
+
+`results/v3/gate3c/20261207T013844Z_dev` preserves the failed 36th recording access, 35 completed sessions and 1,505 partial rows. The failure was an empty scoring session after calibration (2018-04-23), not a numerical RLS instability. All gates remain unadvanced. `results/v3/gate3c_analysis/20261207T015500Z_partial_audit_v2` reconstructs 4,160 profiles and all saved future curves with 43,419 successful checks, and provides explicitly incomplete descriptive tables/figures. The earlier partial audit remains preserved; its payload means were labelled as20-query means although they include actually delivered short-session budgets. The second audit corrects that field wording and records denominators. Their directory prefixes are manual labels; actual output times and script hashes are in provenance.json.
+
+The owner explicitly approved an unchanged-model restart after review of the empty-session repair. `docs/V3_GATE3C_EXECUTION.md` records the narrow approval and guard. Source settings, thresholds, original splits and all previous results remain unchanged. `results/v3/takeover/20261207T014500Z_integrity` verifies all862 prior result blobs,61 restored DEV file hashes and protected tags, and records complete per-bin latency. `docs/V3_MIGRATION_VERIFICATION.md` and `docs/V3_GATE3C_MATHEMATICS.md` document migration, baseline limitations and the semantic information boundary.
+
+## Gate3C final results and review gate
+
+`results/v3/gate3c/20261207T015102Z_dev` is the completed 55-date access/53-date scoring run. `results/v3/gate3c_analysis/20261207T020547Z_artifact_analysis` is the successful registered report: V3-2 correction and V3-3 query efficiency met on DEV; V3-1 detection, V3-4 memory specificity, V3-5 verification coverage and V3-6 calibration failed. Independent reconstruction is `20261207T020004Z_complete_audit`; actual parameter loads, directional errors and future scores are `20261207T021054Z_descriptive_diagnostics`. Full owner report: `docs/V3_GATE3C_REPORT.md`; mathematics: `docs/V3_GATE3C_MATHEMATICS.md`; migration: `docs/V3_MIGRATION_VERIFICATION.md`.
+
+`results/v3/takeover/20261207T020637Z_baseline_outlier_verification` independently reconstructs the fixed privileged supervised baseline on the extreme outlier and two neighbors. No outlier is removed or retuned. The baseline's typical median is positive while its mean is dominated by one very negative date. The source-geometry HMM remains a variant, not published-PRI-T superiority evidence.
+
+`results/v3/gate3c_analysis/20261207T021853Z_control_audit` reconstructs 104 additional control metrics and corrects a payload-accounting error in the bias-only baseline: all 53 dates understated target-coordinate counts, mean38.188679 instead of58.150943 at actually delivered budgets. Original artifacts are immutable; corrected counts are separate. The final code fixes metadata only, with a regression proving predictions cannot change from payload metadata. Primary registered comparisons are unaffected.
+
+`results/v3/takeover/20261207T021000Z_final_engineering` records 203 passing tests, four existing skips and all engineering checks passing. The subsequently added accounting regression passes; exact final-revision CI includes it. All failed invocation/report/test records remain retained. Stop for owner review before VAL/EVAL/online-holdout access, any additional experimental family or hardware.
+
+Final post-accounting-repair verification: `results/v3/takeover/20261207T022000Z_final_engineering` records204 passes, four pre-existing skips, and passing lint, format, type, dependency and synthetic smoke checks. `results/v3/takeover/20261207T022036Z_final_integrity` verifies unchanged historical results/splits/tags,61 DEV hashes, exact55-date access order, source-freeze hashes, identity and artifact limits. Raw recordings remain ignored. The final report explicitly qualifies movement-confounded acquisition and poor absolute decoding; no additional control experiment is run. Exact final-revision CI and synchronization evidence accompany the owner delivery.
+
+## Repository publication audit
+
+Publication-only consolidation at `91cb09087e2b54c1b71d0ee81478e340cbcade93` recovers 101 byte-preserved archival files, indexes all accepted studies and updates README with mixed V3 results and weak absolute decoding. `docs/PUBLICATION_AUDIT.md` records local/branch coverage, missing external evidence and exclusions; `docs/publication/RECOVERED_FILES.json` maps every recovered file. `results/publication/20261207T032834Z_verification/verification.json` verifies all 1,088 accepted result blobs, all milestone tags and every frozen protocol/configuration blob unchanged, with zero scientific algorithm changes or new experiments. `results/publication/20261207T032459Z_engineering` records 207 passing tests, four existing skips, lint, formatting, types, dependency checks and synthetic engineering smoke. A history-preserving integration is prepared for owner review; main remains unchanged and is not merged. Final candidate SHA and exact-revision CI are provided in the publication delivery and GitHub checks.
+
+`docs/publication/SECURITY_REVIEW.json` and `SECURITY_SCAN_SOURCE.py.txt` preserve the complete local known-signature history scan and exact source snapshot. GitGuardian skipped the oversized draft PR; that neutral outcome is explicitly disclosed in the publication audit. The local scan found no supported signatures, with limitations stated rather than treated as a full external security review.

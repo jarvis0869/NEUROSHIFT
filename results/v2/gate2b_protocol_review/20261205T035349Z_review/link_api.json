@@ -1,0 +1,57 @@
+{
+  "id": "DANDI:001201/0.261026.1912",
+  "doi": "10.48324/dandi.001201/0.261026.1912",
+  "url": "https://dandiarchive.org/dandiset/001201/0.261026.1912",
+  "name": "LINK: Long-Term Intracortical Neural Activity and Kinematics",
+  "access": [
+    {
+      "status": "dandi:OpenAccess",
+      "schemaKey": "AccessRequirements"
+    }
+  ],
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "version": "0.261026.1912",
+  "assetsSummary": {
+    "species": [
+      {
+        "name": "Macaca mulatta - Rhesus monkey",
+        "schemaKey": "SpeciesType",
+        "identifier": "http://purl.obolibrary.org/obo/NCBITaxon_9544"
+      }
+    ],
+    "approach": [
+      {
+        "name": "electrophysiological approach",
+        "schemaKey": "ApproachType"
+      }
+    ],
+    "schemaKey": "AssetsSummary",
+    "dataStandard": [
+      {
+        "name": "Neurodata Without Borders (NWB)",
+        "schemaKey": "StandardsType",
+        "identifier": "RRID:SCR_015242"
+      }
+    ],
+    "numberOfBytes": 12563287466,
+    "numberOfFiles": 312,
+    "numberOfSubjects": 1,
+    "variableMeasured": [
+      "ElectrodeGroup",
+      "ElectricalSeries"
+    ],
+    "measurementTechnique": [
+      {
+        "name": "surgical technique",
+        "schemaKey": "MeasurementTechniqueType"
+      },
+      {
+        "name": "multi electrode extracellular electrophysiology recording technique",
+        "schemaKey": "MeasurementTechniqueType"
+      }
+    ]
+  },
+  "datePublished": "2026-10-26T19:12:38.688448+00:00"
+}

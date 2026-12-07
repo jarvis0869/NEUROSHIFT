@@ -1,0 +1,484 @@
+{
+  "id": "DANDI:001201/0.261026.1912",
+  "doi": "10.48324/dandi.001201/0.261026.1912",
+  "url": "https://dandiarchive.org/dandiset/001201/0.261026.1912",
+  "name": "LINK: Long-Term Intracortical Neural Activity and Kinematics",
+  "about": [
+    {
+      "name": "primary motor cortex",
+      "schemaKey": "Anatomy",
+      "identifier": "http://purl.obolibrary.org/obo/UBERON_0001384"
+    }
+  ],
+  "access": [
+    {
+      "status": "dandi:OpenAccess",
+      "schemaKey": "AccessRequirements"
+    }
+  ],
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "version": "0.261026.1912",
+  "@context": "https://raw.githubusercontent.com/dandi/schema/master/releases/0.6.8/context.json",
+  "citation": "Temmar, Hisham; Gill, Nina; Wang, Yixuan; Mellon, Nicholas B.; Liu, Chang; Cubillos, Luis Hernan; Parsons, Rio I.; Costello, Joseph T.; Ceradini, Matteo; Kelberman, Madison M.; Mender, Matthew J.; Hite, Aren I.; Wallace, Dylan M.; Nason-Tomaszewski, Samuel R.; Willsey, Matthew S.; Patil, Parag G.; Draelos, Anne W.; Chestek, Cynthia A. (2026) LINK: Long-Term Intracortical Neural Activity and Kinematics (Version 0.261026.1912) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.001201/0.261026.1912",
+  "keywords": [
+    "non-human primate",
+    "intracortical",
+    "brain-machine interfaces",
+    "chronic recordings"
+  ],
+  "schemaKey": "Dandiset",
+  "identifier": "DANDI:001201",
+  "repository": "https://dandiarchive.org",
+  "contributor": [
+    {
+      "name": "Temmar, Hisham",
+      "email": "htemmar@umich.edu",
+      "roleName": [
+        "dcite:ContactPerson",
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0002-4464-4911",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Gill, Nina",
+      "email": "nrgill@umich.edu",
+      "roleName": [
+        "dcite:Author",
+        "dcite:DataCurator",
+        "dcite:Validation"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Wang, Yixuan",
+      "email": "yxbwang@umich.edu",
+      "roleName": [
+        "dcite:DataCurator",
+        "dcite:Methodology",
+        "dcite:Validation",
+        "dcite:Visualization",
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Mellon, Nicholas B.",
+      "email": "nbmellon@umich.edu",
+      "roleName": [
+        "dcite:Author",
+        "dcite:FormalAnalysis",
+        "dcite:Methodology"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0009-0004-5714-7609",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Liu, Chang",
+      "email": "eddyliu@umich.edu",
+      "roleName": [
+        "dcite:Author",
+        "dcite:FormalAnalysis"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Cubillos, Luis Hernan",
+      "email": "lhcubill@umich.edu",
+      "roleName": [
+        "dcite:DataCollector",
+        "dcite:DataManager",
+        "dcite:Methodology",
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0001-9876-6204",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Parsons, Rio I.",
+      "email": "riopar@umich.edu",
+      "roleName": [
+        "dcite:Author",
+        "dcite:FormalAnalysis"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0009-0000-3931-7492",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Costello, Joseph T.",
+      "email": "costellj@umich.edu",
+      "roleName": [
+        "dcite:DataCollector",
+        "dcite:DataManager",
+        "dcite:Methodology",
+        "dcite:Author",
+        "dcite:FormalAnalysis"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0001-7608-0885",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Ceradini, Matteo",
+      "email": "mceradin@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0001-8062-4689",
+      "affiliation": [
+        {
+          "name": "Scuola Superiore Sant'Anna",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/025602r80"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Kelberman, Madison M.",
+      "email": "mkelb@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0003-1395-6792",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Mender, Matthew J.",
+      "email": "mmender@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Hite, Aren I.",
+      "email": "arenhite@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Wallace, Dylan M.",
+      "email": "dywallac@umich.edu",
+      "roleName": [
+        "dcite:DataCollector",
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0003-2770-3614",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Nason-Tomaszewski, Samuel R.",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0002-7127-0986",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Willsey, Matthew S.",
+      "email": "mwillsey@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Patil, Parag G.",
+      "email": "pgpatil@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0002-2300-6136",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "url": "https://draeloslab.org/",
+      "name": "Draelos, Anne W.",
+      "email": "adraelos@umich.edu",
+      "roleName": [
+        "dcite:Author"
+      ],
+      "schemaKey": "Person",
+      "identifier": "0000-0002-9046-3193",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "Chestek, Cynthia A.",
+      "email": "cchestek@umich.edu",
+      "schemaKey": "Person",
+      "identifier": "0000-0002-9671-7051",
+      "affiliation": [
+        {
+          "name": "University of Michigan",
+          "schemaKey": "Affiliation",
+          "identifier": "https://ror.org/00jmfr291"
+        }
+      ],
+      "includeInCitation": true
+    },
+    {
+      "name": "National Science Foundation",
+      "roleName": [
+        "dcite:Funder"
+      ],
+      "schemaKey": "Organization",
+      "identifier": "https://ror.org/021nxhr62",
+      "awardNumber": "2223822"
+    },
+    {
+      "name": "National Science Foundation",
+      "roleName": [
+        "dcite:Funder"
+      ],
+      "schemaKey": "Organization",
+      "identifier": "https://ror.org/021nxhr62",
+      "awardNumber": "1926576"
+    },
+    {
+      "name": "Kahn, Dan D. and Betty, Foundation",
+      "roleName": [
+        "dcite:Funder"
+      ],
+      "schemaKey": "Organization",
+      "awardNumber": "AWD011321"
+    },
+    {
+      "name": "Agencia Nacional de Investigacion y Desarrollo (ANID) of Chile",
+      "roleName": [
+        "dcite:Funder"
+      ],
+      "schemaKey": "Organization",
+      "identifier": "https://ror.org/05btm5233"
+    },
+    {
+      "name": "Burroughs Wellcome Fund",
+      "roleName": [
+        "dcite:Funder"
+      ],
+      "schemaKey": "Organization",
+      "identifier": "https://ror.org/01d35cw23",
+      "awardNumber": "1021865.01"
+    }
+  ],
+  "dateCreated": "2024-10-01T00:19:48.975415+00:00",
+  "description": "This dataset contains 312 sessions of multiunit threshold crossings, spiking band power, and behavioral data from a macaque performing a self-paced finger movement task. These sessions were recorded on 303 days spanning 1,242 days (~3.5 years). The dataset will be useful in evaluating the stability of neural population recordings and BMI decoding algorithms across long time frames. On each day, we include 96 channels of neural activity from Utah microelectrode arrays implanted in the motor cortex (M1). The positions & velocities of the index finger and middle-ring-small fingers were recorded using a manipulandum, where positions were normalized between full flexion and full extension. The experimental task was to move the two finger groups to acquire targets cued on a screen. Each session has 375 trials of one of two target presentation styles, center-out (trials alternating between the targets at a non-center location and then both targets at center), or random targets (target position for each finger chosen randomly at each trial, with a maximum flexion difference between fingers of 50%). Further details on the experimental setup can be found in Nason et al. 2021, Neuron (DOI: 10.1016/j.neuron.2021.08.009) Code for this dataset can be found at (https://github.com/chesteklab/LINK_dataset ). The associated paper will be published in NeurIPS 2025 (Temmar et al ",
+  "publishedBy": {
+    "id": "urn:uuid:d245071b-5c77-4992-9303-dbb0d0623485",
+    "name": "DANDI publish",
+    "endDate": "2026-10-26T19:12:38.688448+00:00",
+    "schemaKey": "PublishActivity",
+    "startDate": "2026-10-26T19:12:38.688448+00:00",
+    "wasAssociatedWith": [
+      {
+        "id": "urn:uuid:822853f9-bfc2-47d7-a3e3-b2cda2c3dd80",
+        "name": "DANDI API",
+        "version": "0.1.0",
+        "schemaKey": "Software",
+        "identifier": "RRID:SCR_017571"
+      }
+    ]
+  },
+  "studyTarget": [
+    "Investigating nonstationarities in intracortical neural data w.r.t behavior over time, for the benefit of intracortical brain machine interfaces, population-dynamics driven neuroscience, and machine learning"
+  ],
+  "assetsSummary": {
+    "species": [
+      {
+        "name": "Macaca mulatta - Rhesus monkey",
+        "schemaKey": "SpeciesType",
+        "identifier": "http://purl.obolibrary.org/obo/NCBITaxon_9544"
+      }
+    ],
+    "approach": [
+      {
+        "name": "electrophysiological approach",
+        "schemaKey": "ApproachType"
+      }
+    ],
+    "schemaKey": "AssetsSummary",
+    "dataStandard": [
+      {
+        "name": "Neurodata Without Borders (NWB)",
+        "schemaKey": "StandardsType",
+        "identifier": "RRID:SCR_015242"
+      }
+    ],
+    "numberOfBytes": 12563287466,
+    "numberOfFiles": 312,
+    "numberOfSubjects": 1,
+    "variableMeasured": [
+      "ElectrodeGroup",
+      "ElectricalSeries"
+    ],
+    "measurementTechnique": [
+      {
+        "name": "surgical technique",
+        "schemaKey": "MeasurementTechniqueType"
+      },
+      {
+        "name": "multi electrode extracellular electrophysiology recording technique",
+        "schemaKey": "MeasurementTechniqueType"
+      }
+    ]
+  },
+  "datePublished": "2026-10-26T19:12:38.688448+00:00",
+  "schemaVersion": "0.6.8",
+  "ethicsApproval": [
+    {
+      "schemaKey": "EthicsApproval",
+      "identifier": "PRO0001815",
+      "contactPoint": {
+        "schemaKey": "ContactPoint"
+      }
+    }
+  ],
+  "wasGeneratedBy": [],
+  "relatedResource": [
+    {
+      "url": "https://doi.org/10.52202/085713-4642",
+      "name": "Long-term Intracortical Neural activity and Kinematics (LINK): An intracortical neural dataset for chronic brain-machine interfaces, neuroscience, and machine learning",
+      "relation": "dcite:IsDescribedBy",
+      "schemaKey": "Resource",
+      "repository": "Advances in Neural Information Processing Systems",
+      "resourceType": "dcite:ConferencePaper"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.neuron.2021.08.009",
+      "name": "Real-time linear prediction of simultaneous and independent movements of two finger groups using an intracortical brain-machine interface",
+      "relation": "dcite:IsDocumentedBy",
+      "schemaKey": "Resource",
+      "repository": "Neuron",
+      "resourceType": "dcite:JournalArticle"
+    }
+  ],
+  "manifestLocation": [
+    "https://dandiarchive.s3.amazonaws.com/dandisets/001201/0.261026.1912/assets.yaml"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "v3_prit_chronological_splits",
+  "frozen_utc": "2026-12-06T23:40:00Z",
+  "frozen_before_data_access": true,
+  "basis": "Session dates referenced in github.com/guyhwilson/nonstationarities at commit 844f4897362e0ec3a653331cf9adcf05bcd37dbd (configs/v3/prit_session_dates_from_code.txt). No PRI-T data had been downloaded or inspected when this file was written.",
+  "rule": "Each session is assigned by its calendar date (from the file name t5.YYYY.MM.DD) to the first split whose inclusive date range contains it. Sessions present in the archive but absent from the code list are assigned by the same rule and reported in the data audit.",
+  "splits": {
+    "DEV": {
+      "range": ["2016-09-26", "2018-12-31"],
+      "expected_sessions_from_code": 66,
+      "use": "All method development, tuning and baseline reproduction."
+    },
+    "VAL": {
+      "range": ["2019-01-01", "2020-02-26"],
+      "expected_sessions_from_code": 22,
+      "use": "One pass per protocol gate to check generalisation; no tuning on its results without a logged amendment."
+    },
+    "EVAL": {
+      "range": ["2021-04-26", "2021-07-26"],
+      "expected_sessions_from_code": 20,
+      "use": "Untouched. Opened once, after the final protocol is frozen and approved. Long gap (more than 14 months) after VAL."
+    },
+    "ONLINE_HOLDOUT": {
+      "range": ["2022-06-08", "2022-07-06"],
+      "expected_sessions_from_code": 6,
+      "use": "Untouched. The PRI-T one-month online recalibration sessions. Their post-implant day offsets (2121, 2126, 2128, 2133, 2135, 2149) match MINDFUL T5 exactly, so MINDFUL T5 is treated as the same recordings and inherits this split."
+    }
+  },
+  "within_session_rule": "Inside every session, the first block is calibration-only for any statistic a method needs (means, scales, thresholds). Evaluation never uses data from a block before that block has been observed by the method.",
+  "result_files_rule": "Any precomputed result files shipped in the archive (for example T5/<method>/test/scores_*.npy) are filtered by the session pair's file names before any metric is read; entries touching VAL, EVAL or ONLINE_HOLDOUT sessions are not loaded until their split opens.",
+  "mindful_t11": "Not part of these splits. Different participant and decoder; usable only as a separate cross-participant check if its causality question is resolved."
+}

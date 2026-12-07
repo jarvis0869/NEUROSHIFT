@@ -39,11 +39,17 @@ target-version = "py310"
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 
 [tool.ruff.lint.per-file-ignores]
-"benchmarks/neurobench/*report.py" = ["E501"]  # markdown table rows
+"benchmarks/neurobench/*report.py" = ["E501"]
+"benchmarks/neurobench/v2/gate2b_report.py" = ["E501"]
+"benchmarks/neurobench/v2/gate2c_report.py" = ["E501"]
+"benchmarks/neurobench/v2/gate2c_a2_report.py" = ["E501"]  # markdown table rows
 "benchmarks/neurobench/phase2/report.py" = ["E501"]
 "benchmarks/neurobench/final/*.py" = ["E501"]  # figure captions and table rows
 "benchmarks/neurobench/phase7/integrated.py" = ["B023"]  # closure is called within the same loop iteration
 "benchmarks/neurobench/phase8/*.py" = ["E501"]  # table rows and printed status lines
+"benchmarks/neurobench/v2/gate2b.py" = ["B023", "E501"]
+"benchmarks/neurobench/v2/gate2c.py" = ["B023", "E501"]
+"benchmarks/neurobench/v2/gate2c_a2.py" = ["B023", "E501"]  # closures are used within the same iteration  # bootstrap closures are called within the same loop iteration
 
 [tool.mypy]
 python_version = "3.12"
@@ -53,5 +59,5 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 # Experiment scripts reuse names for list-then-array accumulation; library code stays fully checked.
-module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*", "benchmarks.neurobench.phase8.*"]
+module = ["benchmarks.neurobench.phase3.*", "benchmarks.neurobench.phase4.*", "benchmarks.neurobench.phase6.*", "benchmarks.neurobench.phase7.*", "benchmarks.neurobench.phase8.*", "benchmarks.neurobench.v2.gate2b", "benchmarks.neurobench.v2.gate2b_data", "benchmarks.neurobench.v2.gate2c", "benchmarks.neurobench.v2.gate2c_a2"]
 disable_error_code = ["assignment", "arg-type", "var-annotated"]
