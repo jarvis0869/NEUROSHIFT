@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from benchmarks.neurobench.v3.gate3c_report import analyse, reconstruct
+from benchmarks.neurobench.v3.gate3c_report import analyse, reconstruct, sample_matches
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "results/v3/gate3c"
@@ -85,3 +85,10 @@ def test_partial_audit_is_labelled_and_history_verification_passed():
     assert not integrity["modified_or_missing_historical_results"]
     assert integrity["all_data_hashes_match"] and integrity["original_splits_unchanged"]
     assert not integrity["raw_data_tracked"]
+
+
+def test_empty_json_sample_is_verified_and_corruption_is_detected():
+    sample = {"phi": [], "y": [], "theta": np.r_[np.eye(2), np.zeros((1, 2))].tolist(), "squared_error": [0, 0]}
+    assert sample_matches(sample)
+    sample["squared_error"] = [1, 0]
+    assert not sample_matches(sample)

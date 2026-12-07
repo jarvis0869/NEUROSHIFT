@@ -201,7 +201,7 @@ def develop(cfg: dict, root: Path, manifest: dict, freeze: Path, out: Path, budg
     for date in cfg["development_dates"]:
         budget.check()
         p = prepared(date, cfg["development_dates"], root, manifest, frozen["ref"], reads, 2)
-        if not len(p.stats.ids) or not p.stats.count.sum():
+        if not len(p.stats.ids):
             unevaluable.append(dict(date=date, reason="no scored trials after the mandatory calibration block"))
             write_json(out / "unevaluable_sessions.json", unevaluable)
             offset += p.n_bins

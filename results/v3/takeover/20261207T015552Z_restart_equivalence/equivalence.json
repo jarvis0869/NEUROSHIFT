@@ -1,0 +1,9 @@
+{
+  "old_run": "results/v3/gate3c/20261207T013844Z_dev",
+  "new_run": "results/v3/gate3c/20261207T015102Z_dev",
+  "rows_compared": 1505,
+  "completed_sessions_compared": 35,
+  "all_rows_exactly_equal": true,
+  "old_rows_sha256": "5d7023e17bcbc26590b79171ab4c414a160c39554ed2db9f2931210e37b51f56",
+  "scope": "exact nonempty-prefix replay equivalence; no new fit or tuning during this audit"
+}

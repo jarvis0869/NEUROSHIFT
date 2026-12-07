@@ -75,6 +75,14 @@ def reconstruct(stats: Any, theta: np.ndarray, mask: np.ndarray) -> float | None
     return float(np.mean((denominator - sse) / denominator))
 
 
+def sample_matches(sample: dict) -> bool:
+    # JSON loses trailing dimensions for an empty sampled trial.
+    phi = np.asarray(sample["phi"], dtype=float).reshape(-1, 3)
+    y = np.asarray(sample["y"], dtype=float).reshape(-1, 2)
+    theta = np.asarray(sample["theta"], dtype=float)
+    return bool(np.allclose(np.sum((phi @ theta - y) ** 2, axis=0), sample["squared_error"], atol=1e-10))
+
+
 def analyse(run: Path, out: Path) -> dict:
     if json.loads((run / "status.json").read_text())["status"] != "completed":
         raise ValueError("cannot promote an incomplete development run")
@@ -109,8 +117,7 @@ def analyse(run: Path, out: Path) -> dict:
                 max_error = max(max_error, abs(value - stored))
     for d in diag:
         for sample in d["samples"]:
-            phi, y, t = np.array(sample["phi"]), np.array(sample["y"]), np.array(sample["theta"])
-            checks.append(bool(np.allclose(np.sum((phi @ t - y) ** 2, axis=0), sample["squared_error"], atol=1e-10)))
+            checks.append(sample_matches(sample))
     corrected = average_by_date(rows, "selective", "fixed", lambda r: (r.get("score_10") or {}).get("r2"))
     baselines = {}
     for name in (

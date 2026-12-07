@@ -368,7 +368,9 @@ def test_driver_records_empty_session_without_learning_or_diagnostics(monkeypatc
     (freeze / "freeze.json").write_text(
         json.dumps(dict.fromkeys(["config", "manifest", "frozen", "reference"], "fixture"))
     )
-    (freeze / "frozen.pkl").write_bytes(pickle.dumps({"bank": [], "offset": 0, "ref": {}}))
+    (freeze / "frozen.pkl").write_bytes(
+        pickle.dumps({"bank": [], "offset": 0, "ref": {"noise": 1.0}, "forgetting": 1.0})
+    )
     monkeypatch.setattr(gate3c, "ROOT", tmp_path)
     monkeypatch.setattr(gate3c, "sha256", lambda _: "fixture")
     monkeypatch.setattr(gate3c, "git_state", lambda _: {"dirty": False})
@@ -404,6 +406,11 @@ def test_driver_records_empty_session_without_learning_or_diagnostics(monkeypatc
     gate3c.develop({"development_dates": ["synthetic"]}, tmp_path, {}, freeze, out, SyntheticBudget(), [])
     assert json.loads((out / "rows.json").read_text()) == []
     assert json.loads((out / "unevaluable_sessions.json").read_text())[0]["date"] == "synthetic"
+    # Label-validity counts are evaluator data and cannot decide whether the learner runs.
+    p.stats.ids = np.array([0])
+    p.stats.count = np.array([0])
+    with pytest.raises(AssertionError, match="must not learn"):
+        gate3c.develop({"development_dates": ["synthetic"]}, tmp_path, {}, freeze, out, SyntheticBudget(), [])
 
 
 def test_owner_approved_empty_restart_rejects_nonempty_or_additional_attempt(tmp_path):
