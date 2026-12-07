@@ -196,3 +196,8 @@ The accepted negative A1 checkpoint `2b85d5e` and all results/tags remain preser
 ## Gate3C Amendment2 failed invocation and partial audit
 
 `results/v3/gate3c_a2/20261207T180315Z_primary` is the sole spent attempt, interrupted on archival-only metadata after one completed DEV date. `20261207T180704Z_partial_audit` independently reconstructs all saved first-date results and ten-query A1 prefixes; cohort verdict is unevaluable. Source/DEV read log, failure, first-date six-budget arrays and all costs/times are preserved. `docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md` discloses the implementation failure and test coverage gap. `configs/v3/gate3c_a2_retry_proposed.json` is explicitly unapproved; the original attempt marker remains. No scientific restart or protocol/model change is authorized by the metadata repair.
+
+
+## Gate 3C Amendment 2 approved restart boundary
+
+`configs/v3/gate3c_a2_restart.json`, `docs/V3_GATE3C_A2_RESTART.md`, additive `benchmarks/neurobench/v3/gate3c_a2_restart.py` and `tests/v3/test_gate3c_a2_restart.py` bind exactly one unchanged-method restart at owner-approved repair `7b75033`. Metadata preflight and engineering evidence: `results/v3/gate3c_a2/20261207T193105Z_restart_preflight`. The old failed attempt/marker remain immutable, both scientific stage CPU allocations subtract prior consumption, and storage includes prior artifacts. All154 earlier execution files match the repair checkpoint. No source fitting, secondary family or protected data is authorized.

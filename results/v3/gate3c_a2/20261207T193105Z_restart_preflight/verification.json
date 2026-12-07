@@ -1,0 +1,16 @@
+{
+  "status": "predata_restart_ready",
+  "owner_approval": "exactly one unchanged-method restart at7b75033",
+  "tests_passed": 255,
+  "existing_skips": 4,
+  "restart_tests": 5,
+  "bound_files_verified": 171,
+  "all154_original_files_match_repair": true,
+  "source_fits": 0,
+  "new_restart_raw_reads": 0,
+  "historical_result_blobs_preserved": 1384,
+  "prior_resource_charge_preserved": true,
+  "new_stage_cpu_deducts_previous_consumption": true,
+  "retained_upper_bound_bytes": 661708764,
+  "source_code_changes": "additive restart authorization, cumulative budget and first-date validation only; original scientific modules untouched"
+}

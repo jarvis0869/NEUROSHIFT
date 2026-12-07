@@ -484,3 +484,8 @@ The owner approved unchanged primary execution at `7dd2460`. Additive budgeted r
 ## Gate3C Amendment2 interrupted after first DEV date, F20 unevaluable
 
 The one registered primary at98e26b0 saved all first-date budget traces and then failed while copying archival label_access metadata (duplicate keyword). Raw run `20261207T180315Z_primary` and immutable partial audit `20261207T180704Z_partial_audit` preserve the failure,384 independent checks and84 A1 reproduction checks. Only latency source2016-09-26 and DEV2016-10-12 were read; all54 remaining DEV dates, source-calibration and protected recordings remain closed. The numerical learner did not fail, but F20 is unevaluable across incomplete panels. A metadata-only repair and missing driver-level synthetic regression are prepared; original contract/attempt marker block retry. `docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md` and `configs/v3/gate3c_a2_retry_proposed.json` request explicit approval for any unchanged-method restart. No retuning, additional fit, reset or second attempt occurred.
+
+
+## Gate 3C Amendment 2: one unchanged-method restart authorized
+
+The owner accepted the first invocation as scientifically unevaluable and explicitly approved one restart at `7b75033`. Additive contract `configs/v3/gate3c_a2_restart.json` and `docs/V3_GATE3C_A2_RESTART.md` preserve the original marker/failed artifacts, all scientific code/configuration and historical resource charges. The entry point reuses the exact existing driver and report, requires complete first-date numerical reproduction before the next raw load, subtracts prior CPU and includes prior bytes in preflight. No restart recording has been read at this freeze. Another interruption stops for review; no third attempt is authorized.

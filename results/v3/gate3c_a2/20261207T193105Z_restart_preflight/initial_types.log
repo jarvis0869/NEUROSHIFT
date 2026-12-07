@@ -1,0 +1,2 @@
+benchmarks/neurobench/v3/gate3c_a2_restart.py:181: error: Argument 6 to "primary" has incompatible type "RestartBudget"; expected "Budget"  [arg-type]
+Found 1 error in 1 file (checked 105 source files)
