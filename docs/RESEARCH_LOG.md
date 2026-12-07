@@ -393,3 +393,10 @@ Amendment 2 is closed as a completed development experiment. Its positive and ne
 - Splits: DEV 61 (5 code dates absent), VAL 22, EVAL 20, ONLINE_HOLDOUT 6; 5 further online sessions (May to early June 2022) are unassigned and untouched.
 - DEV only: median trial success 0.989; 1,150 failed trials of 36,140.
 - Open: threshold-RMS causality (authors), handling of the 5 unassigned sessions (owner).
+
+## 2026-12-06 Gate 3B: Wilson et al. baseline reproduced on DEV (`docs/V3_GATE3B_BASELINE.md`)
+
+- Pass. Linear baselines on all 861 DEV pairs match the authors' stored scores to 3e-8 in R^2 (46 degenerate entries, mostly target session 2018-04-09, agree to 0.13% relative). HMM (PRI-T) on 40 seeded DEV pairs matches to a median of 1.5e-9 (max 5.2e-5).
+- Five deviations from the released code, all needed to run it, are documented; the match confirms the HMM weighting fix.
+- DEV levels (820 non-degenerate pairs): R^2 median no-recal -0.164, mean-recal -0.077, supervised 0.396; on the HMM subset, HMM r 0.192 vs mean-recal 0.105.
+- Caveat: the authors' HMM hyperparameters were tuned over sessions that include our VAL and EVAL periods.

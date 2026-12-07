@@ -112,7 +112,11 @@ def audit_mat(path: str, split: str) -> dict[str, Any]:
     rec: dict[str, Any] = {"n_struct_fields": n_fields, "fields": {}}
     names = getattr(getattr(dat, "dtype", None), "names", None)
     rec["struct_field_names"] = list(names) if names else None
-    rec["tx_threshold_value"] = float(np.asarray(dat[FIELDS["rms_threshold"]], dtype=float).ravel()[0]) if FIELDS["rms_threshold"] < n_fields else None
+    rec["tx_threshold_value"] = (
+        float(np.asarray(dat[FIELDS["rms_threshold"]], dtype=float).ravel()[0])
+        if FIELDS["rms_threshold"] < n_fields
+        else None
+    )
     for name, idx in FIELDS.items():
         if idx >= n_fields:
             rec["fields"][name] = {"present": False}
