@@ -11,6 +11,7 @@ from sklearn.metrics import r2_score
 
 from benchmarks.neurobench.v3.gate3c_models import (
     Prepared,
+    bias_statistics,
     detailed_metrics,
     hmm_pseudolabels,
     profile_score,
@@ -432,3 +433,20 @@ def test_owner_approved_empty_restart_rejects_nonempty_or_additional_attempt(tmp
         validate_empty_session_restart(prior, [early, prior], {"development_dates": ["a", "b", "c"]})
     with pytest.raises(RuntimeError, match="two preserved"):
         validate_empty_session_restart(prior, [early, prior, tmp_path / "extra_dev"], {})
+
+
+def test_bias_control_pays_the_same_target_payload_as_full_fixed_schedule():
+    v, y, stats, trials, valid = synthetic()
+    stats.target_scalars = 2 * (1 + np.arange(len(stats.ids)) % 3)
+    stats.index_scalars = stats.target_scalars // 2
+    p = Prepared("synthetic", v, y, y, valid, trials, np.arange(len(trials)), stats, {}, np.zeros(10), len(v))
+    bias = bias_statistics(p)
+    full_run = replay_trials(stats, [], 1.0, 1.0, "fixed", 0)
+    bias_run = replay_trials(bias, [], 1.0, 1.0, "fixed", 0)
+    assert bias_run["queries"] == full_run["queries"]
+    assert bias_run["target_scalars"] == full_run["target_scalars"] > 40
+    assert bias_run["target_change_indices"] == full_run["target_change_indices"]
+    # Payload accounting is metadata: changing it cannot alter a learned correction.
+    bias.target_scalars[:] = 2
+    changed = replay_trials(bias, [], 1.0, 1.0, "fixed", 0)
+    np.testing.assert_array_equal(bias_run["deployment"], changed["deployment"])

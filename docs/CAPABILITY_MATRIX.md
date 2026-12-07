@@ -38,3 +38,20 @@ The earlier V1 table is historical and retains the independent audit's qualifica
 No Gate3 independent validation has begun. The next proposed study is context-dependent semantic verification with a frozen information budget, subject to owner review.
 
 The historical V1 memory verdict remains qualified by the independent audit: its retrieval used unavailable future observations and recalled bias values were overwritten. Gate2 does not reuse that mechanism. See `docs/V2_GATE1_IDENTIFIABILITY.md` for the implementation-level distinction.
+
+## Gate3C current evidence, PRI-T familiar DEV replay
+
+The long-term objective remains detect, identify, correct, adapt, learn and verify. Source settings were frozen before the55-date DEV replay;53 dates were scoreable. These are task-direction surrogates with simulated target feedback, one participant, and no independent validation or counterfactual closed loop. Full evidence: `docs/V3_GATE3C_REPORT.md`.
+
+| Capability | Evidence | Current verdict |
+|---|---|---|
+| Adapt | V1 U and historical audit remain preserved; V3 source readout stays frozen | No new independent adaptation claim |
+| Detect | Variance AUROC0.473 vs movement0.532, paired interval favors movement | Failed V3-1; semantic mistakes remain unrecognized |
+| Identify | Affine coefficients are learned, but no causal fault labels or human-intention labels exist | Not established; coefficient fitting is not cause identification |
+| Correct | At10 queries, +0.141376 R2 vs previous-block mean; mean absolute R2−0.100544 | V3-2 met on DEV with target feedback; absolute decoding remains poor |
+| Learn/reuse | Actual nonidentity selective maps loaded in31/53 dates; pooled evidence is stronger than selective in0/5-query probes | Generic parameter learning/reuse exists; memory-specificity V3-4 failed |
+| Feedback efficiency | Information-based selection beats fixed/random future-curve area at matched query and coordinate budgets | V3-3 met on familiar DEV, not independently confirmed |
+| Verify | Harmful shadow proposals rejected, but minimum correction coverage0.016988 | V3-5 failed; lower harm is insufficient without coverage |
+| Calibrate | Joint90% intervals violate85–95% coverage across dates | V3-6 failed DEV indication; covariance is not semantic-error probability |
+
+No VAL/EVAL/online-holdout or hardware run has begun. A pooled feedback-anchored affine learner is the simplest candidate for owner review; any neural-residual extension needs a separate approved amendment. The six-part autonomous objective is not achieved.

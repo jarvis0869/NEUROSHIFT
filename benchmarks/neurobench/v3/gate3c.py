@@ -20,6 +20,7 @@ from threadpoolctl import threadpool_limits
 
 from benchmarks.neurobench.v3.gate3c_models import (
     Prepared,
+    bias_statistics,
     detailed_metrics,
     fit_reference,
     prepare_session,
@@ -337,9 +338,7 @@ def develop(cfg: dict, root: Path, manifest: dict, freeze: Path, out: Path, budg
         bank.append(e)
         offset += p.n_bins
         # Nested two-parameter baseline: A fixed to identity, only the feedback-learned bias changes.
-        bias_stats = trial_statistics(
-            np.zeros_like(p.velocity), p.y - p.velocity, p.valid, np.zeros_like(p.y), p.trials, p.ids
-        )
+        bias_stats = bias_statistics(p)
         bias_run = replay_trials(
             bias_stats,
             [],

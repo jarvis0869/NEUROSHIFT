@@ -1,0 +1,5 @@
+{
+  "executed_script_sha256": "de8dde4755604f1827820b8a1612c36d4fdc8a28907c2d7bde6a035c5f7c1f7f",
+  "formatted_reproducer_sha256": "59370e5330f09ccdf632d2051e78dd736f337916de19c39b099391d117fb159b",
+  "changes": "Ruff import order/formatting and rename ambiguous l to labels; numerical operations unchanged"
+}

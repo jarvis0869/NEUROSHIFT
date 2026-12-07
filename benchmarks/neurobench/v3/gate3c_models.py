@@ -144,6 +144,14 @@ def prepare_session(n: NeuralRecording, labels: TaskLabels, ref: dict[str, np.nd
     )
 
 
+def bias_statistics(p: Prepared) -> TrialStatistics:
+    """Nested residual labels need the same revealed-target payload as the full model."""
+    stats = trial_statistics(np.zeros_like(p.velocity), p.y - p.velocity, p.valid, np.zeros_like(p.y), p.trials, p.ids)
+    stats.target_scalars = p.stats.target_scalars.copy()
+    stats.index_scalars = p.stats.index_scalars.copy()
+    return stats
+
+
 def profile(run: dict, queries: int, period: int = 5) -> np.ndarray:
     theta = run["deployment"].copy()
     if queries >= len(run["coefficients"]):

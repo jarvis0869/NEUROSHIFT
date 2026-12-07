@@ -1,0 +1,81 @@
+[
+  {
+    "name": "pytest",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-W",
+      "error::RuntimeWarning"
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 172.228091,
+    "wall_seconds": 200.87142195831984
+  },
+  {
+    "name": "lint",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "."
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 0.11986199999999059,
+    "wall_seconds": 0.14573704125359654
+  },
+  {
+    "name": "format",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "."
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 0.08370200000000594,
+    "wall_seconds": 0.07664470793679357
+  },
+  {
+    "name": "types",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "mypy",
+      "src",
+      "benchmarks"
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 0.37511200000001566,
+    "wall_seconds": 0.5202779588289559
+  },
+  {
+    "name": "dependencies",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 0.5387990000000151,
+    "wall_seconds": 0.6673397500999272
+  },
+  {
+    "name": "smoke",
+    "command": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "benchmarks.neurobench.runner",
+      "--config",
+      "configs/smoke_synthetic.yaml"
+    ],
+    "exit_code": 0,
+    "cpu_seconds": 6.373102999999993,
+    "wall_seconds": 7.309817666187882
+  }
+]

@@ -1,0 +1,353 @@
+{
+  "checks": {
+    "historical_results_unmodified": true,
+    "original_splits_unchanged": true,
+    "raw_secrets_sync_untracked": true,
+    "all61_dev_hashes_match": true,
+    "exact55_dev_access_order": true,
+    "no_protected_recording_reads": true,
+    "source_config_unchanged": true,
+    "source_manifest_unchanged": true,
+    "source_model_unchanged": true,
+    "scientific_cpu_under7200": true,
+    "new_artifacts_under1GB": true,
+    "branch_correct": true,
+    "identity_correct": true
+  },
+  "all_passed": true,
+  "historical_result_count": 862,
+  "historical_result_modifications": "",
+  "scientific_cpu_seconds": 725.905346,
+  "new_result_artifact_bytes": 122552309,
+  "restored_mat_bytes": 262315125,
+  "protected_tags": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  },
+  "data_checks": [
+    {
+      "date": "2016-09-26",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-09-28",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-03",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-05",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-07",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-10",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-12",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-13",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-17",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-19",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-24",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-26",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-10-31",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-06",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-08",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-15",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-16",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-19",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2016-12-21",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-01-04",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-01-30",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-02-15",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-02-22",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-03-30",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-04-26",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-05-24",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-05-31",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-07-07",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-07-31",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-08-04",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-08-07",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-09-20",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2017-12-27",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-08",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-17",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-19",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-22",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-01-24",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-09",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-16",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-18",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-04-23",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-05-14",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-11",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-25",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-06-27",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-02",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-06",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-11",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-25",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-07-27",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-06",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-08",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-08-22",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-09-17",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-10-24",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-11-21",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-11-28",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-12",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-17",
+      "bytes_match": true,
+      "sha_match": true
+    },
+    {
+      "date": "2018-12-19",
+      "bytes_match": true,
+      "sha_match": true
+    }
+  ],
+  "recorded_experiment_commit": "b0c45952904616940d6db3365be82b67997defac",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "scope": "No model fitting or MATLAB loading. Hash verification only. Scientific CPU exact; short engineering/report calls are not all metered."
+}
