@@ -1,0 +1,34 @@
+from pathlib import Path
+import subprocess,re,json,datetime
+root=Path('/private/tmp/neuroshift-v3-takeover')
+patterns={
+'github_token':rb'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})',
+'aws_access_key':rb'(?:AKIA|ASIA)[A-Z0-9]{16}',
+'private_key':rb'-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----',
+'openai_style_key':rb'sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{35,}',
+'slack_token':rb'xox[baprs]-[A-Za-z0-9-]{20,}',
+'google_api_key':rb'AIza[0-9A-Za-z_-]{35}',
+'stripe_secret':rb'(?:sk|rk)_live_[A-Za-z0-9]{20,}',
+'url_user_password':rb'https?://[^\s/:@]{1,80}:[^\s/@]{8,100}@',
+}
+regex={k:re.compile(v) for k,v in patterns.items()}
+objects=subprocess.check_output(['git','rev-list','--objects','--all'],cwd=root,text=True).splitlines()
+proc=subprocess.Popen(['git','cat-file','--batch'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+assert proc.stdin and proc.stdout
+counts={'blobs':0,'bytes':0};hits=[]
+for line in objects:
+ oid,_,path=line.partition(' ')
+ proc.stdin.write((oid+'\n').encode());proc.stdin.flush()
+ info=proc.stdout.readline().decode().split();size=int(info[2]);data=proc.stdout.read(size);assert proc.stdout.read(1)==b'\n'
+ if info[1]!='blob':continue
+ counts['blobs']+=1;counts['bytes']+=size
+ for name,pat in regex.items():
+  if pat.search(data):hits.append({'blob':oid,'path':path,'signature':name})
+proc.stdin.close();proc.wait()
+tracked=subprocess.check_output(['git','ls-files'],cwd=root,text=True).splitlines()
+forbidden=[p for p in tracked if p.startswith(('.env','.sync/','.venv/','data/raw/','data/cache/')) or p.endswith(('.nwb','.mat','.tar.gz','.bundle','.pyc'))]
+record={'completed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'candidate_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'scope':'Every blob reachable from all local refs in the publication checkout, including current tracked files and historical research commits; ignored and raw recording payloads are not opened.','signatures':list(patterns),'counts':counts,'hits':hits,'forbidden_tracked_paths':forbidden,'gitguardian_status':'neutral: skipped PR scan because size exceeds configured limit','limitations':'Known-signature scan only; does not establish absence of arbitrary passwords, unknown token formats or secrets outside reachable Git blobs. No secret values are printed or recorded.'}
+out=Path('/Users/pingashvohra/Documents/Codex/2026-12-04/read-agents-md-handover-md-docs/outputs/publication_audit/security_scan.json')
+out.write_text(json.dumps(record,indent=2)+'\n')
+print(json.dumps({'counts':counts,'hit_count':len(hits),'forbidden_paths':len(forbidden)}))
+assert not hits and not forbidden

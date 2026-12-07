@@ -1,0 +1,23 @@
+{
+  "completed_utc": "2026-12-07T03:31:48.818669+00:00",
+  "candidate_sha": "a42619bbc8ac353fb36ebcca9140f2b2c863fd43",
+  "scope": "Every blob reachable from all local refs in the publication checkout, including current tracked files and historical research commits; ignored and raw recording payloads are not opened.",
+  "signatures": [
+    "github_token",
+    "aws_access_key",
+    "private_key",
+    "openai_style_key",
+    "slack_token",
+    "google_api_key",
+    "stripe_secret",
+    "url_user_password"
+  ],
+  "counts": {
+    "blobs": 1321,
+    "bytes": 570284558
+  },
+  "hits": [],
+  "forbidden_tracked_paths": [],
+  "gitguardian_status": "neutral: skipped PR scan because size exceeds configured limit",
+  "limitations": "Known-signature scan only; does not establish absence of arbitrary passwords, unknown token formats or secrets outside reachable Git blobs. No secret values are printed or recorded."
+}
