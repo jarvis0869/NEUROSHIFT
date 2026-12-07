@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "tests_passed": 257,
+  "existing_skips": 4,
+  "failing_tests": 0,
+  "lint": true,
+  "format": true,
+  "types": true,
+  "dependency_check": true,
+  "historical_protocol_checks": true,
+  "synthetic_smoke_only": true,
+  "scientific_replays_after_completion": 0,
+  "protected_data_reads": 0,
+  "new_dependencies": 0,
+  "reporting_failures_preserved": true,
+  "exact_revision_CI": "recorded separately after push; no self-referential extra commit"
+}

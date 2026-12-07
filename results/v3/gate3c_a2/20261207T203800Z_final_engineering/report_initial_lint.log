@@ -1,0 +1,213 @@
+F401 [*] `hashlib` imported but unused
+ --> scripts/gate3c_a2_finalize.py:6:8
+  |
+5 | import argparse
+6 | import hashlib
+  |        ^^^^^^^
+7 | import json
+8 | from pathlib import Path
+  |
+help: Remove unused import: `hashlib`
+  |
+5 | import argparse
+  - import hashlib
+6 | import json
+  |
+
+F841 Local variable `diagnosis` is assigned to but never used
+  --> scripts/gate3c_a2_finalize.py:30:5
+   |
+28 |     rows = read(RUN / "rows.json")
+29 |     ledger = read(ANALYSIS / "feedback_accounting.json")
+30 |     diagnosis = read(ANALYSIS / "numerical_latency.json")
+   |     ^^^^^^^^^
+31 |     by_date = {(r["date"], r["arm"]): r for r in rows}
+32 |     dates = cfg["data"]["future_panel_dates"]
+   |
+help: Remove assignment to unused variable `diagnosis`
+   |
+29 |     ledger = read(ANALYSIS / "feedback_accounting.json")
+   -     diagnosis = read(ANALYSIS / "numerical_latency.json")
+30 +     read(ANALYSIS / "numerical_latency.json")
+31 |     by_date = {(r["date"], r["arm"]): r for r in rows}
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (134 > 120)
+  --> scripts/gate3c_a2_finalize.py:88:121
+   |
+86 |         source_fits=0,
+87 |         historical_teacher_acquisition=0,
+88 |         current_policy_prefix_costs="Unchanged in registered feedback_accounting.json; all six caps charged their own actual prefix.",
+   |                                                                                                                         ^^^^^^^^^^^^^^
+89 |         privileged_cost_limitation="H12/H13 derived-label counts available; scalar/change-index totals absent and never imputed.",
+90 |     )
+   |
+
+E501 Line too long (130 > 120)
+  --> scripts/gate3c_a2_finalize.py:89:121
+   |
+87 |         historical_teacher_acquisition=0,
+88 |         current_policy_prefix_costs="Unchanged in registered feedback_accounting.json; all six caps charged their own actual prefix.",
+89 |         privileged_cost_limitation="H12/H13 derived-label counts available; scalar/change-index totals absent and never imputed.",
+   |                                                                                                                         ^^^^^^^^^^
+90 |     )
+91 |     (out / "cumulative_feedback_ledger.json").write_text(json.dumps(feedback, indent=2) + "\n")
+   |
+
+E501 Line too long (187 > 120)
+   --> scripts/gate3c_a2_finalize.py:120:121
+    |
+118 | …seconds"] - primary_sum,
+119 | …pu_seconds"] - analysis_sum,
+120 | …s are microseconds-later snapshots. Consistent stage sums are used here; originals are preserved.",
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+121 | …
+122 | … stages; Git/checkout duplication is not a second scientific artifact set.",
+    |
+
+E501 Line too long (164 > 120)
+   --> scripts/gate3c_a2_finalize.py:122:121
+    |
+120 | …lative fields are microseconds-later snapshots. Consistent stage sums are used here; originals are preserved.",
+121 | …
+122 | …l successful stages; Git/checkout duplication is not a second scientific artifact set.",
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+123 | …istinct original contingency is fully charged once for restart engineering/CI; exact local checks and CI timing are separate, not in…
+124 | …
+    |
+
+E501 Line too long (234 > 120)
+   --> scripts/gate3c_a2_finalize.py:123:121
+    |
+121 | …
+122 | …uplication is not a second scientific artifact set.",
+123 | …ly charged once for restart engineering/CI; exact local checks and CI timing are separate, not invented CPU measurements.",
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+124 | …
+125 | …
+    |
+
+E501 Line too long (165 > 120)
+   --> scripts/gate3c_a2_finalize.py:155:121
+    |
+153 | …5 degrees |\n"
+154 | …f} | >0 |\n"
+155 | …:.6f} ms/bin | <1 |\n| Paired future dates | {len(dates)} | >=30, exact fixed panel |\n"
+    |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+156 | …ssed the >=0.02 gain and strictly positive lower-bound requirements under both methods. No zero-query baseline met the absolute floo…
+157 | …future R² | IID 95% | Block-five 95% | Median | Angle degrees |\n|---|---:|---|---|---:|---:|\n"
+    |
+
+E501 Line too long (301 > 120)
+   --> scripts/gate3c_a2_finalize.py:156:121
+    |
+154 | …
+155 | …ates | {len(dates)} | >=30, exact fixed panel |\n"
+156 | …tive lower-bound requirements under both methods. No zero-query baseline met the absolute floor, so the extra simplicity contrast was not triggered. No threshold or model was changed.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+157 | … Median | Angle degrees |\n|---|---:|---|---|---:|---:|\n"
+158 | …
+    |
+
+E501 Line too long (173 > 120)
+   --> scripts/gate3c_a2_finalize.py:157:121
+    |
+155 | …} ms/bin | <1 |\n| Paired future dates | {len(dates)} | >=30, exact fixed panel |\n"
+156 | … the >=0.02 gain and strictly positive lower-bound requirements under both methods. No zero-query baseline met the absolute floor, s…
+157 | …re R² | IID 95% | Block-five 95% | Median | Angle degrees |\n|---|---:|---|---|---:|---:|\n"
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+158 | …
+159 | …
+    |
+
+E501 Line too long (143 > 120)
+   --> scripts/gate3c_a2_finalize.py:160:121
+    |
+158 | …
+159 | …
+160 | … | {m['block5']['R2_CI']} | {m['median_R2']:.6f} | {m['mean_angle']:.3f} |\n"
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^
+161 | …
+162 | …} dates have nonpositive future R²; {len(failures['F20_worse_than_F10_dates'])} dates worsen from ten to twenty queries. No date was…
+    |
+
+E501 Line too long (494 > 120)
+   --> scripts/gate3c_a2_finalize.py:162:121
+    |
+160 | …| {m['mean_angle']:.3f} |\n"
+161 | …
+162 | …['F20_worse_than_F10_dates'])} dates worsen from …ication claim follows from the mean gain.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+163 | …. All six points were prespecified; twenty is the passing registered primary, not an identified minimum sufficient or optimal feedback budget. Ten versus twenty also changes the recency of the last label before the common future period, so quantity and timing are not isolated. Repeated one-participant development data and block-five sensitivity intervals do not constitute independe…
+164 | …ls. These controls share targets, paid trials and source supervision, while their function-space priors differ; this does not prove every low-dimensional representation fails. Each full readout still maps to two outputs. The extra capacity concerns available neural input directions, not an assertion of193-dimensional human intention. H13 is a privileged reference with different lab…
+    |
+
+E501 Line too long (516 > 120)
+   --> scripts/gate3c_a2_finalize.py:163:121
+    |
+161 | …
+162 | …['F20_worse_than_F10_dates'])} dates worsen from ten to twenty queries. No date was removed. Worst future date: {failures['worst_F20_date']['date']}, R² {failures['worst_F20_date']['future_r2']:.6f}. Every adverse date and harmful-trial share is in failure_analysis.json and the session table. No harmful-correction prevention or verification claim follows from the mean gain.\n"
+163 | …. All six points were prespecified; twenty is the…do not constitute independent validation.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+164 | …ls. These controls share targets, paid trials and source supervision, while their function-space priors differ; this does not prove every low-dimensional representation fails. Each full readout still maps to two outputs. The extra capacity concerns available neural input directions, not an assertion of193-dimensional human intention. H13 is a privileged reference with different label amount, timing, obj…
+165 | …Genuine uncertainty recognition, autonomous mistake detection/identification, correction selection, prospective verification, independent validation and clinical/closed-loop performance remain unestablished. The original NeuroShift ambition remains intact. The next leading foundation is this frozen full-neural learner; any further study requires owner approval. No additional experiment or hardware step …
+    |
+
+E501 Line too long (625 > 120)
+   --> scripts/gate3c_a2_finalize.py:164:121
+    |
+162 | …['F20_worse_than_F10_dates'])} dates worsen from ten to twenty queries. No date was removed. Worst future date: {failures['worst_F20_date']['date']}, R² {failures['worst_F20_date']['future_r2']:.6f}. Every adverse date and harmful-trial share is in failure_analysis.json and the session table. No harmful-correction prevention or verification claim follows from the mean gain.\n"
+163 | …. All six points were prespecified; twenty is the passing registered primary, not an identified minimum sufficient or optimal feedback budget. Ten versus twenty also changes the recency of the last label before the common future period, so quantity and timing are not isolated. Repeated one-participant development data and block-five sensitivity intervals do not constitute independent validation.\n"
+164 | …ls. These controls share targets, paid trials and…get comparison or minimum-feedback bound.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+165 | …Genuine uncertainty recognition, autonomous mistake detection/identification, correction selection, prospective verification, independent validation and clinical/closed-loop performance remain unestablished. The original NeuroShift ambition remains intact. The next leading foundation is this frozen full-neural learner; any further study requires owner approval. No additional experiment or hardware step follows from this pass.\n"
+166 | …
+    |
+
+E501 Line too long (547 > 120)
+   --> scripts/gate3c_a2_finalize.py:165:121
+    |
+163 | …. All six points were prespecified; twenty is the passing registered primary, not an identified minimum sufficient or optimal feedback budget. Ten versus twenty also changes the recency of the last label before the common future period, so quantity and timing are not isolated. Repeated one-participant development data and block-five sensitivity intervals do not constitute independent validation.\n"
+164 | …ls. These controls share targets, paid trials and source supervision, while their function-space priors differ; this does not prove every low-dimensional representation fails. Each full readout still maps to two outputs. The extra capacity concerns available neural input directions, not an assertion of193-dimensional human intention. H13 is a privileged reference with different label amount, timing, objective and prior; its descripti…
+165 | …Genuine uncertainty recognition, autonomous mista… or hardware step follows from this pass.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+166 | …
+167 | …ents)} repeated deliveries, yielding {len(executed)} executed deliveries and {len(failed_ids | restart_ids)} unique A2 (date,trial_id) records. Source supervision and historical A1 overlap are retained in cumulative_feedback_ledger.json; they are not free pretraining or newly acquired human confirmations. Compressed target-coordinate/onset payloads, materialized direction/validity arrays and observed cursor data are distinct costs. E…
+    |
+
+E501 Line too long (639 > 120)
+   --> scripts/gate3c_a2_finalize.py:167:121
+    |
+165 | …Genuine uncertainty recognition, autonomous mistake detection/identification, correction selection, prospective verification, independent validation and clinical/closed-loop performance remain unestablished. The original NeuroShift ambition remains intact. The next leading foundation is this frozen full-neural learner; any further study requires owner approval. No additional experiment or hardware step follows from this pass.\n"
+166 | …
+167 | …ents)} repeated deliveries, yielding {len(execute…ileged scalar/index costs remain unknown.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+168 | …eserving the original engineering charge and charging the distinct restart contingency gives {resources['total_conservative_cpu_charge']:.6f} seconds, below7200. Retained A2 artifacts at this snapshot: {size} bytes, below700 MB/1 GB. There is no projection cache, new dataset or runtime dependency. Batch peak RSS was {primary['max_rss_native_units']} bytes; this includes loaded recordings/features/evaluation arrays. The193-row precision/information state is {resources['precision_plus_information_bytes']} bytes, plus factoriz…
+169 | …restart authorization de92230 preceded all restarted raw access; raw results were committed at6612822 before independent analysis. First-date reproduction passed504 checks with zero numerical array difference before the next recording. Every ten-query A1 prefix also reproduced within1e-8. Source fitting, source-calibration recordings, all protected datasets, secondary experiments and hardware remain closed. Final engineering, exact-revision CI and SHA manifests accompany delivery.\n"
+    |
+
+E501 Line too long (716 > 120)
+   --> scripts/gate3c_a2_finalize.py:168:121
+    |
+166 | …
+167 | …ents)} repeated deliveries, yielding {len(executed)} executed deliveries and {len(failed_ids | restart_ids)} unique A2 (date,trial_id) records. Source supervision and historical A1 overlap are retained in cumulative_feedback_ledger.json; they are not free pretraining or newly acquired human confirmations. Compressed target-coordinate/onset payloads, materialized direction/validity arrays and observed cursor data are distinct costs. Every policy is charged its own prefix. Privileged scalar/index costs remain unknown.\n"
+168 | …eserving the original engineering charge and char…s not a streaming-hardware certification.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+169 | …restart authorization de92230 preceded all restarted raw access; raw results were committed at6612822 before independent analysis. First-date reproduction passed504 checks with zero numerical array difference before the next recording. Every ten-query A1 prefix also reproduced within1e-8. Source fitting, source-calibration recordings, all protected datasets, secondary experiments and hardware remain closed. Final engineering, exact-revision CI and SHA manifests accompany delivery.\n"
+170 | …
+    |
+
+E501 Line too long (603 > 120)
+   --> scripts/gate3c_a2_finalize.py:169:121
+    |
+167 | …ents)} repeated deliveries, yielding {len(executed)} executed deliveries and {len(failed_ids | restart_ids)} unique A2 (date,trial_id) records. Source supervision and historical A1 overlap are retained in cumulative_feedback_ledger.json; they are not free pretraining or newly acquired human confirmations. Compressed target-coordinate/onset payloads, materialized direction/validity arrays and observed cursor data are distinct costs. Every policy is charged its own prefix. Privileged scalar…
+168 | …eserving the original engineering charge and charging the distinct restart contingency gives {resources['total_conservative_cpu_charge']:.6f} seconds, below7200. Retained A2 artifacts at this snapshot: {size} bytes, below700 MB/1 GB. There is no projection cache, new dataset or runtime dependency. Batch peak RSS was {primary['max_rss_native_units']} bytes; this includes loaded recordings/features/evaluation arrays. The193-row precision/information state is {resources['precision_plus_infor…
+169 | …restart authorization de92230 preceded all restar… CI and SHA manifests accompany delivery.\n"
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+170 | …
+171 | …
+    |
+
+Found 18 errors.
+[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

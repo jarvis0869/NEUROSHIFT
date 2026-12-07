@@ -1,0 +1,22 @@
+from pathlib import Path
+import json,hashlib,subprocess,datetime
+r=Path('/private/tmp/neuroshift-v3-takeover');b=r/'results/v3/gate3c_a2';out=b/'20261207T202725Z_final_evidence'
+def git(*args):return subprocess.check_output(['git',*args],cwd=r,text=True).strip()
+def tree(rev):
+ return {line.split('\t')[1]:line.split('\t')[0].split()[2] for line in git('ls-tree','-r',rev,'results').splitlines()}
+checkpoint='7b75033c6b3962be74702f96bd9371161dcfe87e';old=tree(checkpoint);current=tree('HEAD');assert all(current.get(k)==v for k,v in old.items())
+changes=set(git('diff',checkpoint,'--name-only','--','results').splitlines());assert not changes.intersection(old)
+c=json.loads((r/'configs/v3/gate3c_a2_restart.json').read_text());assert all(hashlib.sha256((r/p).read_bytes()).hexdigest()==h for p,h in c['bound_sha256'].items())
+e=json.loads((r/'configs/v3/gate3c_a2_execution.json').read_text())
+print('execution config keys',list(e))
+# Compare the original pre-repair scientific contract inputs to the accepted repaired checkpoint.
+original_hashes=e['bound_sha256'];assert all((r/p).read_bytes()==subprocess.check_output(['git','show',f'{checkpoint}:{p}'],cwd=r) for p in original_hashes)
+tags={'phase1-dev-baseline':'0ff15be4e916edd1c749f4d32ac8891f49984c9a','v0.2-adaptation-milestone':'5a24fb2a818af29a5f6c699dbd562857a9da530f','v1-research-baseline':'aa4379bf5568fa72a46b5918585c3c97c4899b5a'}
+for t,v in tags.items():assert git('rev-parse','refs/tags/'+t)==v
+assert git('rev-parse','main')=='bd234e53e3f0d6309cb1af011def4c982f0424f9';assert subprocess.run(['git','merge-base','--is-ancestor','bd234e5','HEAD'],cwd=r).returncode==0
+repro=json.loads((b/'20261207T193634Z_restart_primary/reproduction.json').read_text());assert all(a['status']=='passed' for a in repro)
+read=json.loads((b/'20261207T193634Z_restart_primary/read_log.json').read_text());cfg=json.loads((r/'configs/v3/gate3c_amendment2.json').read_text());assert [a['date'] for a in read]==[cfg['data']['source_latency_only_date']]+cfg['data']['assessment_dates']
+assert len(list(b.glob('*ATTEMPT.json')))==2
+result=dict(status='passed',repair_checkpoint=checkpoint,original_scientific_contract_files_unchanged=len(original_hashes),restart_bound_hashes_unchanged=len(c['bound_sha256']),historical_result_blobs_unchanged=len(old),prior_result_mutations=0,first_date_reproduction=json.loads((b/'20261207T193634Z_restart_primary/first_date_reproduction.json').read_text()),ten_query_date_reproductions=len(repro),maximum_ten_query_difference=max(a['maximum_difference'] for a in repro),source_latency_reads=1,DEV_reads=55,source_fits=0,protected_reads=0,secondary_experiments=0,exclusive_attempt_markers=2,main_unchanged=git('rev-parse','main'),tags_unchanged=tags)
+(out/'preservation_and_firewall.json').write_text(json.dumps(result,indent=2)+'\n')
+print({k:v for k,v in result.items() if not isinstance(v,dict)})

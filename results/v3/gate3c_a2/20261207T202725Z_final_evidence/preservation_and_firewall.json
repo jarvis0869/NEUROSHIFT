@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "repair_checkpoint": "7b75033c6b3962be74702f96bd9371161dcfe87e",
+  "original_scientific_contract_files_unchanged": 154,
+  "restart_bound_hashes_unchanged": 171,
+  "historical_result_blobs_unchanged": 1384,
+  "prior_result_mutations": 0,
+  "first_date_reproduction": {
+    "status": "passed",
+    "date": "2016-10-12",
+    "checks": 504,
+    "maximum_array_difference": 0.0,
+    "absolute_tolerance": 1e-08,
+    "relative_tolerance": 0,
+    "scope": "all sixteen live rows, six budgets, all numerical arrays and paid payloads; timing excluded",
+    "verified_before_next_recording": true
+  },
+  "ten_query_date_reproductions": 53,
+  "maximum_ten_query_difference": 7.247535904753022e-13,
+  "source_latency_reads": 1,
+  "DEV_reads": 55,
+  "source_fits": 0,
+  "protected_reads": 0,
+  "secondary_experiments": 0,
+  "exclusive_attempt_markers": 2,
+  "main_unchanged": "bd234e53e3f0d6309cb1af011def4c982f0424f9",
+  "tags_unchanged": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  }
+}

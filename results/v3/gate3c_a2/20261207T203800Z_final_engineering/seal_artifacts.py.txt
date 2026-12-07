@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,hashlib
+r=Path('/private/tmp/neuroshift-v3-takeover');b=r/'results/v3/gate3c_a2'
+paths=sorted(p for p in b.rglob('*') if p.is_file())
+files={str(p.relative_to(r)):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths}
+out={'schema_version':1,'scope':'All retained A2 attempts, analyses and engineering evidence; raw datasets excluded. No historical file is changed.','protocol_commit':'7dd2460dd9a360da85a647252121d00541e42e13','repair_checkpoint':'7b75033c6b3962be74702f96bd9371161dcfe87e','authorization_commit':'de922300ae780e305e029316281691f681600f14','raw_commit':'6612822c22d0a8f478b87956396f97ccaba4a53e','registered_analysis_commit':'ae6a222382d009ff41fd4d56ae66dc2f0c6f4521','files':files,'logical_retained_bytes':sum(v['bytes'] for v in files.values()),'raw_data_downloads':0,'source_fits':0,'secondary_experiments':0}
+assert out['logical_retained_bytes']<700000000
+(r/'docs/V3_GATE3C_A2_ARTIFACTS.json').write_text(json.dumps(out,indent=2)+'\n')
+print('sealed',len(files),'files',out['logical_retained_bytes'],'bytes')

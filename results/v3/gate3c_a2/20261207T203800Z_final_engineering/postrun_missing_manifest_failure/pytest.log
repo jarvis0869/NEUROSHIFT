@@ -1,0 +1,27 @@
+........................................................................ [ 27%]
+..........ss..F......................................................... [ 55%]
+...............................................ss....................... [ 82%]
+.............................................                            [100%]
+=================================== FAILURES ===================================
+_______ test_publication_entrypoint_links_resolve_and_data_are_excluded ________
+
+    def test_publication_entrypoint_links_resolve_and_data_are_excluded():
+        for rel in ["README.md", "docs/RESEARCH_INDEX.md", "docs/REPRODUCIBILITY.md", "archive/README.md"]:
+            path = ROOT / rel
+            for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                if target.startswith(("http:", "https:", "#")):
+                    continue
+                target = unquote(target.split("#", 1)[0])
+>               assert (path.parent / target).resolve().exists(), f"{rel}: missing {target}"
+E               AssertionError: docs/RESEARCH_INDEX.md: missing V3_GATE3C_A2_ARTIFACTS.json
+E               assert False
+E                +  where False = exists()
+E                +    where exists = PosixPath('/private/tmp/neuroshift-v3-takeover/docs/V3_GATE3C_A2_ARTIFACTS.json').exists
+E                +      where PosixPath('/private/tmp/neuroshift-v3-takeover/docs/V3_GATE3C_A2_ARTIFACTS.json') = resolve()
+E                +        where resolve = (PosixPath('/private/tmp/neuroshift-v3-takeover/docs') / 'V3_GATE3C_A2_ARTIFACTS.json').resolve
+E                +          where PosixPath('/private/tmp/neuroshift-v3-takeover/docs') = PosixPath('/private/tmp/neuroshift-v3-takeover/docs/RESEARCH_INDEX.md').parent
+
+tests/regression/test_publication_record.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/regression/test_publication_record.py::test_publication_entrypoint_links_resolve_and_data_are_excluded
+1 failed, 256 passed, 4 skipped in 193.36s (0:03:13)

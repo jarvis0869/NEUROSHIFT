@@ -8,11 +8,24 @@ NeuroShift is an ongoing research codebase and benchmark, NeuroBench. Its object
 
 The long-term goal includes detecting, identifying, correcting, adapting, learning and verifying errors. The complete autonomous loop has **not** been demonstrated. There is no clinical, hardware or new closed-loop intervention result.
 
-## Latest execution: Amendment2 interrupted, primary unevaluable
+## Latest execution: Gate 3C Amendment 2 primary passed on DEV
 
-The one approved full-neural budgeted-calibration attempt completed its first DEV date, then stopped on an archival-metadata TypeError. All predictions and failures are preserved; the registered44-date future/52-date whole-session study is incomplete. [Interruption report](docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md). A metadata-only repair and driver-level synthetic regression are prepared, with no new source fitting or protocol change. An unchanged-method restart requires explicit owner approval. No protected data or remaining A2 DEV date was accessed.
+The approved unchanged-method restart completed all 55 DEV dates: 53 were scoreable, with fixed 44-date future and 52-date whole-session panels. The twenty-query full-neural regularized learner **passed every registered primary criterion**: mean future R² **0.252326**, median **0.262461**, positive dates **41/44**, and mean trial angular error **50.0°**. Gain over ten queries was **+0.087896 R²**, with positive lower bounds under both registered bootstrap methods. All matched affine/output-only controls were exceeded. The earlier ten-query results reproduced within 1e-8.
 
-## Latest development: Gate 3C Amendment 1 primary
+| Queries | Mean future R² | Angular error |
+|---|---:|---:|
+| 0 | -0.226024 | 92.4° |
+| 1 | -0.090403 | 77.1° |
+| 2 | 0.014602 | 68.8° |
+| 5 | 0.111905 | 59.4° |
+| 10 | 0.164430 | 55.2° |
+| 20 | 0.252326 | 50.0° |
+
+This establishes a stronger supervised decoding foundation on familiar one-participant offline replay with simulated task-target feedback. It does not establish human-intention recognition, independent validation, reliable autonomous correction or clinical performance. Three future-panel dates remained nonpositive and three worsened from ten to twenty queries. Twenty queries average 60.864 target-coordinate scalars and 2,311.614 valid derived direction vectors on the common panel, in addition to inherited source supervision. Label quantity and recency are coupled. No minimum sufficient budget is established.
+
+[Complete report](docs/V3_GATE3C_A2_REPORT.md) · [registered verdict](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/gate.json) · [session comparisons](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/session_comparisons.csv) · [learning curve](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/learning_curve.png). The original metadata failure remains [scientifically unevaluable and preserved](docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md). The restart reproduced all 504 first-date checks with zero numerical array difference before loading the next recording. Independent reconstruction passed 19,824 checks. No protected recording, source refit or secondary experiment occurred. **Stopped for owner review.**
+
+## Previous development: Gate 3C Amendment 1 primary
 
 The fixed rank-two neural-residual candidate **failed** its absolute-performance gate: mean future R² -0.043427 and mean trial angular error 79.0°, versus required R² ≥0.20 and angle ≤60°. Its increment over matched affine/output-only controls was small and uncertain.
 
@@ -20,7 +33,7 @@ The matched ten-query full-neural ridge control reached R² 0.164430, demonstrat
 
 Owner review is required before further research. All results below remain the accepted earlier Gate 3C record.
 
-## Current evidence: V3 Gate 3C
+## Earlier evidence: V3 Gate 3C
 
 Gate 3C is an accepted, completed development experiment with mixed outcomes. It replays real PRI-T T5 recordings offline and simulates revealing targets from completed trials. Task direction is a surrogate for intention, not a measurement of what the participant meant.
 
@@ -33,7 +46,7 @@ Gate 3C is an accepted, completed development experiment with mixed outcomes. It
 | Does verification prevent harm without excessive abstention? | Minimum correction coverage 0.016988, below the registered 0.8 floor | Failed |
 | Are nominal 90% intervals calibrated? | Joint coverage ranged from 0.704893 to 0.998825; required 0.85–0.95 for every eligible date | Failed DEV indication |
 
-**Absolute decoding remains the bottleneck.** The primary corrected decoder's mean R² was **−0.100544** and trial-averaged task angular error was about **84.6°**. Relative gains over a weak reference do not establish a useful autonomous decoder.
+**The original Gate 3C study had weak absolute decoding.** Its primary corrected decoder's mean R² was **−0.100544** and trial-averaged task angular error was about **84.6°**. Relative gains over a weak reference do not establish a useful autonomous decoder.
 
 The replay accessed 55 DEV dates after six source dates; 53 had scoring trials, 52 supplied the ten-query comparison, and 44 supported the full common-future learning curves. All are familiar development data from one participant and one shared source reference. Confidence intervals are descriptive. Independent validation, evaluation and all eleven online holdouts remain closed.
 
@@ -43,7 +56,7 @@ The replay accessed 55 DEV dates after six source dates; 53 had scoring trials, 
 
 The figure shows **R² gain**, not absolute R², on the same later segment after 100 completed trials. It does not demonstrate advance recognition of human intention errors.
 
-## Implemented research architecture
+## Original Gate 3C research architecture
 
 ```mermaid
 flowchart LR
@@ -61,7 +74,7 @@ flowchart LR
 
 The runtime uses closed-form mathematics, with no LLM or external reasoning agent. Causal access, unrevealed-label isolation, streaming equivalence and actual parameter loading are tested. Raw threshold-RMS estimation timing is unresolved, so downstream tests do not establish fully causal acquisition preprocessing.
 
-This is an experimental architecture, not a production safety system. Pooled reusable evidence is the leading memory candidate; selective retrieval has not earned a default role. The fixed source-frozen rank-two extension was implemented and tested in Amendment 1 and failed its absolute gate. [Amendment 2](docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md) proposes one full-neural regularized readout with budgeted calibration; it remains unapproved and unexecuted.
+This is an experimental architecture, not a production safety system. Pooled reusable evidence is the leading memory candidate; selective retrieval has not earned a default role. The fixed source-frozen rank-two extension was implemented and tested in Amendment 1 and failed its absolute gate. [Amendment 2](docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md) implemented the inherited full-neural regularized readout with budgeted calibration and passed its registered DEV primary. It folds the full-neural residual into the readout and adds no memory, detector or verifier. [Current report](docs/V3_GATE3C_A2_REPORT.md).
 
 ## Research history and limits
 
@@ -74,6 +87,8 @@ This is an experimental architecture, not a production safety system. Pooled reu
 | V2 Gate 2C and Amendment 2 | Early harm reduction was mostly abstention; revised memory showed generic reuse without selective-memory superiority | [DEV report](docs/V2_GATE2C_DEV_REPORT.md), [Amendment 2 report](docs/V2_GATE2C_A2_REPORT.md) |
 | V3 Gates 3A/3B | Restored existing PRI-T DEV data; published-baseline scalar agreement verified with documented limitations | [Data audit](docs/V3_GATE3A_AUDIT.md), [baseline report](docs/V3_GATE3B_BASELINE.md), [independent migration verification](docs/V3_MIGRATION_VERIFICATION.md) |
 | V3 Gate 3C | Feedback correction and acquisition gains on DEV; weak absolute decoding and failed detection, memory specificity, verification and calibration | [Report](docs/V3_GATE3C_REPORT.md) |
+| V3 Gate 3C A1 | Rank-two residual failed its absolute primary; ten-query full-neural control motivated A2 | [Negative report](docs/V3_GATE3C_A1_REPORT.md) |
+| V3 Gate 3C A2 | Twenty-query full-neural learner passed absolute and matched-control DEV criteria; autonomy and generalization remain untested | [Completed report](docs/V3_GATE3C_A2_REPORT.md) |
 
 V1's reserved S6–S12 sessions had documented prior exposure and are not an untouched future test set. V1 and V3 have different targets and metrics; their R² values are not directly comparable. Published PRI-T displacement scores also differ from Gate 3C's unit-direction scores. The supervised and PRI-T-style baselines have important outliers and access/geometry caveats. No novelty, autonomous-error-awareness or clinical claim follows from these studies.
 
@@ -105,8 +120,8 @@ Existing skips cover unavailable raw H1 checks and an optional slow synthetic te
 
 ## Publication and next review gate
 
-`experimental/v2` contains the full accepted research. At the publication audit's starting checkpoint, GitHub's default `main` was 48 commits behind it and contained no V3 result files. The proposed history-preserving integration is prepared for review; `main` and the default-branch setting are not changed before merge approval.
+The accepted publication record was merged into `main` at `bd234e5` while preserving history. Subsequent approved amendment work is on `experimental/v2`, which incorporates that checkpoint. This milestone does not merge new research into `main`.
 
-The next proposed priority is stronger absolute decoding using the [Amendment 2 frozen protocol](docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md), its [existing-artifact analysis](docs/V3_GATE3C_A2_ANALYSIS.md) and [mathematical walkthrough](docs/V3_GATE3C_A2_MATHEMATICS.md). It tests one unchanged full-neural setting at a fixed calibration-budget curve, with twenty queries as the only primary. Memory, verification and error detection are deferred until an adequate foundation is established. No Amendment 2 experiment has run. The [focused amendment proposal](docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md) remains preserved. Its separately approved primary attempt is complete and failed, as documented in the [primary report](docs/V3_GATE3C_A1_REPORT.md) and [execution contract](docs/V3_GATE3C_A1_EXECUTION.md). Owner review is required before any further research. No secondary experiment, independent validation, evaluation or hardware work is authorized by this README.
+The leading decoder foundation is the unchanged full-neural learner evaluated in [Amendment 2](docs/V3_GATE3C_A2_REPORT.md). Its registered twenty-query primary passed, following the preserved negative rank-two primary and scientifically unevaluable metadata interruption. All completed and failed runs, historical costs and milestone tags remain preserved. Any further experiment requires owner approval. Secondary memory, acquisition, verification, independent validation, evaluation and hardware work remain closed.
 
 The previous README remains available [as a historical snapshot](docs/history/README_before_publication.md) and in Git history. The repository's existing MIT licence and historical attribution are retained; no new runtime dependency is added by this publication milestone.

@@ -1,0 +1,39 @@
+{
+  "env": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "git": {
+    "commit": "ae6a222382d009ff41fd4d56ae66dc2f0c6f4521",
+    "dirty": true,
+    "dirty_paths": [
+      "M HANDOVER.md",
+      " M README.md",
+      " M docs/ARTIFACT_MANIFEST.md",
+      " M docs/CAPABILITY_MATRIX.md",
+      " M docs/REPRODUCIBILITY.md",
+      " M docs/RESEARCH_INDEX.md",
+      " M docs/RESEARCH_LOG.md",
+      " M scripts/gate3c_a2_finalize.py",
+      "?? docs/V3_GATE3C_A2_ARTIFACTS.json",
+      "?? docs/V3_GATE3C_A2_REPORT.md",
+      "?? docs/V3_GATE3C_A2_RESOURCES.json"
+    ]
+  },
+  "data": {
+    "source": "synthetic",
+    "seed": 7
+  }
+}

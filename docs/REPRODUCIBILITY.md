@@ -90,3 +90,9 @@ assert gate["secondary_authorized"] is False
 ```
 
 The reader reconstructs learned updates and sufficient-statistic metrics; complete candidate future predictions/targets reconstruct angular error. Fixed references have aggregate-score checks and retained fit coefficients, with the scope limitation stated in the report. Synthetic and stored-artifact checks run with `pytest -q tests/v3/test_gate3c_a1.py tests/regression/test_gate3c_a1_artifacts.py`. Do not delete attempt directories or rerun source/primary: one-attempt guards intentionally reject repeats. A new algorithm, calibration budget, secondary panel or raw replication needs explicit approval.
+
+## Gate 3C Amendment 2 completed restart
+
+The exact approved proposal is `7dd2460`; metadata repair `7b75033`, additive restart freeze `de92230`, raw-result commit `6612822` and independent-analysis commit `ae6a222` preserve chronology. [Report](V3_GATE3C_A2_REPORT.md) and [artifact manifest](V3_GATE3C_A2_ARTIFACTS.json) locate every retained attempt and reporting output. No source fit or raw data is needed to inspect the committed session table, both bootstrap methods, source supervision, cumulative feedback and resource ledgers.
+
+Run `pytest -q tests/regression/test_gate3c_a2_completed.py` for artifact/hash/firewall checks and independent reconstruction of the registered F20 confidence intervals from the saved rows. Full future predictions, per-trial paid label digests, parameter sufficient statistics and shared whole-session score intervals are in the raw-result NPZ files; the committed independent audit reconstructs them without another raw replay. Do not rerun the primary or artifact-analysis entry point without applicable authorization: exclusive markers preserve the one-attempt and approved-restart boundaries. The finalizer is a report-only reader of existing results, with no fit or raw-data loader. Ordinary CI uses synthetic and stored artifacts only.

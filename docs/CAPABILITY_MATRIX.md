@@ -55,3 +55,7 @@ The long-term objective remains detect, identify, correct, adapt, learn and veri
 | Calibrate | Joint90% intervals violate85–95% coverage across dates | V3-6 failed DEV indication; covariance is not semantic-error probability |
 
 No VAL/EVAL/online-holdout or hardware run has begun. A pooled feedback-anchored affine learner is the simplest candidate for owner review; any neural-residual extension needs a separate approved amendment. The six-part autonomous objective is not achieved.
+
+## Gate 3C Amendment 2 decoder foundation
+
+The approved full-neural twenty-query learner passed its fixed absolute and matched-control DEV primary: mean future R² 0.252326 and trial angle 50.007697 degrees on 44 fixed dates. It demonstrates supervised within-session readout learning in offline replay with simulated task-target feedback. The prior rank-two negative result remains negative. Detection, identification, autonomous correction selection, prospective verification, calibration, memory specificity, independent generalization and clinical usefulness remain unestablished. No secondary or protected-data experiment is authorized by this result. [Complete evidence](V3_GATE3C_A2_REPORT.md).

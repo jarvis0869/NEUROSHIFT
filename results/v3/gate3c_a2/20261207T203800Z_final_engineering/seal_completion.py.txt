@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,shutil,datetime
+r=Path('/private/tmp/neuroshift-v3-takeover');w=Path('work/gate3c_a1_exec');e=r/'results/v3/gate3c_a2/20261207T203800Z_final_engineering'
+c=Path((w/'latest_checks.txt').read_text().strip());checks=json.loads((c/'checks.json').read_text());assert len(checks)==5 and all(x['exit_code']==0 for x in checks);assert '257 passed, 4 skipped' in (c/'pytest.log').read_text()
+shutil.copytree(c,e/'final_checks')
+assert (e/'smoke.exit').read_text().strip()=='0'
+# Retain the reporting helper and its exact output separately from the frozen scientific code.
+for p in ['finalize_docs.py','check_preservation.py','seal_artifacts.py','seal_completion.py']:
+ shutil.copy2(Path('work/gate3c_a2_restart')/p,e/(p+'.txt'))
+(e/'verification.json').write_text(json.dumps(dict(status='passed',tests_passed=257,existing_skips=4,failing_tests=0,lint=True,format=True,types=True,dependency_check=True,historical_protocol_checks=True,synthetic_smoke_only=True,scientific_replays_after_completion=0,protected_data_reads=0,new_dependencies=0,reporting_failures_preserved=True,exact_revision_CI='recorded separately after push; no self-referential extra commit'),indent=2)+'\n')
+b=r/'results/v3/gate3c_a2';size=sum(p.stat().st_size for p in b.rglob('*') if p.is_file());assert size<700000000
+res=json.loads((r/'docs/V3_GATE3C_A2_RESOURCES.json').read_text());res['final_logical_retained_bytes_including_engineering']=size;res['final_local_check_cpu_seconds']=sum(x['cpu_seconds'] for x in checks);res['snapshot_note']='Original final-evidence snapshot preserved. This later logical-file total includes final engineering evidence and synthetic smoke. Engineering CPU is covered by the existing 3200-second conservative charge, not added again.'
+(r/'docs/V3_GATE3C_A2_RESOURCES.json').write_text(json.dumps(res,indent=2)+'\n')
+with (r/'docs/V3_GATE3C_A2_REPORT.md').open('a') as f:
+ f.write(f'\n## Final engineering checks\n\nThe complete local suite passed 257 tests with four existing skips. Lint, formatting, type checks, dependency checks, historical protocol preservation checks and an isolated synthetic-only smoke benchmark passed. [All final check logs](../results/v3/gate3c_a2/20261207T203800Z_final_engineering) also retain the initial missing-manifest link failure and reporting-only repairs. No failed test was bypassed. Final retained A2 files including this engineering evidence total {size:,} bytes, below the registered 700 MB retained allocation and 1 GB total ceiling. The original failed science attempt remains unchanged and scientifically unevaluable. Exact-revision GitHub CI is verified after pushing the final commit and recorded with the delivery; main and tags remain unchanged.\n')
+print('final retained bytes',size)

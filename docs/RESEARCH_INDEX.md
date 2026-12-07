@@ -40,6 +40,10 @@ Publication recovery is not another experiment. No accepted result, threshold, s
 The [primary report](V3_GATE3C_A1_REPORT.md) records the failed absolute gate and all14 controls, with [registered verdicts](../results/v3/gate3c_a1/20261207T154133Z_analysis/gate.json), [session table](../results/v3/gate3c_a1/20261207T154133Z_analysis/session_comparisons.csv), [independent reconstruction](../results/v3/gate3c_a1/20261207T154133Z_analysis/independent_audit.json), [primary-only diagnostics](../results/v3/gate3c_a1/20261207T155102Z_primary_diagnostics/diagnostics.json) and [artifact hashes](V3_GATE3C_A1_ARTIFACTS.json). Source/primary access was approved separately from the preserved proposal snapshot. No secondary stage was run or authorized.
 
 
-## Gate 3C Amendment 2, frozen proposal awaiting approval
+## Gate 3C Amendment 2, historical frozen proposal
 
 [Protocol](V3_GATE3C_AMENDMENT2_PROTOCOL.md), [artifact-only motivation](V3_GATE3C_A2_ANALYSIS.md), [educational mathematical walkthrough](V3_GATE3C_A2_MATHEMATICS.md), [configuration](../configs/v3/gate3c_amendment2.json), [comparison grid](V3_GATE3C_AMENDMENT2_GRID.csv) and [proposal hashes](protocol_reviews/gate3c_amendment2_freeze.json). The accepted A1 negative checkpoint `2b85d5e` remains unchanged. One fixed full-neural family, a diagnostic calibration curve and a twenty-query primary are proposed. No new fit, recording access, memory, verification or error-detection experiment has run.
+
+## Gate 3C Amendment 2 completed primary, stopped for owner review
+
+The unchanged-method restart authorized after repair `7b75033` completed the original 55 DEV dates. F20 passed all frozen absolute, control and feedback-cost criteria. The historical A1 negative result and initial A2 metadata failure remain unchanged. [Complete report](V3_GATE3C_A2_REPORT.md), [all A2 attempts and evidence](../results/v3/gate3c_a2), [cumulative resources](V3_GATE3C_A2_RESOURCES.json) and [artifact hashes](V3_GATE3C_A2_ARTIFACTS.json). No source refit, protected data, secondary or independent-validation study followed. Earlier proposal and interruption sections describe their historical checkpoints.

@@ -374,3 +374,9 @@ Verdicts:
   - push to GitHub;
   - FALCON EvalAI submission (not done; never use it for tuning);
   - acquiring new datasets (Wallace 2023, MINDFUL, FALCON M2/H2).
+
+## 2026-12-07: Gate 3C Amendment 2 completed approved restart
+
+Authorization `de92230` preceded raw access; raw outputs `6612822` preceded independent analysis. `results/v3/gate3c_a2/20261207T193634Z_restart_primary` completed all 55 DEV dates, 53 scored and two registered empty. Fixed future/whole panels remain 44/52 dates. First-date reproduction passed 504 checks with zero numerical difference before the second DEV load; all 53 saved ten-query prefixes reproduced within 1e-8. Frozen analysis `20261207T200634Z_restart_analysis` reports F20 passed: mean R² 0.252326, median 0.262461, 41/44 positive and angle 50.007697 degrees. F20 minus F10 is 0.087896, with positive IID/block-five lower bounds; all matched controls pass. Independent reconstruction passed 19,824 checks. No excluded date, retuning or new family.
+
+`docs/V3_GATE3C_A2_REPORT.md` links complete curve, sessions, intervals, actual paid payloads, adverse cases, numerical/latency evidence and all historical accounting. `20261207T202725Z_final_evidence` preserves artifact-only cumulative reporting: 1,012 unique restart query trials, 20 repeated failed-attempt deliveries, 529 historical A1 overlaps, 3,307.599637 conservative CPU-second charge including prior consumption, and a 616,929,342-byte retained-artifact snapshot before final engineering evidence. Three future dates remain nonpositive; three worsen from F10. Original metadata failure remains scientifically unevaluable, A1 remains negative, protocols and tags are unchanged. New source fitting, source-calibration recordings, protected data, secondary experiments and hardware remain closed. This is one-participant familiar DEV with simulated task feedback, not autonomous or clinical validation. Stop for owner review.

@@ -1,0 +1,1 @@
+Engineering-only setup used host Python rather than the existing project virtual environment. ModuleNotFoundError: No module named yaml. No smoke benchmark or protocol checker started. Corrected to existing venv; no dependency installed.
