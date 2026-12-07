@@ -1,0 +1,5 @@
+{
+  "reason": "Preserve exact failed pytest traceback bytes, including two trailing-space lines; non-log files pass diff --check. No failing test bypassed.",
+  "file": "results/v3/gate3c_a1/20261207T153446Z_engineering/implementation_checks/first_tests.log",
+  "sha256": "4eaf0d1e27bf180b2d0ed2f59c4ab6ee5d64776118d6d4ea729efb995955416b"
+}

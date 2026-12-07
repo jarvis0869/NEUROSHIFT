@@ -1,0 +1,8 @@
+{
+  "approved_primary_only": true,
+  "source_recordings_opened": 0,
+  "assessment_recordings_opened": 0,
+  "secondary_executed": false,
+  "failed_unit_test": "integer-penalty dtype casting caught and repaired before any recording read; first_tests.log preserved",
+  "later_source_audit": "additional serialized matrix/prior verification covered by final targeted end-to-end test"
+}

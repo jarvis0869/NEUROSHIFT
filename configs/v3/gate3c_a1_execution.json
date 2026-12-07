@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "proposal_commit": "8c4093d022838d9c07be3f534a17f5ceb137e140",
+  "owner_approval_text": "Approved. Implement and execute the frozen primary protocol at 8c4093d on experimental/v2 within the stated budget. Preserve all results and stopping rules. Stop for my review before any secondary experiments or protected-data access.",
+  "approved_scope": "source_and_primary_only",
+  "secondary_approved": false,
+  "approved_data_root": "/Users/pingashvohra/code/NeuroShift/data/raw/prit/restored_dev",
+  "bound_sha256": {
+    "docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md": "ec3a89132482798e52365d74370bb5afc5b9127cb52c9e3107f175038b1b026f",
+    "configs/v3/gate3c_amendment1.json": "3f9204b7c50c35653c24b1a0cd158408938b1e9980f2854edd163e3a9fd2c4cc",
+    "docs/V3_GATE3C_AMENDMENT1_GRID.csv": "16f029f5db973c12763559056053fad8ddd869f2a4cdac20ef97309ee662a05b",
+    "scripts/check_gate3c_amendment1.py": "d9815013ce15483a07cfbc3f0e91d47e1299b88cca23b069c17220b30b89cd55",
+    "docs/protocol_reviews/gate3c_amendment1_freeze.json": "b207a4d49b8e0b834cda880cb3aa8336460038f7738521fab463dc0f8e0a1ff5",
+    "configs/v3/dev_data_manifest.json": "7214e769b956704a8d4079219617e1ea7a7969adf7138c913bf9fe8efa3c1b87",
+    "configs/v3/splits.json": "f17be2507932a825086d113a5150ff2fe201d707bf6b54c8786ba58303685669",
+    "configs/v3/additional_online_holdouts.json": "9b623a7b9565ad0802f53bbdd3a7368bcaae942784a47d13199711c9f73008f6",
+    "results/v3/gate3c/20261207T013055Z_source/reference.npz": "2c5bc3a5085fc0a99b401ed3a3ba7ef5cf8ecfdf0818df94e0993f4e5dc947ea",
+    "src/neuroshift/v3/data.py": "a9086fa939f96075c56a1148a626117345439da448f541c6396dd759cb1fe77f",
+    "src/neuroshift/v3/learning.py": "e4adfb32bae08991cda7ece009b8c3f22a0e93b672e907980c9a413e8240dabd",
+    "benchmarks/neurobench/v3/gate3c_models.py": "9720143a53e54283d738577cf08104fe871bfa2e220b0ac73ce78ff3e46ab8ec",
+    "src/neuroshift/v3/residual.py": "5bc0ec8a1cb7532df100e4aaa7eb9a942eb96fdad7c1058110aa32dc0dacbc9b",
+    "benchmarks/neurobench/v3/gate3c_a1.py": "c1c1bfa28f8c2d706970ee04ae8a5a1ba45a15436f30ed7952155a4699353872",
+    "benchmarks/neurobench/v3/gate3c_a1_models.py": "d7fff54da3809ebdad95eb88843fc745a0bb87a51e4ef5515af30920b5a6b4b5",
+    "benchmarks/neurobench/v3/gate3c_a1_eval.py": "8b1b9cf70229082ad3eabd5e9d2109562dc37ba9cff3d67bfc29e6271197829a",
+    "benchmarks/neurobench/v3/gate3c_a1_report.py": "0ae7fb0214583064ac58c644cc7459d226347781a5a321963e92c71eab9de8e2",
+    "tests/v3/test_gate3c_a1.py": "2e71449693ed075bdb1637b2d92a543d53043dc7dacf981c9f893b8acc571468",
+    "benchmarks/neurobench/v3/gate3c_a1_audit.py": "14edd1c7c10f078a0b7a52badd9ee4ef9b4ab277331c9355ead61e2458528d59",
+    "src/neuroshift/telemetry/record.py": "003edbdc3eddcba2c825f39bda3ba3e0655766a00199d5a0e85e280f87b98b33"
+  },
+  "input_roles": {
+    "source": [
+      {
+        "date": "2016-09-26",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.09.26.mat",
+        "bytes": 3430700,
+        "sha256": "a638c840f656a304d54457e1bdb5ceae3119f634ab2245c7830cdf762d3efd1d"
+      },
+      {
+        "date": "2016-09-28",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.09.28.mat",
+        "bytes": 5555217,
+        "sha256": "3fcf1e8e97b52bc1169b1fb32a79fdc059f059c4126cad374c9b43c9f502ed90"
+      },
+      {
+        "date": "2016-10-03",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.03.mat",
+        "bytes": 3764658,
+        "sha256": "5a08d2330a88268210b19004cbb1197b847d7b52ad990952186f7620a0c854cb"
+      }
+    ],
+    "primary": [
+      {
+        "date": "2016-10-12",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.12.mat",
+        "bytes": 6926885,
+        "sha256": "5dbdfe1ec64bef35078c65462b0941a169de717c65977d00db79492d4fe1899e"
+      },
+      {
+        "date": "2016-10-13",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.13.mat",
+        "bytes": 5532523,
+        "sha256": "12cab3e117dd40161ec3e52b8faec87b35a6a774c999e26bc708c8a301db9cc6"
+      },
+      {
+        "date": "2016-10-17",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.17.mat",
+        "bytes": 1048417,
+        "sha256": "e3c30ca3449068b61eb6542ee24f0f9d4820435fe20c653b29eb8f242a919672"
+      },
+      {
+        "date": "2016-10-19",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.19.mat",
+        "bytes": 1047307,
+        "sha256": "8d6c71595b8d75068ed7dbc9881ede67a4fd0bb9d132f477e1e64723cd7e4a23"
+      },
+      {
+        "date": "2016-10-24",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.24.mat",
+        "bytes": 4605581,
+        "sha256": "c51f184ee7c57768b35e6cb5f67879d6a54b7f4ad3a4b4abe43a700f0cc600bf"
+      },
+      {
+        "date": "2016-10-26",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.26.mat",
+        "bytes": 3113943,
+        "sha256": "c49c5e793df908cbb52ab24699665cfa3546d381083f4cc06a37a80097de3ed0"
+      },
+      {
+        "date": "2016-10-31",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.10.31.mat",
+        "bytes": 4495983,
+        "sha256": "fdb3be1fc97fdee918aa99743afb784b3c528db3450ce3fbc5a3f19e3ad9cf43"
+      },
+      {
+        "date": "2016-12-06",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.06.mat",
+        "bytes": 1051847,
+        "sha256": "360ddbe359d132f9768e564574ecfce529e4d15390f06e864c1c74bf0c08d804"
+      },
+      {
+        "date": "2016-12-08",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.08.mat",
+        "bytes": 1060008,
+        "sha256": "489042a8d1506279b93d1fbee61321a00eed7fc271c48c23e07034770247047c"
+      },
+      {
+        "date": "2016-12-15",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.15.mat",
+        "bytes": 3933449,
+        "sha256": "792e12f4758c839ce096a46347193b94a2212464ad4a9d4129b88921a4227a7c"
+      },
+      {
+        "date": "2016-12-16",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.16.mat",
+        "bytes": 1018936,
+        "sha256": "5ed99a8a25ec2b8bd597c0557b520fe8f4e946e865a39409648c04995bdc5030"
+      },
+      {
+        "date": "2016-12-19",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.19.mat",
+        "bytes": 977556,
+        "sha256": "0820da7bd4d5e820a6c181469207afdd61504037dbb71f3f322368ffa8e66813"
+      },
+      {
+        "date": "2016-12-21",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2016.12.21.mat",
+        "bytes": 4424081,
+        "sha256": "3e98fff96fe63c97d7d1d01993854d7fce70d187cffa534f017ef1612466f916"
+      },
+      {
+        "date": "2017-01-04",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.01.04.mat",
+        "bytes": 1020310,
+        "sha256": "52b5b1843a984d3fc7c2c8855e42fa0315c5caa88806c5d2f6efea1a6ed984bd"
+      },
+      {
+        "date": "2017-01-30",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.01.30.mat",
+        "bytes": 2066949,
+        "sha256": "1f8b69f0a48410837c7a26cfe10000e9b18abc18a425a22d7637b2e9ff1a102c"
+      },
+      {
+        "date": "2017-02-15",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.02.15.mat",
+        "bytes": 3208086,
+        "sha256": "b0a1c9fd202c653048a3704067e9786b12d0cd8ba1ff693fc7555cd4d8613b09"
+      },
+      {
+        "date": "2017-02-22",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.02.22.mat",
+        "bytes": 2739252,
+        "sha256": "66b85dce1fe70b6b0297cad9128d9d57e16eed8ee99bcfde424b03e644bfcdb6"
+      },
+      {
+        "date": "2017-03-30",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.03.30.mat",
+        "bytes": 3867599,
+        "sha256": "50b2e51afc287bd5df3e7047bfeec3ef3b3244c76e0aa5b16fa686e3822fdea1"
+      },
+      {
+        "date": "2017-04-26",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.04.26.mat",
+        "bytes": 3988052,
+        "sha256": "7c6a4f61a0cd44929b19c79f49accbf506f712cd807f30bb4b00995bdfaa58f4"
+      },
+      {
+        "date": "2017-05-24",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.05.24.mat",
+        "bytes": 3833274,
+        "sha256": "468ba23c6a919038e31cf3c0922d2ccb9e012887490d0f06edba3ba64d8e3909"
+      },
+      {
+        "date": "2017-05-31",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.05.31.mat",
+        "bytes": 1986514,
+        "sha256": "7395ae55cfac44701670be4cc8a4c725464c91d6923a723300edcc0e599ac6e4"
+      },
+      {
+        "date": "2017-07-07",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.07.07.mat",
+        "bytes": 1808327,
+        "sha256": "bff87c3c8b47dcf080e3898c33714327475aabbd6cf7c070a94c3b946cefe331"
+      },
+      {
+        "date": "2017-07-31",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.07.31.mat",
+        "bytes": 3829527,
+        "sha256": "447fb84a54428902e81ad8397042d55af7031f021a02128aad6fba14a9e4866f"
+      },
+      {
+        "date": "2017-08-04",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.08.04.mat",
+        "bytes": 1287278,
+        "sha256": "73340b7f46c8e254fd851889a4a9ba05c44445ad522ced446b5fcbdf1928e74a"
+      },
+      {
+        "date": "2017-08-07",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.08.07.mat",
+        "bytes": 2569930,
+        "sha256": "8deaa5b655416aec5821d74ed950ffdabab0d445efe3f14e7a9ee491dc19cead"
+      },
+      {
+        "date": "2017-09-20",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.09.20.mat",
+        "bytes": 9254597,
+        "sha256": "2fd6b1ffb25274f639ad79b51fa6950916a0b77bf3e0e791b365d799eb605c2a"
+      },
+      {
+        "date": "2017-12-27",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2017.12.27.mat",
+        "bytes": 4391254,
+        "sha256": "0a1c8268f859d02bcaf3e7d2e33866732fdde155cdb17e5f8d841275c775325e"
+      },
+      {
+        "date": "2018-01-08",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.01.08.mat",
+        "bytes": 7085369,
+        "sha256": "b03dd1d142ac94426bd0a26198798315882ff891a3db64b1fcf283de29c5aa9d"
+      },
+      {
+        "date": "2018-01-17",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.01.17.mat",
+        "bytes": 4565158,
+        "sha256": "4e2a8acbb9774bac5000ae4c3df1a65c9d9def5862e342721ef47012f1457242"
+      },
+      {
+        "date": "2018-01-19",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.01.19.mat",
+        "bytes": 3527719,
+        "sha256": "a15125566c1d8da3eae41e3ccfb1162b15b51c94a27ee5adc0e2144055ec7759"
+      },
+      {
+        "date": "2018-01-22",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.01.22.mat",
+        "bytes": 3318545,
+        "sha256": "dbc22215269106e833bc222574c45ea323054342d9d58315c739e231bd1e4cde"
+      },
+      {
+        "date": "2018-01-24",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.01.24.mat",
+        "bytes": 1895834,
+        "sha256": "843753320f9553c1505f1c5ba46df92536d31cf0bc7cfb21667439ee101a7c22"
+      },
+      {
+        "date": "2018-04-09",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.04.09.mat",
+        "bytes": 3028395,
+        "sha256": "94df9adc55fc547ca6ca8099fb2b4633a83ef5325844fd8f48f8cb779cd8e2ee"
+      },
+      {
+        "date": "2018-04-16",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.04.16.mat",
+        "bytes": 1439730,
+        "sha256": "79086415016d495b7d4f06bea48055393d7370326079f8e3e54d9302c0082af6"
+      },
+      {
+        "date": "2018-04-18",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.04.18.mat",
+        "bytes": 1482316,
+        "sha256": "b2e7be093661720a270000a8731639745923b25bc71825c0a25c3e79b0b0a431"
+      },
+      {
+        "date": "2018-04-23",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.04.23.mat",
+        "bytes": 720809,
+        "sha256": "2cea5529ef43bc06ec7760f7fd31ac3f4b816b0ed6828f3b23854808ec91989a"
+      },
+      {
+        "date": "2018-05-14",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.05.14.mat",
+        "bytes": 1659769,
+        "sha256": "0b981c70b49553029a250c3547a4c8ec93ddc4863816851754a82924e0267caf"
+      },
+      {
+        "date": "2018-06-11",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.06.11.mat",
+        "bytes": 1367325,
+        "sha256": "8c0485ba97d74fb514cb80604d874c995e327d1adbc96edcfd641838bc37188f"
+      },
+      {
+        "date": "2018-06-25",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.06.25.mat",
+        "bytes": 968668,
+        "sha256": "7d6437c171fd8c5aa2074fe5947003e5f010ec6fa6da920a585c0cc698033763"
+      },
+      {
+        "date": "2018-06-27",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.06.27.mat",
+        "bytes": 1328517,
+        "sha256": "657263a9f0d2637329debbf8540bab111f3cb843ed36911017bfa6c1b3396299"
+      },
+      {
+        "date": "2018-07-02",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.07.02.mat",
+        "bytes": 12472619,
+        "sha256": "e1801bdbdc36ef45d7fbc5b9facf1984b4dcd32f1b43b31445fa1228e5282708"
+      },
+      {
+        "date": "2018-07-06",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.07.06.mat",
+        "bytes": 8955493,
+        "sha256": "954b49f0372128728312491062d15aa040680b38ee3c777b2f314729011044c9"
+      },
+      {
+        "date": "2018-07-11",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.07.11.mat",
+        "bytes": 12370684,
+        "sha256": "0c86b34f5a1defd4b682cae4f0008f8d0ad99f72e6efccac3e031345571bffac"
+      },
+      {
+        "date": "2018-07-25",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.07.25.mat",
+        "bytes": 6265095,
+        "sha256": "6496ba8487e6b64ffcff5df051b7eba446bf8772880a281c41ede6c39f519fca"
+      },
+      {
+        "date": "2018-07-27",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.07.27.mat",
+        "bytes": 12353474,
+        "sha256": "fdb772bae6c4d4238ada1a8b7b4c661876f48dfcf43342f2794d446f3a70b599"
+      },
+      {
+        "date": "2018-08-06",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.08.06.mat",
+        "bytes": 12932886,
+        "sha256": "9146f3d580570aa39b494e282081ecdf494c5a082b444d1ec5ce2fa3a31d41b7"
+      },
+      {
+        "date": "2018-08-08",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.08.08.mat",
+        "bytes": 8742403,
+        "sha256": "ac7ebb073afe6683765832f0e35abdd3d189ac7a708e30203019c3630c05a8b6"
+      },
+      {
+        "date": "2018-08-22",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.08.22.mat",
+        "bytes": 6185451,
+        "sha256": "72e99741db91b8b14a5e4f1769ffb04fbb7b4f477c3189f6f37c2b60495cb2e1"
+      },
+      {
+        "date": "2018-09-17",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.09.17.mat",
+        "bytes": 6110606,
+        "sha256": "e08a4b18b41c24e5d8c89bdcdefae232e3abf91dfd5151cc2ee5f89642e7672b"
+      },
+      {
+        "date": "2018-10-24",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.10.24.mat",
+        "bytes": 5194302,
+        "sha256": "776de058d75c40fe792bae2b9121e33c329745debc678f9d59dfe15cace4cd08"
+      },
+      {
+        "date": "2018-11-21",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.11.21.mat",
+        "bytes": 1817377,
+        "sha256": "1f3c0eccaf982a33297e1e09add0418c6936ae5099cb323cebe984702234f74d"
+      },
+      {
+        "date": "2018-11-28",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.11.28.mat",
+        "bytes": 3919616,
+        "sha256": "86e48af09df7a0d7d29e56c4f8f79c66c25ca43d43160cd2d13a84c3a60fe985"
+      },
+      {
+        "date": "2018-12-12",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.12.12.mat",
+        "bytes": 2004867,
+        "sha256": "643ff755fdc4dd0c360e48a5c4b85cbde07e382a6c18749da2c10711fcd7fae8"
+      },
+      {
+        "date": "2018-12-17",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.12.17.mat",
+        "bytes": 9797097,
+        "sha256": "35cd85eb9ade8b43c4844cde2051ec5ca37cd5506a38bc42d3155620afa165b0"
+      },
+      {
+        "date": "2018-12-19",
+        "split": "DEV",
+        "relative_path": "PRITpaper2025/T5/raw_data/historical/t5.2018.12.19.mat",
+        "bytes": 4884298,
+        "sha256": "d8e5ff13125ccd5628b8d57c5b0b43fe8c78fa5d1a01ce7e612edbac9df762cc"
+      }
+    ]
+  },
+  "seeds": {
+    "primary": 0,
+    "iid_bootstrap": 0,
+    "block5_bootstrap": 0
+  },
+  "budget": {
+    "cpu_seconds": 7200,
+    "new_scratch_and_artifact_bytes": 1000000000,
+    "numerical_threads": 1,
+    "new_runtime_dependencies": 0,
+    "new_dataset_download_bytes": 0,
+    "allocations_cpu": {
+      "source_and_primary": 3000,
+      "secondary_memory_query": 1000,
+      "secondary_verification_calibration": 600,
+      "diagnostics_report": 1000,
+      "engineering_reserve": 1600
+    },
+    "scratch_allocations_bytes": {
+      "temporary_projection_cache": 400000000,
+      "retained_artifacts": 400000000,
+      "reserve": 200000000
+    },
+    "meter": "parent plus child CPU; retained success/failure bytes; no deletion of a run to stay below cap",
+    "stop": "budget exhaustion gives partial/unevaluable and stops; no extension or retry without approval",
+    "storage_method": "stream one date at a time; share five-feature trial stats across arms; full-neural Gram matrices retained only for actually paid queries and scoring intervals, not every trial"
+  },
+  "engineering_accounting": "1600 CPU seconds reserved/charged in each cumulative budget report. Local commands measured separately; GitHub CI job duration and runner metadata retained separately, never represented as measured process CPU. Secondary allocations remain locked.",
+  "implementation_clarifications": [
+    "Condition and positive-definite solve thresholds apply to penalized systems. P12 and P14 retain the original unregularized SVD minimum-norm fit, with retained-spectrum diagnostics; they are not silently replaced by ridge.",
+    "Source and primary are separate one-attempt stages. No retry CLI, no secondary-stage implementation.",
+    "After10 queries no further updates; scoring intervals include all structural post-calibration trials, and the common future begins after100 trials.",
+    "The accepted scalar noise is already a variance; no extra square. Source ridge uses the prescribed averaged loss, while online uses mean-trial sufficient statistics.",
+    "Full-neural data matrices are accumulated per paid query and scoring interval, not per every trial. No on-disk projection cache is created."
+  ],
+  "created_utc": "2026-12-07T15:29:15.590138+00:00"
+}

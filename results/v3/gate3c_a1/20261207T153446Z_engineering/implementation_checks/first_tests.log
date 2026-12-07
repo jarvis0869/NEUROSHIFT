@@ -1,0 +1,49 @@
+F........                                                                [100%]
+=================================== FAILURES ===================================
+________ test_nested_B_zero_equals_original_and_is_not_posthoc_zeroing _________
+
+    def test_nested_B_zero_equals_original_and_is_not_posthoc_zeroing():
+        rng = np.random.default_rng(0)
+        v = rng.normal(size=(24, 2))
+        phi = design(v)
+        z = v + rng.normal(size=v.shape) * 0.2
+        y = np.c_[v[:, 0] + z[:, 0], v[:, 1] - z[:, 1]]
+        new = TrialRidge(IDENTITY, np.ones(3), 0.2)
+        old = AffineRLS(noise=0.2)
+        joint = TrialRidge(np.r_[IDENTITY, np.zeros((2, 2))], np.array([1, 1, 1, 10, 10]), 0.2)
+        for i in range(3):
+            a, b = i * 8, (i + 1) * 8
+            e = PaidTrial(i, a, b - 1, b - 1, y[a:b], np.ones(8, bool), 2, 1)
+            new.observe(phi[a:b], e, b - 1)
+            old.observe(phi[a:b].T @ phi[a:b], phi[a:b].T @ y[a:b], 8)
+>           joint.observe(np.c_[phi[a:b], z[a:b]], e, b - 1)
+
+tests/v3/test_gate3c_a1.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <neuroshift.v3.residual.TrialRidge object at 0x10be42850>
+x = array([[ 0.12573022, -0.13210486,  1.        ,  0.4860572 ,  0.13091589],
+       [ 0.64042265,  0.10490012,  1.       ...166,  1.        , -2.41231782, -0.45275205],
+       [-1.24591095, -0.73226735,  1.        , -0.89803737, -0.8314495 ]])
+event = PaidTrial(trial_id=0, start=0, end=7, available=7, y=array([[ 0.61178742, -0.26302075],
+       [ 1.35232138,  0.241663...5]]), valid=array([ True,  True,  True,  True,  True,  True,  True,  True]), target_scalars=2, target_change_indices=1)
+now = 7, base = None
+
+    def observe(self, x: np.ndarray, event: PaidTrial, now: int, base: np.ndarray | None = None) -> dict:
+        if event.available > now or event.end > event.available or now < self.clock or event.start <= self.clock:
+            raise PermissionError("feedback chronology violated")
+        mask = event.valid
+        count = int(mask.sum())
+        if len(x) != len(mask):
+            raise ValueError("design and paid label length differ")
+        xx = x[mask].T @ x[mask]
+        y = event.y[mask] if base is None else event.y[mask] - base[mask]
+        xy = x[mask].T @ y
+        if count:
+>           self.precision += xx / (count * self.noise)
+E           numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+src/neuroshift/v3/residual.py:154: UFuncTypeError
+=========================== short test summary info ============================
+FAILED tests/v3/test_gate3c_a1.py::test_nested_B_zero_equals_original_and_is_not_posthoc_zeroing
+1 failed, 8 passed in 5.08s
