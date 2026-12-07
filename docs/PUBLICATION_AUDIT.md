@@ -73,3 +73,9 @@ Prepare the integration from `experimental/v2` into `main`, retaining every exis
 This audit prepares and verifies the candidate and review material. `main` and GitHub's default-branch setting remain unchanged. Merge readiness requires all publication checks and exact-revision CI to pass and the merge tree to match the reviewed full-research tree. The final delivery records candidate commit, CI/PR links and main head. Actual integration waits for the owner's approval.
 
 After approval, the history-preserving integration will make default `main` represent the complete research record. It does not authorize independent validation, evaluation, online-holdout access, a new amendment experiment, hardware work or external submission.
+
+## 8. Completed local verification
+
+The full local suite passed **207 tests**, with **4 pre-existing skips**; lint, formatting, type checking, dependency consistency and the synthetic engineering smoke all passed. Logs, commands, environment and timings: [results/publication/20261207T032459Z_engineering/checks.json](../results/publication/20261207T032459Z_engineering/checks.json). No test was bypassed. The smoke uses the existing synthetic fixture configuration and is not a new research experiment.
+
+[Publication integrity evidence](../results/publication/20261207T032834Z_verification/verification.json) verifies all 1,088 accepted result blobs, 101 archive hashes, 29 frozen protocol/configuration blobs and three tags. Scientific source, benchmark, configuration and submission trees have no changes from the accepted Gate3C checkpoint. The merge-tree dry run matches the complete candidate tree exactly. Exact final-revision push CI and the draft merge proposal are linked in the owner delivery; this committed local record is not itself evidence of a future CI outcome.
