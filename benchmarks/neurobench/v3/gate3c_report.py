@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -84,6 +85,7 @@ def sample_matches(sample: dict) -> bool:
 
 
 def analyse(run: Path, out: Path) -> dict:
+    run = run.resolve()
     if json.loads((run / "status.json").read_text())["status"] != "completed":
         raise ValueError("cannot promote an incomplete development run")
     rows = json.loads((run / "rows.json").read_text())
@@ -252,12 +254,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("run", type=Path)
     args = ap.parse_args()
+    args.run = args.run.resolve()
     out = new_run_dir(ROOT / "results/v3/gate3c_analysis", "artifact_analysis")
     write_json(
         out / "environment.json",
         dict(git=git_state(ROOT), environment=environment(), raw_run=str(args.run), analysis_only=True),
     )
-    summary = analyse(args.run, out)
+    try:
+        summary = analyse(args.run, out)
+    except BaseException:
+        write_json(out / "status.json", dict(status="failed", traceback=traceback.format_exc(), analysis_only=True))
+        raise
+    write_json(out / "status.json", dict(status="completed", analysis_only=True))
     print(json.dumps(summary["criteria"]))
     print(out)
 

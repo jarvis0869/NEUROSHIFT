@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "analysis_only": true,
+  "traceback": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 266, in <module>\n    main()\n    ~~~~^^\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 260, in main\n    summary = analyse(args.run, out)\n  File \"/private/tmp/neuroshift-v3-takeover/benchmarks/neurobench/v3/gate3c_report.py\", line 229, in analyse\n    f\"Raw run: `{run.relative_to(ROOT)}`. Analysis: `{out.relative_to(ROOT)}`.\",\n                 ~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py\", line 490, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: 'results/v3/gate3c/20261207T015102Z_dev' is not in the subpath of '/private/tmp/neuroshift-v3-takeover'\n"
+}
