@@ -41,10 +41,14 @@ FIELDS = {
     "cursor_pos": 6,
     "target_pos": 7,
     "on_target": 8,
+    "spike_pow": 9,
     "decoded_vel": 10,
+    "decoded_click": 11,
     "neural": 12,
     "rms_threshold": 13,
+    "decoding_click": 14,
     "trial_epochs": 15,
+    "instructed_delays": 16,
     "active_trial_times": 17,
     "block_names": 18,
     "trial_success": 19,
@@ -106,6 +110,9 @@ def audit_mat(path: str, split: str) -> dict[str, Any]:
     dat = loadmat(path)["dataset"][0][0]
     n_fields = len(dat)
     rec: dict[str, Any] = {"n_struct_fields": n_fields, "fields": {}}
+    names = getattr(getattr(dat, "dtype", None), "names", None)
+    rec["struct_field_names"] = list(names) if names else None
+    rec["tx_threshold_value"] = float(np.asarray(dat[FIELDS["rms_threshold"]], dtype=float).ravel()[0]) if FIELDS["rms_threshold"] < n_fields else None
     for name, idx in FIELDS.items():
         if idx >= n_fields:
             rec["fields"][name] = {"present": False}

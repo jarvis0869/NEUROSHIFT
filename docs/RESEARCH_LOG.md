@@ -385,3 +385,11 @@ Amendment 2 is closed as a completed development experiment. Its positive and ne
 - **Authors' baseline setup (from code).** 73 sessions, causal half-Gaussian smoothing (sigma 2 bins), half the blocks for training, block-wise mean subtraction, screen alignment using each session's full target extent, HMM on a 20 x 20 target grid with stay probability 0.999. The screen bounds and target grid use the whole session's target positions: a label-geometry lookahead in the baseline, not in the neural features. Recorded for the reproduction report.
 - **Audit tool.** `benchmarks/neurobench/v3/prit_audit.py` with synthetic tests (`tests/v3/test_prit_audit.py`). Outcome values are computed for DEV only; held-out splits record field presence and shape only.
 - **Transfer.** `scripts/prit_reassemble_verify.sh` (SHA-256 match, gzip CRC, full tar listing).
+
+## 2026-12-06 Gate 3A: PRI-T acquired and audited (`docs/V3_GATE3A_AUDIT.md`)
+
+- Archive transferred Mac to cloud with matching SHA-256 but **truncated by about 156 KB at download**; the break is inside the authors' simulator sweeps. All T5 data extracts cleanly.
+- 20 ms bins confirmed from clocks; 192-channel threshold crossings at -3.5 x RMS; spike power field empty; decoded velocity and per-trial success in every session.
+- Splits: DEV 61 (5 code dates absent), VAL 22, EVAL 20, ONLINE_HOLDOUT 6; 5 further online sessions (May to early June 2022) are unassigned and untouched.
+- DEV only: median trial success 0.989; 1,150 failed trials of 36,140.
+- Open: threshold-RMS causality (authors), handling of the 5 unassigned sessions (owner).
