@@ -1,0 +1,71 @@
+{
+  "forgetting": [
+    {
+      "forgetting": 0.99,
+      "score": 0.3673612644224377,
+      "pairs": 3
+    },
+    {
+      "forgetting": 0.999,
+      "score": 0.36791794360534685,
+      "pairs": 3
+    },
+    {
+      "forgetting": 1.0,
+      "score": 0.3679769058388082,
+      "pairs": 3
+    }
+  ],
+  "calibration": [
+    {
+      "factor": 0.25,
+      "coverage": 0.09817709102726978,
+      "dimensions": 236929
+    },
+    {
+      "factor": 0.5,
+      "coverage": 0.29693283641934926,
+      "dimensions": 236929
+    },
+    {
+      "factor": 1,
+      "coverage": 0.6936972679579114,
+      "dimensions": 236929
+    },
+    {
+      "factor": 2,
+      "coverage": 0.9520404847021682,
+      "dimensions": 236929
+    },
+    {
+      "factor": 4,
+      "coverage": 0.9980964761595246,
+      "dimensions": 236929
+    },
+    {
+      "factor": 8,
+      "coverage": 0.9999873379788882,
+      "dimensions": 236929
+    },
+    {
+      "factor": 16,
+      "coverage": 1.0,
+      "dimensions": 236929
+    },
+    {
+      "factor": 32,
+      "coverage": 1.0,
+      "dimensions": 236929
+    },
+    {
+      "factor": 64,
+      "coverage": 1.0,
+      "dimensions": 236929
+    },
+    {
+      "factor": 128,
+      "coverage": 1.0,
+      "dimensions": 236929
+    }
+  ]
+}
