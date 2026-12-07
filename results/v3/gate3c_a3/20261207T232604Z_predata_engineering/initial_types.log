@@ -1,0 +1,18 @@
+benchmarks/neurobench/v3/gate3c_a3_eval.py:103: error: Need type annotation for "events" (hint: "events: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:126: error: Argument 1 to "__iadd__" of "ndarray" has incompatible type "str | dict[Any, Any] | Any | ndarray[tuple[int, int] | Any, dtype[float64]]"; expected "_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float]"  [arg-type]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:138: error: Argument 1 to "__iadd__" of "ndarray" has incompatible type "str | dict[Any, Any] | Any | ndarray[tuple[int, int] | Any, dtype[float64]]"; expected "_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any] | floating[Any]]]] | float | _NestedSequence[float]"  [arg-type]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: error: No overload variant of "__getitem__" of "ndarray" matches argument type "str"  [call-overload]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: note: Possible overload variants:
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: note:     def __getitem__(self, ndarray[tuple[Any, ...], dtype[integer[Any] | numpy.bool[builtins.bool]]] | tuple[ndarray[tuple[Any, ...], dtype[integer[Any] | numpy.bool[builtins.bool]]], ...], /) -> ndarray[tuple[Any, ...], dtype[float64]]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: note:     def __getitem__(self, SupportsIndex | tuple[SupportsIndex, ...], /) -> Any
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: note:     def __getitem__(self, SupportsIndex | slice[Any, Any, Any] | EllipsisType | _SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any]]]] | int | _NestedSequence[int] | None | tuple[SupportsIndex | slice[Any, Any, Any] | EllipsisType | _SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any]]] | _NestedSequence[_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any]]]] | int | _NestedSequence[int] | None, ...], /) -> ndarray[tuple[Any, ...], dtype[float64]]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: error: Generator has incompatible item type "str | Any"; expected "bool"  [misc]
+benchmarks/neurobench/v3/gate3c_a3_audit.py:183: error: Invalid index type "str" for "str"; expected type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"  [index]
+benchmarks/neurobench/v3/gate3c_a3.py:291: error: Need type annotation for "reads" (hint: "reads: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a3_report.py:31: error: Need type annotation for "t" (hint: "t: dict[<type>, <type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a3_report.py:96: error: Value of type "object" is not indexable  [index]
+benchmarks/neurobench/v3/gate3c_a3_report.py:97: error: Value of type "object" is not indexable  [index]
+benchmarks/neurobench/v3/gate3c_a3_report.py:100: error: Incompatible types in assignment (expression has type "Any | Literal[False]", target has type "dict[str, object]")  [assignment]
+benchmarks/neurobench/v3/gate3c_a3_report.py:142: error: Need type annotation for "earlier" (hint: "earlier: list[<type>] = ...")  [var-annotated]
+benchmarks/neurobench/v3/gate3c_a3_report.py:142: error: Need type annotation for "records" (hint: "records: dict[<type>, <type>] = ...")  [var-annotated]
+Found 13 errors in 4 files (checked 110 source files)

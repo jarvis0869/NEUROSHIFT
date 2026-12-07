@@ -1,0 +1,386 @@
+{
+  "status": "passed",
+  "array_and_metadata_bound": 664762000,
+  "metadata_header_margin": 60000000,
+  "prior_proposal_evidence_bytes": 78502,
+  "cumulative_bound": 664840502,
+  "retained_ceiling": 700000000,
+  "total_incremental_file_ceiling": 1000000000,
+  "free_disk_bytes": 13062066176,
+  "dates": [
+    {
+      "date": "2016-10-12",
+      "array_bytes": 22177040,
+      "future_bins": 81274,
+      "trials": 1263,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-10-13",
+      "array_bytes": 17661216,
+      "future_bins": 64233,
+      "trials": 1004,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-10-17",
+      "array_bytes": 588240,
+      "future_bins": 0,
+      "trials": 97,
+      "paid_queries": 19
+    },
+    {
+      "date": "2016-10-19",
+      "array_bytes": 541312,
+      "future_bins": 0,
+      "trials": 81,
+      "paid_queries": 16
+    },
+    {
+      "date": "2016-10-24",
+      "array_bytes": 13824128,
+      "future_bins": 49582,
+      "trials": 858,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-10-26",
+      "array_bytes": 8285632,
+      "future_bins": 28715,
+      "trials": 526,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-10-31",
+      "array_bytes": 12769312,
+      "future_bins": 45827,
+      "trials": 700,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-12-06",
+      "array_bytes": 555600,
+      "future_bins": 0,
+      "trials": 85,
+      "paid_queries": 17
+    },
+    {
+      "date": "2016-12-08",
+      "array_bytes": 556272,
+      "future_bins": 0,
+      "trials": 86,
+      "paid_queries": 17
+    },
+    {
+      "date": "2016-12-15",
+      "array_bytes": 10435744,
+      "future_bins": 37100,
+      "trials": 532,
+      "paid_queries": 20
+    },
+    {
+      "date": "2016-12-16",
+      "array_bytes": 509568,
+      "future_bins": 0,
+      "trials": 71,
+      "paid_queries": 14
+    },
+    {
+      "date": "2016-12-19",
+      "array_bytes": 447344,
+      "future_bins": 0,
+      "trials": 53,
+      "paid_queries": 10
+    },
+    {
+      "date": "2016-12-21",
+      "array_bytes": 12703520,
+      "future_bins": 45792,
+      "trials": 604,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-01-04",
+      "array_bytes": 508912,
+      "future_bins": 0,
+      "trials": 72,
+      "paid_queries": 14
+    },
+    {
+      "date": "2017-01-30",
+      "array_bytes": 2380192,
+      "future_bins": 6447,
+      "trials": 180,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-02-15",
+      "array_bytes": 8361808,
+      "future_bins": 29186,
+      "trials": 451,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-02-22",
+      "array_bytes": 6864080,
+      "future_bins": 23539,
+      "trials": 363,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-03-30",
+      "array_bytes": 9759504,
+      "future_bins": 34766,
+      "trials": 399,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-04-26",
+      "array_bytes": 9564992,
+      "future_bins": 33879,
+      "trials": 454,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-05-24",
+      "array_bytes": 7220032,
+      "future_bins": 25274,
+      "trials": 214,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-05-31",
+      "array_bytes": 2841552,
+      "future_bins": 8159,
+      "trials": 219,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-07-07",
+      "array_bytes": 2561072,
+      "future_bins": 7142,
+      "trials": 185,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-07-31",
+      "array_bytes": 8684624,
+      "future_bins": 30669,
+      "trials": 355,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-08-04",
+      "array_bytes": 406704,
+      "future_bins": 0,
+      "trials": 48,
+      "paid_queries": 9
+    },
+    {
+      "date": "2017-08-07",
+      "array_bytes": 5608160,
+      "future_bins": 18862,
+      "trials": 264,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-09-20",
+      "array_bytes": 29399280,
+      "future_bins": 109731,
+      "trials": 1157,
+      "paid_queries": 20
+    },
+    {
+      "date": "2017-12-27",
+      "array_bytes": 11021376,
+      "future_bins": 39457,
+      "trials": 502,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-01-08",
+      "array_bytes": 27017552,
+      "future_bins": 101061,
+      "trials": 883,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-01-17",
+      "array_bytes": 15454880,
+      "future_bins": 56632,
+      "trials": 564,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-01-19",
+      "array_bytes": 7348880,
+      "future_bins": 25516,
+      "trials": 327,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-01-22",
+      "array_bytes": 8375696,
+      "future_bins": 29305,
+      "trials": 423,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-01-24",
+      "array_bytes": 1123584,
+      "future_bins": 1691,
+      "trials": 114,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-04-09",
+      "array_bytes": 5947984,
+      "future_bins": 19979,
+      "trials": 355,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-04-16",
+      "array_bytes": 550768,
+      "future_bins": 0,
+      "trials": 84,
+      "paid_queries": 16
+    },
+    {
+      "date": "2018-04-18",
+      "array_bytes": 2542800,
+      "future_bins": 7066,
+      "trials": 187,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-05-14",
+      "array_bytes": 2361712,
+      "future_bins": 6391,
+      "trials": 173,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-06-11",
+      "array_bytes": 1309296,
+      "future_bins": 2509,
+      "trials": 142,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-06-27",
+      "array_bytes": 3055440,
+      "future_bins": 8939,
+      "trials": 243,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-07-02",
+      "array_bytes": 39945920,
+      "future_bins": 151648,
+      "trials": 846,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-07-06",
+      "array_bytes": 24247488,
+      "future_bins": 91140,
+      "trials": 494,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-07-11",
+      "array_bytes": 34492416,
+      "future_bins": 131150,
+      "trials": 498,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-07-25",
+      "array_bytes": 18639264,
+      "future_bins": 68405,
+      "trials": 852,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-07-27",
+      "array_bytes": 33757136,
+      "future_bins": 127591,
+      "trials": 795,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-08-06",
+      "array_bytes": 38646480,
+      "future_bins": 146986,
+      "trials": 667,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-08-08",
+      "array_bytes": 25819936,
+      "future_bins": 97065,
+      "trials": 588,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-08-22",
+      "array_bytes": 17029648,
+      "future_bins": 62425,
+      "trials": 719,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-09-17",
+      "array_bytes": 17923008,
+      "future_bins": 65695,
+      "trials": 814,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-10-24",
+      "array_bytes": 14067184,
+      "future_bins": 50913,
+      "trials": 693,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-11-21",
+      "array_bytes": 1964192,
+      "future_bins": 4822,
+      "trials": 180,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-11-28",
+      "array_bytes": 9123136,
+      "future_bins": 32301,
+      "trials": 390,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-12-12",
+      "array_bytes": 1710496,
+      "future_bins": 3942,
+      "trials": 132,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-12-17",
+      "array_bytes": 32400336,
+      "future_bins": 121810,
+      "trials": 1003,
+      "paid_queries": 20
+    },
+    {
+      "date": "2018-12-19",
+      "array_bytes": 13669552,
+      "future_bins": 49739,
+      "trials": 529,
+      "paid_queries": 20
+    }
+  ],
+  "raw_recordings_opened": 0,
+  "input_hashes": "copied from accepted metadata; no raw stat or hash",
+  "source_fits": 0
+}

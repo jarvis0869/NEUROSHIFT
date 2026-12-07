@@ -1,0 +1,3 @@
+# Pre-data engineering record
+
+Baseline and full regression checks passed, with 306 passes/four existing skips in the full implementation suite. Later authorization guards, multi-date retrieval and short/zero-valid tests passed as four focused tests; the complete changed replay/report path passed five focused tests after metadata clarifications. Exact-freeze CI runs the final 310-test suite before any recording access. No failing test was bypassed or relaxed. Initial lint/type diagnostics are retained and repaired with explicit annotations/formatting. All synthetic traces are engineering fixtures, never scientific validation. No DEV recording or source fit has occurred.

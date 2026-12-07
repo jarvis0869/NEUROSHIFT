@@ -1,0 +1,22 @@
+{
+  "status": "passed_pre_data",
+  "proposal_commit": "6ace784250237cf0d89ded7ea43ff824bfa80a0d",
+  "frozen_proposal_hashes": 8,
+  "accepted_hashes": 22,
+  "historical_result_blobs_preserved": 1651,
+  "full_local_passes": 306,
+  "existing_skips": 4,
+  "additional_authorization_guards": 4,
+  "changed_path_tests": 5,
+  "expected_exact_CI_tests": 310,
+  "raw_recordings_opened": 0,
+  "source_fits": 0,
+  "scientific_attempts": 0,
+  "new_dependencies": 0,
+  "new_download_bytes": 0,
+  "all_tags_unchanged": {
+    "phase1-dev-baseline": true,
+    "v0.2-adaptation-milestone": true,
+    "v1-research-baseline": true
+  }
+}

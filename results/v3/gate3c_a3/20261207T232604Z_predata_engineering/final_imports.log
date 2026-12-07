@@ -1,0 +1,11 @@
+E501 Line too long (127 > 120)
+   --> tests/v3/test_gate3c_a3.py:425:121
+    |
+423 |     with pytest.raises(RuntimeError, match="commit every raw"):
+424 |         gate3c_a3_report.require_committed_run(run, tmp_path)
+425 |     monkeypatch.setattr(gate3c_a3_report.subprocess, "check_output", lambda *args, **kwargs: "synthetic_primary/status.json\n")
+    |                                                                                                                         ^^^^^^^
+426 |     gate3c_a3_report.require_committed_run(run, tmp_path)
+    |
+
+Found 1 error.
