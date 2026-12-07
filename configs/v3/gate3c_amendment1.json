@@ -182,7 +182,8 @@
       "include": "192-channel causal preprocessing, W0, frozen projection and corrected output",
       "exclude": "disk I/O, feedback updates and hardware scheduling; report these separately"
     },
-    "privileged_ridge_recipe": "P13 uses exactly P12 first-block bins/labels; source D applied to both centered calibration and causal evaluation X, no added intercept; minimize mean valid-bin squared loss +10*||C||_F^2, then predict (X/D)@C; do not retune penalty."
+    "privileged_ridge_recipe": "P13 uses exactly P12 first-block bins/labels; source D applied to both centered calibration and causal evaluation X, no added intercept; minimize mean valid-bin squared loss +10*||C||_F^2, then predict (X/D)@C; do not retune penalty.",
+    "full_neural_matched_updates": "P07 fits cumulative paid-query statistics after each of the same ten queries; no extra target access, one fixed penalty and source prior."
   },
   "secondary": {
     "conditional_on_primary_pass": true,
@@ -315,8 +316,10 @@
       },
       "claim_criterion": "all original and added harm/coverage/calibration conditions pass; otherwise no reliable-verification claim",
       "interval_calibration_trace": "ungated source trace on the common uniform-audit schedule; same global interval multiplier for all four verifier arms",
-      "gain_calibration_trace": "delay_unverified source cycles, with frozen candidate/incumbent; no q-dependent gate in calibration generation, avoiding circular threshold fitting"
-    }
+      "gain_calibration_trace": "delay_unverified source cycles, with frozen candidate/incumbent; no q-dependent gate in calibration generation, avoiding circular threshold fitting",
+      "proposal_harm_comparison": "Retain original legacy-vs-immediate query-level prevention diagnostic. For two-audit-vs-delay use common candidates frozen after query3 of each cycle, the same two audit trials and next-five-trial outcomes; do not compare raw event counts with different proposal denominators."
+    },
+    "requires_separate_owner_approval_after_primary": true
   },
   "feedback_accounting": {
     "source_fit_and_calibration_labels": "report all target payloads separately; not free pretraining",
@@ -380,10 +383,10 @@
   },
   "execution_gates": {
     "now": "protocol/config/grid preparation and artifact/synthetic engineering checks only; zero DEV-recording reads",
-    "after_explicit_approval": "implement this fixed family, pass causal/numerical/label-access tests, commit complete execution/data-hash/seed freeze, then one source+primary attempt; secondary panels only if primary passes",
+    "after_explicit_approval": "Implement the one fixed family, pass causal/numerical/label-access tests, commit complete execution/data-hash/seed freeze, run one source+primary attempt only, then return for owner review. Primary approval does not automatically authorize secondary panels.",
     "stop_after": "return to owner before any validation, evaluation, online holdout, additional family, resource extension, data-dependent retry, hardware or external submission",
     "source_and_primary_freeze": "Commit implementation and allowed-input hashes first; commit one source-derived projection/prior freeze before primary. No new secondary calibration/teacher/verifier fits until primary passes.",
-    "conditional_secondary_freeze": "After primary passes, fit only the already specified source-calibration maps/teachers, commit their hashes and exact role-specific access ledger, then run the fixed diagnostic panels without changing code/settings.",
+    "conditional_secondary_freeze": "Only after primary passes AND additional explicit owner approval: fit the already specified source-calibration maps/teachers, commit hashes and role-specific access ledger, then run the frozen secondary diagnostic panels without changing settings.",
     "data_firewall": "Learner/query objects receive neural designs and paid Feedback only, never Prepared/TaskLabels containing full assessment targets or privileged fits."
   },
   "seeds": {
