@@ -1,0 +1,21 @@
+{
+  "status": "proposal_only_no_experimental_approval",
+  "prepared_local_date": "2026-12-06",
+  "publication_checkpoint": "bd234e53e3f0d6309cb1af011def4c982f0424f9",
+  "proposal_sha256": {
+    "docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md": "e9ff98939f8a7704e3d4ab6c674d0d301ffe50560e313712897552e2db8f20d4",
+    "configs/v3/gate3c_amendment1.json": "a1da5acbe1177ca7ef799477a200d7708480cf857efc47cc8803fa2cea21e248",
+    "docs/V3_GATE3C_AMENDMENT1_GRID.csv": "16f029f5db973c12763559056053fad8ddd869f2a4cdac20ef97309ee662a05b",
+    "scripts/check_gate3c_amendment1.py": "33ee778f3901aabbe7d8f459878428f2e0b07928c27a7ea2b3209ceb70c91c0b"
+  },
+  "milestone_tags": {
+    "phase1-dev-baseline": "0ff15be4e916edd1c749f4d32ac8891f49984c9a",
+    "v0.2-adaptation-milestone": "5a24fb2a818af29a5f6c699dbd562857a9da530f",
+    "v1-research-baseline": "aa4379bf5568fa72a46b5918585c3c97c4899b5a"
+  },
+  "raw_recordings_opened": 0,
+  "new_scientific_experiments": 0,
+  "execution_approved": false,
+  "requires_before_execution": "Explicit owner approval of this exact protocol, then a committed implementation/input/seed execution freeze; derived source matrices committed before primary; conditional secondary source maps only after primary passes.",
+  "approval_record_policy": "After explicit owner approval, add a separate execution contract binding these proposal hashes; preserve this proposal-only snapshot."
+}

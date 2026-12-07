@@ -95,6 +95,6 @@ Existing skips cover unavailable raw H1 checks and an optional slow synthetic te
 
 `experimental/v2` contains the full accepted research. At the publication audit's starting checkpoint, GitHub's default `main` was 48 commits behind it and contained no V3 result files. The proposed history-preserving integration is prepared for review; `main` and the default-branch setting are not changed before merge approval.
 
-The next scientific priority is stronger absolute decoding, with pooled learning and carefully controlled feedback acquisition. A separate amendment is pending. No new amendment experiment, independent validation, evaluation or hardware work is authorized by this README.
+The next scientific priority is stronger absolute decoding, with pooled learning and carefully controlled feedback acquisition. The [focused Gate 3C amendment proposal](docs/V3_GATE3C_AMENDMENT1_PROTOCOL.md) freezes one rank-two neural-residual setting, an absolute-performance-first primary gate and conditional diagnostics. It awaits explicit owner approval. No new amendment experiment, independent validation, evaluation or hardware work is authorized by this README.
 
 The previous README remains available [as a historical snapshot](docs/history/README_before_publication.md) and in Git history. The repository's existing MIT licence and historical attribution are retained; no new runtime dependency is added by this publication milestone.

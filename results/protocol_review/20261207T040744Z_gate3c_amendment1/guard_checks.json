@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "synthetic_configuration_mutations_only": true,
+  "cases": [
+    {
+      "mutation": "approval_flip",
+      "rejected": true
+    },
+    {
+      "mutation": "broad_search",
+      "rejected": true
+    },
+    {
+      "mutation": "primary_memory",
+      "rejected": true
+    },
+    {
+      "mutation": "secondary_without_primary",
+      "rejected": true
+    }
+  ],
+  "raw_recordings_opened": 0
+}

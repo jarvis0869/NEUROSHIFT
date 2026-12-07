@@ -1,0 +1,17 @@
+{
+  "status": "proposal_verified_not_approved",
+  "publication_checkpoint": "bd234e53e3f0d6309cb1af011def4c982f0424f9",
+  "publication_checkpoint_is_ancestor": true,
+  "neural_candidate_settings": 1,
+  "comparison_rows": {
+    "D-query": 9,
+    "P": 14,
+    "D-verification": 4,
+    "D-memory": 6
+  },
+  "historical_result_blobs_unchanged": 1111,
+  "execution_approved": false,
+  "raw_recordings_opened": 0,
+  "new_scientific_experiments": 0,
+  "proposal_files_sha256_verified": 4
+}

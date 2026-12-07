@@ -15,5 +15,6 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy src benchmarks
+      - run: python scripts/check_gate3c_amendment1.py
       - run: pytest -q -W error::RuntimeWarning
       - run: python -m benchmarks.neurobench.runner --config configs/smoke_synthetic.yaml

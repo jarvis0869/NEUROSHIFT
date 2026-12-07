@@ -1,0 +1,7 @@
+{
+  "status": "proposal_formatting_complete",
+  "initial_freeze_sha256": "afbe69307ff996f7b301f5da694c03c2e7f0af3b1a3fd7268a9fba35105acb67",
+  "final_freeze_sha256": "77b922be4927861aa1b9d39b9ce0d6d6725c5851236a9c77b0bb47aa5c897ccf",
+  "formatting_repair": "Newly generated CSV CRLF endings normalized to LF after git diff --check warning. Cell values, settings and protocol unchanged.",
+  "new_experiments": 0
+}

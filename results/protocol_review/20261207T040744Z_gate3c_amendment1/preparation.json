@@ -1,0 +1,16 @@
+{
+  "status": "proposal_preparation_only",
+  "publication_checkpoint": "bd234e53e3f0d6309cb1af011def4c982f0424f9",
+  "publication_checkpoint_is_ancestor": true,
+  "precheck_commit": "e1b8d89a99f1357f9451c30560e8022ea7e69bbd",
+  "precheck_tree_identical_to_publication": true,
+  "preparation_full_suite": "207 passed, 4 existing skips",
+  "new_scientific_experiments": 0,
+  "raw_recordings_opened": 0,
+  "protected_data_access": false,
+  "source_or_benchmark_algorithm_changes": [],
+  "new_runtime_dependencies": 0,
+  "execution_approved": false,
+  "proposal_freeze_sha256": "afbe69307ff996f7b301f5da694c03c2e7f0af3b1a3fd7268a9fba35105acb67",
+  "superseded_unexecuted_draft": "Earlier private broad-grid draft remains outside repository; no source/dev fit ever ran from it. This focused proposal has one candidate setting."
+}

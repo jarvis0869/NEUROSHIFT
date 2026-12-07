@@ -30,3 +30,7 @@ Some historical directory names differ from stage labels; consult the [artifact 
 [Recovered files](publication/RECOVERED_FILES.json) maps 112 external delivered files and the source/helper snapshots to canonical or archival locations. It distinguishes missing files from exact duplicates and older versions already present in Git history. [Local inventory](publication/LOCAL_INVENTORY.json) records branch/bundle coverage and exclusions. [Archive guide](../archive/README.md) explains the inactive drafts and historical source snapshots.
 
 Publication recovery is not another experiment. No accepted result, threshold, split, parameter or scientific protocol is changed. [Reproducibility instructions](REPRODUCIBILITY.md) focus on stored-artifact reconstruction without raw data or protected-session access.
+
+## Pending development proposal
+
+[Gate 3C Amendment 1](V3_GATE3C_AMENDMENT1_PROTOCOL.md) and its [frozen comparison grid](V3_GATE3C_AMENDMENT1_GRID.csv) propose one fixed rank-two neural-residual candidate and an absolute-performance-first gate. Pooled memory, movement-matched feedback and one verification/calibration panel are conditional secondary diagnostics, not evidence of demonstrated capabilities. [Configuration](../configs/v3/gate3c_amendment1.json) and [proposal hashes](protocol_reviews/gate3c_amendment1_freeze.json) are frozen for owner review; no new real-data experiment or recording access is approved. The branch incorporates publication checkpoint `bd234e5`.
