@@ -1,0 +1,92 @@
+{
+  "update_latency": {
+    "full_gram_ms": {
+      "count": 1012,
+      "p50_ms": 0.297562,
+      "p95_ms": 1.166216699999999,
+      "p99_ms": 2.1230656299999997
+    },
+    "full_solve_condition_ms": {
+      "count": 1012,
+      "p50_ms": 2.6663335,
+      "p95_ms": 3.7847813999999995,
+      "p99_ms": 4.93004451
+    },
+    "full_update_ms": {
+      "count": 1012,
+      "p50_ms": 3.0673125,
+      "p95_ms": 4.7037365,
+      "p99_ms": 7.172603629999997
+    },
+    "full_fold_ms": {
+      "count": 1012,
+      "p50_ms": 0.01575,
+      "p95_ms": 0.035358299999999974,
+      "p99_ms": 0.062476109999999946
+    },
+    "affine_gram_ms": {
+      "count": 1012,
+      "p50_ms": 0.035062499999999996,
+      "p95_ms": 0.08050214999999993,
+      "p99_ms": 0.1539438699999999
+    },
+    "affine_solve_condition_ms": {
+      "count": 1012,
+      "p50_ms": 0.137687,
+      "p95_ms": 0.27600419999999964,
+      "p99_ms": 0.4295005
+    },
+    "affine_update_ms": {
+      "count": 1012,
+      "p50_ms": 0.180021,
+      "p95_ms": 0.34712034999999997,
+      "p99_ms": 0.5454017399999997
+    },
+    "legacy_gram_ms": {
+      "count": 1012,
+      "p50_ms": 0.024292,
+      "p95_ms": 0.06657744999999997,
+      "p99_ms": 0.1251044999999999
+    },
+    "legacy_solve_condition_ms": {
+      "count": 1012,
+      "p50_ms": 0.092542,
+      "p95_ms": 0.20719619999999986,
+      "p99_ms": 0.35299674999999986
+    },
+    "legacy_update_ms": {
+      "count": 1012,
+      "p50_ms": 0.12235399999999999,
+      "p95_ms": 0.266875,
+      "p99_ms": 0.45301636999999984
+    },
+    "quadratic_gram_ms": {
+      "count": 1012,
+      "p50_ms": 0.026625,
+      "p95_ms": 0.06944184999999999,
+      "p99_ms": 0.12547886999999996
+    },
+    "quadratic_solve_condition_ms": {
+      "count": 1012,
+      "p50_ms": 0.090646,
+      "p95_ms": 0.209417,
+      "p99_ms": 0.30781424999999984
+    },
+    "quadratic_update_ms": {
+      "count": 1012,
+      "p50_ms": 0.123979,
+      "p95_ms": 0.2796874999999999,
+      "p99_ms": 0.37773685999999995
+    }
+  },
+  "maximum_penalized_conditions": {
+    "full": 20312.556836832828,
+    "affine": 30.336067952774226,
+    "legacy": 30.336067952774226,
+    "quadratic": 181.01839603012502
+  },
+  "latency_scope": "includes Gram/cross formation, canonical condition check, solve and full-map folding; feature construction and I/O recorded separately",
+  "zero_jitter": true,
+  "source_fits": 0,
+  "secondary_experiments": 0
+}
