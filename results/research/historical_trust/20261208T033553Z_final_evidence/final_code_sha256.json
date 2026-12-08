@@ -1,0 +1,11 @@
+{
+  "src/neuroshift/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+  "src/neuroshift/research/trust.py": "d2fd3fd4a28390e74246f7db0d7d6898b80b1e10aa3c7102f5c307af9f71c909",
+  "benchmarks/neurobench/research/synthetic_trust.py": "72ab9349014aaa13797781e548924daf5b021c53159a72580c5d0dad90adf63b",
+  "benchmarks/neurobench/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+  "benchmarks/neurobench/research/trust_report.py": "507c6fe9b01cf8860d32256e9fe63f7bfaf5a95bf6d12fd2508f473589f05645",
+  "benchmarks/neurobench/research/mathematical_checks.py": "d16f92335d267450cfcad629e4e5fbe51af4ff4716044a053e19e6b36c60c0f4",
+  "benchmarks/neurobench/research/trust_audit.py": "c95058460bb0d248a259a8bdec5ad88e42b660aa9a0963cc2aa943d31a48bae5",
+  "benchmarks/neurobench/research/trust_addendum.py": "b6e0c513201ca2741cccce2826ae8ff8ea936598e51c46321b59a3f9a4ad9a3f",
+  "scripts/check_historical_trust_integrity.py": "a346d790150413e55fe4da886a8776bd712dd08281c531b6ee628db482136fa2"
+}

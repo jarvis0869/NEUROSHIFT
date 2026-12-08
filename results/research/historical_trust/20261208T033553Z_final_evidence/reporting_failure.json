@@ -1,0 +1,8 @@
+{
+  "stage": "Final resource reporting, not science",
+  "error": "Initial finalizer asserted that the entire historical repository results archive was below one GB. It is2360531417 bytes, mostly pre-existing history. This is not the incremental study/scratch allocation.",
+  "repair": "Report full archive separately; retain original per-study/scratch scope. New artifacts and combined A3/current work/pytest/cache both pass their unchanged ceilings.",
+  "scientific_outputs_unchanged": true,
+  "no_files_deleted": true,
+  "no_new_experiment": true
+}
