@@ -1,0 +1,242 @@
+{
+  "source_sha256": {
+    "results/v2/gate2b/20261206T214824Z_A/rows.json": "98e22d8f4ddedfd8dae44d4a7d2c4deae19c2a2ff7a8f9a9404776e8b0a6a609",
+    "results/v2/gate2b/20261206T214824Z_A/gate.json": "90f7cd4204f2ff255b90bd75a8edb464d29c8419780f7169f01fd7e26fa2447e",
+    "results/v2/gate2c/20261206T230400Z_dev2B/A2_rows.json": "a23d065ca455bdf8d6951d32f5876e148f09e397fb4234f5e24b135b45747832",
+    "results/v3/gate3c_analysis/20261207T020547Z_artifact_analysis/summary.json": "ad5d2ccf2cb5e0ec778c163e623d360609c00405ca9421683fd6c13f17463ad9",
+    "docs/V2_GATE1_IDENTIFIABILITY.md": "eeda7b725489bc9d0a06ac057cb91372ec24336f3b94fc39971a677339094482",
+    "docs/V2_GATE2_REPORT.md": "f060af211d32ab9b69461b38fb8793103a31fde536b3ea42866020e067951ca4",
+    "docs/V2_GATE2B_REPORT.md": "0c88c30a5dbc7f0f1cd59426eec24b3c1fee44b5755b1bb70bb65f108ccb2b36",
+    "docs/V2_GATE2C_DEV_REPORT.md": "a55d46704a1d3f325081ae8d6be97163ffbc9105f696e2804eb836cbf9580136",
+    "docs/V2_GATE2C_A2_REPORT.md": "c2bc92d3dc374fdde2b0a48049f46ca202d6592d6fe4c3f304f1db0b44f894a7",
+    "docs/V2_GATE2C_A2_RESULTS.md": "4e6760969bd6e641b04888c32c585ab935c62ffd834f9e6cc9586495d719e01b",
+    "docs/V3_GATE3C_REPORT.md": "5e6e5d24728e0fbd01378c9de9e1d69039c85ad5dfeffb4dbb1b4eb4227035e8",
+    "docs/V3_GATE3C_A3_REPORT.md": "cf6c9c8c341e6e94697332180a66f4a036c570073e86b240f97e4b1655b587f4",
+    "docs/V3_HISTORY_TRANSFERABILITY_MATHEMATICS.md": "448c496b4fb2e0b080a75fbbd2ebb834a5b4aae1900337f5d93d898178bc387d"
+  },
+  "scope": "Previously recorded context, separate from the numerical reader's 215-file allowlist. No recording reads or new fits.",
+  "V2B": {
+    "S2": {
+      "movement_AUROC": 0.6998067876344086,
+      "A0_AUROC": 0.5728326612903226,
+      "lag1_1second": -0.10627662106137692,
+      "U_R2": 0.1563001885215658,
+      "previous_window_oracle_R2": 0.128376671459283
+    },
+    "S3": {
+      "movement_AUROC": 0.7029033687943262,
+      "A0_AUROC": 0.6212876773049646,
+      "lag1_1second": -0.06148771270762653,
+      "U_R2": 0.1861164986245556,
+      "previous_window_oracle_R2": 0.1778886583207796
+    }
+  },
+  "V2C_A2": {
+    "D1": {
+      "values": {
+        "sel": 0.01030176122210648,
+        "nomem": 0.007761779306872514,
+        "orders_sel_better": 24,
+        "orders": 24,
+        "sign_test_p": 1.1920928955078125e-07
+      },
+      "passed": true
+    },
+    "D2": {
+      "values": {
+        "harm_sel": 0.47471825384898364,
+        "harm_nomem": 0.4240948461293726,
+        "cov_sel": 0.9986702218724819,
+        "cov_nomem": 0.8940686071095679,
+        "beneficial_retained": 0.9869334148726051,
+        "harmful_prevented": 0.022303039151352923,
+        "decision_precision_sel": 0.45417345003263315,
+        "decision_precision_nomem": 0.44233238636353445
+      },
+      "passed": false
+    },
+    "D3": {
+      "values": {
+        "s4_delta_r2": {
+          "Selective-A2": 0.06362026637819518,
+          "NoMem": 0.06534273945068225,
+          "Selective-G2C": 0.043871650979998345
+        },
+        "reinstated_cells_total": 113
+      },
+      "passed": true
+    },
+    "D5": {
+      "values": {
+        "Selective-A2": [
+          0.8099173553719008,
+          0.8445945945945946,
+          0.7403846153846154,
+          0.6962962962962963
+        ],
+        "NoMem": [
+          0.8099173553719008,
+          0.8378378378378378,
+          0.7307692307692307,
+          0.7185185185185186
+        ]
+      },
+      "passed": false
+    },
+    "D6": {
+      "values": {
+        "harm_random": 0.4570738653662635,
+        "harm_nomem": 0.42295382333554943,
+        "dr2_random": 0.010333468175200337,
+        "dr2_nomem": 0.007761779306872514
+      },
+      "passed": false
+    },
+    "D7": {
+      "values": {
+        "sel_err10": 0.2934942573874715,
+        "nomem_err10": 0.3260457329585356,
+        "nomem_err40": 0.21976710696007262,
+        "sel_err0": 0.4608647005901952,
+        "nomem_err0": 0.4608647005901952
+      },
+      "passed": false
+    },
+    "decay_ablation": {
+      "Selective-A2": {
+        "dr2": 0.01030176122210648,
+        "harm": 0.47262760738865794,
+        "cov": 0.9977360996088129
+      },
+      "Selective-decay1": {
+        "dr2": 0.009898199062442126,
+        "harm": 0.46827028696005,
+        "cov": 0.9958142480812902
+      },
+      "Selective-decayInf": {
+        "dr2": 0.010743943985000979,
+        "harm": 0.4756045118858893,
+        "cov": 0.9990034357704707
+      },
+      "CarryAll": {
+        "dr2": 0.010851307866177886,
+        "harm": 0.4762456106410121,
+        "cov": 0.9988940744406369
+      },
+      "Selective-G2C": {
+        "dr2": 0.0008035166286003626,
+        "harm": 0.168472245255462,
+        "cov": 0.35786251744197095
+      },
+      "NoVerify": {
+        "dr2": 0.011064751861149894,
+        "harm": 0.474850462205381,
+        "cov": 0.9994273821904736
+      },
+      "Fixed-A2": {
+        "dr2": -0.008461678895161834,
+        "harm": 0.5494745266932228,
+        "cov": 0.9987562189054727
+      }
+    }
+  },
+  "original_V3": {
+    "criteria": {
+      "V3-1_detect": false,
+      "V3-2_correct": true,
+      "V3-3_query_efficiency": true,
+      "V3-4_remember": false,
+      "V3-5_verify": false,
+      "V3-6_calibrate_DEV_indication": false
+    },
+    "memory_comparisons": {
+      "k0_vs_random": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": 0.049241714263590294,
+        "ci": [
+          -0.001285317789894322,
+          0.10611306670526635
+        ],
+        "passes": false,
+        "worst": -0.24330945126975423,
+        "negative_pairs": 21
+      },
+      "k0_vs_carry_all": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": -0.10902797738054824,
+        "ci": [
+          -0.1527568038119269,
+          -0.0602021661845446
+        ],
+        "passes": false,
+        "worst": -0.464136063728904,
+        "negative_pairs": 37
+      },
+      "k0_vs_none": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": 0.06902983024034816,
+        "ci": [
+          0.022130394466438913,
+          0.12599315455126742
+        ],
+        "passes": true,
+        "worst": -0.16103213881215445,
+        "negative_pairs": 9
+      },
+      "k5_vs_random": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": 0.02889827558892608,
+        "ci": [
+          0.0013575150926349077,
+          0.05791505232270344
+        ],
+        "passes": true,
+        "worst": -0.14692309958107863,
+        "negative_pairs": 16
+      },
+      "k5_vs_carry_all": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": -0.046897445795744515,
+        "ci": [
+          -0.08725444352792718,
+          -0.0052731764608743995
+        ],
+        "passes": false,
+        "worst": -0.4710078516574918,
+        "negative_pairs": 28
+      },
+      "k5_vs_none": {
+        "status": "evaluated",
+        "pairs": 44,
+        "mean": 0.0469111537545652,
+        "ci": [
+          0.016349364064617032,
+          0.0804678382149266
+        ],
+        "passes": true,
+        "worst": -0.15272911842691733,
+        "negative_pairs": 6
+      }
+    },
+    "verification": {
+      "status": "evaluated",
+      "pairs": 52,
+      "mean": 0.32478632478632474,
+      "ci": [
+        0.27350427350427353,
+        0.3760683760683762
+      ],
+      "passes": false,
+      "worst": 0.0,
+      "negative_pairs": 0,
+      "coverage_min": 0.01698754246885617
+    },
+    "interval_coverage_min": 0.7048927038626609,
+    "interval_coverage_max": 0.9988254117995247
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "status": "completed_artifact_only",
+  "accepted_negative_checkpoint": "63ab32106fb4971f479f92f725bde98290b86569",
+  "accepted_foundation": "F20 at 03daeeb",
+  "new_primary_or_replacement": false,
+  "recording_reads": 0,
+  "new_model_fits": 0,
+  "new_predictions": 0,
+  "policy_replays": 0,
+  "parameter_searches": 0,
+  "new_experimental_families": 0,
+  "dates": 55,
+  "scored_dates": 53,
+  "future_dates": 44,
+  "donor_pairs": 1378,
+  "P10_acquisition_prefix_records": 529,
+  "maximum_relative_equation_residual": 1.7037344051493156e-15,
+  "descriptors": [
+    {
+      "descriptor": "ordinal",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.35616631430584916,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "ordinal",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.365045806906272,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_records",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.35616631430584916,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_records",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.365045806906272,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "history_to_current_trace_ratio",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.2396053558844256,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "history_to_current_trace_ratio",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.23636363636363636,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "mean_donor_age_days",
+      "outcome": "future_R2_gain",
+      "n": 43,
+      "spearman": -0.3296587133796436,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "mean_donor_age_days",
+      "outcome": "future_MSE_gain",
+      "n": 43,
+      "spearman": -0.3367562669888251,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "maximum_donor_age_days",
+      "outcome": "future_R2_gain",
+      "n": 43,
+      "spearman": -0.3628813047417699,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "maximum_donor_age_days",
+      "outcome": "future_MSE_gain",
+      "n": 43,
+      "spearman": -0.37239504681365143,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prefix_mean_RMS_shift",
+      "outcome": "future_R2_gain",
+      "n": 43,
+      "spearman": 0.08652974932044699,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prefix_mean_RMS_shift",
+      "outcome": "future_MSE_gain",
+      "n": 43,
+      "spearman": 0.08124433705829054,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prefix_covariance_relative_shift",
+      "outcome": "future_R2_gain",
+      "n": 43,
+      "spearman": 0.13424947145877378,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prefix_covariance_relative_shift",
+      "outcome": "future_MSE_gain",
+      "n": 43,
+      "spearman": 0.12700090607067352,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_reset_coefficient_distance",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.1037350246652572,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_reset_coefficient_distance",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.10711768851303734,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_reset_paid_prediction_MSE",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.18816067653276955,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "historical_reset_paid_prediction_MSE",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.19901338971106414,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "pooled_reset_coefficient_distance",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.1320648343904158,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "pooled_reset_coefficient_distance",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.1377026074700493,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "pooled_reset_paid_prediction_MSE",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": -0.4142353770260747,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "pooled_reset_paid_prediction_MSE",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": -0.42156448202959834,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prequential_MSE_gain",
+      "outcome": "future_R2_gain",
+      "n": 44,
+      "spearman": 0.516138125440451,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "paid_prequential_MSE_gain",
+      "outcome": "future_MSE_gain",
+      "n": 44,
+      "spearman": 0.5322057787174066,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    }
+  ],
+  "donor_age_associations": [
+    {
+      "descriptor": "age_days",
+      "outcome": "coefficient_distance",
+      "n": 1378,
+      "spearman": 0.22518207271346755,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "age_days",
+      "outcome": "current_paid_prediction_MSE",
+      "n": 1378,
+      "spearman": 0.2515180864188922,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "age_days",
+      "outcome": "paid_prefix_mean_RMS_shift",
+      "n": 1378,
+      "spearman": 0.026109239558874103,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    },
+    {
+      "descriptor": "age_days",
+      "outcome": "paid_prefix_covariance_relative_shift",
+      "n": 1378,
+      "spearman": 0.30187807369553504,
+      "scope": "Descriptive, dependent familiar DEV; no predictor fit, p-value, threshold search or policy."
+    }
+  ],
+  "paid_prefix_positive_vs_future_positive_MSE": {
+    "(False, False)": 16,
+    "(False, True)": 6,
+    "(True, False)": 9,
+    "(True, True)": 13
+  },
+  "all_scored_descriptor_ranges": {
+    "ordinal": {
+      "minimum": 0,
+      "median": 27.0,
+      "maximum": 54,
+      "n": 55
+    },
+    "historical_records": {
+      "minimum": 0,
+      "median": 269.0,
+      "maximum": 519,
+      "n": 55
+    },
+    "history_to_current_trace_ratio": {
+      "minimum": 0.0,
+      "median": 43.38033080308974,
+      "maximum": 85.42997729243714,
+      "n": 53
+    },
+    "mean_donor_age_days": {
+      "minimum": 1.0,
+      "median": 295.97782251518004,
+      "maximum": 438.4268537074148,
+      "n": 52
+    },
+    "maximum_donor_age_days": {
+      "minimum": 1,
+      "median": 447.0,
+      "maximum": 798,
+      "n": 52
+    },
+    "paid_prefix_mean_RMS_shift": {
+      "minimum": 0.1595304015817529,
+      "median": 0.2698207363377273,
+      "maximum": 2.4824738705310097,
+      "n": 52
+    },
+    "paid_prefix_covariance_relative_shift": {
+      "minimum": 0.9177781864540315,
+      "median": 1.2415441619442285,
+      "maximum": 1.9336700943681253,
+      "n": 52
+    },
+    "historical_reset_coefficient_distance": {
+      "minimum": 0.46315323956182547,
+      "median": 0.6383622300952089,
+      "maximum": 0.7489197253302703,
+      "n": 53
+    },
+    "historical_reset_paid_prediction_MSE": {
+      "minimum": 0.16903143623009553,
+      "median": 0.28639531194728013,
+      "maximum": 0.9387717104817931,
+      "n": 53
+    },
+    "pooled_reset_coefficient_distance": {
+      "minimum": 0.0,
+      "median": 0.6159434432077893,
+      "maximum": 0.7243357020851436,
+      "n": 53
+    },
+    "pooled_reset_paid_prediction_MSE": {
+      "minimum": 0.0,
+      "median": 0.20310980603500178,
+      "maximum": 0.3888384557968807,
+      "n": 53
+    },
+    "paid_prequential_MSE_gain": {
+      "minimum": -0.1688650064518123,
+      "median": 0.017755481584535625,
+      "maximum": 0.15287354010769888,
+      "n": 53
+    },
+    "mean_reset_relative_cross_response": {
+      "minimum": 0.02045792119022026,
+      "median": 0.03945172537182189,
+      "maximum": 1.0,
+      "n": 53
+    },
+    "minimum_reset_relative_cross_response": {
+      "minimum": 0.00019946050391546336,
+      "median": 0.00037330009830441877,
+      "maximum": 1.0,
+      "n": 53
+    }
+  },
+  "last_scored_date": {
+    "date": "2018-12-19",
+    "ordinal": 54,
+    "status": "scored",
+    "common_future_eligible": true,
+    "historical_records": 519,
+    "current_queries": 10,
+    "current_target_scalars": 28,
+    "history_trace": 819087.3120324519,
+    "current_trace": 10363.627332286233,
+    "history_to_current_trace_ratio": 79.03480950928403,
+    "prior_trace": 1930,
+    "median_donor_age_days": 357.0,
+    "mean_donor_age_days": 428.4354527938343,
+    "maximum_donor_age_days": 798,
+    "paid_prefix_mean_RMS_shift": 0.20159756093459563,
+    "paid_prefix_covariance_relative_shift": 1.1246693884158006,
+    "historical_reset_coefficient_distance": 0.634131574868918,
+    "historical_reset_paid_prediction_MSE": 0.28598854167804244,
+    "pooled_reset_coefficient_distance": 0.6198146381455821,
+    "pooled_reset_paid_prediction_MSE": 0.25080710952392943,
+    "paid_prequential_MSE_gain": -0.01274924932131039,
+    "future_MSE_gain": 0.09212292595830913,
+    "future_R2_gain": 0.175100219666865,
+    "P10_future_R2": 0.10151552551151233,
+    "R10_future_R2": -0.07358469415535268,
+    "F20_future_R2": 0.06276898022905092,
+    "generalized_history_eigen_min": 5.4779263294972935,
+    "generalized_history_eigen_median": 66.55314689228835,
+    "generalized_history_eigen_max": 2976.75510834448,
+    "mean_reset_relative_cross_response": 0.020593164407378708,
+    "minimum_reset_relative_cross_response": 0.00033582345210246735
+  },
+  "original_primary_status": "failed",
+  "fundamental_limit": "Unrestricted future concept shift is unidentifiable; finite failures do not prove PRI-T has no usable transfer information.",
+  "observation_scope": [
+    "Query Grams are conditioned on validity of already paid labels and observed cursor, not a label-free current-session neural key.",
+    "Current reset coefficients depend on paid current feedback; disagreement is available only after that prefix.",
+    "Prequential losses precede each reveal but compare changing learners, not fixed final maps.",
+    "Future R2 and future trial losses are used only as stored descriptive outcomes, never selection inputs.",
+    "Donor age and date/record count confound each other. No donor-specific utility or ablation exists.",
+    "The method reads existing arrays only; it does not fit a new model or apply a proposed bounded prior."
+  ]
+}
