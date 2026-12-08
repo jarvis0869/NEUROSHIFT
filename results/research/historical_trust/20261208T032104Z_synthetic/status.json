@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "real_recording_reads": 0,
+  "protected_reads": 0,
+  "new_neural_model_fits": 0,
+  "simulated_source_fits": 8,
+  "cells": 256,
+  "scalar_stress": {
+    "cases": 6,
+    "trajectories": 384
+  }
+}
