@@ -1,0 +1,9 @@
+{
+  "status": "artifact_reporting_interrupted",
+  "scientific_execution_affected": false,
+  "new_recording_reads": 0,
+  "new_scientific_fits": 0,
+  "reason": "CSV archival alias contains additive archival_source field; union of column names required",
+  "retained_partial_files": true,
+  "repair": "Use union of existing stored row keys. No model or frozen analysis change."
+}

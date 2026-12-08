@@ -1,0 +1,52 @@
+{
+  "stage_resources": {
+    "primary": {
+      "cpu_seconds": 123.663365,
+      "wall_seconds": 139.7853574999608,
+      "cumulative_A3_retained_bytes": 564493593,
+      "engineering_and_reserve_charge_once": 3200,
+      "engineering_charge_scope": "includes all proposal/implementation/checks/CI; original 1600 plus reserve 1600 fully charged once, never reset",
+      "replay_allocation": 3000,
+      "analysis_allocation": 1000,
+      "total_CPU_ceiling": 7200,
+      "max_rss_native_units": 3042754560,
+      "max_rss_note": "Darwin bytes; Linux KiB; RAM is separate from file budget",
+      "source_fits": 0,
+      "new_dependencies": 0,
+      "downloads": 0
+    },
+    "analysis": {
+      "stage": "analysis",
+      "cpu_seconds": 27.725277,
+      "wall_seconds": 27.590360541827977,
+      "cumulative_A3_retained_bytes": 568432822,
+      "engineering_and_reserve_charge_once": 3200,
+      "engineering_charge_scope": "includes all proposal/implementation/checks/CI; original 1600 plus reserve 1600 fully charged once, never reset",
+      "replay_allocation": 3000,
+      "analysis_allocation": 1000,
+      "total_CPU_ceiling": 7200,
+      "max_rss_native_units": 737132544,
+      "max_rss_note": "Darwin bytes; Linux KiB; RAM is separate from file budget",
+      "source_fits": 0,
+      "new_dependencies": 0,
+      "downloads": 0
+    }
+  },
+  "measured_scientific_CPU_seconds": 151.388642,
+  "engineering_and_reserve_charge_once": 3200,
+  "cumulative_conservative_CPU_seconds": 3351.388642,
+  "CPU_ceiling": 7200,
+  "charge_scope": "Proposal, implementation, all engineering/checks/CI/Git and artifact reporting are conservatively charged once, never reset. A2 remains a separate preserved ledger.",
+  "retained_byte_snapshot": 568887528,
+  "snapshot_scope": "Includes all A3 preparation, pre-data failures, completed raw/analysis and final reporting written so far. Later engineering, lightweight delivery and Git transport files are recorded separately. No full array duplication.",
+  "retained_ceiling": 700000000,
+  "total_incremental_file_ceiling": 1000000000,
+  "replay_peak_RSS_Darwin_bytes": 3042754560,
+  "RAM_is_separate_from_file_budget": true,
+  "attempts": 1,
+  "analysis_invocations": 1,
+  "new_source_fits": 0,
+  "protected_recording_reads": 0,
+  "new_dependencies": 0,
+  "downloads": 0
+}

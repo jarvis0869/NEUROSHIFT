@@ -1,0 +1,10 @@
+{
+  "inference": "Recorded P10 causal preprocessing plus folded prediction, excluding I/O, update and memory initialization.",
+  "solve_update_ms": "Begins after shared Gram/cross construction and Evidence creation. Includes data-term addition, condition check and solve; fold is separate.",
+  "initialization_ms": "Begins after historical G/h accumulation. Measures initial solve, not full memory construction.",
+  "selection_ms": "Metadata view/filter/sort or fixed random selection only. Excludes historical matrix accumulation.",
+  "unavailable": "Complete reveal-to-update latency including shared Gram formation and complete historical-matrix accumulation latency were not separately retained.",
+  "accounting": "Total measured replay CPU includes the excluded construction work. Do not advertise component percentiles as end-to-end latency. No rerun was performed.",
+  "whole_angles": "Whole-session angles are descriptive saved per-trial summaries; independent reconstruction covers full future R2/angles and whole-session R2.",
+  "raw_acquisition": "Threshold-RMS acquisition preprocessing timing remains unresolved, as in the accepted foundation."
+}

@@ -1,0 +1,46 @@
+........................................................................ [ 22%]
+................................ss...................................... [ 45%]
+.....................................................................ss. [ 67%]
+........................................................................ [ 90%]
+.......F........................                                         [100%]
+=================================== FAILURES ===================================
+________________ test_exact_storage_preflight_is_artifact_only _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x112c06580>
+
+    def test_exact_storage_preflight_is_artifact_only(monkeypatch):
+        original = Path.open
+    
+        def guard(self, *args, **kwargs):
+            assert self.suffix != ".mat" and "/data/raw/" not in str(self)
+            return original(self, *args, **kwargs)
+    
+        monkeypatch.setattr(Path, "open", guard)
+>       p = runner.storage_preflight()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/v3/test_gate3c_a3.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def storage_preflight() -> dict:
+        rows = [r for r in json.loads((OLD / "rows.json").read_text()) if r["arm"] == "F20"]
+        total, details = 60000000, []
+        for r in rows:
+            nt, nq, nf = r["trial_count"], r["queries"], r["future_count"]
+            # Exactly the arrays written by run_case. All are float64/int64; zero aliases share storage.
+            trial = nt * (23 * 2 + 23 + 1 + 2 + 2) * 8
+            new_coef = 3 * sum(min(k, nq) + 1 for k in BUDGETS if k) * 193 * 2 * 8
+            reset_coef = (nq + 1) * 193 * 2 * 8
+            latency = max(0, min(10000, r["count"] - 1000)) * 16
+            size = trial + nf * len(NEW) * 2 * 8 + new_coef + reset_coef + latency
+            details.append(dict(date=r["date"], array_bytes=size, future_bins=nf, trials=nt, paid_queries=nq))
+            total += size
+        prior = sum(p.stat().st_size for d in [BASE, *PREPARATION] for p in d.rglob("*") if p.is_file())
+        if total > 674410576 or total + prior > 700000000:
+>           raise OSError("exact implementation preflight exceeds frozen allocation; do not start")
+E           OSError: exact implementation preflight exceeds frozen allocation; do not start
+
+benchmarks/neurobench/v3/gate3c_a3.py:125: OSError
+=========================== short test summary info ============================
+FAILED tests/v3/test_gate3c_a3.py::test_exact_storage_preflight_is_artifact_only
+1 failed, 315 passed, 4 skipped in 239.64s (0:03:59)

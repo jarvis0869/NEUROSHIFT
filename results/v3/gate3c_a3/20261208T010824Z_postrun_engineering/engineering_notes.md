@@ -1,0 +1,9 @@
+# Postrun engineering evidence
+
+The first postrun full suite returned 315 passed, four existing skips and one failure. The hash-bound pre-data unit test called the unchanged storage preflight against the completed production directory. The guard correctly refused an additional full allocation. This was a test-state isolation defect, not a failed scientific replay or permission to repeat it. The original failure log and command/CPU ledger are preserved here.
+
+Additive `tests/v3/conftest.py` gives unit tests fresh temporary A3 attempt storage by default. No assertion, skip, threshold, production preflight or frozen file is changed. Stored-artifact checks read explicit immutable paths. A new regression explicitly restores the real completed BASE and requires the allocation guard to reject a second full run. Eight focused checks passed, including the original preflight assertion, completed-state rejection, frozen hashes, chronological/prefix invariants and both reconstructed interval methods. The complete suite is rerun below. No scientific invocation or recording access occurred.
+
+The artifact-only reporting export also had a separate CSV archival-alias field mismatch. Its partial files and failure status remain in `20261208T005445Z_final_evidence`. The exporter was repaired to retain the union of actual row columns; the complete report is in `20261208T005505Z_final_evidence`. No frozen report module, scientific configuration, source fit, threshold or result was changed.
+
+All engineering consumption, including the failed postrun suite and repeat, remains within the original conservative 3,200 CPU-second engineering/reserve charge. Git/checkout duplication and peak RAM are separately disclosed, as required by the frozen protocol. The primary remains failed, F20 remains accepted and further experiments remain closed.

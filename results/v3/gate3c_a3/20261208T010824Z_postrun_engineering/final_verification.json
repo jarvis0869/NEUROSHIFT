@@ -1,0 +1,11 @@
+{
+  "primary": "failed",
+  "foundation": "F20 at 03daeeb",
+  "local_checks": "passed",
+  "tests": 317,
+  "skips": 4,
+  "no_alternative_policy_selected": true,
+  "bound_files_unchanged": 240,
+  "CI": "predata exact freeze passed; final exact-revision CI required after this commit",
+  "no_further_scientific_work": true
+}

@@ -8,7 +8,19 @@ NeuroShift is an ongoing research codebase and benchmark, NeuroBench. Its object
 
 The long-term goal includes detecting, identifying, correcting, adapting, learning and verifying errors. The complete autonomous loop has **not** been demonstrated. There is no clinical, hardware or new closed-loop intervention result.
 
-## Latest execution: Gate 3C Amendment 2 primary passed on DEV
+## Latest execution: Gate 3C Amendment 3 primary failed on DEV
+
+The single approved chronological historical-evidence experiment completed all 55 original DEV dates, with 53 scoreable dates and unchanged 44/52 future/whole panels. **P10 failed the registered primary.** Unweighted pooled history with ten self-funded current queries reached mean future R² **0.112464** and angular error **63.5°**, versus reset ten-query **0.164430 / 55.2°** and accepted reset F20 **0.252326 / 50.0°**. It failed absolute accuracy, noninferiority, added value and harmful-transfer requirements. On 24/44 future dates, transfer lost more than 0.02 R² against reset R10; worst loss was 0.522436.
+
+Current feedback costs fell as registered, but the accuracy loss prevents accepting that tradeoff. Including source supervision once, total simulated target-coordinate scalars were 4,958 versus 6,376, a 22.24% saving. These are familiar one-participant offline DEV recordings with simulated task-target feedback. They are not new human feedback, intention verification or clinical evidence.
+
+All six reset points reproduced A2 exactly across 53 scored dates. Independent reconstruction passed 29,298 checks with no chronology or prefix leakage. All historical, negative and adverse-date evidence is retained. The new report explicitly discloses that recorded solve/initialization component timings exclude shared statistic construction and historical matrix accumulation. No extra timing experiment was run.
+
+[Complete A3 report](docs/V3_GATE3C_A3_REPORT.md) · [registered verdict and both bootstrap methods](results/v3/gate3c_a3/20261208T001218Z_analysis/gate.json) · [full session grid](results/v3/gate3c_a3/20261208T001218Z_analysis/session_comparisons.csv) · [feedback ledger](results/v3/gate3c_a3/20261208T001218Z_analysis/feedback_accounting.json) · [mathematical walkthrough](docs/V3_GATE3C_A3_MATHEMATICS.md) · [implementation guide](docs/V3_GATE3C_A3_IMPLEMENTATION.md).
+
+**F20 at `03daeeb` remains the accepted foundation.** Recent/random/budget controls do not replace the failed primary. Stopped for owner review; no retuning, further experiment, protected recording, independent validation, hardware or submission is authorized.
+
+## Accepted foundation: Gate 3C Amendment 2 primary passed on DEV
 
 The approved unchanged-method restart completed all 55 DEV dates: 53 were scoreable, with fixed 44-date future and 52-date whole-session panels. The twenty-query full-neural regularized learner **passed every registered primary criterion**: mean future R² **0.252326**, median **0.262461**, positive dates **41/44**, and mean trial angular error **50.0°**. Gain over ten queries was **+0.087896 R²**, with positive lower bounds under both registered bootstrap methods. All matched affine/output-only controls were exceeded. The earlier ten-query results reproduced within 1e-8.
 
@@ -25,11 +37,11 @@ This establishes a stronger supervised decoding foundation on familiar one-parti
 
 [Complete report](docs/V3_GATE3C_A2_REPORT.md) · [registered verdict](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/gate.json) · [session comparisons](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/session_comparisons.csv) · [learning curve](results/v3/gate3c_a2/20261207T200634Z_restart_analysis/learning_curve.png). The original metadata failure remains [scientifically unevaluable and preserved](docs/V3_GATE3C_A2_INTERRUPTION_REPORT.md). The restart reproduced all 504 first-date checks with zero numerical array difference before loading the next recording. Independent reconstruction passed 19,824 checks. No protected recording, source refit or secondary experiment occurred. **Stopped for owner review.**
 
-## Next review: historical evidence reuse and feedback reduction
+## Historical evidence reuse: registered test completed
 
-The owner accepted reset F20 at `03daeeb` as the decoding foundation. [Amendment 3](docs/V3_GATE3C_AMENDMENT3_PROTOCOL.md) proposes one pooled sufficient-statistics learner with ten self-funded queries per date, keeping the decoder, source coordinates, penalty and mathematical objective fixed. It must preserve F20 performance within explicit margins, meet all absolute floors, improve over reset R10, reduce realized feedback and pass negative-transfer limits. Recent/random retrieval and other budgets are diagnostic controls. No memory benefit is assumed or demonstrated by this proposal.
+[Amendment 3](docs/V3_GATE3C_AMENDMENT3_PROTOCOL.md) was approved unchanged at `6ace784` and implemented in the additive pre-data freeze `e7b8a3d`. It tests one source-frozen full-neural model, one source prior per solve, unique data-only increments and strictly earlier, self-funded historical views. P10 never receives earlier queries 11–20. The proposal remains an immutable pre-execution record; current execution status and its negative finding are in the [A3 report](docs/V3_GATE3C_A3_REPORT.md).
 
-[Mathematical walkthrough](docs/V3_GATE3C_A3_MATHEMATICS.md) · [adverse-date analysis from existing artifacts](docs/V3_GATE3C_A3_ADVERSE_DATES.md) · [frozen comparison grid](docs/V3_GATE3C_AMENDMENT3_GRID.csv). No new scientific fit or recording access occurred. Awaiting explicit approval before implementation or experiments; protected data, independent validation, evaluation, hardware and submissions remain closed.
+[Mathematical walkthrough](docs/V3_GATE3C_A3_MATHEMATICS.md) · [original adverse-date analysis](docs/V3_GATE3C_A3_ADVERSE_DATES.md) · [frozen grid](docs/V3_GATE3C_AMENDMENT3_GRID.csv). No diagnostic policy was selected after P10 failed.
 
 ## Previous development: Gate 3C Amendment 1 primary
 
@@ -80,7 +92,7 @@ flowchart LR
 
 The runtime uses closed-form mathematics, with no LLM or external reasoning agent. Causal access, unrevealed-label isolation, streaming equivalence and actual parameter loading are tested. Raw threshold-RMS estimation timing is unresolved, so downstream tests do not establish fully causal acquisition preprocessing.
 
-This is an experimental architecture, not a production safety system. Pooled reusable evidence is the leading memory candidate; selective retrieval has not earned a default role. The fixed source-frozen rank-two extension was implemented and tested in Amendment 1 and failed its absolute gate. [Amendment 2](docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md) implemented the inherited full-neural regularized readout with budgeted calibration and passed its registered DEV primary. It folds the full-neural residual into the readout and adds no memory, detector or verifier. [Current report](docs/V3_GATE3C_A2_REPORT.md).
+This is an experimental architecture, not a production safety system. The registered unweighted pooled-ten-query candidate failed Amendment 3. No historical-memory policy is accepted as the decoding default; selective retrieval has not earned a default role. The fixed source-frozen rank-two extension was implemented and tested in Amendment 1 and failed its absolute gate. [Amendment 2](docs/V3_GATE3C_AMENDMENT2_PROTOCOL.md) implemented the inherited full-neural regularized readout with budgeted calibration and passed its registered DEV primary. It folds the full-neural residual into the readout and adds no memory, detector or verifier. [Current report](docs/V3_GATE3C_A2_REPORT.md).
 
 ## Research history and limits
 

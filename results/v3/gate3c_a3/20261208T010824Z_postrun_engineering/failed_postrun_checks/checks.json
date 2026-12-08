@@ -1,0 +1,16 @@
+[
+  {
+    "name": "pytest",
+    "args": [
+      "/private/tmp/neuroshift-gate1-env/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-W",
+      "error::RuntimeWarning"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 241.96084587508813,
+    "cpu_seconds": 211.44162
+  }
+]
