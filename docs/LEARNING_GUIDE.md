@@ -117,3 +117,37 @@ The complete formal derivations and references are in `MATHEMATICAL_FINDINGS.md`
 **Assumptions and limits.** Independent numerical code can catch implementation discrepancies, not prove that the simulated worlds model real BCI semantics. Shared NumPy and telemetry are disclosed. A passed toy screen would only motivate a proposal, never authorize real-data validation.
 
 **Exercise.** Reconstruct a single saved date from its paid x/y pairs without importing either implementation. Write a test that fails when a future label changes an earlier decision. State what evidence would justify a prospective, rather than retrospective, claim.
+
+## 9. Semantic anchors and rank
+
+**STE explanation.** A label constrains some coefficient directions. It may leave other directions unknown. A prior chooses values for them. It does not prove those values correct.
+
+**Derivation.** If X_A has rank r<p, choose a null-space basis N. Every C+ND predicts the same paid anchors because X_A N=0. There are m(p-r) free directions for m outputs. An unlabelled dynamics model can retain rotational symmetry. See `HISTORICAL_TRUST_SEMANTIC_LIMITS.md` for the full derivation and the conditions that remove the ambiguity.
+
+**Code walkthrough.** The artifact-only challenge writes a constant-matrix null-space witness. It computes two anchor predictions and one unlabelled prediction. It fits no decoder and opens no recording.
+
+**Numerical example.** With anchors[1,0,0] and[0,1,0], the coefficient direction[0,0,1] is unconstrained. Adding that direction with outputs[1,-1] changes only an unanchored third-axis prediction.
+
+**Assumptions and limits.** Full rank identifies a noiseless unconstrained linear map, but does not guarantee noisy accuracy. A trial can provide several dependent feature rows. Do not equate feature rank with the number of queried trials.
+
+**Exercise.** Add an intercept to this example. State how many independent noiseless feature directions are then needed. Construct a stronger structural assumption under which fewer anchors suffice, and a counterexample when that assumption fails.
+
+## Completed-study reading route
+
+Read `HISTORICAL_TRUST_REPORT.md` for the fixed primary failure, `NOVELTY_AUDIT.md` for established overlap, and `MATHEMATICAL_FINDINGS.md` for conditional guarantees. The primary never used history and therefore did not demonstrate useful correction. No alternative is promoted. The raw synthetic artifacts and independent reconstruction let you reproduce each table without a new scientific run.
+
+Further comparator caution: for adaptive experts the elementary expected regret derivation compares each fixed index, or the minimum of expected index losses. A realized hindsight minimum inside the expectation needs additional analysis. The full derivation and a two-world numerical example are in `HISTORICAL_TRUST_SEMANTIC_LIMITS.md`. No theorem here covers the zero-query future block.
+
+## 10. A narrow safe correction from known geometry
+
+**STE explanation.** A known target bound can support a limited correction. Project the prediction into that bound. Check that the bound applies to the true target. This does not identify its direction.
+
+**Derivation.** Projection q onto a closed convex target set K satisfies (f-q)^T(y-q)<=0 for y in K. Expand ||f-y||^2 as ||f-q||^2+||q-y||^2+2(f-q)^T(q-y). The last term is nonnegative, so projection cannot increase squared error. See `HISTORICAL_TRUST_SEMANTIC_LIMITS.md` for the full statement and exception to unrestricted impossibility.
+
+**Code walkthrough.** `ball` divides a vector by max(1, its norm). All synthetic paths use it before scoring. It is not added to F20. Its test checks unit-bounded normalized loss, while the semantic-limit appendix states the additional target assumption.
+
+**Numerical example.** Prediction[2,0] and target[1,0] have squared error1. Projection to[1,0] gives0. If the target is instead[2,0], projection increases error from0 to1.
+
+**Assumptions and limits.** The target must belong to the specified set. The guarantee addresses squared error only. It does not verify a historical map, intended direction or a clinical correction.
+
+**Exercise.** Prove the projection inequality for a Euclidean ball. Explain what changes for a nonconvex unit sphere and why the convex-ball result is the one used here.

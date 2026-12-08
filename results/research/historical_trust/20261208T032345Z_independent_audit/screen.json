@@ -1,0 +1,44 @@
+{
+  "candidate": "portfolio_gate",
+  "passed": false,
+  "comparisons": {
+    "reset": {
+      "mean_gain": 0.0,
+      "seed_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    "label_efficient_hedge": {
+      "mean_gain": -0.0012424920698243726,
+      "seed_bootstrap_95": [
+        -0.0013450761176107648,
+        -0.001137268491322182
+      ],
+      "passed": false
+    },
+    "label_efficient_fixed_share": {
+      "mean_gain": -0.001236977191980199,
+      "seed_bootstrap_95": [
+        -0.0013391125812273934,
+        -0.0011323538842190947
+      ],
+      "passed": false
+    }
+  },
+  "conditions": {
+    "harm_rate": true,
+    "harm_upper": true,
+    "worst_excess": true,
+    "history_use": false,
+    "coverage": true
+  },
+  "harmful_episode_fraction": 0.0,
+  "harm_fraction_upper95": 0.0,
+  "worst_episode_excess": 0.0,
+  "stable_recurring_history_use": 0.0,
+  "episodes": 384,
+  "independent_seed_clusters": 8,
+  "automatic_neural_advancement": false
+}

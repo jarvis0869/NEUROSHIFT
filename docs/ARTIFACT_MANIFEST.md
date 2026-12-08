@@ -236,3 +236,13 @@ Postrun engineering: the first full suite preserved 315 passes, four existing sk
 ## Historical trust investigation, artifact-only and synthetic scope
 
 `results/v3/transferability/20261208T014023Z_preparation`, `20261208T014055Z_artifact_analysis` and `20261208T015355Z_synthesis` retain artifact-only analysis, source hashes and descriptive evidence. Documents: `V3_HISTORY_TRANSFERABILITY_SCOPE.md`, `V3_HISTORY_TRANSFERABILITY_MATHEMATICS.md`, `V3_HISTORY_TRANSFERABILITY_REPORT.md`. New `results/research/historical_trust/*_freeze` binds pre-execution engineering/resource evidence and unchanged accepted blobs. Literature catalog/query log: `configs/research/literature_*.json`. Synthetic protocol: `docs/HISTORICAL_TRUST_SYNTHETIC_PROTOCOL.md`; mathematical assumptions: `docs/MATHEMATICAL_FINDINGS.md`. No real recording is an input to this research workflow.
+
+## Completed historical-trust synthetic study
+
+- `results/research/historical_trust/20261208T032104Z_synthetic`: one frozen execution at647e0b2;256 cells,384 scalar trajectories, all source arrays, paid masks/payloads, core predictions, flags/weights, evaluator targets,30,720 rows, fixed algebraic witnesses and resource/environment ledgers. Preserved at65b4033 before analysis. No real recordings.
+- `20261208T032345Z_independent_audit`: independent2,488,640-check reconstruction, all row metrics, raw-input hashes and failed primary screen.
+- `20261208T032530Z_synthesis`: full tables, descriptive seed intervals, feedback ledger, scalar confidence/false-evidence results and figure.
+- `20261208T032752Z_challenge`: independent registered-world and remaining metadata reconstruction; actual per-policy costs and nominal-B discrepancy, zero new fits.
+- Further `_challenge` evidence adds the fixed semantic-anchor null-space witness without changing the scientific study. `_final_evidence` binds local engineering logs, historical/file/tag integrity, storage/resource accounting and blocked publication status.
+
+Science source/config/protocol remain frozen. `scripts/check_historical_trust_integrity.py` verifies accepted files, original tags, frozen scientific hashes and unchanged local main using tracked artifacts only. The five requested maintained research documents and the owner report link all evidence. No Amendment4 neural protocol is issued after primary failure.

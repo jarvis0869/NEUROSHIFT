@@ -14,3 +14,9 @@ F20 remains accepted. A3 remains negative. No alternative A3 diagnostic is promo
 10. Is the next contribution best framed as an experimental finding or assumption/impossibility audit, rather than an algorithm?
 
 Owner review is required before any new neural-data protocol, recording access, independent validation, protected split, hardware or submission. The final synthetic report supplies the fixed-screen decision; these questions do not authorize automatic follow-up searches or experiments.
+
+## Completed synthetic assessment
+
+The fixed portfolio primary failed: it matched reset and never used history at the registered primary cell. Established controls had lower average toy loss; they are not promoted as a real-data replacement. The current evidence supports an assumption/feedback investigation, not a new memory-gate neural experiment. No Amendment4 is prepared.
+
+Resolve questions1,3,4 and7 before proposing another neural-data protocol: identify the semantic feedback channel, its bias/support, the future persistence claim and the cost of a valid fixed-comparator assessment. The disagreement-policy B field is nominal, not an exactly matched expected budget; use actual payloads in any efficiency comparison.

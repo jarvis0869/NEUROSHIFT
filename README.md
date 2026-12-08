@@ -8,7 +8,15 @@ NeuroShift is an ongoing research codebase and benchmark, NeuroBench. Its object
 
 The long-term goal includes detecting, identifying, correcting, adapting, learning and verifying errors. The complete autonomous loop has **not** been demonstrated. There is no clinical, hardware or new closed-loop intervention result.
 
-## Latest execution: Gate 3C Amendment 3 primary failed on DEV
+## Latest investigation: historical trust, synthetic primary failed
+
+The owner-approved literature, mathematics and synthetic investigation completed256 decoder cells and384 scalar stress trajectories without real-recording access. **The sole portfolio-gate primary failed:** it selected reset throughout, provided no useful historical correction and lost to established label-efficient controls on mean toy loss. It is not a replacement for F20. No Amendment4 neural protocol is prepared.
+
+[Owner report](docs/HISTORICAL_TRUST_REPORT.md) · [novelty audit](docs/NOVELTY_AUDIT.md) · [mathematical findings](docs/MATHEMATICAL_FINDINGS.md) · [semantic limits and exact comparator assumptions](docs/HISTORICAL_TRUST_SEMANTIC_LIMITS.md) · [educational walkthrough](docs/LEARNING_GUIDE.md) · [open questions](docs/OPEN_QUESTIONS.md).
+
+Known concentration and expert tools give conditional, specifically defined guarantees. They do not certify future semantic correctness under unrestricted hidden drift. Historical advice can guide current evidence acquisition, but cannot replace trustworthy feedback or justify a novelty claim. F20 and all prior negative findings remain preserved. Stopped for owner review; no protected data, new neural experiment or main merge occurred.
+
+## Latest neural-data execution: Gate 3C Amendment 3 primary failed on DEV
 
 The single approved chronological historical-evidence experiment completed all 55 original DEV dates, with 53 scoreable dates and unchanged 44/52 future/whole panels. **P10 failed the registered primary.** Unweighted pooled history with ten self-funded current queries reached mean future R² **0.112464** and angular error **63.5°**, versus reset ten-query **0.164430 / 55.2°** and accepted reset F20 **0.252326 / 50.0°**. It failed absolute accuracy, noninferiority, added value and harmful-transfer requirements. On 24/44 future dates, transfer lost more than 0.02 R² against reset R10; worst loss was 0.522436.
 

@@ -1,0 +1,30 @@
+{
+  "synthetic_trajectory_acquisitions": 31268,
+  "warmup_acquisitions": 6155,
+  "assessment_acquisitions": 25113,
+  "target_coordinate_payloads": 62536,
+  "unique_underlying_simulated_target_points": 26733,
+  "unique_synthetic_source_labels": 1024,
+  "unique_synthetic_source_coordinate_payloads": 2048,
+  "source_fits": 8,
+  "adaptive_methods_share_masks": true,
+  "historical_labels_reused_not_reacquired": true,
+  "no_real_feedback": true,
+  "budgets_are_expectations_not_caps": true,
+  "per_date_min_queries": 1,
+  "per_date_max_queries": 30,
+  "per_expected_budget": {
+    "10": {
+      "mean_queries": 8.36640625,
+      "max_queries": 20,
+      "dates_exceeding_expected": 354
+    },
+    "20": {
+      "mean_queries": 16.06171875,
+      "max_queries": 30,
+      "dates_exceeding_expected": 363
+    }
+  },
+  "reset_does_not_need_old_labels_but_shared_trajectory_cost_is_disclosed": true,
+  "historical_A3_charge_unchanged": 3351.388642
+}
