@@ -1,0 +1,850 @@
+[
+  {
+    "status": "passed",
+    "date": "2016-10-12",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-13",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-17",
+    "checks": 149,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-19",
+    "checks": 140,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-24",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-26",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-10-31",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-06",
+    "checks": 143,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-08",
+    "checks": 143,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-15",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-16",
+    "checks": 134,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-19",
+    "checks": 122,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2016-12-21",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-01-04",
+    "checks": 134,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-01-30",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-02-15",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-02-22",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-03-30",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-04-26",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-05-24",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-05-31",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-07-07",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-07-31",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-08-04",
+    "checks": 119,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-08-07",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-09-20",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2017-12-27",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-01-08",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-01-17",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-01-19",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-01-22",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-01-24",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-04-09",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-04-16",
+    "checks": 140,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-04-18",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-05-14",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-06-11",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-06-27",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-07-02",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-07-06",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-07-11",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-07-25",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-07-27",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-08-06",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-08-08",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-08-22",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-09-17",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-10-24",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-11-21",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-11-28",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-12-12",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-12-17",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  },
+  {
+    "status": "passed",
+    "date": "2018-12-19",
+    "checks": 152,
+    "maximum_difference": 0.0,
+    "reset_budgets": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20
+    ],
+    "verified_before_next_recording": true,
+    "history_storage": "canonical accepted A2 data-only query records, reused only after live equality checks"
+  }
+]

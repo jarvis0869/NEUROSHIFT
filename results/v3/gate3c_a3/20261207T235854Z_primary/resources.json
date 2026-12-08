@@ -1,0 +1,15 @@
+{
+  "cpu_seconds": 123.663365,
+  "wall_seconds": 139.7853574999608,
+  "cumulative_A3_retained_bytes": 564493593,
+  "engineering_and_reserve_charge_once": 3200,
+  "engineering_charge_scope": "includes all proposal/implementation/checks/CI; original 1600 plus reserve 1600 fully charged once, never reset",
+  "replay_allocation": 3000,
+  "analysis_allocation": 1000,
+  "total_CPU_ceiling": 7200,
+  "max_rss_native_units": 3042754560,
+  "max_rss_note": "Darwin bytes; Linux KiB; RAM is separate from file budget",
+  "source_fits": 0,
+  "new_dependencies": 0,
+  "downloads": 0
+}
