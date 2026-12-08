@@ -1,0 +1,280 @@
+{
+  "status": "passed",
+  "total_checks": 29298,
+  "maximum_coefficient_difference": 2.6700863742235015e-14,
+  "maximum_metric_difference": 5.657696533489798e-13,
+  "dates": [
+    {
+      "date": "2016-10-12",
+      "records": 20,
+      "historical_records_available_before": 0
+    },
+    {
+      "date": "2016-10-13",
+      "records": 20,
+      "historical_records_available_before": 20
+    },
+    {
+      "date": "2016-10-17",
+      "records": 19,
+      "historical_records_available_before": 40
+    },
+    {
+      "date": "2016-10-19",
+      "records": 16,
+      "historical_records_available_before": 59
+    },
+    {
+      "date": "2016-10-24",
+      "records": 20,
+      "historical_records_available_before": 75
+    },
+    {
+      "date": "2016-10-26",
+      "records": 20,
+      "historical_records_available_before": 95
+    },
+    {
+      "date": "2016-10-31",
+      "records": 20,
+      "historical_records_available_before": 115
+    },
+    {
+      "date": "2016-12-06",
+      "records": 17,
+      "historical_records_available_before": 135
+    },
+    {
+      "date": "2016-12-08",
+      "records": 17,
+      "historical_records_available_before": 152
+    },
+    {
+      "date": "2016-12-15",
+      "records": 20,
+      "historical_records_available_before": 169
+    },
+    {
+      "date": "2016-12-16",
+      "records": 14,
+      "historical_records_available_before": 189
+    },
+    {
+      "date": "2016-12-19",
+      "records": 10,
+      "historical_records_available_before": 203
+    },
+    {
+      "date": "2016-12-21",
+      "records": 20,
+      "historical_records_available_before": 213
+    },
+    {
+      "date": "2017-01-04",
+      "records": 14,
+      "historical_records_available_before": 233
+    },
+    {
+      "date": "2017-01-30",
+      "records": 20,
+      "historical_records_available_before": 247
+    },
+    {
+      "date": "2017-02-15",
+      "records": 20,
+      "historical_records_available_before": 267
+    },
+    {
+      "date": "2017-02-22",
+      "records": 20,
+      "historical_records_available_before": 287
+    },
+    {
+      "date": "2017-03-30",
+      "records": 20,
+      "historical_records_available_before": 307
+    },
+    {
+      "date": "2017-04-26",
+      "records": 20,
+      "historical_records_available_before": 327
+    },
+    {
+      "date": "2017-05-24",
+      "records": 20,
+      "historical_records_available_before": 347
+    },
+    {
+      "date": "2017-05-31",
+      "records": 20,
+      "historical_records_available_before": 367
+    },
+    {
+      "date": "2017-07-07",
+      "records": 20,
+      "historical_records_available_before": 387
+    },
+    {
+      "date": "2017-07-31",
+      "records": 20,
+      "historical_records_available_before": 407
+    },
+    {
+      "date": "2017-08-04",
+      "records": 9,
+      "historical_records_available_before": 427
+    },
+    {
+      "date": "2017-08-07",
+      "records": 20,
+      "historical_records_available_before": 436
+    },
+    {
+      "date": "2017-09-20",
+      "records": 20,
+      "historical_records_available_before": 456
+    },
+    {
+      "date": "2017-12-27",
+      "records": 20,
+      "historical_records_available_before": 476
+    },
+    {
+      "date": "2018-01-08",
+      "records": 20,
+      "historical_records_available_before": 496
+    },
+    {
+      "date": "2018-01-17",
+      "records": 20,
+      "historical_records_available_before": 516
+    },
+    {
+      "date": "2018-01-19",
+      "records": 20,
+      "historical_records_available_before": 536
+    },
+    {
+      "date": "2018-01-22",
+      "records": 20,
+      "historical_records_available_before": 556
+    },
+    {
+      "date": "2018-01-24",
+      "records": 20,
+      "historical_records_available_before": 576
+    },
+    {
+      "date": "2018-04-09",
+      "records": 20,
+      "historical_records_available_before": 596
+    },
+    {
+      "date": "2018-04-16",
+      "records": 16,
+      "historical_records_available_before": 616
+    },
+    {
+      "date": "2018-04-18",
+      "records": 20,
+      "historical_records_available_before": 632
+    },
+    {
+      "date": "2018-05-14",
+      "records": 20,
+      "historical_records_available_before": 652
+    },
+    {
+      "date": "2018-06-11",
+      "records": 20,
+      "historical_records_available_before": 672
+    },
+    {
+      "date": "2018-06-27",
+      "records": 20,
+      "historical_records_available_before": 692
+    },
+    {
+      "date": "2018-07-02",
+      "records": 20,
+      "historical_records_available_before": 712
+    },
+    {
+      "date": "2018-07-06",
+      "records": 20,
+      "historical_records_available_before": 732
+    },
+    {
+      "date": "2018-07-11",
+      "records": 20,
+      "historical_records_available_before": 752
+    },
+    {
+      "date": "2018-07-25",
+      "records": 20,
+      "historical_records_available_before": 772
+    },
+    {
+      "date": "2018-07-27",
+      "records": 20,
+      "historical_records_available_before": 792
+    },
+    {
+      "date": "2018-08-06",
+      "records": 20,
+      "historical_records_available_before": 812
+    },
+    {
+      "date": "2018-08-08",
+      "records": 20,
+      "historical_records_available_before": 832
+    },
+    {
+      "date": "2018-08-22",
+      "records": 20,
+      "historical_records_available_before": 852
+    },
+    {
+      "date": "2018-09-17",
+      "records": 20,
+      "historical_records_available_before": 872
+    },
+    {
+      "date": "2018-10-24",
+      "records": 20,
+      "historical_records_available_before": 892
+    },
+    {
+      "date": "2018-11-21",
+      "records": 20,
+      "historical_records_available_before": 912
+    },
+    {
+      "date": "2018-11-28",
+      "records": 20,
+      "historical_records_available_before": 932
+    },
+    {
+      "date": "2018-12-12",
+      "records": 20,
+      "historical_records_available_before": 952
+    },
+    {
+      "date": "2018-12-17",
+      "records": 20,
+      "historical_records_available_before": 972
+    },
+    {
+      "date": "2018-12-19",
+      "records": 20,
+      "historical_records_available_before": 992
+    }
+  ],
+  "registered_data_records": 1012,
+  "raw_recordings_opened": 0,
+  "source_fits": 0,
+  "prior_copies_per_solve": 1,
+  "P10_upper_prefix_leakage": 0,
+  "chronology_violations": 0,
+  "metric_scope": "All new future R2/angles from complete saved predictions; whole R2 from old shared moments. Whole angles are descriptive saved per-trial summaries."
+}

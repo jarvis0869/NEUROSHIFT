@@ -1,0 +1,36 @@
+{
+  "inherited_source_p95_ms": 0.05933509999999997,
+  "P10_DEV_timed_bins": 481064,
+  "P10_DEV_p50_ms": 0.015625,
+  "P10_DEV_p95_ms": 0.046583,
+  "P10_DEV_p99_ms": 0.083,
+  "maximum_condition": 20271.25590620956,
+  "zero_jitter": true,
+  "timing": {
+    "solve_update_ms": {
+      "count": 5895,
+      "p50_ms": 2.561834,
+      "p95_ms": 3.3865582000000005,
+      "p99_ms": 3.769807500000004
+    },
+    "fold_ms": {
+      "count": 5895,
+      "p50_ms": 0.012375,
+      "p95_ms": 0.03675,
+      "p99_ms": 0.07305946000000012
+    },
+    "initialization_ms": {
+      "count": 795,
+      "p50_ms": 2.505625,
+      "p95_ms": 3.3690458,
+      "p99_ms": 3.7261359999999986
+    },
+    "selection_ms": {
+      "count": 795,
+      "p50_ms": 0.254333,
+      "p95_ms": 0.7028997999999996,
+      "p99_ms": 0.9431079999999988
+    }
+  },
+  "latency_scope": "Includes causal P10 preprocessing and folded prediction only; update, history selection/initialization and I/O separate"
+}

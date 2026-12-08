@@ -1,0 +1,24 @@
+{
+  "git": {
+    "commit": "5e8c6c7f600ce77cf497719f272f32ec0ee1972d",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "environment": {
+    "python": "3.14.3",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_count": 10,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "3.1.2",
+      "pynwb": "4.2.0",
+      "pyyaml": "6.0.4",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "contract": "/private/tmp/neuroshift-v3-takeover/configs/v3/gate3c_a3_execution.json"
+}
