@@ -1,0 +1,194 @@
+{
+  "scope": "Targeted primary-source investigation, not exhaustive novelty clearance",
+  "sources": [
+    {
+      "id": "Degenhart2020",
+      "area": "BCI manifold alignment",
+      "url": "https://www.nature.com/articles/s41551-020-0542-9",
+      "verification": "Published, primary abstract and author PDF methods",
+      "assumptions": "A stable low-dimensional manifold and sufficiently stable electrode relationships anchor alignment.",
+      "overlap": "Neural geometry can help under structural invariance; it does not certify arbitrary changed semantics.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Karpowicz2025",
+      "area": "BCI latent dynamics / NoMAD",
+      "url": "https://www.nature.com/articles/s41467-025-59652-y",
+      "verification": "Published, primary indexed methods; direct open failed",
+      "assumptions": "Source dynamics and neural/behavior relation must transfer; indexed methods describe access to full target session for alignment.",
+      "overlap": "Not automatically a causal sparse-feedback guarantee for NeuroShift; do not equate neural likelihood with intention.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "BenDavid2010",
+      "area": "Domain-adaptation impossibility",
+      "url": "https://proceedings.mlr.press/v9/david10a.html",
+      "verification": "Published, primary abstract",
+      "assumptions": "Adaptation needs distributional/label-function assumptions beyond unlabelled resemblance.",
+      "overlap": "Our indistinguishable-world counterexample is an instance of established limits, not a new impossibility theorem.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Zhao2019",
+      "area": "Conditional shift and invariant representations",
+      "url": "https://proceedings.mlr.press/v97/zhao19a.html",
+      "verification": "Published, primary abstract and PDF",
+      "assumptions": "Marginal representation alignment alone does not guarantee target prediction under conditional shift.",
+      "overlap": "A neural similarity key cannot establish trustworthy target semantics by itself.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Johansson2019",
+      "area": "Support and representation invertibility",
+      "url": "https://proceedings.mlr.press/v89/johansson19a.html",
+      "verification": "Published, primary abstract",
+      "assumptions": "Target support and information preserved by the representation matter.",
+      "overlap": "Sparse anchors outside disagreement support cannot verify transfer.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Kuzborskij2013",
+      "area": "Hypothesis transfer / biased ridge",
+      "url": "https://proceedings.mlr.press/v28/kuzborskij13.pdf",
+      "verification": "Published, primary methods section4.1 and assumptions",
+      "assumptions": "Bounded inputs/targets and i.i.d. target examples; source hypothesis quality controls stability.",
+      "overlap": "The historical prior-center objective is established hypothesis transfer, not a novel decoder.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Denevi2019",
+      "area": "Learning a regularization bias across tasks",
+      "url": "https://proceedings.mlr.press/v97/denevi19a.html",
+      "verification": "Published, primary PDF assumptions and setup",
+      "assumptions": "Tasks sampled from a common environment; bounded inputs and Lipschitz losses in stated results.",
+      "overlap": "A reusable prior mean is established; arbitrary chronological concept drift need not meet task-sampling assumptions.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "WuManton2023",
+      "area": "Bayesian online transfer",
+      "url": "https://arxiv.org/abs/2109.01377",
+      "verification": "Primary preprint / published AI2023 link verified",
+      "assumptions": "Parametric source/target model and prior relationships govern transfer and negative transfer.",
+      "overlap": "A source-informed prior is not automatically a calibrated posterior after unrestricted shift.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "FreundSchapire1997",
+      "area": "Exponential-weights expert aggregation",
+      "url": "https://www.sciencedirect.com/science/article/pii/S002200009791504X",
+      "verification": "Published, primary article and paper",
+      "assumptions": "Bounded losses and sequentially available feedback; regret is cumulative against comparators.",
+      "overlap": "Expert aggregation is an established comparator and does not imply no harmful individual decision.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "HerbsterWarmuth1998",
+      "area": "Fixed-share tracking",
+      "url": "https://mwarmuth.bitbucket.io/pubs/J39.pdf",
+      "verification": "Published, author PDF",
+      "assumptions": "Tracking guarantees depend on comparator switching complexity and bounded loss.",
+      "overlap": "A tracking comparator is essential before claiming a new mechanism for recurring/abrupt states.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "CesaBianchi2005",
+      "area": "Label-efficient prediction",
+      "url": "https://stoltz.perso.math.cnrs.fr/Publications/CBLS-LabelEff.pdf",
+      "verification": "Published, author PDF sectionsII-III",
+      "assumptions": "Random queries and loss importance weighting; query budgets and regret must be explicit.",
+      "overlap": "Sparse-feedback exponential weights and its cost dependence are established, not a novelty claim.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Wu2016",
+      "area": "Conservative bandits",
+      "url": "https://proceedings.mlr.press/v48/wu16.pdf",
+      "verification": "Published, primary problem/algorithm/theorem",
+      "assumptions": "A baseline reward model and stochastic/adversarial assumptions define a cumulative constraint.",
+      "overlap": "Cumulative baseline protection differs from per-correction safety and BCI intention verification.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Howard2021",
+      "area": "Anytime-valid confidence sequences",
+      "url": "https://arxiv.org/html/1810.08240v9",
+      "verification": "Published Annals2021, primary later manuscript",
+      "assumptions": "Specified bounded/sub-Gaussian/martingale conditions and estimand; optional stopping alone does not make future risk identifiable.",
+      "overlap": "Our elementary bounds instantiate established concentration tools, not new confidence-sequence theory.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "WaudbySmithRamdas2024",
+      "area": "Betting confidence sequences",
+      "url": "https://doi.org/10.1093/jrsssb/qkad009",
+      "verification": "Published, primary abstract and methods pointer",
+      "assumptions": "Bounded observations, predictable stakes and the stated mean/null model.",
+      "overlap": "Prediction-guided betting is existing methodology; confidence must refer to its actual estimand.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Sekhari2023",
+      "area": "Selective sampling via online regression",
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/hash/d470d6e007a19ff1666386562c77517c-Abstract-Conference.html",
+      "verification": "Published, primary paper setup and assumptions",
+      "assumptions": "Regression-oracle/model assumptions, complexity and noise margins govern query efficiency.",
+      "overlap": "Disagreement-based query selection alone does not supply an unrestricted semantic guarantee.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Kocak2021",
+      "area": "SafePredict / refusals",
+      "url": "https://www.computer.org/csdl/journal/tp/2021/02/08784215/1c8N1E8TUQ0",
+      "verification": "Published, primary abstract",
+      "assumptions": "Correctness control permits refusals and has its own efficiency tradeoff.",
+      "overlap": "Abstention/refusal safety cannot be substituted for retained useful decoding coverage.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    },
+    {
+      "id": "Mondal2026",
+      "area": "Historical advice versus current certification / portfolio vigilance",
+      "url": "https://arxiv.org/html/2609.32267v1",
+      "verification": "Unreviewed primary preprint, sections3-5 and limitations",
+      "assumptions": "Bounded losses, a declared current-risk estimand and specified random label sampling; history may guide predictable bets rather than validity.",
+      "overlap": "Very close conceptual overlap. The paper itself separates existing betting/mixture ingredients from its contribution. Our online paired-loss illustration is not an exact reproduction or a novelty claim.",
+      "retrieved_local_date": "2026-12-07",
+      "source_type": "primary",
+      "copied_code": false
+    }
+  ],
+  "novelty_established": false,
+  "new_dependencies": 0
+}

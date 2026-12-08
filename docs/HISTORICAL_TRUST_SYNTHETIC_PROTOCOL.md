@@ -1,0 +1,35 @@
+# Historical trust: frozen synthetic protocol
+
+Owner authorization: the current request permits literature, mathematical work, minimal synthetic experiments, testing and documentation. It does not authorize recordings, another neural-data fit, Amendment 4 execution, a main merge or submission. F20 at `03daeeb` remains the foundation and A3 at `63ab321` remains a negative primary. This is a new synthetic study, not another attempt at A3. No new dependency is required. The missing BUILD_SPEC waiver continues to use repository specifications.
+
+## Question and primary hypothesis
+
+Can a bounded historical prior, selected by current paid evidence, improve future prediction over reset and established label-efficient expert controls while limiting harmful transfer? The sole primary candidate is `portfolio_gate` at expected20/uniform. Its selection evidence concerns past changing maps; its future use is a deliberately testable heuristic, not a prospective safety theorem. A failed primary cannot be rescued by another grid cell.
+
+`configs/research/trust_synthetic.json` is the complete fixed grid. Eight seeds, eight scenarios, two expected budgets and two query policies give256 cells. Each has two paid warmup dates and eight assessment dates,160 points/date,120 acquisition points then40 fixed future points. Four unit-norm features plus an intercept and two output coordinates keep computation small. One synthetic source fit per seed uses128 labels; no accepted neural source is refitted. The source penalty10, inherited noise-scale constant and prior radius0.5 are fixed, not tuned. These low-dimensional simulations do not reproduce PRI-T accuracy or trial feedback.
+
+## Methods and information access
+
+Twelve methods: source-only, reset, unbounded pooled likelihood, most-recent likelihood, bounded historical prior mean, fixed25/50/75% reset/prior mixtures, importance-weighted exponential weights, fixed-share exponential weights, running-confidence-sequence gate and two-component betting-portfolio gate. The latter four use the same reset/bounded experts. The exponential-weights implementations instantiate standard updates; they are not reproductions of every published theorem or algorithm. No neural similarity selector is learned.
+
+Historical data are strictly earlier paid synthetic points. All adaptive methods share precisely the same queries, including warmup, regardless of which prediction they select. Source-only has no target feedback and is information-unmatched context. Pooled/recent statistics contain no prior. Every solve adds its source penalty once. Prior-mean replacement has an exact reset endpoint. Acquisition identity is `(scenario,seed,budget,policy,day,point)`; a query is acquired once per trajectory. Multiple policies reuse simulated worlds, not independent physical acquisitions. Count both trajectory-local cost and unique underlying simulated target identities separately.
+
+Predictions, query probabilities, evidence decisions and expert weights precede the label. Queries are Bernoulli with known probability. Expected10/20 are not hard caps: actual counts may exceed them. The disagreement query floor is B/240, uniform probability B/120; all masks and two-scalar payloads are stored. Evaluation labels never update a model. No update occurs in the40-point future block. Features, outcomes and predictions are unit-bounded by construction/projection. Projection is synthetic-only; F20 is unchanged. Deliberate zero-support cells invalidate global evidence.
+
+## Worlds and falsification
+
+The main six worlds are stable mapping with covariate shift, gradual rotation, abrupt rotation, recurring correlated states, persistently misleading history and unbiased noisy paid feedback. Additional late-hidden-flip and zero-query-support worlds challenge future persistence and positivity. Future labels remain evaluative, including in the adversarial worlds. See generator equations/code for exact seeds, angles and noise. Every world is reported; no setting is chosen after results.
+
+Scalar evidence tests use4096 rounds,32 seeds, probabilities0.125/1 and null/helpful/harmful/late-flip/biased-feedback/misreported-propensity cases:384 trajectories. Record simultaneous running-mean coverage, false rejection, detection and evidence available by10/20 actual queries. Coverage statements apply only where assumptions hold. A biased proxy can have valid proxy bounds while failing semantic truth. The late-flip running-average bound can remain valid while its next-point interpretation fails.
+
+## Fixed screen and assessment
+
+Future normalized squared loss is the primary metric; coverage is always1. The primary screen uses the six main worlds and eight assessment dates, paired across seeds. It requires mean loss gain at least0.001 over EACH of reset, label-efficient Hedge and label-efficient fixed share, and a strictly positive paired-seed bootstrap lower95% bound for each. Use10000 bootstrap seed0 draws, with the seed as the cluster. Against reset, at most10% of episodes may exceed loss+0.005, bootstrap upper95% harm fraction at most20%, and worst excess at most0.02. Stable/recurring history use must average at least10% to reject an all-fallback result. Conjunction is mandatory; tiny seed count and toy scales limit inference. All other budgets/policies/methods are diagnostics and cannot replace the primary. No PRI-T absolute threshold is lowered or evaluated here.
+
+## Resources, freezing and stopping
+
+One committed pre-execution freeze binds code, config, tests and this protocol with SHA256. Scientific execution has600 CPU-seconds and125000000 artifact bytes, one numerical thread, no new dependencies. Independent reconstruction has300 CPU-seconds. Old A3 accounting is retained separately; conservative combined charge includes old3351.388642 seconds,1600 engineering allowance,3.849150 artifact analysis,600 synthetic and300 audit, at most5855.237792/7200 seconds. The engineering allowance is conservative, not measured scientific time. Check actual disk before execution; no dataset download or copy. Existing raw files are not scanned or hashed. An interruption is retained and stops automatic scientific execution. Tests on tiny synthetic fixtures are engineering, not candidate selection.
+
+Store source arrays, paid masks, propensities, acquired payloads, all core predictions, decision weights/flags, evaluative labels/means, every method/date metric, environment, commit/config hashes and resources. Independently reconstruct source coefficients, chronological sufficient statistics, predictions, selections, all metrics, costs and scalar evidence without importing the scientific learner/generator. Archive checks and failures. Accepted results and tags must remain byte-identical.
+
+Amendment 4 is prepared only if the primary screen passes AND theory supports an applicable, scientifically meaningful neural question. Even that proposal needs owner approval before any recording access. Otherwise document the failure, limits and recommended research decision. Stop for owner review.

@@ -1,0 +1,21 @@
+{
+  "scope": "synthetic only, no recording input",
+  "config_sha256": "eb527b27491ae7d70eff315de448bddfb8ea1334972db311139932ffedda5db9",
+  "frozen_sha256": {
+    "benchmarks/neurobench/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+    "benchmarks/neurobench/research/mathematical_checks.py": "d16f92335d267450cfcad629e4e5fbe51af4ff4716044a053e19e6b36c60c0f4",
+    "benchmarks/neurobench/research/synthetic_trust.py": "72ab9349014aaa13797781e548924daf5b021c53159a72580c5d0dad90adf63b",
+    "benchmarks/neurobench/research/trust_audit.py": "c95058460bb0d248a259a8bdec5ad88e42b660aa9a0963cc2aa943d31a48bae5",
+    "benchmarks/neurobench/research/trust_report.py": "507c6fe9b01cf8860d32256e9fe63f7bfaf5a95bf6d12fd2508f473589f05645",
+    "configs/research/literature_queries.json": "ae81c0f16d0a26124361cd7620e7874cc828abc25ec49a2906c94bd384aaf101",
+    "configs/research/literature_sources.json": "07bfa1d33655f95fa23b9da7b181b321156d150b8224645bb5a86eca7beec7f7",
+    "docs/HISTORICAL_TRUST_SYNTHETIC_PROTOCOL.md": "a3de9bdfc5235a36b4e06acbbd3a08f502199dc727005aabb5c8a037a9576b2e",
+    "docs/MATHEMATICAL_FINDINGS.md": "fa9b3e665d824cd2c9792f0e0a69db65fe54f5d207bfe18541fbe4a67ea5c8f8",
+    "docs/NOVELTY_AUDIT.md": "d267331651d60e80dfc9846e9dc77b830d90fb73de1eeb386d1ef36a93053e29",
+    "src/neuroshift/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+    "src/neuroshift/research/trust.py": "d2fd3fd4a28390e74246f7db0d7d6898b80b1e10aa3c7102f5c307af9f71c909",
+    "tests/research/test_historical_trust.py": "a92fe8bebb46258bda9b0fac2e6f401e042f724d643f696747b7691ed071e6fa"
+  },
+  "full_checks": "336 passed,4 preexisting skips; lint/format/types/dependencies pass",
+  "late_additions": "Artifact-only report generator added after full regression; targeted tests and all-src type/lint checks rerun. Final full suite required after results."
+}

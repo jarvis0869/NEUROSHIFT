@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "approved_synthetic": true,
+  "approved_neural_data": false,
+  "scope": "Owner-approved literature, mathematics, bounded synthetic testing and audit only. No real recording input is accepted.",
+  "accepted_F20": "03daeebdd9f457459bd4242d8524f39457dda219",
+  "accepted_negative_A3": "63ab32106fb4971f479f92f725bde98290b86569",
+  "feature_dimension": 4,
+  "source_labels": 128,
+  "warmup_days": 2,
+  "assessment_days": 8,
+  "rounds_per_day": 160,
+  "calibration_rounds": 120,
+  "expected_queries": [
+    10,
+    20
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "query_policies": [
+    "uniform",
+    "disagreement"
+  ],
+  "scenarios": [
+    "stable_covariate_shift",
+    "gradual_drift",
+    "abrupt_drift",
+    "recurring_states",
+    "misleading_history",
+    "noisy_feedback",
+    "late_hidden_flip",
+    "support_gap"
+  ],
+  "primary_scenarios": [
+    "stable_covariate_shift",
+    "gradual_drift",
+    "abrupt_drift",
+    "recurring_states",
+    "misleading_history",
+    "noisy_feedback"
+  ],
+  "assumption_violation_scenarios": [
+    "late_hidden_flip",
+    "support_gap"
+  ],
+  "noise_variance": 0.21623432713247906,
+  "penalty": 10,
+  "prior_radius": 0.5,
+  "alpha": 0.05,
+  "verification_rounds": 4096,
+  "verification_seeds": 32,
+  "CPU_ceiling": 600,
+  "artifact_byte_ceiling": 125000000,
+  "audit_CPU_ceiling": 300,
+  "numerical_threads": 1,
+  "new_dependencies": 0,
+  "primary_candidate": "portfolio_gate",
+  "primary_cell": {
+    "budget_expected": 20,
+    "policy": "uniform"
+  },
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 0,
+  "screen": {
+    "minimum_loss_gain_over_each": 0.001,
+    "controls": [
+      "reset",
+      "label_efficient_hedge",
+      "label_efficient_fixed_share"
+    ],
+    "require_seed_bootstrap_lower_positive": true,
+    "harmful_episode_if_excess_loss_above": 0.005,
+    "harmful_episode_fraction_max": 0.1,
+    "harm_fraction_bootstrap_upper_max": 0.2,
+    "worst_episode_excess_loss_max": 0.02,
+    "minimum_history_use_on_stable_recurring": 0.1,
+    "prediction_coverage": 1.0
+  },
+  "expected_query_budgets_are_not_hard_caps": true,
+  "query_probability_uniform": "B/120 during calibration; zero during fixed future stage",
+  "query_probability_disagreement": "B/240 + (B/120)*min(1, disagreement_squared / radius_squared)",
+  "feedback_cost": "Two scalar labels per queried synthetic point, unlike PRI-T trial targets. Report all warmup and source labels. All compared adaptive methods share exact masks.",
+  "source_only_information_unmatched_context": true,
+  "projection": "Synthetic predictions projected to unit ball for bounded loss; accepted real F20 is not changed or projected.",
+  "theoretical_forecast_scope": "Running-mean CS and nonpositive-every-time null rejection are not future-risk guarantees. Fixed-map stationarity or known drift bound is additional information.",
+  "method_parameters_not_searched": true,
+  "automatic_neural_advancement": false,
+  "prepare_Amendment4_only_if_screen_and_theory_support_it": true,
+  "frozen_sha256": {
+    "benchmarks/neurobench/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+    "benchmarks/neurobench/research/mathematical_checks.py": "d16f92335d267450cfcad629e4e5fbe51af4ff4716044a053e19e6b36c60c0f4",
+    "benchmarks/neurobench/research/synthetic_trust.py": "72ab9349014aaa13797781e548924daf5b021c53159a72580c5d0dad90adf63b",
+    "benchmarks/neurobench/research/trust_audit.py": "c95058460bb0d248a259a8bdec5ad88e42b660aa9a0963cc2aa943d31a48bae5",
+    "benchmarks/neurobench/research/trust_report.py": "507c6fe9b01cf8860d32256e9fe63f7bfaf5a95bf6d12fd2508f473589f05645",
+    "configs/research/literature_queries.json": "ae81c0f16d0a26124361cd7620e7874cc828abc25ec49a2906c94bd384aaf101",
+    "configs/research/literature_sources.json": "07bfa1d33655f95fa23b9da7b181b321156d150b8224645bb5a86eca7beec7f7",
+    "docs/HISTORICAL_TRUST_SYNTHETIC_PROTOCOL.md": "a3de9bdfc5235a36b4e06acbbd3a08f502199dc727005aabb5c8a037a9576b2e",
+    "docs/MATHEMATICAL_FINDINGS.md": "fa9b3e665d824cd2c9792f0e0a69db65fe54f5d207bfe18541fbe4a67ea5c8f8",
+    "docs/NOVELTY_AUDIT.md": "d267331651d60e80dfc9846e9dc77b830d90fb73de1eeb386d1ef36a93053e29",
+    "src/neuroshift/research/__init__.py": "6e919fefd4bf823401edebe7ab6da93831d530f75eba2c6b53ccc141d4bf8279",
+    "src/neuroshift/research/trust.py": "d2fd3fd4a28390e74246f7db0d7d6898b80b1e10aa3c7102f5c307af9f71c909",
+    "tests/research/test_historical_trust.py": "a92fe8bebb46258bda9b0fac2e6f401e042f724d643f696747b7691ed071e6fa"
+  }
+}

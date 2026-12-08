@@ -1,0 +1,23 @@
+{
+  "retrieved_local_date": "2026-12-07",
+  "queries": [
+    "BCI manifold alignment stable electrodes Degenhart2020",
+    "NoMAD latent dynamics causal target-session access Karpowicz2025",
+    "safe transfer learning biased regularization hypothesis transfer",
+    "negative transfer conditional shift identifiability",
+    "label efficient prediction exponential weights",
+    "fixed share tracking best expert",
+    "conservative bandits baseline guarantee",
+    "confidence sequences predictable betting sparse feedback",
+    "selective sampling online regression noisy expert",
+    "When Can Old Evaluations Certify a New Model evaluator drift",
+    "ASD STE100 official issue9 writing rules"
+  ],
+  "scope": "Agent-executed primary web search, search expansion and methods checks; queries retained for repeatable review.",
+  "failed_direct_opens": [
+    "https://proceedings.mlr.press/v28/kuzborskij13/kuzborskij13.pdf (corrected primary URL works)",
+    "https://proceedings.mlr.press/v48/wu16/wu16.pdf (corrected primary URL works)",
+    "https://www.nature.com/articles/s41467-025-59652-y (indexed methods available; direct open failed)"
+  ],
+  "no_dataset_download": true
+}

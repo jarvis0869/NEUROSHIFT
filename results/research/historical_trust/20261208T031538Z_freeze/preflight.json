@@ -1,0 +1,22 @@
+{
+  "real_recording_reads": 0,
+  "new_dependencies": 0,
+  "free_disk_bytes": 11373326336,
+  "synthetic_byte_ceiling": 125000000,
+  "CPU_ceiling": 600,
+  "audit_CPU_ceiling": 300,
+  "old_A3_CPU_charge_preserved": 3351.388642,
+  "conservative_combined_CPU_ceiling": 5855.237792,
+  "BUILD_SPEC": "absent, prior owner waiver uses repository documents",
+  "engineering_failures_before_freeze": [
+    "Initial newly added files failed style checks; formatter and explicit long-string split repaired them.",
+    "New algebraic dict needed dict[str,Any] annotation for four mypy errors; repaired without experiments."
+  ],
+  "historical_blob_count": 1963,
+  "historical_tags": "0ff15be4e916edd1c749f4d32ac8891f49984c9a refs/tags/phase1-dev-baseline\n5a24fb2a818af29a5f6c699dbd562857a9da530f refs/tags/v0.2-adaptation-milestone\naa4379bf5568fa72a46b5918585c3c97c4899b5a refs/tags/v1-research-baseline\n",
+  "branch": "experimental/v2",
+  "identity": [
+    "jarvis0869",
+    "vohrap.works.uwaterloo@gmail.com"
+  ]
+}
