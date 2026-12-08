@@ -1,0 +1,21 @@
+{
+  "accepted_checkpoint": "63ab32106fb4971f479f92f725bde98290b86569",
+  "accepted_A3_status": "completed_negative",
+  "accepted_foundation": "F20 at 03daeeb",
+  "baseline_tests": 317,
+  "existing_skips": 4,
+  "baseline_checks_all_passed": true,
+  "targeted_tests": 7,
+  "source_types": "mypy src benchmarks passed on111 source files",
+  "new_recording_reads": 0,
+  "new_scientific_fits": 0,
+  "new_experiments": 0,
+  "historical_result_blobs": 1947,
+  "tags": [
+    "0ff15be4e916edd1c749f4d32ac8891f49984c9a refs/tags/phase1-dev-baseline",
+    "5a24fb2a818af29a5f6c699dbd562857a9da530f refs/tags/v0.2-adaptation-milestone",
+    "aa4379bf5568fa72a46b5918585c3c97c4899b5a refs/tags/v1-research-baseline"
+  ],
+  "analysis_fields_declared_before_execution": true,
+  "previous_A3_CPU_charge_preserved": 3351.388642
+}
