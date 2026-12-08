@@ -1,0 +1,17 @@
+{
+  "scientific_revision": "647e0b2",
+  "raw_checkpoint": "65b4033",
+  "analysis_checkpoint": "d42e91eff5b22fde2c72ee95cf3572de5b18abec",
+  "local_engineering": "336 passed,4 pre-existing skips; lint,format,types,dependencies pass",
+  "publication": "Blocked, not pushed",
+  "remote_CI": "Not run for these new commits; no remote green claim",
+  "automatic_approval_review_rejection": "Pushing the committed proprietary research artifacts to the external origin would disclose repository contents; explicit authorization for this branch push and payload is absent.",
+  "owner_action_required": "Approve pushing the concrete completed experimental/v2 checkpoint and running GitHub CI.",
+  "initial_integrity_failure": "First read-only invocation assumed a local main ref in the temporary single-branch clone; it was absent. Additive verifier now distinguishes local main from cached origin/main. Canonical local main was read and remains bd234e5. No scientific artifact or setting changed.",
+  "pre_final_check_notes": "The additional artifact-only challenge had two style errors from long strings, repaired before execution. The semantic-anchor witness was appended after its initial audit; the second artifact-only audit adds that fixed algebraic witness without new fits.",
+  "canonical_local_main": "bd234e53e3f0d6309cb1af011def4c982f0424f9",
+  "real_recording_reads": 0,
+  "protected_reads": 0,
+  "new_dependencies": 0,
+  "new_scientific_attempts": 1
+}

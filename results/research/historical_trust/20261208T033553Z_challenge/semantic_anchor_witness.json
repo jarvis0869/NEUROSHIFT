@@ -1,0 +1,21 @@
+{
+  "anchor_rank": 2,
+  "feature_dimension": 3,
+  "output_dimension": 2,
+  "anchor_prediction_difference": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "unlabelled_prediction_difference": [
+    1.0,
+    -1.0
+  ],
+  "new_fits": 0,
+  "real_recording_reads": 0
+}

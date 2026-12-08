@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "generated_decoder_cells_verified": 256,
+  "maximum_generated_world_error": 0.0,
+  "scalar_rows_additionally_verified": 768,
+  "scalar_final_means_assumption_flags_and_fixed_world_seeds_verified": true,
+  "audit_scope_clarification": "Original scalar audit checked recorded inference outcomes. This addition covers remaining metadata and generated-world identities.",
+  "cost_label_discrepancy": "Frozen budget_expected/expected_queries B is an exact expected query count only for uniform sampling. Disagreement gives a conditional count between B/2 and1.5B. Report actual costs; do not interpret policy contrasts as equal expected-budget efficiency.",
+  "primary_unchanged": true,
+  "new_fits": 0,
+  "real_recording_reads": 0,
+  "CPU_seconds": 1.9957859999999998
+}
